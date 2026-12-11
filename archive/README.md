@@ -1,10 +1,12 @@
 # cudavif — руководство
 
+[README (EN)](../README.md) · [README (RU)](../README.ru.md) · [Сборка](BUILD.ru.md) · [CLI](CLI.ru.md) · [Архитектура и API](ARCHITECTURE.ru.md) · [Тестирование](TESTING.ru.md)
+
 `avif-archive` кодирует независимые still pictures, принимает PNG и плоскости YUV, возвращает обычные файлы AVIF. В обычном lossy 8/10 бит CUDA выполняет поиск, ведёт адаптивные CDF и кодирует тайлы. В пакетном режиме GPU также собирает готовые байты AVIF перед выгрузкой. Для проверки реконструкции и нативного 12-битного уточнения доступна запись на CPU. На RTX 5070 Ti lossless прошёл проверку точным декодированием. Для архивного lossy на 42 контрольных изображениях полный AVIF оказался на 3,43 % больше по BD-rate относительно libaom `cpu-used=0` при одинаковом SSIMULACRA2. [Измерения и область применимости](RESULTS.md) · [Отложенный выбор разбиений](PARTITION_SEARCH.md)
 
 ## Сборка
 
-Для полной сборки нужны Linux x86-64, CMake ≥3.24, Ninja, C++17, CUDA Toolkit с поддержкой выбранного SM, заголовки Boost.JSON, libpng, libjpeg и libwebp. На SM120 используйте компилятор с поддержкой Blackwell. Если в системе несколько toolkit, передайте путь к нужному `nvcc` через `-DCMAKE_CUDA_COMPILER`. Один процесс сборки больших CUDA-модулей помещается в 16 ГБ RAM.
+Для полной сборки нужны Linux x86-64, CMake ≥3.24, Ninja, C++17, CUDA Toolkit с поддержкой выбранного SM, Boost ≥1.75 с заголовками Boost.JSON, libpng, libjpeg, libwebp, `pkg-config` и `patch`. На SM120 используйте компилятор с поддержкой Blackwell. Если в системе несколько toolkit, передайте путь к нужному `nvcc` через `-DCMAKE_CUDA_COMPILER`. `AV1GPU_RECON_JOBS=1` ограничивает одновременную компиляцию больших CUDA-модулей.
 
 ```sh
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
