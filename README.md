@@ -1,6 +1,6 @@
-# avif-cuda
+# cudavif
 
-avif-cuda — программный AV1-кодировщик на CUDA для архивирования статических изображений в AVIF. Для пакетного кодирования на Linux используйте цель `avif-archive`. [Руководство по сборке и кодированию](archive/README.md) · [Измерения](archive/RESULTS.md)
+cudavif — программный AV1-кодировщик на CUDA для архивирования статических изображений в AVIF. Для пакетного кодирования на Linux используйте цель `avif-archive`. [Руководство по сборке и кодированию](archive/README.md) · [Измерения](archive/RESULTS.md) · [Лицензия BSD-2-Clause](LICENSE)
 
 ## Базовый проект av1gpu v0.13.0
 
