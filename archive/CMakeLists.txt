@@ -53,7 +53,7 @@ add_executable(avif-archive src/cli.cpp)
 target_link_libraries(avif-archive PRIVATE archive_encoder archive_png Boost::headers)
 target_link_options(avif-archive PRIVATE -Wl,--gc-sections)
 install(TARGETS avif-archive RUNTIME DESTINATION bin COMPONENT archive-runtime)
-install(FILES ../LICENSE ../THIRD_PARTY_NOTICES.md LICENSE.libavif LICENSE.boost
+install(FILES ../LICENSE ../PATENTS ../THIRD_PARTY_NOTICES.md LICENSE.libavif LICENSE.boost
         DESTINATION share/licenses/avif-archive COMPONENT archive-runtime)
 
 option(ARCHIVE_TESTS "Build the decision replay and decoder conformance tests" ON)
