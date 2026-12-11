@@ -6,7 +6,7 @@
 The default manifest is 100 JPEGs from the Open Images Dataset V4 validation set (CC BY 2.0; author,
 title and source page per image are in the CSV), served by the dataset's public S3 bucket at
 https://open-images-dataset.s3.amazonaws.com/validation/<image_id>.jpg.  A manifest may also give
-`file` (local name) and `url` columns, as bench/openimages_v4_gamut.csv does.  Files already present
+`file` (local name) and `url` columns, as archive/illustrations.csv does.  Files already present
 with the right hash are skipped.
 
 Flickr writes a Photoshop / IPTC APP13 segment with a per-download link (https://flickr.com/e/...) into the
