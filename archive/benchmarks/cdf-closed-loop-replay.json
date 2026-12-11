@@ -1,0 +1,1579 @@
+{
+  "method": {
+    "source": "Saved Q-index 48 YUV444 8-bit CUDA encodes. Stock OBU reproduced byte for byte. Both libaom and dav1d independently decoded all outputs to the encoder reconstruction.",
+    "held_fixed": "Block partitions, intra predictors, transform size and nominal type, skip signaling, quantizer, and filter parameters. A zero coefficient vector may suppress transform type syntax under AV1.",
+    "evaluation": "Live reconstructed boundaries; equal candidate set uses the stored vector and up to three new rounding/dead-zone vectors. The left/top-right search CDF is updated only from committed symbols of the new encode. The actual tile range coder uses its usual adaptive CDF in bitstream order.",
+    "variants": "Learned-500 and a 3:1 neighbor model with the 256 most frequent coefficient CDFs, plus relevant syntax CDFs. Actual tile range coding is identical.",
+    "drift": "Before loop filtering, compare source SSE inside and outside the TX rectangles whose stored coefficients changed. Outside rectangles, residual coefficients and all chosen modes are held fixed.",
+    "scope": "Same-Q comparisons and a narrow lambda sweep on two fixed-Q records. Byte counts include the same AVIF writer overhead. These numbers are not a production GPU or codec-wide BD-rate benchmark."
+  },
+  "training_sha256": "39ac43870ff300195ac3bc5f27e607e7e50832e72c4d141f47200437e58fb2f8",
+  "quarter_sample": {
+    "shift": 2,
+    "images": [
+      {
+        "image": "0c73e9f99274d223",
+        "width": 1024,
+        "height": 768,
+        "points": [
+          {
+            "model": "stock_levels",
+            "lambda_scale": 1.0,
+            "bytes": 76232,
+            "payload_bytes": 75970,
+            "ssimulacra2": 89.92968067,
+            "sse_yuv": [
+              501882,
+              279584,
+              357690
+            ],
+            "changed_txb": 0,
+            "trials": 0,
+            "changed_txb_yuv": [
+              0,
+              0,
+              0
+            ],
+            "reconstruction_verified": true
+          },
+          {
+            "model": "learned_500",
+            "lambda_scale": 1.0,
+            "bytes": 76346,
+            "payload_bytes": 76084,
+            "ssimulacra2": 86.82801199,
+            "sse_yuv": [
+              592043,
+              315229,
+              410730
+            ],
+            "changed_txb": 1295,
+            "trials": 11311,
+            "changed_txb_yuv": [
+              691,
+              288,
+              316
+            ],
+            "reconstruction_verified": true
+          },
+          {
+            "model": "neighbors_256",
+            "lambda_scale": 1.0,
+            "bytes": 76376,
+            "payload_bytes": 76114,
+            "ssimulacra2": 86.4445579,
+            "sse_yuv": [
+              612863,
+              317749,
+              405107
+            ],
+            "changed_txb": 1395,
+            "trials": 11432,
+            "changed_txb_yuv": [
+              777,
+              303,
+              315
+            ],
+            "reconstruction_verified": true
+          }
+        ]
+      },
+      {
+        "image": "debbfa04486456e0ffe0",
+        "width": 1500,
+        "height": 1000,
+        "points": [
+          {
+            "model": "stock_levels",
+            "lambda_scale": 1.0,
+            "bytes": 263420,
+            "payload_bytes": 263158,
+            "ssimulacra2": 89.01740116,
+            "sse_yuv": [
+              1767658,
+              403348,
+              488224
+            ],
+            "changed_txb": 0,
+            "trials": 0,
+            "changed_txb_yuv": [
+              0,
+              0,
+              0
+            ],
+            "reconstruction_verified": true
+          },
+          {
+            "model": "learned_500",
+            "lambda_scale": 1.0,
+            "bytes": 263622,
+            "payload_bytes": 263360,
+            "ssimulacra2": 85.9041919,
+            "sse_yuv": [
+              1973263,
+              476501,
+              550426
+            ],
+            "changed_txb": 2947,
+            "trials": 28165,
+            "changed_txb_yuv": [
+              1609,
+              700,
+              638
+            ],
+            "reconstruction_verified": true
+          },
+          {
+            "model": "neighbors_256",
+            "lambda_scale": 1.0,
+            "bytes": 263582,
+            "payload_bytes": 263320,
+            "ssimulacra2": 85.51727647,
+            "sse_yuv": [
+              1999632,
+              473903,
+              554910
+            ],
+            "changed_txb": 3104,
+            "trials": 28314,
+            "changed_txb_yuv": [
+              1772,
+              672,
+              660
+            ],
+            "reconstruction_verified": true
+          }
+        ]
+      },
+      {
+        "image": "18c5fb3e32a4572e339a",
+        "width": 850,
+        "height": 1352,
+        "points": [
+          {
+            "model": "stock_levels",
+            "lambda_scale": 1.0,
+            "bytes": 204712,
+            "payload_bytes": 204450,
+            "ssimulacra2": 89.73433426,
+            "sse_yuv": [
+              3238927,
+              20,
+              157
+            ],
+            "changed_txb": 0,
+            "trials": 0,
+            "changed_txb_yuv": [
+              0,
+              0,
+              0
+            ],
+            "reconstruction_verified": true
+          },
+          {
+            "model": "learned_500",
+            "lambda_scale": 1.0,
+            "bytes": 205084,
+            "payload_bytes": 204822,
+            "ssimulacra2": 86.34601986,
+            "sse_yuv": [
+              3696901,
+              20,
+              157
+            ],
+            "changed_txb": 1530,
+            "trials": 15238,
+            "changed_txb_yuv": [
+              1530,
+              0,
+              0
+            ],
+            "reconstruction_verified": true
+          },
+          {
+            "model": "neighbors_256",
+            "lambda_scale": 1.0,
+            "bytes": 205031,
+            "payload_bytes": 204769,
+            "ssimulacra2": 86.71246811,
+            "sse_yuv": [
+              3720830,
+              20,
+              157
+            ],
+            "changed_txb": 1499,
+            "trials": 15174,
+            "changed_txb_yuv": [
+              1499,
+              0,
+              0
+            ],
+            "reconstruction_verified": true
+          }
+        ]
+      },
+      {
+        "image": "cc6aa6258b1f6180c3f4",
+        "width": 2592,
+        "height": 1728,
+        "points": [
+          {
+            "model": "stock_levels",
+            "lambda_scale": 1.0,
+            "bytes": 584830,
+            "payload_bytes": 584568,
+            "ssimulacra2": 85.54781114,
+            "sse_yuv": [
+              4779573,
+              2365686,
+              3007614
+            ],
+            "changed_txb": 0,
+            "trials": 0,
+            "changed_txb_yuv": [
+              0,
+              0,
+              0
+            ],
+            "reconstruction_verified": true
+          },
+          {
+            "model": "learned_500",
+            "lambda_scale": 1.0,
+            "bytes": 585336,
+            "payload_bytes": 585074,
+            "ssimulacra2": 82.13492941,
+            "sse_yuv": [
+              5670279,
+              2621964,
+              3284436
+            ],
+            "changed_txb": 9102,
+            "trials": 74564,
+            "changed_txb_yuv": [
+              5104,
+              2035,
+              1963
+            ],
+            "reconstruction_verified": true
+          },
+          {
+            "model": "neighbors_256",
+            "lambda_scale": 1.0,
+            "bytes": 585735,
+            "payload_bytes": 585473,
+            "ssimulacra2": 82.19966301,
+            "sse_yuv": [
+              5681339,
+              2630974,
+              3290203
+            ],
+            "changed_txb": 9615,
+            "trials": 75020,
+            "changed_txb_yuv": [
+              5547,
+              2074,
+              1994
+            ],
+            "reconstruction_verified": true
+          }
+        ]
+      },
+      {
+        "image": "b28cb8f0667f940aca2b",
+        "width": 2137,
+        "height": 3206,
+        "points": [
+          {
+            "model": "stock_levels",
+            "lambda_scale": 1.0,
+            "bytes": 1427970,
+            "payload_bytes": 1427708,
+            "ssimulacra2": 88.53369849,
+            "sse_yuv": [
+              9830344,
+              3203908,
+              3748928
+            ],
+            "changed_txb": 0,
+            "trials": 0,
+            "changed_txb_yuv": [
+              0,
+              0,
+              0
+            ],
+            "reconstruction_verified": true
+          },
+          {
+            "model": "learned_500",
+            "lambda_scale": 1.0,
+            "bytes": 1429473,
+            "payload_bytes": 1429211,
+            "ssimulacra2": 83.93355393,
+            "sse_yuv": [
+              11185652,
+              3688808,
+              4336956
+            ],
+            "changed_txb": 18064,
+            "trials": 157046,
+            "changed_txb_yuv": [
+              9826,
+              3846,
+              4392
+            ],
+            "reconstruction_verified": true
+          },
+          {
+            "model": "neighbors_256",
+            "lambda_scale": 1.0,
+            "bytes": 1429907,
+            "payload_bytes": 1429645,
+            "ssimulacra2": 83.79300696,
+            "sse_yuv": [
+              11389433,
+              3680017,
+              4349449
+            ],
+            "changed_txb": 19420,
+            "trials": 158197,
+            "changed_txb_yuv": [
+              11143,
+              3864,
+              4413
+            ],
+            "reconstruction_verified": true
+          }
+        ]
+      }
+    ]
+  },
+  "quarter_sample_drift": {
+    "shift": 2,
+    "bucket": 0,
+    "images": [
+      {
+        "image": "0c73e9f99274d223",
+        "width": 1024,
+        "height": 768,
+        "points": [
+          {
+            "model": "stock_levels",
+            "lambda_scale": 1.0,
+            "bytes": 76232,
+            "payload_bytes": 75970,
+            "ssimulacra2": 89.92968067,
+            "sse_yuv": [
+              501882,
+              279584,
+              357690
+            ],
+            "changed_txb": 0,
+            "trials": 0,
+            "changed_txb_yuv": [
+              0,
+              0,
+              0
+            ],
+            "reconstruction_verified": true
+          },
+          {
+            "model": "learned_500",
+            "lambda_scale": 1.0,
+            "bytes": 76346,
+            "payload_bytes": 76084,
+            "ssimulacra2": 86.82801199,
+            "sse_yuv": [
+              592043,
+              315229,
+              410730
+            ],
+            "changed_txb": 1295,
+            "trials": 11311,
+            "changed_txb_yuv": [
+              691,
+              288,
+              316
+            ],
+            "reconstruction_verified": true,
+            "prefilter_drift": {
+              "sse_delta_inside": [
+                -989,
+                225,
+                144
+              ],
+              "sse_delta_outside": [
+                92196,
+                37748,
+                54626
+              ],
+              "pixels_changed_outside": [
+                85391,
+                37023,
+                51450
+              ],
+              "pixels_inside": [
+                76208,
+                34272,
+                37840
+              ]
+            }
+          },
+          {
+            "model": "neighbors_256",
+            "lambda_scale": 1.0,
+            "bytes": 76376,
+            "payload_bytes": 76114,
+            "ssimulacra2": 86.4445579,
+            "sse_yuv": [
+              612863,
+              317749,
+              405107
+            ],
+            "changed_txb": 1395,
+            "trials": 11432,
+            "changed_txb_yuv": [
+              777,
+              303,
+              315
+            ],
+            "reconstruction_verified": true,
+            "prefilter_drift": {
+              "sse_delta_inside": [
+                -1130,
+                539,
+                227
+              ],
+              "sse_delta_outside": [
+                113252,
+                40025,
+                48540
+              ],
+              "pixels_changed_outside": [
+                110701,
+                40000,
+                46927
+              ],
+              "pixels_inside": [
+                90080,
+                35520,
+                35536
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "image": "debbfa04486456e0ffe0",
+        "width": 1500,
+        "height": 1000,
+        "points": [
+          {
+            "model": "stock_levels",
+            "lambda_scale": 1.0,
+            "bytes": 263420,
+            "payload_bytes": 263158,
+            "ssimulacra2": 89.01740116,
+            "sse_yuv": [
+              1767658,
+              403348,
+              488224
+            ],
+            "changed_txb": 0,
+            "trials": 0,
+            "changed_txb_yuv": [
+              0,
+              0,
+              0
+            ],
+            "reconstruction_verified": true
+          },
+          {
+            "model": "learned_500",
+            "lambda_scale": 1.0,
+            "bytes": 263622,
+            "payload_bytes": 263360,
+            "ssimulacra2": 85.9041919,
+            "sse_yuv": [
+              1973263,
+              476501,
+              550426
+            ],
+            "changed_txb": 2947,
+            "trials": 28165,
+            "changed_txb_yuv": [
+              1609,
+              700,
+              638
+            ],
+            "reconstruction_verified": true,
+            "prefilter_drift": {
+              "sse_delta_inside": [
+                -4095,
+                1074,
+                323
+              ],
+              "sse_delta_outside": [
+                209700,
+                77111,
+                67542
+              ],
+              "pixels_changed_outside": [
+                164093,
+                77754,
+                69834
+              ],
+              "pixels_inside": [
+                123808,
+                56224,
+                48080
+              ]
+            }
+          },
+          {
+            "model": "neighbors_256",
+            "lambda_scale": 1.0,
+            "bytes": 263582,
+            "payload_bytes": 263320,
+            "ssimulacra2": 85.51727647,
+            "sse_yuv": [
+              1999632,
+              473903,
+              554910
+            ],
+            "changed_txb": 3104,
+            "trials": 28314,
+            "changed_txb_yuv": [
+              1772,
+              672,
+              660
+            ],
+            "reconstruction_verified": true,
+            "prefilter_drift": {
+              "sse_delta_inside": [
+                -3969,
+                768,
+                480
+              ],
+              "sse_delta_outside": [
+                235943,
+                73696,
+                71639
+              ],
+              "pixels_changed_outside": [
+                180141,
+                73125,
+                74455
+              ],
+              "pixels_inside": [
+                134560,
+                53712,
+                49680
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "all_coded_transforms": {
+    "shift": 0,
+    "bucket": 0,
+    "images": [
+      {
+        "image": "0c73e9f99274d223",
+        "width": 1024,
+        "height": 768,
+        "points": [
+          {
+            "model": "stock_levels",
+            "lambda_scale": 1.0,
+            "bytes": 76232,
+            "payload_bytes": 75970,
+            "ssimulacra2": 89.92968067,
+            "sse_yuv": [
+              501882,
+              279584,
+              357690
+            ],
+            "changed_txb": 0,
+            "trials": 0,
+            "changed_txb_yuv": [
+              0,
+              0,
+              0
+            ],
+            "reconstruction_verified": true
+          },
+          {
+            "model": "learned_500",
+            "lambda_scale": 1.0,
+            "bytes": 76849,
+            "payload_bytes": 76587,
+            "ssimulacra2": 89.83770087,
+            "sse_yuv": [
+              507405,
+              281214,
+              359523
+            ],
+            "changed_txb": 6983,
+            "trials": 48453,
+            "changed_txb_yuv": [
+              3837,
+              1485,
+              1661
+            ],
+            "reconstruction_verified": true,
+            "prefilter_drift": {
+              "sse_delta_inside": [
+                1967,
+                245,
+                -969
+              ],
+              "sse_delta_outside": [
+                4057,
+                1741,
+                2695
+              ],
+              "pixels_changed_outside": [
+                10885,
+                11261,
+                12190
+              ],
+              "pixels_inside": [
+                453568,
+                196352,
+                218800
+              ]
+            }
+          },
+          {
+            "model": "neighbors_256",
+            "lambda_scale": 1.0,
+            "bytes": 76988,
+            "payload_bytes": 76726,
+            "ssimulacra2": 89.80765235,
+            "sse_yuv": [
+              505052,
+              281572,
+              360052
+            ],
+            "changed_txb": 7304,
+            "trials": 48860,
+            "changed_txb_yuv": [
+              4098,
+              1520,
+              1686
+            ],
+            "reconstruction_verified": true,
+            "prefilter_drift": {
+              "sse_delta_inside": [
+                301,
+                26,
+                -387
+              ],
+              "sse_delta_outside": [
+                3609,
+                2446,
+                2857
+              ],
+              "pixels_changed_outside": [
+                9790,
+                12094,
+                12472
+              ],
+              "pixels_inside": [
+                483088,
+                196704,
+                217616
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "image": "debbfa04486456e0ffe0",
+        "width": 1500,
+        "height": 1000,
+        "points": [
+          {
+            "model": "stock_levels",
+            "lambda_scale": 1.0,
+            "bytes": 263420,
+            "payload_bytes": 263158,
+            "ssimulacra2": 89.01740116,
+            "sse_yuv": [
+              1767658,
+              403348,
+              488224
+            ],
+            "changed_txb": 0,
+            "trials": 0,
+            "changed_txb_yuv": [
+              0,
+              0,
+              0
+            ],
+            "reconstruction_verified": true
+          },
+          {
+            "model": "learned_500",
+            "lambda_scale": 1.0,
+            "bytes": 264115,
+            "payload_bytes": 263853,
+            "ssimulacra2": 88.88338677,
+            "sse_yuv": [
+              1782820,
+              408760,
+              493227
+            ],
+            "changed_txb": 14777,
+            "trials": 118187,
+            "changed_txb_yuv": [
+              9065,
+              2824,
+              2888
+            ],
+            "reconstruction_verified": true,
+            "prefilter_drift": {
+              "sse_delta_inside": [
+                5658,
+                2205,
+                2677
+              ],
+              "sse_delta_outside": [
+                9504,
+                6296,
+                5422
+              ],
+              "pixels_changed_outside": [
+                19407,
+                21239,
+                20995
+              ],
+              "pixels_inside": [
+                675808,
+                218224,
+                208784
+              ]
+            }
+          },
+          {
+            "model": "neighbors_256",
+            "lambda_scale": 1.0,
+            "bytes": 263971,
+            "payload_bytes": 263709,
+            "ssimulacra2": 88.80011364,
+            "sse_yuv": [
+              1783391,
+              408464,
+              494132
+            ],
+            "changed_txb": 15749,
+            "trials": 118900,
+            "changed_txb_yuv": [
+              10025,
+              2810,
+              2914
+            ],
+            "reconstruction_verified": true,
+            "prefilter_drift": {
+              "sse_delta_inside": [
+                7318,
+                1221,
+                2542
+              ],
+              "sse_delta_outside": [
+                8415,
+                6031,
+                5906
+              ],
+              "pixels_changed_outside": [
+                17970,
+                20746,
+                20856
+              ],
+              "pixels_inside": [
+                740016,
+                216704,
+                209168
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "fixed_q_lambda_sweep": {
+    "shift": 0,
+    "bucket": 0,
+    "images": [
+      {
+        "image": "0c73e9f99274d223",
+        "width": 1024,
+        "height": 768,
+        "points": [
+          {
+            "model": "stock_levels",
+            "lambda_scale": 1.0,
+            "bytes": 76232,
+            "payload_bytes": 75970,
+            "ssimulacra2": 89.92968067,
+            "sse_yuv": [
+              501882,
+              279584,
+              357690
+            ],
+            "changed_txb": 0,
+            "trials": 0,
+            "changed_txb_yuv": [
+              0,
+              0,
+              0
+            ],
+            "reconstruction_verified": true
+          },
+          {
+            "model": "learned_500",
+            "lambda_scale": 0.55,
+            "bytes": 78217,
+            "payload_bytes": 77955,
+            "ssimulacra2": 90.0041805,
+            "sse_yuv": [
+              495350,
+              280831,
+              358063
+            ],
+            "changed_txb": 7404,
+            "trials": 48906,
+            "changed_txb_yuv": [
+              4289,
+              1497,
+              1618
+            ],
+            "reconstruction_verified": true,
+            "prefilter_drift": {
+              "sse_delta_inside": [
+                -6706,
+                153,
+                -1374
+              ],
+              "sse_delta_outside": [
+                3564,
+                2445,
+                2480
+              ],
+              "pixels_changed_outside": [
+                9740,
+                12545,
+                13234
+              ],
+              "pixels_inside": [
+                537568,
+                188928,
+                205376
+              ]
+            }
+          },
+          {
+            "model": "neighbors_256",
+            "lambda_scale": 0.55,
+            "bytes": 78086,
+            "payload_bytes": 77824,
+            "ssimulacra2": 89.96701389,
+            "sse_yuv": [
+              495581,
+              279819,
+              359486
+            ],
+            "changed_txb": 7569,
+            "trials": 49110,
+            "changed_txb_yuv": [
+              4383,
+              1517,
+              1669
+            ],
+            "reconstruction_verified": true,
+            "prefilter_drift": {
+              "sse_delta_inside": [
+                -7005,
+                -321,
+                -454
+              ],
+              "sse_delta_outside": [
+                3421,
+                2601,
+                3001
+              ],
+              "pixels_changed_outside": [
+                9302,
+                12200,
+                13514
+              ],
+              "pixels_inside": [
+                538240,
+                187136,
+                208544
+              ]
+            }
+          },
+          {
+            "model": "learned_500",
+            "lambda_scale": 0.8,
+            "bytes": 77485,
+            "payload_bytes": 77223,
+            "ssimulacra2": 89.8545235,
+            "sse_yuv": [
+              498212,
+              280274,
+              359559
+            ],
+            "changed_txb": 7174,
+            "trials": 48631,
+            "changed_txb_yuv": [
+              4064,
+              1464,
+              1646
+            ],
+            "reconstruction_verified": true,
+            "prefilter_drift": {
+              "sse_delta_inside": [
+                -5225,
+                -750,
+                -1039
+              ],
+              "sse_delta_outside": [
+                3218,
+                1942,
+                2932
+              ],
+              "pixels_changed_outside": [
+                9587,
+                11731,
+                12873
+              ],
+              "pixels_inside": [
+                493520,
+                185376,
+                213424
+              ]
+            }
+          },
+          {
+            "model": "neighbors_256",
+            "lambda_scale": 0.8,
+            "bytes": 77415,
+            "payload_bytes": 77153,
+            "ssimulacra2": 89.87513809,
+            "sse_yuv": [
+              500917,
+              281343,
+              359648
+            ],
+            "changed_txb": 7375,
+            "trials": 48922,
+            "changed_txb_yuv": [
+              4207,
+              1487,
+              1681
+            ],
+            "reconstruction_verified": true,
+            "prefilter_drift": {
+              "sse_delta_inside": [
+                -3098,
+                190,
+                -236
+              ],
+              "sse_delta_outside": [
+                3460,
+                2315,
+                3180
+              ],
+              "pixels_changed_outside": [
+                9816,
+                11966,
+                13302
+              ],
+              "pixels_inside": [
+                501392,
+                188608,
+                221168
+              ]
+            }
+          },
+          {
+            "model": "learned_500",
+            "lambda_scale": 1.25,
+            "bytes": 76343,
+            "payload_bytes": 76081,
+            "ssimulacra2": 89.68749898,
+            "sse_yuv": [
+              515842,
+              284027,
+              360697
+            ],
+            "changed_txb": 6937,
+            "trials": 48506,
+            "changed_txb_yuv": [
+              3791,
+              1475,
+              1671
+            ],
+            "reconstruction_verified": true,
+            "prefilter_drift": {
+              "sse_delta_inside": [
+                9286,
+                1708,
+                -725
+              ],
+              "sse_delta_outside": [
+                4610,
+                2000,
+                2800
+              ],
+              "pixels_changed_outside": [
+                11553,
+                11852,
+                12395
+              ],
+              "pixels_inside": [
+                459680,
+                200064,
+                213680
+              ]
+            }
+          },
+          {
+            "model": "neighbors_256",
+            "lambda_scale": 1.25,
+            "bytes": 76413,
+            "payload_bytes": 76151,
+            "ssimulacra2": 89.69389147,
+            "sse_yuv": [
+              512764,
+              282325,
+              361692
+            ],
+            "changed_txb": 7186,
+            "trials": 48634,
+            "changed_txb_yuv": [
+              4031,
+              1498,
+              1657
+            ],
+            "reconstruction_verified": true,
+            "prefilter_drift": {
+              "sse_delta_inside": [
+                6957,
+                800,
+                282
+              ],
+              "sse_delta_outside": [
+                3951,
+                2257,
+                2564
+              ],
+              "pixels_changed_outside": [
+                10981,
+                11480,
+                12087
+              ],
+              "pixels_inside": [
+                472352,
+                198928,
+                219552
+              ]
+            }
+          },
+          {
+            "model": "learned_500",
+            "lambda_scale": 1.6,
+            "bytes": 75792,
+            "payload_bytes": 75530,
+            "ssimulacra2": 89.52009919,
+            "sse_yuv": [
+              527632,
+              285481,
+              363568
+            ],
+            "changed_txb": 7126,
+            "trials": 48776,
+            "changed_txb_yuv": [
+              3843,
+              1537,
+              1746
+            ],
+            "reconstruction_verified": true,
+            "prefilter_drift": {
+              "sse_delta_inside": [
+                19837,
+                2008,
+                1442
+              ],
+              "sse_delta_outside": [
+                5068,
+                2506,
+                2546
+              ],
+              "pixels_changed_outside": [
+                12394,
+                12066,
+                11995
+              ],
+              "pixels_inside": [
+                468416,
+                202224,
+                234864
+              ]
+            }
+          },
+          {
+            "model": "neighbors_256",
+            "lambda_scale": 1.6,
+            "bytes": 75757,
+            "payload_bytes": 75495,
+            "ssimulacra2": 89.50795515,
+            "sse_yuv": [
+              527414,
+              285642,
+              364004
+            ],
+            "changed_txb": 7329,
+            "trials": 48937,
+            "changed_txb_yuv": [
+              4090,
+              1560,
+              1679
+            ],
+            "reconstruction_verified": true,
+            "prefilter_drift": {
+              "sse_delta_inside": [
+                19566,
+                2421,
+                1302
+              ],
+              "sse_delta_outside": [
+                5269,
+                2650,
+                2756
+              ],
+              "pixels_changed_outside": [
+                12630,
+                12571,
+                12949
+              ],
+              "pixels_inside": [
+                476832,
+                207472,
+                220384
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "image": "debbfa04486456e0ffe0",
+        "width": 1500,
+        "height": 1000,
+        "points": [
+          {
+            "model": "stock_levels",
+            "lambda_scale": 1.0,
+            "bytes": 263420,
+            "payload_bytes": 263158,
+            "ssimulacra2": 89.01740116,
+            "sse_yuv": [
+              1767658,
+              403348,
+              488224
+            ],
+            "changed_txb": 0,
+            "trials": 0,
+            "changed_txb_yuv": [
+              0,
+              0,
+              0
+            ],
+            "reconstruction_verified": true
+          },
+          {
+            "model": "learned_500",
+            "lambda_scale": 0.55,
+            "bytes": 265225,
+            "payload_bytes": 264963,
+            "ssimulacra2": 88.89725155,
+            "sse_yuv": [
+              1773594,
+              403082,
+              488131
+            ],
+            "changed_txb": 15791,
+            "trials": 119109,
+            "changed_txb_yuv": [
+              9952,
+              2878,
+              2961
+            ],
+            "reconstruction_verified": true,
+            "prefilter_drift": {
+              "sse_delta_inside": [
+                -2479,
+                -668,
+                1125
+              ],
+              "sse_delta_outside": [
+                8415,
+                5346,
+                5492
+              ],
+              "pixels_changed_outside": [
+                17392,
+                21763,
+                21276
+              ],
+              "pixels_inside": [
+                749712,
+                222640,
+                212592
+              ]
+            }
+          },
+          {
+            "model": "neighbors_256",
+            "lambda_scale": 0.55,
+            "bytes": 265174,
+            "payload_bytes": 264912,
+            "ssimulacra2": 88.94997849,
+            "sse_yuv": [
+              1770237,
+              403347,
+              488730
+            ],
+            "changed_txb": 16162,
+            "trials": 119485,
+            "changed_txb_yuv": [
+              10234,
+              2944,
+              2984
+            ],
+            "reconstruction_verified": true,
+            "prefilter_drift": {
+              "sse_delta_inside": [
+                -5485,
+                -158,
+                582
+              ],
+              "sse_delta_outside": [
+                8064,
+                5387,
+                5459
+              ],
+              "pixels_changed_outside": [
+                17560,
+                21433,
+                21208
+              ],
+              "pixels_inside": [
+                768432,
+                225824,
+                213776
+              ]
+            }
+          },
+          {
+            "model": "learned_500",
+            "lambda_scale": 0.8,
+            "bytes": 264612,
+            "payload_bytes": 264350,
+            "ssimulacra2": 88.89584832,
+            "sse_yuv": [
+              1774909,
+              405948,
+              490656
+            ],
+            "changed_txb": 14884,
+            "trials": 118086,
+            "changed_txb_yuv": [
+              9223,
+              2777,
+              2884
+            ],
+            "reconstruction_verified": true,
+            "prefilter_drift": {
+              "sse_delta_inside": [
+                -1894,
+                456,
+                2068
+              ],
+              "sse_delta_outside": [
+                9145,
+                5879,
+                5024
+              ],
+              "pixels_changed_outside": [
+                18562,
+                21145,
+                20764
+              ],
+              "pixels_inside": [
+                690256,
+                214528,
+                207792
+              ]
+            }
+          },
+          {
+            "model": "neighbors_256",
+            "lambda_scale": 0.8,
+            "bytes": 264466,
+            "payload_bytes": 264204,
+            "ssimulacra2": 88.87459977,
+            "sse_yuv": [
+              1775852,
+              405307,
+              491740
+            ],
+            "changed_txb": 15764,
+            "trials": 118922,
+            "changed_txb_yuv": [
+              10041,
+              2817,
+              2906
+            ],
+            "reconstruction_verified": true,
+            "prefilter_drift": {
+              "sse_delta_inside": [
+                -518,
+                -623,
+                1960
+              ],
+              "sse_delta_outside": [
+                8712,
+                5874,
+                5194
+              ],
+              "pixels_changed_outside": [
+                18099,
+                20920,
+                20602
+              ],
+              "pixels_inside": [
+                744160,
+                216064,
+                209088
+              ]
+            }
+          },
+          {
+            "model": "learned_500",
+            "lambda_scale": 1.25,
+            "bytes": 263609,
+            "payload_bytes": 263347,
+            "ssimulacra2": 88.79051055,
+            "sse_yuv": [
+              1788951,
+              411686,
+              499429
+            ],
+            "changed_txb": 14820,
+            "trials": 118503,
+            "changed_txb_yuv": [
+              8942,
+              2865,
+              3013
+            ],
+            "reconstruction_verified": true,
+            "prefilter_drift": {
+              "sse_delta_inside": [
+                11126,
+                2994,
+                4846
+              ],
+              "sse_delta_outside": [
+                10167,
+                7012,
+                7458
+              ],
+              "pixels_changed_outside": [
+                19702,
+                22241,
+                22854
+              ],
+              "pixels_inside": [
+                668176,
+                219744,
+                216240
+              ]
+            }
+          },
+          {
+            "model": "neighbors_256",
+            "lambda_scale": 1.25,
+            "bytes": 263316,
+            "payload_bytes": 263054,
+            "ssimulacra2": 88.81444844,
+            "sse_yuv": [
+              1793042,
+              411958,
+              500863
+            ],
+            "changed_txb": 15908,
+            "trials": 119392,
+            "changed_txb_yuv": [
+              10045,
+              2849,
+              3014
+            ],
+            "reconstruction_verified": true,
+            "prefilter_drift": {
+              "sse_delta_inside": [
+                15769,
+                2440,
+                6331
+              ],
+              "sse_delta_outside": [
+                9615,
+                6982,
+                6899
+              ],
+              "pixels_changed_outside": [
+                18524,
+                21591,
+                23111
+              ],
+              "pixels_inside": [
+                741472,
+                218336,
+                217184
+              ]
+            }
+          },
+          {
+            "model": "learned_500",
+            "lambda_scale": 1.6,
+            "bytes": 262965,
+            "payload_bytes": 262703,
+            "ssimulacra2": 88.60733671,
+            "sse_yuv": [
+              1806538,
+              417477,
+              505421
+            ],
+            "changed_txb": 15382,
+            "trials": 119492,
+            "changed_txb_yuv": [
+              9101,
+              3052,
+              3229
+            ],
+            "reconstruction_verified": true,
+            "prefilter_drift": {
+              "sse_delta_inside": [
+                28887,
+                6240,
+                8865
+              ],
+              "sse_delta_outside": [
+                9993,
+                8036,
+                7704
+              ],
+              "pixels_changed_outside": [
+                20465,
+                25094,
+                23831
+              ],
+              "pixels_inside": [
+                682352,
+                232848,
+                232064
+              ]
+            }
+          },
+          {
+            "model": "neighbors_256",
+            "lambda_scale": 1.6,
+            "bytes": 262554,
+            "payload_bytes": 262292,
+            "ssimulacra2": 88.65208975,
+            "sse_yuv": [
+              1808189,
+              419474,
+              511592
+            ],
+            "changed_txb": 16441,
+            "trials": 120325,
+            "changed_txb_yuv": [
+              10106,
+              3074,
+              3261
+            ],
+            "reconstruction_verified": true,
+            "prefilter_drift": {
+              "sse_delta_inside": [
+                30045,
+                7176,
+                11730
+              ],
+              "sse_delta_outside": [
+                10486,
+                8775,
+                8720
+              ],
+              "pixels_changed_outside": [
+                19874,
+                25511,
+                26011
+              ],
+              "pixels_inside": [
+                749216,
+                232832,
+                234848
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "same_quality_interpolation": {
+    "0c73e9f99274d223": {
+      "experimental_fixed_q_bd_rate": {
+        "percent": 0.018127061579679568,
+        "low": 89.52009919,
+        "high": 89.96701389
+      },
+      "stock_quality": 89.92968067,
+      "stock_bytes": 76232,
+      "at_stock_quality": {
+        "learned_500": {
+          "interpolated_bytes": 77851.74725576513,
+          "delta_percent": 2.1247602788397657
+        },
+        "neighbors_256": {
+          "interpolated_bytes": 77812.64423427334,
+          "delta_percent": 2.07346551877603
+        }
+      }
+    },
+    "debbfa04486456e0ffe0": {
+      "experimental_fixed_q_bd_rate": {
+        "percent": -0.12257765572718982,
+        "low": 88.65208975,
+        "high": 88.89725155
+      },
+      "stock_quality": 89.01740116,
+      "stock_bytes": 263420,
+      "at_stock_quality": {
+        "learned_500": {
+          "interpolated_bytes": null,
+          "delta_percent": null
+        },
+        "neighbors_256": {
+          "interpolated_bytes": null,
+          "delta_percent": null
+        }
+      }
+    }
+  }
+}

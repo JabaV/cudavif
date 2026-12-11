@@ -1,0 +1,4090 @@
+{
+  "method": "Nondominated complete AVIF points from local CUDA candidates. No encode uses libaom decisions. Standard BD uses measured nondominated points from the union; fixed-interval result chooses the pointwise minimum of the piecewise linear log-size curves only where each candidate has coverage. Its quality interval is the intersection of the current CUDA and libaom curves, held fixed for comparisons. Both are retrospective observations, not timed coding policies.",
+  "ss": {
+    "frames": {
+      "base": {
+        "overall": {
+          "images": 6,
+          "missing": 0,
+          "percent": 8.111761590644125,
+          "ci95": [
+            5.011895699060784,
+            12.84644673162397
+          ]
+        },
+        "images": [
+          {
+            "image": "0c73e9f99274d223",
+            "tag": "photo",
+            "bd": {
+              "percent": 19.747414616856496,
+              "low": 86.73255856,
+              "high": 93.59818864
+            }
+          },
+          {
+            "image": "2cd2ae64c42b5ed7",
+            "tag": "photo",
+            "bd": {
+              "percent": 5.869579529794866,
+              "low": 83.55191003,
+              "high": 93.70245648
+            }
+          },
+          {
+            "image": "63e2c41f873864a3",
+            "tag": "photo",
+            "bd": {
+              "percent": 7.296738007527333,
+              "low": 82.63512575,
+              "high": 93.38509332
+            }
+          },
+          {
+            "image": "98224ef7ddddcbe3",
+            "tag": "photo",
+            "bd": {
+              "percent": 5.321049641790599,
+              "low": 82.86173954,
+              "high": 92.52984601
+            }
+          },
+          {
+            "image": "b2dc8e2437e8803f",
+            "tag": "photo",
+            "bd": {
+              "percent": 3.430700999974158,
+              "low": 80.0590241,
+              "high": 92.6685575
+            }
+          },
+          {
+            "image": "d45ddbd7bdfcf3a1",
+            "tag": "photo",
+            "bd": {
+              "percent": 7.757911018629378,
+              "low": 83.9285388,
+              "high": 93.05757457
+            }
+          }
+        ],
+        "frontier_points_by_family": {
+          "current": 36
+        },
+        "classes": {
+          "photo": {
+            "images": 6,
+            "missing": 0,
+            "percent": 8.111761590644125,
+            "ci95": [
+              5.011895699060784,
+              12.84644673162397
+            ]
+          }
+        }
+      },
+      "envelope": {
+        "overall": {
+          "images": 6,
+          "missing": 0,
+          "percent": 8.483532046848472,
+          "ci95": [
+            5.288233614696603,
+            13.667181395153701
+          ]
+        },
+        "images": [
+          {
+            "image": "0c73e9f99274d223",
+            "tag": "photo",
+            "bd": {
+              "percent": 21.026723798975084,
+              "low": 86.73255856,
+              "high": 93.80377868
+            }
+          },
+          {
+            "image": "2cd2ae64c42b5ed7",
+            "tag": "photo",
+            "bd": {
+              "percent": 5.5588118675354,
+              "low": 83.55191003,
+              "high": 93.81600599
+            }
+          },
+          {
+            "image": "63e2c41f873864a3",
+            "tag": "photo",
+            "bd": {
+              "percent": 6.0797552352849875,
+              "low": 82.63512575,
+              "high": 93.38509332
+            }
+          },
+          {
+            "image": "98224ef7ddddcbe3",
+            "tag": "photo",
+            "bd": {
+              "percent": 4.117236916728364,
+              "low": 82.86173954,
+              "high": 92.97256063
+            }
+          },
+          {
+            "image": "b2dc8e2437e8803f",
+            "tag": "photo",
+            "bd": {
+              "percent": 6.3193405961660645,
+              "low": 80.0590241,
+              "high": 92.87836083
+            }
+          },
+          {
+            "image": "d45ddbd7bdfcf3a1",
+            "tag": "photo",
+            "bd": {
+              "percent": 8.652497137729993,
+              "low": 83.9285388,
+              "high": 93.22411351
+            }
+          }
+        ],
+        "frontier_points_by_family": {
+          "level_both": 30,
+          "uv_delta": 32,
+          "remove_tail": 10,
+          "level_lower": 7,
+          "tree_and_levels": 23,
+          "pixel_d": 6,
+          "current": 3,
+          "joint_modes_and_depth": 2,
+          "only_winner": 5,
+          "narrow_cfl": 4,
+          "expanded_luma": 3,
+          "level_groups": 9,
+          "second_tx_depth": 1,
+          "two_trees": 4
+        },
+        "classes": {
+          "photo": {
+            "images": 6,
+            "missing": 0,
+            "percent": 8.483532046848472,
+            "ci95": [
+              5.288233614696603,
+              13.667181395153701
+            ]
+          }
+        }
+      },
+      "per_family_with_base": {
+        "two_trees": {
+          "images": 6,
+          "missing": 0,
+          "percent": 7.4328622174225405,
+          "ci95": [
+            4.207458804159872,
+            12.387647860626133
+          ]
+        },
+        "second_tx_depth": {
+          "images": 6,
+          "missing": 0,
+          "percent": 8.254469171190555,
+          "ci95": [
+            5.391113978038881,
+            12.857934054499912
+          ]
+        },
+        "joint_modes_and_depth": {
+          "images": 6,
+          "missing": 0,
+          "percent": 8.291043212595406,
+          "ci95": [
+            4.671834593465648,
+            13.62117681524846
+          ]
+        },
+        "expanded_luma": {
+          "images": 6,
+          "missing": 0,
+          "percent": 7.286148272711689,
+          "ci95": [
+            3.93966151175241,
+            12.304146010739036
+          ]
+        },
+        "narrow_cfl": {
+          "images": 6,
+          "missing": 0,
+          "percent": 8.613472744006991,
+          "ci95": [
+            5.395296669737136,
+            13.514951550850721
+          ]
+        },
+        "level_lower": {
+          "images": 6,
+          "missing": 0,
+          "percent": 7.547183774854991,
+          "ci95": [
+            4.121891799949264,
+            12.576448346383229
+          ]
+        },
+        "level_both": {
+          "images": 6,
+          "missing": 0,
+          "percent": 6.902952544915815,
+          "ci95": [
+            3.1170528068439523,
+            12.055418163045301
+          ]
+        },
+        "remove_tail": {
+          "images": 6,
+          "missing": 0,
+          "percent": 7.456612435069957,
+          "ci95": [
+            3.9033983439999838,
+            12.480067302090827
+          ]
+        },
+        "only_winner": {
+          "images": 6,
+          "missing": 0,
+          "percent": 8.698045985801867,
+          "ci95": [
+            5.530345111835723,
+            13.73200048650597
+          ]
+        },
+        "uv_delta": {
+          "images": 6,
+          "missing": 0,
+          "percent": 7.908916435027709,
+          "ci95": [
+            4.90503645101649,
+            12.681131865840356
+          ]
+        },
+        "pixel_d": {
+          "images": 6,
+          "missing": 0,
+          "percent": 8.334067521962428,
+          "ci95": [
+            5.326977905341181,
+            13.087479307582203
+          ]
+        },
+        "level_groups": {
+          "images": 6,
+          "missing": 0,
+          "percent": 7.2097235945538,
+          "ci95": [
+            3.90630122083654,
+            12.080015212272333
+          ]
+        },
+        "tree_and_levels": {
+          "images": 6,
+          "missing": 0,
+          "percent": 6.890508785114177,
+          "ci95": [
+            3.4338300354203195,
+            11.99771712911965
+          ]
+        }
+      },
+      "leave_one_out": {
+        "current": {
+          "images": 6,
+          "missing": 0,
+          "percent": 8.483164400404563,
+          "ci95": [
+            5.288233614696603,
+            13.666536673617296
+          ]
+        },
+        "two_trees": {
+          "images": 6,
+          "missing": 0,
+          "percent": 8.25373971805532,
+          "ci95": [
+            4.98438412453904,
+            13.545325798856398
+          ]
+        },
+        "second_tx_depth": {
+          "images": 6,
+          "missing": 0,
+          "percent": 8.483541136992123,
+          "ci95": [
+            5.288251259498359,
+            13.667190919650071
+          ]
+        },
+        "joint_modes_and_depth": {
+          "images": 6,
+          "missing": 0,
+          "percent": 8.48491030270615,
+          "ci95": [
+            5.288233614696603,
+            13.671525714986826
+          ]
+        },
+        "expanded_luma": {
+          "images": 6,
+          "missing": 0,
+          "percent": 8.455463329641143,
+          "ci95": [
+            5.293997019924072,
+            13.569666224379862
+          ]
+        },
+        "narrow_cfl": {
+          "images": 6,
+          "missing": 0,
+          "percent": 8.486453859357418,
+          "ci95": [
+            5.2906656190797055,
+            13.670353982047716
+          ]
+        },
+        "level_lower": {
+          "images": 6,
+          "missing": 0,
+          "percent": 8.70317424729932,
+          "ci95": [
+            5.500452703679019,
+            13.773660073833623
+          ]
+        },
+        "level_both": {
+          "images": 6,
+          "missing": 0,
+          "percent": 8.312746541151544,
+          "ci95": [
+            4.775085727665453,
+            13.711546168042283
+          ]
+        },
+        "remove_tail": {
+          "images": 6,
+          "missing": 0,
+          "percent": 8.474809654221227,
+          "ci95": [
+            5.353348630192573,
+            13.223465421069719
+          ]
+        },
+        "only_winner": {
+          "images": 6,
+          "missing": 0,
+          "percent": 8.060046436769532,
+          "ci95": [
+            4.62577895958809,
+            13.336215797245018
+          ]
+        },
+        "uv_delta": {
+          "images": 6,
+          "missing": 0,
+          "percent": 7.550375377399289,
+          "ci95": [
+            4.1736974212135065,
+            13.075062733959339
+          ]
+        },
+        "pixel_d": {
+          "images": 6,
+          "missing": 0,
+          "percent": 8.485786799236255,
+          "ci95": [
+            5.287979040166171,
+            13.65425829284042
+          ]
+        },
+        "level_groups": {
+          "images": 6,
+          "missing": 0,
+          "percent": 8.604103326779535,
+          "ci95": [
+            5.545941373526757,
+            13.613702553175736
+          ]
+        },
+        "tree_and_levels": {
+          "images": 6,
+          "missing": 0,
+          "percent": 8.552820480713114,
+          "ci95": [
+            5.454299745252735,
+            13.569314727005723
+          ]
+        }
+      },
+      "variants": [
+        "current",
+        "two_trees",
+        "second_tx_depth",
+        "joint_modes_and_depth",
+        "expanded_luma",
+        "narrow_cfl",
+        "level_lower",
+        "level_both",
+        "remove_tail",
+        "only_winner",
+        "uv_delta",
+        "pixel_d",
+        "level_groups",
+        "tree_and_levels"
+      ],
+      "fixed_interval_base": {
+        "overall": {
+          "images": 6,
+          "missing": 0,
+          "percent": 8.183933980477635,
+          "ci95": [
+            5.004081602559233,
+            13.064696066417905
+          ]
+        },
+        "images": [
+          {
+            "image": "0c73e9f99274d223",
+            "tag": "photo",
+            "bd": {
+              "percent": 20.095492326893613,
+              "low": 86.73255856,
+              "high": 93.59818864
+            }
+          },
+          {
+            "image": "2cd2ae64c42b5ed7",
+            "tag": "photo",
+            "bd": {
+              "percent": 5.873499352891772,
+              "low": 83.55191003,
+              "high": 93.70245648
+            }
+          },
+          {
+            "image": "63e2c41f873864a3",
+            "tag": "photo",
+            "bd": {
+              "percent": 7.181517006731861,
+              "low": 82.63512575,
+              "high": 93.38509332
+            }
+          },
+          {
+            "image": "98224ef7ddddcbe3",
+            "tag": "photo",
+            "bd": {
+              "percent": 5.266407963590822,
+              "low": 82.86173954,
+              "high": 92.52984601
+            }
+          },
+          {
+            "image": "b2dc8e2437e8803f",
+            "tag": "photo",
+            "bd": {
+              "percent": 3.5437494297787766,
+              "low": 80.0590241,
+              "high": 92.6685575
+            }
+          },
+          {
+            "image": "d45ddbd7bdfcf3a1",
+            "tag": "photo",
+            "bd": {
+              "percent": 7.92673897769324,
+              "low": 83.9285388,
+              "high": 93.05757457
+            }
+          }
+        ],
+        "selected_grid_samples": {
+          "current": 24582
+        },
+        "classes": {
+          "photo": {
+            "images": 6,
+            "missing": 0,
+            "percent": 8.183933980477635,
+            "ci95": [
+              5.004081602559233,
+              13.064696066417905
+            ]
+          }
+        }
+      },
+      "fixed_interval_minimum": {
+        "overall": {
+          "images": 6,
+          "missing": 0,
+          "percent": 6.395647364323076,
+          "ci95": [
+            2.6650462170749027,
+            11.806914623000736
+          ]
+        },
+        "images": [
+          {
+            "image": "0c73e9f99274d223",
+            "tag": "photo",
+            "bd": {
+              "percent": 19.140130169600273,
+              "low": 86.73255856,
+              "high": 93.59818864
+            }
+          },
+          {
+            "image": "2cd2ae64c42b5ed7",
+            "tag": "photo",
+            "bd": {
+              "percent": 4.252269221638824,
+              "low": 83.55191003,
+              "high": 93.70245648
+            }
+          },
+          {
+            "image": "63e2c41f873864a3",
+            "tag": "photo",
+            "bd": {
+              "percent": 5.806630859383502,
+              "low": 82.63512575,
+              "high": 93.38509332
+            }
+          },
+          {
+            "image": "98224ef7ddddcbe3",
+            "tag": "photo",
+            "bd": {
+              "percent": 2.121781728407721,
+              "low": 82.86173954,
+              "high": 92.52984601
+            }
+          },
+          {
+            "image": "b2dc8e2437e8803f",
+            "tag": "photo",
+            "bd": {
+              "percent": 1.1024811532076435,
+              "low": 80.0590241,
+              "high": 92.6685575
+            }
+          },
+          {
+            "image": "d45ddbd7bdfcf3a1",
+            "tag": "photo",
+            "bd": {
+              "percent": 6.907087573547574,
+              "low": 83.9285388,
+              "high": 93.05757457
+            }
+          }
+        ],
+        "selected_grid_samples": {
+          "level_both": 10108,
+          "uv_delta": 3334,
+          "joint_modes_and_depth": 416,
+          "only_winner": 511,
+          "pixel_d": 237,
+          "expanded_luma": 466,
+          "tree_and_levels": 8334,
+          "narrow_cfl": 44,
+          "level_lower": 434,
+          "level_groups": 300,
+          "current": 398
+        },
+        "classes": {
+          "photo": {
+            "images": 6,
+            "missing": 0,
+            "percent": 6.395647364323076,
+            "ci95": [
+              2.6650462170749027,
+              11.806914623000736
+            ]
+          }
+        }
+      },
+      "best_bounded_fixed_interval": {
+        "2": {
+          "families": [
+            "current",
+            "level_both"
+          ],
+          "overall": {
+            "images": 6,
+            "missing": 0,
+            "percent": 6.764063717467226,
+            "ci95": [
+              3.097110271788339,
+              12.030940647475898
+            ]
+          },
+          "images": [
+            {
+              "image": "0c73e9f99274d223",
+              "tag": "photo",
+              "bd": {
+                "percent": 19.4015807466597,
+                "low": 86.73255856,
+                "high": 93.59818864
+              }
+            },
+            {
+              "image": "2cd2ae64c42b5ed7",
+              "tag": "photo",
+              "bd": {
+                "percent": 4.412842811377762,
+                "low": 83.55191003,
+                "high": 93.70245648
+              }
+            },
+            {
+              "image": "63e2c41f873864a3",
+              "tag": "photo",
+              "bd": {
+                "percent": 6.278293613773288,
+                "low": 82.63512575,
+                "high": 93.38509332
+              }
+            },
+            {
+              "image": "98224ef7ddddcbe3",
+              "tag": "photo",
+              "bd": {
+                "percent": 3.0992285287916,
+                "low": 82.86173954,
+                "high": 92.52984601
+              }
+            },
+            {
+              "image": "b2dc8e2437e8803f",
+              "tag": "photo",
+              "bd": {
+                "percent": 1.1988352279425696,
+                "low": 80.0590241,
+                "high": 92.6685575
+              }
+            },
+            {
+              "image": "d45ddbd7bdfcf3a1",
+              "tag": "photo",
+              "bd": {
+                "percent": 7.129992819668667,
+                "low": 83.9285388,
+                "high": 93.05757457
+              }
+            }
+          ],
+          "selected_grid_samples": {
+            "level_both": 22083,
+            "current": 2499
+          },
+          "classes": {
+            "photo": {
+              "images": 6,
+              "missing": 0,
+              "percent": 6.764063717467226,
+              "ci95": [
+                3.097110271788339,
+                12.030940647475898
+              ]
+            }
+          }
+        },
+        "3": {
+          "families": [
+            "current",
+            "level_both",
+            "tree_and_levels"
+          ],
+          "overall": {
+            "images": 6,
+            "missing": 0,
+            "percent": 6.501915719454645,
+            "ci95": [
+              2.665148978553317,
+              11.936659346349474
+            ]
+          },
+          "images": [
+            {
+              "image": "0c73e9f99274d223",
+              "tag": "photo",
+              "bd": {
+                "percent": 19.400639644733218,
+                "low": 86.73255856,
+                "high": 93.59818864
+              }
+            },
+            {
+              "image": "2cd2ae64c42b5ed7",
+              "tag": "photo",
+              "bd": {
+                "percent": 4.2524796759152235,
+                "low": 83.55191003,
+                "high": 93.70245648
+              }
+            },
+            {
+              "image": "63e2c41f873864a3",
+              "tag": "photo",
+              "bd": {
+                "percent": 6.205042411037373,
+                "low": 82.63512575,
+                "high": 93.38509332
+              }
+            },
+            {
+              "image": "98224ef7ddddcbe3",
+              "tag": "photo",
+              "bd": {
+                "percent": 2.121781728407721,
+                "low": 82.86173954,
+                "high": 92.52984601
+              }
+            },
+            {
+              "image": "b2dc8e2437e8803f",
+              "tag": "photo",
+              "bd": {
+                "percent": 1.1024811532076435,
+                "low": 80.0590241,
+                "high": 92.6685575
+              }
+            },
+            {
+              "image": "d45ddbd7bdfcf3a1",
+              "tag": "photo",
+              "bd": {
+                "percent": 6.911922202160385,
+                "low": 83.9285388,
+                "high": 93.05757457
+              }
+            }
+          ],
+          "selected_grid_samples": {
+            "level_both": 12533,
+            "current": 1943,
+            "tree_and_levels": 10106
+          },
+          "classes": {
+            "photo": {
+              "images": 6,
+              "missing": 0,
+              "percent": 6.501915719454645,
+              "ci95": [
+                2.665148978553317,
+                11.936659346349474
+              ]
+            }
+          }
+        }
+      },
+      "fixed_interval_leave_one_out": {
+        "two_trees": {
+          "images": 6,
+          "missing": 0,
+          "percent": 6.395647364323076,
+          "ci95": [
+            2.6650462170749027,
+            11.806914623000736
+          ]
+        },
+        "second_tx_depth": {
+          "images": 6,
+          "missing": 0,
+          "percent": 6.395647364323076,
+          "ci95": [
+            2.6650462170749027,
+            11.806914623000736
+          ]
+        },
+        "joint_modes_and_depth": {
+          "images": 6,
+          "missing": 0,
+          "percent": 6.396422920595328,
+          "ci95": [
+            2.6650462170749027,
+            11.809359643680034
+          ]
+        },
+        "expanded_luma": {
+          "images": 6,
+          "missing": 0,
+          "percent": 6.3985796496879725,
+          "ci95": [
+            2.6650462170749027,
+            11.816159140701988
+          ]
+        },
+        "narrow_cfl": {
+          "images": 6,
+          "missing": 0,
+          "percent": 6.395670428113719,
+          "ci95": [
+            2.6650462170749027,
+            11.80693885981244
+          ]
+        },
+        "level_lower": {
+          "images": 6,
+          "missing": 0,
+          "percent": 6.399632181142952,
+          "ci95": [
+            2.6650462170749027,
+            11.81110210702856
+          ]
+        },
+        "level_both": {
+          "images": 6,
+          "missing": 0,
+          "percent": 6.63920858811764,
+          "ci95": [
+            3.0188356703228796,
+            12.01743468932841
+          ]
+        },
+        "remove_tail": {
+          "images": 6,
+          "missing": 0,
+          "percent": 6.395647364323076,
+          "ci95": [
+            2.6650462170749027,
+            11.806914623000736
+          ]
+        },
+        "only_winner": {
+          "images": 6,
+          "missing": 0,
+          "percent": 6.397870636690767,
+          "ci95": [
+            2.6650462170749027,
+            11.813923812502262
+          ]
+        },
+        "uv_delta": {
+          "images": 6,
+          "missing": 0,
+          "percent": 6.46219719719148,
+          "ci95": [
+            2.665148978553317,
+            11.841891549205553
+          ]
+        },
+        "pixel_d": {
+          "images": 6,
+          "missing": 0,
+          "percent": 6.396912850003587,
+          "ci95": [
+            2.6650462170749027,
+            11.810904214751517
+          ]
+        },
+        "level_groups": {
+          "images": 6,
+          "missing": 0,
+          "percent": 6.396218772305164,
+          "ci95": [
+            2.6650462170749027,
+            11.807515092710268
+          ]
+        },
+        "tree_and_levels": {
+          "images": 6,
+          "missing": 0,
+          "percent": 6.544883300953402,
+          "ci95": [
+            2.9173979748454584,
+            11.874471526797432
+          ]
+        }
+      }
+    },
+    "crops": {
+      "base": {
+        "overall": {
+          "images": 42,
+          "missing": 0,
+          "percent": 3.429998101398874,
+          "ci95": [
+            2.09750147336668,
+            4.8623991624256995
+          ]
+        },
+        "images": [
+          {
+            "image": "0c73e9f99274d223",
+            "tag": "photo",
+            "bd": {
+              "percent": 7.133254114931267,
+              "low": 84.39740851,
+              "high": 94.08380229
+            }
+          },
+          {
+            "image": "0fc0957111f09e92",
+            "tag": "photo",
+            "bd": {
+              "percent": -1.9519918589725265,
+              "low": 84.15330306,
+              "high": 93.67746337
+            }
+          },
+          {
+            "image": "1dc7cfed5cffe875",
+            "tag": "photo",
+            "bd": {
+              "percent": -1.7024478546687052,
+              "low": 84.58531065,
+              "high": 94.1058196
+            }
+          },
+          {
+            "image": "297c9d89ec86b1e9",
+            "tag": "photo",
+            "bd": {
+              "percent": 7.523334816538599,
+              "low": 85.57918738,
+              "high": 93.64004302
+            }
+          },
+          {
+            "image": "2cd2ae64c42b5ed7",
+            "tag": "photo",
+            "bd": {
+              "percent": 2.0295832394631574,
+              "low": 82.13119666,
+              "high": 94.11328254
+            }
+          },
+          {
+            "image": "3dca313aaf8f0347",
+            "tag": "photo",
+            "bd": {
+              "percent": 9.715977566880136,
+              "low": 84.60769845,
+              "high": 93.54573113
+            }
+          },
+          {
+            "image": "45a1b8b9a5905d70",
+            "tag": "photo",
+            "bd": {
+              "percent": 8.730554274098992,
+              "low": 87.56310677,
+              "high": 94.0581355
+            }
+          },
+          {
+            "image": "4f24007b18d82e7b",
+            "tag": "photo",
+            "bd": {
+              "percent": 5.014549332475797,
+              "low": 82.72760321,
+              "high": 92.35634943
+            }
+          },
+          {
+            "image": "63e2c41f873864a3",
+            "tag": "photo",
+            "bd": {
+              "percent": -5.146848904269473,
+              "low": 83.1827371,
+              "high": 94.06278103
+            }
+          },
+          {
+            "image": "711ab87f57d2b5c3",
+            "tag": "photo",
+            "bd": {
+              "percent": -0.0212118007795192,
+              "low": 80.02413857,
+              "high": 93.72072371
+            }
+          },
+          {
+            "image": "7dcc8888d013bc0c",
+            "tag": "photo",
+            "bd": {
+              "percent": 4.693196648498448,
+              "low": 85.18601333,
+              "high": 94.52339004
+            }
+          },
+          {
+            "image": "8b7fee1942ea8849",
+            "tag": "photo",
+            "bd": {
+              "percent": -1.0325580621212551,
+              "low": 82.94726128,
+              "high": 93.90050106
+            }
+          },
+          {
+            "image": "98224ef7ddddcbe3",
+            "tag": "photo",
+            "bd": {
+              "percent": 10.166937516414349,
+              "low": 83.704493,
+              "high": 93.50985981
+            }
+          },
+          {
+            "image": "9d9dba12241563e1",
+            "tag": "photo",
+            "bd": {
+              "percent": 5.321560883042729,
+              "low": 83.10339406,
+              "high": 93.20487872
+            }
+          },
+          {
+            "image": "a36993d6c2942529",
+            "tag": "photo",
+            "bd": {
+              "percent": 14.612515374897464,
+              "low": 86.5903336,
+              "high": 93.36209702
+            }
+          },
+          {
+            "image": "aa3f4b874e730610",
+            "tag": "photo",
+            "bd": {
+              "percent": 5.519687122354422,
+              "low": 82.44412344,
+              "high": 92.00224593
+            }
+          },
+          {
+            "image": "b2dc8e2437e8803f",
+            "tag": "photo",
+            "bd": {
+              "percent": 4.387500481901772,
+              "low": 84.47486703,
+              "high": 93.57073681
+            }
+          },
+          {
+            "image": "bd18b0390f876337",
+            "tag": "photo",
+            "bd": {
+              "percent": 8.509719957244977,
+              "low": 85.25416271,
+              "high": 93.91371725
+            }
+          },
+          {
+            "image": "c4c2bb0181ff7fb9",
+            "tag": "photo",
+            "bd": {
+              "percent": 4.591103990827589,
+              "low": 82.22936488,
+              "high": 91.51417506
+            }
+          },
+          {
+            "image": "c9001781b6df3848",
+            "tag": "photo",
+            "bd": {
+              "percent": 2.477878492317719,
+              "low": 81.34706525,
+              "high": 93.7421562
+            }
+          },
+          {
+            "image": "d45ddbd7bdfcf3a1",
+            "tag": "photo",
+            "bd": {
+              "percent": 5.4557326422965335,
+              "low": 85.06927274,
+              "high": 93.79599815
+            }
+          },
+          {
+            "image": "e5ec5f52940abea0",
+            "tag": "photo",
+            "bd": {
+              "percent": 6.239344848766935,
+              "low": 84.7271407,
+              "high": 93.42035108
+            }
+          },
+          {
+            "image": "eeb7a856af68561f",
+            "tag": "photo",
+            "bd": {
+              "percent": 0.14295368642109801,
+              "low": 86.07622787,
+              "high": 93.49434684
+            }
+          },
+          {
+            "image": "fa8c69f81c21faef",
+            "tag": "photo",
+            "bd": {
+              "percent": 6.058183177037271,
+              "low": 84.73604234,
+              "high": 94.00955619
+            }
+          },
+          {
+            "image": "illustration-03",
+            "tag": "illustration",
+            "bd": {
+              "percent": 0.6257637904371844,
+              "low": 88.25580988,
+              "high": 94.77632635
+            }
+          },
+          {
+            "image": "illustration-07",
+            "tag": "illustration",
+            "bd": {
+              "percent": 1.358623038497671,
+              "low": 87.09693088,
+              "high": 95.02281853
+            }
+          },
+          {
+            "image": "illustration-11",
+            "tag": "illustration",
+            "bd": {
+              "percent": 3.1924872348644016,
+              "low": 85.84148585,
+              "high": 95.04947456
+            }
+          },
+          {
+            "image": "lines-03",
+            "tag": "lines",
+            "bd": {
+              "percent": 3.586223640046573,
+              "low": 87.09405875,
+              "high": 94.73089487
+            }
+          },
+          {
+            "image": "lines-07",
+            "tag": "lines",
+            "bd": {
+              "percent": -2.7859387983598207,
+              "low": 85.93972905,
+              "high": 94.54728261
+            }
+          },
+          {
+            "image": "lines-11",
+            "tag": "lines",
+            "bd": {
+              "percent": 2.7967254338120204,
+              "low": 86.55045415,
+              "high": 94.72157579
+            }
+          },
+          {
+            "image": "gradient-03",
+            "tag": "gradient",
+            "bd": {
+              "percent": 6.700322213357208,
+              "low": 91.85858846,
+              "high": 94.8322423
+            }
+          },
+          {
+            "image": "gradient-07",
+            "tag": "gradient",
+            "bd": {
+              "percent": 0.016972895882229576,
+              "low": 91.8218135,
+              "high": 94.81089381
+            }
+          },
+          {
+            "image": "gradient-11",
+            "tag": "gradient",
+            "bd": {
+              "percent": 17.495953319657108,
+              "low": 91.74360972,
+              "high": 94.33326382
+            }
+          },
+          {
+            "image": "texture-03",
+            "tag": "texture",
+            "bd": {
+              "percent": 0.623268508773473,
+              "low": 85.45751727,
+              "high": 93.98834527
+            }
+          },
+          {
+            "image": "texture-07",
+            "tag": "texture",
+            "bd": {
+              "percent": 4.996541564848164,
+              "low": 85.71321686,
+              "high": 94.14882662
+            }
+          },
+          {
+            "image": "texture-11",
+            "tag": "texture",
+            "bd": {
+              "percent": 1.6255702365934026,
+              "low": 84.78404738,
+              "high": 94.2371356
+            }
+          },
+          {
+            "image": "noise-03",
+            "tag": "noise",
+            "bd": {
+              "percent": -0.7810464059349728,
+              "low": 79.69570053,
+              "high": 93.06454529
+            }
+          },
+          {
+            "image": "noise-07",
+            "tag": "noise",
+            "bd": {
+              "percent": 0.9309116709702541,
+              "low": 79.16408364,
+              "high": 92.94094419
+            }
+          },
+          {
+            "image": "noise-11",
+            "tag": "noise",
+            "bd": {
+              "percent": 1.5617648243930158,
+              "low": 79.21846905,
+              "high": 92.9966797
+            }
+          },
+          {
+            "image": "wikipe-tan-head",
+            "tag": "anime",
+            "bd": {
+              "percent": -2.0736071212851424,
+              "low": 86.96019054,
+              "high": 94.98207282
+            }
+          },
+          {
+            "image": "moe-manga-lady",
+            "tag": "anime",
+            "bd": {
+              "percent": 3.502057944318979,
+              "low": 81.19401046,
+              "high": 93.7910193
+            }
+          },
+          {
+            "image": "afro-wikipe-tan",
+            "tag": "anime",
+            "bd": {
+              "percent": -3.5468290921880543,
+              "low": 69.85084174,
+              "high": 90.50759679
+            }
+          }
+        ],
+        "frontier_points_by_family": {
+          "current": 249
+        },
+        "classes": {
+          "anime": {
+            "images": 3,
+            "missing": 0,
+            "percent": -0.7520029869050893,
+            "ci95": [
+              -3.5468290921880543,
+              3.502057944318979
+            ]
+          },
+          "gradient": {
+            "images": 3,
+            "missing": 0,
+            "percent": 7.833602773016053,
+            "ci95": [
+              0.016972895882229576,
+              17.495953319657108
+            ]
+          },
+          "illustration": {
+            "images": 3,
+            "missing": 0,
+            "percent": 1.7199154997934971,
+            "ci95": [
+              0.6257637904371843,
+              3.1924872348644016
+            ]
+          },
+          "lines": {
+            "images": 3,
+            "missing": 0,
+            "percent": 1.1587503937368113,
+            "ci95": [
+              -2.7859387983598207,
+              3.586223640046573
+            ]
+          },
+          "noise": {
+            "images": 3,
+            "missing": 0,
+            "percent": 0.5656563712029048,
+            "ci95": [
+              -0.7810464059349728,
+              1.5617648243930158
+            ]
+          },
+          "photo": {
+            "images": 24,
+            "missing": 0,
+            "percent": 4.424645956089783,
+            "ci95": [
+              2.636351987733202,
+              6.201226441243213
+            ]
+          },
+          "texture": {
+            "images": 3,
+            "missing": 0,
+            "percent": 2.398156187935343,
+            "ci95": [
+              0.6232685087734728,
+              4.9965415648481635
+            ]
+          }
+        }
+      },
+      "envelope": {
+        "overall": {
+          "images": 42,
+          "missing": 0,
+          "percent": 1.4064207268677873,
+          "ci95": [
+            0.03677943851844874,
+            2.7811219721842617
+          ]
+        },
+        "images": [
+          {
+            "image": "0c73e9f99274d223",
+            "tag": "photo",
+            "bd": {
+              "percent": 3.764766426494314,
+              "low": 84.39740851,
+              "high": 94.36680584
+            }
+          },
+          {
+            "image": "0fc0957111f09e92",
+            "tag": "photo",
+            "bd": {
+              "percent": -4.8255216107011245,
+              "low": 83.68452955,
+              "high": 93.80663067
+            }
+          },
+          {
+            "image": "1dc7cfed5cffe875",
+            "tag": "photo",
+            "bd": {
+              "percent": -3.6423294283345413,
+              "low": 84.58531065,
+              "high": 94.22555392
+            }
+          },
+          {
+            "image": "297c9d89ec86b1e9",
+            "tag": "photo",
+            "bd": {
+              "percent": 7.223314944257534,
+              "low": 85.57918738,
+              "high": 94.21661896
+            }
+          },
+          {
+            "image": "2cd2ae64c42b5ed7",
+            "tag": "photo",
+            "bd": {
+              "percent": 2.1316639595899045,
+              "low": 82.13119666,
+              "high": 94.2839144
+            }
+          },
+          {
+            "image": "3dca313aaf8f0347",
+            "tag": "photo",
+            "bd": {
+              "percent": 8.558382454218334,
+              "low": 84.60769845,
+              "high": 93.91684372
+            }
+          },
+          {
+            "image": "45a1b8b9a5905d70",
+            "tag": "photo",
+            "bd": {
+              "percent": 7.106634705622248,
+              "low": 87.56310677,
+              "high": 94.26764318
+            }
+          },
+          {
+            "image": "4f24007b18d82e7b",
+            "tag": "photo",
+            "bd": {
+              "percent": 0.3148796282162924,
+              "low": 82.72760321,
+              "high": 93.33068951
+            }
+          },
+          {
+            "image": "63e2c41f873864a3",
+            "tag": "photo",
+            "bd": {
+              "percent": -4.646782676035486,
+              "low": 83.1827371,
+              "high": 94.3022014
+            }
+          },
+          {
+            "image": "711ab87f57d2b5c3",
+            "tag": "photo",
+            "bd": {
+              "percent": -0.34514306933909694,
+              "low": 80.02413857,
+              "high": 94.06805305
+            }
+          },
+          {
+            "image": "7dcc8888d013bc0c",
+            "tag": "photo",
+            "bd": {
+              "percent": 6.243281365223617,
+              "low": 85.18601333,
+              "high": 94.81034334
+            }
+          },
+          {
+            "image": "8b7fee1942ea8849",
+            "tag": "photo",
+            "bd": {
+              "percent": -1.957512418315855,
+              "low": 82.94726128,
+              "high": 94.12672478
+            }
+          },
+          {
+            "image": "98224ef7ddddcbe3",
+            "tag": "photo",
+            "bd": {
+              "percent": 6.696865764012477,
+              "low": 83.704493,
+              "high": 93.61352938
+            }
+          },
+          {
+            "image": "9d9dba12241563e1",
+            "tag": "photo",
+            "bd": {
+              "percent": 4.025470582571995,
+              "low": 83.10339406,
+              "high": 93.72044097
+            }
+          },
+          {
+            "image": "a36993d6c2942529",
+            "tag": "photo",
+            "bd": {
+              "percent": 12.320748771437518,
+              "low": 86.5903336,
+              "high": 93.81623331
+            }
+          },
+          {
+            "image": "aa3f4b874e730610",
+            "tag": "photo",
+            "bd": {
+              "percent": 4.451758183324945,
+              "low": 82.44412344,
+              "high": 93.99593347
+            }
+          },
+          {
+            "image": "b2dc8e2437e8803f",
+            "tag": "photo",
+            "bd": {
+              "percent": -0.033610401871854344,
+              "low": 84.47486703,
+              "high": 93.91960682
+            }
+          },
+          {
+            "image": "bd18b0390f876337",
+            "tag": "photo",
+            "bd": {
+              "percent": 7.374354938474434,
+              "low": 85.25416271,
+              "high": 94.01787316
+            }
+          },
+          {
+            "image": "c4c2bb0181ff7fb9",
+            "tag": "photo",
+            "bd": {
+              "percent": 1.5177600388229049,
+              "low": 82.22936488,
+              "high": 93.77805202
+            }
+          },
+          {
+            "image": "c9001781b6df3848",
+            "tag": "photo",
+            "bd": {
+              "percent": -0.6676889032264913,
+              "low": 81.34706525,
+              "high": 93.95520103
+            }
+          },
+          {
+            "image": "d45ddbd7bdfcf3a1",
+            "tag": "photo",
+            "bd": {
+              "percent": -0.3646930579299913,
+              "low": 85.06927274,
+              "high": 94.05501055
+            }
+          },
+          {
+            "image": "e5ec5f52940abea0",
+            "tag": "photo",
+            "bd": {
+              "percent": 3.0513172474031847,
+              "low": 84.7271407,
+              "high": 93.75138487
+            }
+          },
+          {
+            "image": "eeb7a856af68561f",
+            "tag": "photo",
+            "bd": {
+              "percent": -5.916626855094867,
+              "low": 86.07622787,
+              "high": 93.56447869
+            }
+          },
+          {
+            "image": "fa8c69f81c21faef",
+            "tag": "photo",
+            "bd": {
+              "percent": 8.404658225743722,
+              "low": 84.73604234,
+              "high": 94.35868468
+            }
+          },
+          {
+            "image": "illustration-03",
+            "tag": "illustration",
+            "bd": {
+              "percent": -2.72612390725992,
+              "low": 88.25580988,
+              "high": 94.77632635
+            }
+          },
+          {
+            "image": "illustration-07",
+            "tag": "illustration",
+            "bd": {
+              "percent": -3.4906161298966865,
+              "low": 87.09693088,
+              "high": 95.07761846
+            }
+          },
+          {
+            "image": "illustration-11",
+            "tag": "illustration",
+            "bd": {
+              "percent": 4.717727759865366,
+              "low": 85.84148585,
+              "high": 95.05059807
+            }
+          },
+          {
+            "image": "lines-03",
+            "tag": "lines",
+            "bd": {
+              "percent": 3.0695865598582657,
+              "low": 87.09405875,
+              "high": 94.73089487
+            }
+          },
+          {
+            "image": "lines-07",
+            "tag": "lines",
+            "bd": {
+              "percent": -2.594207480906738,
+              "low": 85.37271735,
+              "high": 94.54728261
+            }
+          },
+          {
+            "image": "lines-11",
+            "tag": "lines",
+            "bd": {
+              "percent": 2.9995209962667855,
+              "low": 86.55045415,
+              "high": 94.72157579
+            }
+          },
+          {
+            "image": "gradient-03",
+            "tag": "gradient",
+            "bd": {
+              "percent": 0.649122185805005,
+              "low": 91.85858846,
+              "high": 95.24860664
+            }
+          },
+          {
+            "image": "gradient-07",
+            "tag": "gradient",
+            "bd": {
+              "percent": -7.187670864254024,
+              "low": 91.8218135,
+              "high": 95.4273004
+            }
+          },
+          {
+            "image": "gradient-11",
+            "tag": "gradient",
+            "bd": {
+              "percent": 9.961438950916502,
+              "low": 91.74360972,
+              "high": 95.68026402
+            }
+          },
+          {
+            "image": "texture-03",
+            "tag": "texture",
+            "bd": {
+              "percent": -0.032179503429115665,
+              "low": 85.45751727,
+              "high": 93.98834527
+            }
+          },
+          {
+            "image": "texture-07",
+            "tag": "texture",
+            "bd": {
+              "percent": 1.9013597936172757,
+              "low": 85.71321686,
+              "high": 94.14882662
+            }
+          },
+          {
+            "image": "texture-11",
+            "tag": "texture",
+            "bd": {
+              "percent": -2.879721703309267,
+              "low": 84.78404738,
+              "high": 94.2371356
+            }
+          },
+          {
+            "image": "noise-03",
+            "tag": "noise",
+            "bd": {
+              "percent": -0.5984831419592644,
+              "low": 79.69570053,
+              "high": 93.51527861
+            }
+          },
+          {
+            "image": "noise-07",
+            "tag": "noise",
+            "bd": {
+              "percent": 0.4220142704289471,
+              "low": 79.16408364,
+              "high": 93.7207253
+            }
+          },
+          {
+            "image": "noise-11",
+            "tag": "noise",
+            "bd": {
+              "percent": 0.6995156900182672,
+              "low": 79.21846905,
+              "high": 93.75688313
+            }
+          },
+          {
+            "image": "wikipe-tan-head",
+            "tag": "anime",
+            "bd": {
+              "percent": -1.7570389350701459,
+              "low": 86.96019054,
+              "high": 95.07931485
+            }
+          },
+          {
+            "image": "moe-manga-lady",
+            "tag": "anime",
+            "bd": {
+              "percent": 3.611052466070276,
+              "low": 81.19401046,
+              "high": 94.15620075
+            }
+          },
+          {
+            "image": "afro-wikipe-tan",
+            "tag": "anime",
+            "bd": {
+              "percent": -4.221818432210236,
+              "low": 69.85084174,
+              "high": 91.09457418
+            }
+          }
+        ],
+        "frontier_points_by_family": {
+          "tree_and_levels": 141,
+          "level_both": 112,
+          "two_trees": 100,
+          "level_groups": 56,
+          "second_tx_depth": 22,
+          "current": 31,
+          "uv_delta": 83,
+          "only_winner": 69,
+          "pixel_d": 44,
+          "remove_tail": 77,
+          "joint_modes_and_depth": 46,
+          "level_lower": 80,
+          "narrow_cfl": 31,
+          "expanded_luma": 40
+        },
+        "classes": {
+          "anime": {
+            "images": 3,
+            "missing": 0,
+            "percent": -0.8426970832274894,
+            "ci95": [
+              -4.221818432210237,
+              3.611052466070276
+            ]
+          },
+          "gradient": {
+            "images": 3,
+            "missing": 0,
+            "percent": 0.898650837861693,
+            "ci95": [
+              -7.187670864254024,
+              9.961438950916502
+            ]
+          },
+          "illustration": {
+            "images": 3,
+            "missing": 0,
+            "percent": -0.5674314636361999,
+            "ci95": [
+              -3.4906161298966865,
+              4.717727759865365
+            ]
+          },
+          "lines": {
+            "images": 3,
+            "missing": 0,
+            "percent": 1.1230533515212022,
+            "ci95": [
+              -2.594207480906738,
+              3.069586559858266
+            ]
+          },
+          "noise": {
+            "images": 3,
+            "missing": 0,
+            "percent": 0.17279094068278483,
+            "ci95": [
+              -0.5984831419592644,
+              0.6995156900182672
+            ]
+          },
+          "photo": {
+            "images": 24,
+            "missing": 0,
+            "percent": 2.421458398019734,
+            "ci95": [
+              0.5607575909484097,
+              4.270606670652615
+            ]
+          },
+          "texture": {
+            "images": 3,
+            "missing": 0,
+            "percent": -0.35625528182943417,
+            "ci95": [
+              -2.879721703309267,
+              1.9013597936172757
+            ]
+          }
+        }
+      },
+      "per_family_with_base": {
+        "two_trees": {
+          "images": 42,
+          "missing": 0,
+          "percent": 2.555084476839119,
+          "ci95": [
+            1.116318363512799,
+            4.039259950016848
+          ]
+        },
+        "second_tx_depth": {
+          "images": 42,
+          "missing": 0,
+          "percent": 3.4204639835238178,
+          "ci95": [
+            2.083509128222581,
+            4.823322859904524
+          ]
+        },
+        "joint_modes_and_depth": {
+          "images": 42,
+          "missing": 0,
+          "percent": 3.2637792670841033,
+          "ci95": [
+            1.9109246215691016,
+            4.6581738771126115
+          ]
+        },
+        "expanded_luma": {
+          "images": 42,
+          "missing": 0,
+          "percent": 3.1870644583514802,
+          "ci95": [
+            1.748770483104829,
+            4.812989771519726
+          ]
+        },
+        "narrow_cfl": {
+          "images": 42,
+          "missing": 0,
+          "percent": 2.8061806124459245,
+          "ci95": [
+            1.3107450419844437,
+            4.398674710738645
+          ]
+        },
+        "level_lower": {
+          "images": 42,
+          "missing": 0,
+          "percent": 2.9976552098648286,
+          "ci95": [
+            1.4694345082097908,
+            4.577858110028748
+          ]
+        },
+        "level_both": {
+          "images": 42,
+          "missing": 0,
+          "percent": 2.559495726073658,
+          "ci95": [
+            1.2829864175446042,
+            3.909612991303123
+          ]
+        },
+        "remove_tail": {
+          "images": 42,
+          "missing": 0,
+          "percent": 2.90006512270616,
+          "ci95": [
+            1.4407213201050937,
+            4.428270324715449
+          ]
+        },
+        "only_winner": {
+          "images": 42,
+          "missing": 0,
+          "percent": 2.6287313430170647,
+          "ci95": [
+            1.148676838348239,
+            4.132004798763092
+          ]
+        },
+        "uv_delta": {
+          "images": 42,
+          "missing": 0,
+          "percent": 2.856209063058686,
+          "ci95": [
+            1.4851985965345018,
+            4.303706338737971
+          ]
+        },
+        "pixel_d": {
+          "images": 42,
+          "missing": 0,
+          "percent": 3.3232660038658124,
+          "ci95": [
+            1.9842910609221636,
+            4.7281246295481925
+          ]
+        },
+        "level_groups": {
+          "images": 42,
+          "missing": 0,
+          "percent": 2.922321509434033,
+          "ci95": [
+            1.5760129248879569,
+            4.3736203165646605
+          ]
+        },
+        "tree_and_levels": {
+          "images": 42,
+          "missing": 0,
+          "percent": 1.8548155333710594,
+          "ci95": [
+            0.4239252834687975,
+            3.431440452499112
+          ]
+        }
+      },
+      "leave_one_out": {
+        "current": {
+          "images": 42,
+          "missing": 0,
+          "percent": 1.4103558870782538,
+          "ci95": [
+            0.03577779664590741,
+            2.8021523653752225
+          ]
+        },
+        "two_trees": {
+          "images": 42,
+          "missing": 0,
+          "percent": 1.2288501637360656,
+          "ci95": [
+            -0.15934454632399633,
+            2.6672622937122514
+          ]
+        },
+        "second_tx_depth": {
+          "images": 42,
+          "missing": 0,
+          "percent": 1.4107214795906262,
+          "ci95": [
+            0.07063654687653487,
+            2.7855662233201053
+          ]
+        },
+        "joint_modes_and_depth": {
+          "images": 42,
+          "missing": 0,
+          "percent": 1.365946393774184,
+          "ci95": [
+            0.018487069146143332,
+            2.727068971793751
+          ]
+        },
+        "expanded_luma": {
+          "images": 42,
+          "missing": 0,
+          "percent": 1.4435535429121067,
+          "ci95": [
+            0.05977873443236052,
+            2.865458406875649
+          ]
+        },
+        "narrow_cfl": {
+          "images": 42,
+          "missing": 0,
+          "percent": 1.4218499882143716,
+          "ci95": [
+            0.08632750921789113,
+            2.787215117077615
+          ]
+        },
+        "level_lower": {
+          "images": 42,
+          "missing": 0,
+          "percent": 1.4687923047450246,
+          "ci95": [
+            0.09857216042800473,
+            2.8567513180019994
+          ]
+        },
+        "level_both": {
+          "images": 42,
+          "missing": 0,
+          "percent": 1.5893278444324705,
+          "ci95": [
+            0.18270224067318905,
+            3.0416964595638514
+          ]
+        },
+        "remove_tail": {
+          "images": 42,
+          "missing": 0,
+          "percent": 1.5449402963633196,
+          "ci95": [
+            0.16431251318328602,
+            2.9861057011579715
+          ]
+        },
+        "only_winner": {
+          "images": 42,
+          "missing": 0,
+          "percent": 1.4128880975567546,
+          "ci95": [
+            0.041263127674226095,
+            2.7841267954182034
+          ]
+        },
+        "uv_delta": {
+          "images": 42,
+          "missing": 0,
+          "percent": 1.338760472497923,
+          "ci95": [
+            -0.10171790821660881,
+            2.8613415838444554
+          ]
+        },
+        "pixel_d": {
+          "images": 42,
+          "missing": 0,
+          "percent": 1.4299943249430611,
+          "ci95": [
+            0.06996903479871318,
+            2.809875898048322
+          ]
+        },
+        "level_groups": {
+          "images": 42,
+          "missing": 0,
+          "percent": 1.41543020126252,
+          "ci95": [
+            0.05226327025389573,
+            2.7954728305780217
+          ]
+        },
+        "tree_and_levels": {
+          "images": 42,
+          "missing": 0,
+          "percent": 1.6716904583330214,
+          "ci95": [
+            0.29831086184458466,
+            3.0381039035072455
+          ]
+        }
+      },
+      "variants": [
+        "current",
+        "two_trees",
+        "second_tx_depth",
+        "joint_modes_and_depth",
+        "expanded_luma",
+        "narrow_cfl",
+        "level_lower",
+        "level_both",
+        "remove_tail",
+        "only_winner",
+        "uv_delta",
+        "pixel_d",
+        "level_groups",
+        "tree_and_levels"
+      ],
+      "fixed_interval_base": {
+        "overall": {
+          "images": 42,
+          "missing": 0,
+          "percent": 3.8910353908509063,
+          "ci95": [
+            2.4928055812953462,
+            5.355722726460058
+          ]
+        },
+        "images": [
+          {
+            "image": "0c73e9f99274d223",
+            "tag": "photo",
+            "bd": {
+              "percent": 7.063326100636261,
+              "low": 84.39740851,
+              "high": 94.08380229
+            }
+          },
+          {
+            "image": "0fc0957111f09e92",
+            "tag": "photo",
+            "bd": {
+              "percent": -2.474039012260936,
+              "low": 84.15330306,
+              "high": 93.67746337
+            }
+          },
+          {
+            "image": "1dc7cfed5cffe875",
+            "tag": "photo",
+            "bd": {
+              "percent": -1.2295084343309404,
+              "low": 84.58531065,
+              "high": 94.1058196
+            }
+          },
+          {
+            "image": "297c9d89ec86b1e9",
+            "tag": "photo",
+            "bd": {
+              "percent": 8.216078395055195,
+              "low": 85.57918738,
+              "high": 93.64004302
+            }
+          },
+          {
+            "image": "2cd2ae64c42b5ed7",
+            "tag": "photo",
+            "bd": {
+              "percent": 2.160693699048941,
+              "low": 82.13119666,
+              "high": 94.11328254
+            }
+          },
+          {
+            "image": "3dca313aaf8f0347",
+            "tag": "photo",
+            "bd": {
+              "percent": 9.64836574500461,
+              "low": 84.60769845,
+              "high": 93.54573113
+            }
+          },
+          {
+            "image": "45a1b8b9a5905d70",
+            "tag": "photo",
+            "bd": {
+              "percent": 8.924086932139302,
+              "low": 87.56310677,
+              "high": 94.0581355
+            }
+          },
+          {
+            "image": "4f24007b18d82e7b",
+            "tag": "photo",
+            "bd": {
+              "percent": 5.593905400230584,
+              "low": 82.72760321,
+              "high": 92.35634943
+            }
+          },
+          {
+            "image": "63e2c41f873864a3",
+            "tag": "photo",
+            "bd": {
+              "percent": -4.791784974618048,
+              "low": 83.1827371,
+              "high": 94.06278103
+            }
+          },
+          {
+            "image": "711ab87f57d2b5c3",
+            "tag": "photo",
+            "bd": {
+              "percent": -0.4420654121242204,
+              "low": 80.02413857,
+              "high": 93.72072371
+            }
+          },
+          {
+            "image": "7dcc8888d013bc0c",
+            "tag": "photo",
+            "bd": {
+              "percent": 4.762104331311493,
+              "low": 85.18601333,
+              "high": 94.52339004
+            }
+          },
+          {
+            "image": "8b7fee1942ea8849",
+            "tag": "photo",
+            "bd": {
+              "percent": -0.5752156628992368,
+              "low": 82.94726128,
+              "high": 93.90050106
+            }
+          },
+          {
+            "image": "98224ef7ddddcbe3",
+            "tag": "photo",
+            "bd": {
+              "percent": 10.00217133783619,
+              "low": 83.704493,
+              "high": 93.50985981
+            }
+          },
+          {
+            "image": "9d9dba12241563e1",
+            "tag": "photo",
+            "bd": {
+              "percent": 5.424139043192566,
+              "low": 83.10339406,
+              "high": 93.20487872
+            }
+          },
+          {
+            "image": "a36993d6c2942529",
+            "tag": "photo",
+            "bd": {
+              "percent": 15.137339069043868,
+              "low": 86.5903336,
+              "high": 93.36209702
+            }
+          },
+          {
+            "image": "aa3f4b874e730610",
+            "tag": "photo",
+            "bd": {
+              "percent": 6.033886291385269,
+              "low": 82.44412344,
+              "high": 92.00224593
+            }
+          },
+          {
+            "image": "b2dc8e2437e8803f",
+            "tag": "photo",
+            "bd": {
+              "percent": 4.654608723169315,
+              "low": 84.47486703,
+              "high": 93.57073681
+            }
+          },
+          {
+            "image": "bd18b0390f876337",
+            "tag": "photo",
+            "bd": {
+              "percent": 8.656301089528567,
+              "low": 85.25416271,
+              "high": 93.91371725
+            }
+          },
+          {
+            "image": "c4c2bb0181ff7fb9",
+            "tag": "photo",
+            "bd": {
+              "percent": 5.277272701287009,
+              "low": 82.22936488,
+              "high": 91.51417506
+            }
+          },
+          {
+            "image": "c9001781b6df3848",
+            "tag": "photo",
+            "bd": {
+              "percent": 2.4622845068520265,
+              "low": 81.34706525,
+              "high": 93.7421562
+            }
+          },
+          {
+            "image": "d45ddbd7bdfcf3a1",
+            "tag": "photo",
+            "bd": {
+              "percent": 5.872666755427573,
+              "low": 85.06927274,
+              "high": 93.79599815
+            }
+          },
+          {
+            "image": "e5ec5f52940abea0",
+            "tag": "photo",
+            "bd": {
+              "percent": 6.035057000770455,
+              "low": 84.7271407,
+              "high": 93.42035108
+            }
+          },
+          {
+            "image": "eeb7a856af68561f",
+            "tag": "photo",
+            "bd": {
+              "percent": 0.14584545767166987,
+              "low": 86.07622787,
+              "high": 93.49434684
+            }
+          },
+          {
+            "image": "fa8c69f81c21faef",
+            "tag": "photo",
+            "bd": {
+              "percent": 6.242674654962753,
+              "low": 84.73604234,
+              "high": 94.00955619
+            }
+          },
+          {
+            "image": "illustration-03",
+            "tag": "illustration",
+            "bd": {
+              "percent": 0.3136912934689828,
+              "low": 88.25580988,
+              "high": 94.77632635
+            }
+          },
+          {
+            "image": "illustration-07",
+            "tag": "illustration",
+            "bd": {
+              "percent": 0.8063367167994958,
+              "low": 87.09693088,
+              "high": 95.02281853
+            }
+          },
+          {
+            "image": "illustration-11",
+            "tag": "illustration",
+            "bd": {
+              "percent": 3.5287234803487113,
+              "low": 85.84148585,
+              "high": 95.04947456
+            }
+          },
+          {
+            "image": "lines-03",
+            "tag": "lines",
+            "bd": {
+              "percent": 3.603167300716507,
+              "low": 87.09405875,
+              "high": 94.73089487
+            }
+          },
+          {
+            "image": "lines-07",
+            "tag": "lines",
+            "bd": {
+              "percent": -2.86865402294428,
+              "low": 85.93972905,
+              "high": 94.54728261
+            }
+          },
+          {
+            "image": "lines-11",
+            "tag": "lines",
+            "bd": {
+              "percent": 2.615049691452402,
+              "low": 86.55045415,
+              "high": 94.72157579
+            }
+          },
+          {
+            "image": "gradient-03",
+            "tag": "gradient",
+            "bd": {
+              "percent": 9.082147492676043,
+              "low": 91.85858846,
+              "high": 94.8322423
+            }
+          },
+          {
+            "image": "gradient-07",
+            "tag": "gradient",
+            "bd": {
+              "percent": 11.42259482646989,
+              "low": 91.8218135,
+              "high": 94.81089381
+            }
+          },
+          {
+            "image": "gradient-11",
+            "tag": "gradient",
+            "bd": {
+              "percent": 18.227546455876244,
+              "low": 91.74360972,
+              "high": 94.33326382
+            }
+          },
+          {
+            "image": "texture-03",
+            "tag": "texture",
+            "bd": {
+              "percent": 0.8088853939969468,
+              "low": 85.45751727,
+              "high": 93.98834527
+            }
+          },
+          {
+            "image": "texture-07",
+            "tag": "texture",
+            "bd": {
+              "percent": 5.088711456434961,
+              "low": 85.71321686,
+              "high": 94.14882662
+            }
+          },
+          {
+            "image": "texture-11",
+            "tag": "texture",
+            "bd": {
+              "percent": 1.4483777663410313,
+              "low": 84.78404738,
+              "high": 94.2371356
+            }
+          },
+          {
+            "image": "noise-03",
+            "tag": "noise",
+            "bd": {
+              "percent": -0.6387974179649742,
+              "low": 79.69570053,
+              "high": 93.06454529
+            }
+          },
+          {
+            "image": "noise-07",
+            "tag": "noise",
+            "bd": {
+              "percent": 1.2112057339533255,
+              "low": 79.16408364,
+              "high": 92.94094419
+            }
+          },
+          {
+            "image": "noise-11",
+            "tag": "noise",
+            "bd": {
+              "percent": 1.7249229080973614,
+              "low": 79.21846905,
+              "high": 92.9966797
+            }
+          },
+          {
+            "image": "wikipe-tan-head",
+            "tag": "anime",
+            "bd": {
+              "percent": -1.7621072137541167,
+              "low": 86.96019054,
+              "high": 94.98207282
+            }
+          },
+          {
+            "image": "moe-manga-lady",
+            "tag": "anime",
+            "bd": {
+              "percent": 3.5696122913131685,
+              "low": 81.19401046,
+              "high": 93.7910193
+            }
+          },
+          {
+            "image": "afro-wikipe-tan",
+            "tag": "anime",
+            "bd": {
+              "percent": -2.8954430226332795,
+              "low": 69.85084174,
+              "high": 90.50759679
+            }
+          }
+        ],
+        "selected_grid_samples": {
+          "current": 172074
+        },
+        "classes": {
+          "anime": {
+            "images": 3,
+            "missing": 0,
+            "percent": -0.40206518938330466,
+            "ci95": [
+              -2.8954430226332795,
+              3.5696122913131685
+            ]
+          },
+          "gradient": {
+            "images": 3,
+            "missing": 0,
+            "percent": 12.844884087194897,
+            "ci95": [
+              9.082147492676043,
+              18.227546455876244
+            ]
+          },
+          "illustration": {
+            "images": 3,
+            "missing": 0,
+            "percent": 1.539799431176646,
+            "ci95": [
+              0.3136912934689828,
+              3.5287234803487113
+            ]
+          },
+          "lines": {
+            "images": 3,
+            "missing": 0,
+            "percent": 1.0759502815999187,
+            "ci95": [
+              -2.86865402294428,
+              3.603167300716507
+            ]
+          },
+          "noise": {
+            "images": 3,
+            "missing": 0,
+            "percent": 0.7606442716132885,
+            "ci95": [
+              -0.6387974179649742,
+              1.7249229080973614
+            ]
+          },
+          "photo": {
+            "images": 24,
+            "missing": 0,
+            "percent": 4.60297936267354,
+            "ci95": [
+              2.7998055530593904,
+              6.382588265362845
+            ]
+          },
+          "texture": {
+            "images": 3,
+            "missing": 0,
+            "percent": 2.431451965608911,
+            "ci95": [
+              0.8088853939969468,
+              5.088711456434961
+            ]
+          }
+        }
+      },
+      "fixed_interval_minimum": {
+        "overall": {
+          "images": 42,
+          "missing": 0,
+          "percent": 0.27485275698078676,
+          "ci95": [
+            -1.0844097385051528,
+            1.6271164706494996
+          ]
+        },
+        "images": [
+          {
+            "image": "0c73e9f99274d223",
+            "tag": "photo",
+            "bd": {
+              "percent": 4.6808357715121955,
+              "low": 84.39740851,
+              "high": 94.08380229
+            }
+          },
+          {
+            "image": "0fc0957111f09e92",
+            "tag": "photo",
+            "bd": {
+              "percent": -8.39026456041348,
+              "low": 84.15330306,
+              "high": 93.67746337
+            }
+          },
+          {
+            "image": "1dc7cfed5cffe875",
+            "tag": "photo",
+            "bd": {
+              "percent": -6.323771669487526,
+              "low": 84.58531065,
+              "high": 94.1058196
+            }
+          },
+          {
+            "image": "297c9d89ec86b1e9",
+            "tag": "photo",
+            "bd": {
+              "percent": 7.50932910363849,
+              "low": 85.57918738,
+              "high": 93.64004302
+            }
+          },
+          {
+            "image": "2cd2ae64c42b5ed7",
+            "tag": "photo",
+            "bd": {
+              "percent": 0.7237510089368027,
+              "low": 82.13119666,
+              "high": 94.11328254
+            }
+          },
+          {
+            "image": "3dca313aaf8f0347",
+            "tag": "photo",
+            "bd": {
+              "percent": 6.153122641381413,
+              "low": 84.60769845,
+              "high": 93.54573113
+            }
+          },
+          {
+            "image": "45a1b8b9a5905d70",
+            "tag": "photo",
+            "bd": {
+              "percent": 5.25068844359416,
+              "low": 87.56310677,
+              "high": 94.0581355
+            }
+          },
+          {
+            "image": "4f24007b18d82e7b",
+            "tag": "photo",
+            "bd": {
+              "percent": -0.17114649857552586,
+              "low": 82.72760321,
+              "high": 92.35634943
+            }
+          },
+          {
+            "image": "63e2c41f873864a3",
+            "tag": "photo",
+            "bd": {
+              "percent": -5.8601142563474165,
+              "low": 83.1827371,
+              "high": 94.06278103
+            }
+          },
+          {
+            "image": "711ab87f57d2b5c3",
+            "tag": "photo",
+            "bd": {
+              "percent": -4.443407829201595,
+              "low": 80.02413857,
+              "high": 93.72072371
+            }
+          },
+          {
+            "image": "7dcc8888d013bc0c",
+            "tag": "photo",
+            "bd": {
+              "percent": 2.8604348043142123,
+              "low": 85.18601333,
+              "high": 94.52339004
+            }
+          },
+          {
+            "image": "8b7fee1942ea8849",
+            "tag": "photo",
+            "bd": {
+              "percent": -2.44674674499434,
+              "low": 82.94726128,
+              "high": 93.90050106
+            }
+          },
+          {
+            "image": "98224ef7ddddcbe3",
+            "tag": "photo",
+            "bd": {
+              "percent": 5.539592607185519,
+              "low": 83.704493,
+              "high": 93.50985981
+            }
+          },
+          {
+            "image": "9d9dba12241563e1",
+            "tag": "photo",
+            "bd": {
+              "percent": 3.281730369094872,
+              "low": 83.10339406,
+              "high": 93.20487872
+            }
+          },
+          {
+            "image": "a36993d6c2942529",
+            "tag": "photo",
+            "bd": {
+              "percent": 11.050315364830364,
+              "low": 86.5903336,
+              "high": 93.36209702
+            }
+          },
+          {
+            "image": "aa3f4b874e730610",
+            "tag": "photo",
+            "bd": {
+              "percent": 2.3881445131009373,
+              "low": 82.44412344,
+              "high": 92.00224593
+            }
+          },
+          {
+            "image": "b2dc8e2437e8803f",
+            "tag": "photo",
+            "bd": {
+              "percent": -0.9021794421877439,
+              "low": 84.47486703,
+              "high": 93.57073681
+            }
+          },
+          {
+            "image": "bd18b0390f876337",
+            "tag": "photo",
+            "bd": {
+              "percent": 2.9088957776677824,
+              "low": 85.25416271,
+              "high": 93.91371725
+            }
+          },
+          {
+            "image": "c4c2bb0181ff7fb9",
+            "tag": "photo",
+            "bd": {
+              "percent": -1.8326173771903855,
+              "low": 82.22936488,
+              "high": 91.51417506
+            }
+          },
+          {
+            "image": "c9001781b6df3848",
+            "tag": "photo",
+            "bd": {
+              "percent": -1.930255372732119,
+              "low": 81.34706525,
+              "high": 93.7421562
+            }
+          },
+          {
+            "image": "d45ddbd7bdfcf3a1",
+            "tag": "photo",
+            "bd": {
+              "percent": -2.2195872773300858,
+              "low": 85.06927274,
+              "high": 93.79599815
+            }
+          },
+          {
+            "image": "e5ec5f52940abea0",
+            "tag": "photo",
+            "bd": {
+              "percent": 1.6545764656376627,
+              "low": 84.7271407,
+              "high": 93.42035108
+            }
+          },
+          {
+            "image": "eeb7a856af68561f",
+            "tag": "photo",
+            "bd": {
+              "percent": -7.7513097422529444,
+              "low": 86.07622787,
+              "high": 93.49434684
+            }
+          },
+          {
+            "image": "fa8c69f81c21faef",
+            "tag": "photo",
+            "bd": {
+              "percent": 4.849831477274518,
+              "low": 84.73604234,
+              "high": 94.00955619
+            }
+          },
+          {
+            "image": "illustration-03",
+            "tag": "illustration",
+            "bd": {
+              "percent": -3.1646211983074477,
+              "low": 88.25580988,
+              "high": 94.77632635
+            }
+          },
+          {
+            "image": "illustration-07",
+            "tag": "illustration",
+            "bd": {
+              "percent": -3.8438532056112926,
+              "low": 87.09693088,
+              "high": 95.02281853
+            }
+          },
+          {
+            "image": "illustration-11",
+            "tag": "illustration",
+            "bd": {
+              "percent": 2.454521073657492,
+              "low": 85.84148585,
+              "high": 95.04947456
+            }
+          },
+          {
+            "image": "lines-03",
+            "tag": "lines",
+            "bd": {
+              "percent": 2.000900645842025,
+              "low": 87.09405875,
+              "high": 94.73089487
+            }
+          },
+          {
+            "image": "lines-07",
+            "tag": "lines",
+            "bd": {
+              "percent": -4.4584854547411235,
+              "low": 85.93972905,
+              "high": 94.54728261
+            }
+          },
+          {
+            "image": "lines-11",
+            "tag": "lines",
+            "bd": {
+              "percent": 0.5968451404105878,
+              "low": 86.55045415,
+              "high": 94.72157579
+            }
+          },
+          {
+            "image": "gradient-03",
+            "tag": "gradient",
+            "bd": {
+              "percent": 4.141469466644181,
+              "low": 91.85858846,
+              "high": 94.8322423
+            }
+          },
+          {
+            "image": "gradient-07",
+            "tag": "gradient",
+            "bd": {
+              "percent": 3.8501397213423454,
+              "low": 91.8218135,
+              "high": 94.81089381
+            }
+          },
+          {
+            "image": "gradient-11",
+            "tag": "gradient",
+            "bd": {
+              "percent": 9.70398695435269,
+              "low": 91.74360972,
+              "high": 94.33326382
+            }
+          },
+          {
+            "image": "texture-03",
+            "tag": "texture",
+            "bd": {
+              "percent": -1.3183088312349331,
+              "low": 85.45751727,
+              "high": 93.98834527
+            }
+          },
+          {
+            "image": "texture-07",
+            "tag": "texture",
+            "bd": {
+              "percent": -0.013177172671837958,
+              "low": 85.71321686,
+              "high": 94.14882662
+            }
+          },
+          {
+            "image": "texture-11",
+            "tag": "texture",
+            "bd": {
+              "percent": -3.548129570839925,
+              "low": 84.78404738,
+              "high": 94.2371356
+            }
+          },
+          {
+            "image": "noise-03",
+            "tag": "noise",
+            "bd": {
+              "percent": -1.6560145906233725,
+              "low": 79.69570053,
+              "high": 93.06454529
+            }
+          },
+          {
+            "image": "noise-07",
+            "tag": "noise",
+            "bd": {
+              "percent": -0.04433867921124721,
+              "low": 79.16408364,
+              "high": 92.94094419
+            }
+          },
+          {
+            "image": "noise-11",
+            "tag": "noise",
+            "bd": {
+              "percent": 0.24385429189342833,
+              "low": 79.21846905,
+              "high": 92.9966797
+            }
+          },
+          {
+            "image": "wikipe-tan-head",
+            "tag": "anime",
+            "bd": {
+              "percent": -2.3439313883047297,
+              "low": 86.96019054,
+              "high": 94.98207282
+            }
+          },
+          {
+            "image": "moe-manga-lady",
+            "tag": "anime",
+            "bd": {
+              "percent": 2.2998414251836685,
+              "low": 81.19401046,
+              "high": 93.7910193
+            }
+          },
+          {
+            "image": "afro-wikipe-tan",
+            "tag": "anime",
+            "bd": {
+              "percent": -5.784273080701634,
+              "low": 69.85084174,
+              "high": 90.50759679
+            }
+          }
+        ],
+        "selected_grid_samples": {
+          "two_trees": 15322,
+          "tree_and_levels": 35619,
+          "remove_tail": 7177,
+          "level_both": 15692,
+          "joint_modes_and_depth": 8277,
+          "level_lower": 10488,
+          "expanded_luma": 4962,
+          "narrow_cfl": 13695,
+          "uv_delta": 18184,
+          "level_groups": 11204,
+          "second_tx_depth": 6722,
+          "only_winner": 9269,
+          "current": 8216,
+          "pixel_d": 7247
+        },
+        "classes": {
+          "anime": {
+            "images": 3,
+            "missing": 0,
+            "percent": -1.9985427656546508,
+            "ci95": [
+              -5.784273080701634,
+              2.2998414251836685
+            ]
+          },
+          "gradient": {
+            "images": 3,
+            "missing": 0,
+            "percent": 5.864674364012863,
+            "ci95": [
+              3.8501397213423454,
+              9.70398695435269
+            ]
+          },
+          "illustration": {
+            "images": 3,
+            "missing": 0,
+            "percent": -1.5579282456128458,
+            "ci95": [
+              -3.8438532056112926,
+              2.454521073657492
+            ]
+          },
+          "lines": {
+            "images": 3,
+            "missing": 0,
+            "percent": -0.6593883578126986,
+            "ci95": [
+              -4.4584854547411235,
+              2.000900645842025
+            ]
+          },
+          "noise": {
+            "images": 3,
+            "missing": 0,
+            "percent": -0.48902398528856894,
+            "ci95": [
+              -1.6560145906233725,
+              0.24385429189342833
+            ]
+          },
+          "photo": {
+            "images": 24,
+            "missing": 0,
+            "percent": 0.5685150054698597,
+            "ci95": [
+              -1.3446041549240595,
+              2.5179395325720284
+            ]
+          },
+          "texture": {
+            "images": 3,
+            "missing": 0,
+            "percent": -1.6373994959298768,
+            "ci95": [
+              -3.548129570839925,
+              -0.013177172671837958
+            ]
+          }
+        }
+      },
+      "best_bounded_fixed_interval": {
+        "2": {
+          "families": [
+            "current",
+            "tree_and_levels"
+          ],
+          "overall": {
+            "images": 42,
+            "missing": 0,
+            "percent": 1.8813003178912866,
+            "ci95": [
+              0.4644352596915978,
+              3.369583113555029
+            ]
+          },
+          "images": [
+            {
+              "image": "0c73e9f99274d223",
+              "tag": "photo",
+              "bd": {
+                "percent": 4.934941530494332,
+                "low": 84.39740851,
+                "high": 94.08380229
+              }
+            },
+            {
+              "image": "0fc0957111f09e92",
+              "tag": "photo",
+              "bd": {
+                "percent": -7.549373252124443,
+                "low": 84.15330306,
+                "high": 93.67746337
+              }
+            },
+            {
+              "image": "1dc7cfed5cffe875",
+              "tag": "photo",
+              "bd": {
+                "percent": -2.8226752496508976,
+                "low": 84.58531065,
+                "high": 94.1058196
+              }
+            },
+            {
+              "image": "297c9d89ec86b1e9",
+              "tag": "photo",
+              "bd": {
+                "percent": 7.977324114680501,
+                "low": 85.57918738,
+                "high": 93.64004302
+              }
+            },
+            {
+              "image": "2cd2ae64c42b5ed7",
+              "tag": "photo",
+              "bd": {
+                "percent": 1.532438632748523,
+                "low": 82.13119666,
+                "high": 94.11328254
+              }
+            },
+            {
+              "image": "3dca313aaf8f0347",
+              "tag": "photo",
+              "bd": {
+                "percent": 8.066046617636745,
+                "low": 84.60769845,
+                "high": 93.54573113
+              }
+            },
+            {
+              "image": "45a1b8b9a5905d70",
+              "tag": "photo",
+              "bd": {
+                "percent": 7.479033908063839,
+                "low": 87.56310677,
+                "high": 94.0581355
+              }
+            },
+            {
+              "image": "4f24007b18d82e7b",
+              "tag": "photo",
+              "bd": {
+                "percent": 2.944473414010199,
+                "low": 82.72760321,
+                "high": 92.35634943
+              }
+            },
+            {
+              "image": "63e2c41f873864a3",
+              "tag": "photo",
+              "bd": {
+                "percent": -4.952573064726217,
+                "low": 83.1827371,
+                "high": 94.06278103
+              }
+            },
+            {
+              "image": "711ab87f57d2b5c3",
+              "tag": "photo",
+              "bd": {
+                "percent": -3.281102138452824,
+                "low": 80.02413857,
+                "high": 93.72072371
+              }
+            },
+            {
+              "image": "7dcc8888d013bc0c",
+              "tag": "photo",
+              "bd": {
+                "percent": 3.5028484058510028,
+                "low": 85.18601333,
+                "high": 94.52339004
+              }
+            },
+            {
+              "image": "8b7fee1942ea8849",
+              "tag": "photo",
+              "bd": {
+                "percent": -2.005961221364431,
+                "low": 82.94726128,
+                "high": 93.90050106
+              }
+            },
+            {
+              "image": "98224ef7ddddcbe3",
+              "tag": "photo",
+              "bd": {
+                "percent": 6.531842156311921,
+                "low": 83.704493,
+                "high": 93.50985981
+              }
+            },
+            {
+              "image": "9d9dba12241563e1",
+              "tag": "photo",
+              "bd": {
+                "percent": 5.23848780469195,
+                "low": 83.10339406,
+                "high": 93.20487872
+              }
+            },
+            {
+              "image": "a36993d6c2942529",
+              "tag": "photo",
+              "bd": {
+                "percent": 12.408413218546318,
+                "low": 86.5903336,
+                "high": 93.36209702
+              }
+            },
+            {
+              "image": "aa3f4b874e730610",
+              "tag": "photo",
+              "bd": {
+                "percent": 4.075499336590048,
+                "low": 82.44412344,
+                "high": 92.00224593
+              }
+            },
+            {
+              "image": "b2dc8e2437e8803f",
+              "tag": "photo",
+              "bd": {
+                "percent": 1.3946529502083436,
+                "low": 84.47486703,
+                "high": 93.57073681
+              }
+            },
+            {
+              "image": "bd18b0390f876337",
+              "tag": "photo",
+              "bd": {
+                "percent": 4.981245102228567,
+                "low": 85.25416271,
+                "high": 93.91371725
+              }
+            },
+            {
+              "image": "c4c2bb0181ff7fb9",
+              "tag": "photo",
+              "bd": {
+                "percent": 1.052305523577291,
+                "low": 82.22936488,
+                "high": 91.51417506
+              }
+            },
+            {
+              "image": "c9001781b6df3848",
+              "tag": "photo",
+              "bd": {
+                "percent": 0.23852780731454382,
+                "low": 81.34706525,
+                "high": 93.7421562
+              }
+            },
+            {
+              "image": "d45ddbd7bdfcf3a1",
+              "tag": "photo",
+              "bd": {
+                "percent": -1.7291960878926347,
+                "low": 85.06927274,
+                "high": 93.79599815
+              }
+            },
+            {
+              "image": "e5ec5f52940abea0",
+              "tag": "photo",
+              "bd": {
+                "percent": 3.639144314446332,
+                "low": 84.7271407,
+                "high": 93.42035108
+              }
+            },
+            {
+              "image": "eeb7a856af68561f",
+              "tag": "photo",
+              "bd": {
+                "percent": -4.712153964166293,
+                "low": 86.07622787,
+                "high": 93.49434684
+              }
+            },
+            {
+              "image": "fa8c69f81c21faef",
+              "tag": "photo",
+              "bd": {
+                "percent": 5.2808524604017055,
+                "low": 84.73604234,
+                "high": 94.00955619
+              }
+            },
+            {
+              "image": "illustration-03",
+              "tag": "illustration",
+              "bd": {
+                "percent": -1.203891297367117,
+                "low": 88.25580988,
+                "high": 94.77632635
+              }
+            },
+            {
+              "image": "illustration-07",
+              "tag": "illustration",
+              "bd": {
+                "percent": -0.840654126258539,
+                "low": 87.09693088,
+                "high": 95.02281853
+              }
+            },
+            {
+              "image": "illustration-11",
+              "tag": "illustration",
+              "bd": {
+                "percent": 3.0336939517108057,
+                "low": 85.84148585,
+                "high": 95.04947456
+              }
+            },
+            {
+              "image": "lines-03",
+              "tag": "lines",
+              "bd": {
+                "percent": 3.3387777857905143,
+                "low": 87.09405875,
+                "high": 94.73089487
+              }
+            },
+            {
+              "image": "lines-07",
+              "tag": "lines",
+              "bd": {
+                "percent": -3.074751982842318,
+                "low": 85.93972905,
+                "high": 94.54728261
+              }
+            },
+            {
+              "image": "lines-11",
+              "tag": "lines",
+              "bd": {
+                "percent": 1.4517811688153348,
+                "low": 86.55045415,
+                "high": 94.72157579
+              }
+            },
+            {
+              "image": "gradient-03",
+              "tag": "gradient",
+              "bd": {
+                "percent": 8.324655169406869,
+                "low": 91.85858846,
+                "high": 94.8322423
+              }
+            },
+            {
+              "image": "gradient-07",
+              "tag": "gradient",
+              "bd": {
+                "percent": 9.071186568614333,
+                "low": 91.8218135,
+                "high": 94.81089381
+              }
+            },
+            {
+              "image": "gradient-11",
+              "tag": "gradient",
+              "bd": {
+                "percent": 16.60590131349733,
+                "low": 91.74360972,
+                "high": 94.33326382
+              }
+            },
+            {
+              "image": "texture-03",
+              "tag": "texture",
+              "bd": {
+                "percent": -1.1324507555159724,
+                "low": 85.45751727,
+                "high": 93.98834527
+              }
+            },
+            {
+              "image": "texture-07",
+              "tag": "texture",
+              "bd": {
+                "percent": 1.0902010984305681,
+                "low": 85.71321686,
+                "high": 94.14882662
+              }
+            },
+            {
+              "image": "texture-11",
+              "tag": "texture",
+              "bd": {
+                "percent": -3.157451030282768,
+                "low": 84.78404738,
+                "high": 94.2371356
+              }
+            },
+            {
+              "image": "noise-03",
+              "tag": "noise",
+              "bd": {
+                "percent": -1.0402989168019987,
+                "low": 79.69570053,
+                "high": 93.06454529
+              }
+            },
+            {
+              "image": "noise-07",
+              "tag": "noise",
+              "bd": {
+                "percent": 0.11764652498575769,
+                "low": 79.16408364,
+                "high": 92.94094419
+              }
+            },
+            {
+              "image": "noise-11",
+              "tag": "noise",
+              "bd": {
+                "percent": 0.5583818010802728,
+                "low": 79.21846905,
+                "high": 92.9966797
+              }
+            },
+            {
+              "image": "wikipe-tan-head",
+              "tag": "anime",
+              "bd": {
+                "percent": -1.7621072137541167,
+                "low": 86.96019054,
+                "high": 94.98207282
+              }
+            },
+            {
+              "image": "moe-manga-lady",
+              "tag": "anime",
+              "bd": {
+                "percent": 2.5519107949133137,
+                "low": 81.19401046,
+                "high": 93.7910193
+              }
+            },
+            {
+              "image": "afro-wikipe-tan",
+              "tag": "anime",
+              "bd": {
+                "percent": -4.288932011389261,
+                "low": 69.85084174,
+                "high": 90.50759679
+              }
+            }
+          ],
+          "selected_grid_samples": {
+            "tree_and_levels": 110618,
+            "current": 61456
+          },
+          "classes": {
+            "anime": {
+              "images": 3,
+              "missing": 0,
+              "percent": -1.2065119519707204,
+              "ci95": [
+                -4.288932011389261,
+                2.5519107949133137
+              ]
+            },
+            "gradient": {
+              "images": 3,
+              "missing": 0,
+              "percent": 11.27201715440512,
+              "ci95": [
+                8.324655169406869,
+                16.60590131349733
+              ]
+            },
+            "illustration": {
+              "images": 3,
+              "missing": 0,
+              "percent": 0.3115453423612566,
+              "ci95": [
+                -1.203891297367117,
+                3.0336939517108057
+              ]
+            },
+            "lines": {
+              "images": 3,
+              "missing": 0,
+              "percent": 0.53562280210367,
+              "ci95": [
+                -3.074751982842318,
+                3.3387777857905143
+              ]
+            },
+            "noise": {
+              "images": 3,
+              "missing": 0,
+              "percent": -0.12370403819129527,
+              "ci95": [
+                -1.0402989168019987,
+                0.5583818010802728
+              ]
+            },
+            "photo": {
+              "images": 24,
+              "missing": 0,
+              "percent": 2.146818651720064,
+              "ci95": [
+                0.2364786830809827,
+                4.009735516020906
+              ]
+            },
+            "texture": {
+              "images": 3,
+              "missing": 0,
+              "percent": -1.0817676308591246,
+              "ci95": [
+                -3.157451030282768,
+                1.0902010984305681
+              ]
+            }
+          }
+        },
+        "3": {
+          "families": [
+            "current",
+            "uv_delta",
+            "tree_and_levels"
+          ],
+          "overall": {
+            "images": 42,
+            "missing": 0,
+            "percent": 1.2849294707286052,
+            "ci95": [
+              -0.01474898127829466,
+              2.6064937978487444
+            ]
+          },
+          "images": [
+            {
+              "image": "0c73e9f99274d223",
+              "tag": "photo",
+              "bd": {
+                "percent": 4.934941530494332,
+                "low": 84.39740851,
+                "high": 94.08380229
+              }
+            },
+            {
+              "image": "0fc0957111f09e92",
+              "tag": "photo",
+              "bd": {
+                "percent": -7.9863000751183995,
+                "low": 84.15330306,
+                "high": 93.67746337
+              }
+            },
+            {
+              "image": "1dc7cfed5cffe875",
+              "tag": "photo",
+              "bd": {
+                "percent": -3.116597657605273,
+                "low": 84.58531065,
+                "high": 94.1058196
+              }
+            },
+            {
+              "image": "297c9d89ec86b1e9",
+              "tag": "photo",
+              "bd": {
+                "percent": 7.623264866807617,
+                "low": 85.57918738,
+                "high": 93.64004302
+              }
+            },
+            {
+              "image": "2cd2ae64c42b5ed7",
+              "tag": "photo",
+              "bd": {
+                "percent": 1.2341421567326916,
+                "low": 82.13119666,
+                "high": 94.11328254
+              }
+            },
+            {
+              "image": "3dca313aaf8f0347",
+              "tag": "photo",
+              "bd": {
+                "percent": 7.412242304069422,
+                "low": 84.60769845,
+                "high": 93.54573113
+              }
+            },
+            {
+              "image": "45a1b8b9a5905d70",
+              "tag": "photo",
+              "bd": {
+                "percent": 7.010349439793673,
+                "low": 87.56310677,
+                "high": 94.0581355
+              }
+            },
+            {
+              "image": "4f24007b18d82e7b",
+              "tag": "photo",
+              "bd": {
+                "percent": 1.6771597046464395,
+                "low": 82.72760321,
+                "high": 92.35634943
+              }
+            },
+            {
+              "image": "63e2c41f873864a3",
+              "tag": "photo",
+              "bd": {
+                "percent": -4.952991992262804,
+                "low": 83.1827371,
+                "high": 94.06278103
+              }
+            },
+            {
+              "image": "711ab87f57d2b5c3",
+              "tag": "photo",
+              "bd": {
+                "percent": -3.281102138452824,
+                "low": 80.02413857,
+                "high": 93.72072371
+              }
+            },
+            {
+              "image": "7dcc8888d013bc0c",
+              "tag": "photo",
+              "bd": {
+                "percent": 3.5028484058510028,
+                "low": 85.18601333,
+                "high": 94.52339004
+              }
+            },
+            {
+              "image": "8b7fee1942ea8849",
+              "tag": "photo",
+              "bd": {
+                "percent": -2.177482059764075,
+                "low": 82.94726128,
+                "high": 93.90050106
+              }
+            },
+            {
+              "image": "98224ef7ddddcbe3",
+              "tag": "photo",
+              "bd": {
+                "percent": 6.186443384207034,
+                "low": 83.704493,
+                "high": 93.50985981
+              }
+            },
+            {
+              "image": "9d9dba12241563e1",
+              "tag": "photo",
+              "bd": {
+                "percent": 5.23848780469195,
+                "low": 83.10339406,
+                "high": 93.20487872
+              }
+            },
+            {
+              "image": "a36993d6c2942529",
+              "tag": "photo",
+              "bd": {
+                "percent": 12.310135773064768,
+                "low": 86.5903336,
+                "high": 93.36209702
+              }
+            },
+            {
+              "image": "aa3f4b874e730610",
+              "tag": "photo",
+              "bd": {
+                "percent": 2.6908225111079376,
+                "low": 82.44412344,
+                "high": 92.00224593
+              }
+            },
+            {
+              "image": "b2dc8e2437e8803f",
+              "tag": "photo",
+              "bd": {
+                "percent": 1.3493096384745573,
+                "low": 84.47486703,
+                "high": 93.57073681
+              }
+            },
+            {
+              "image": "bd18b0390f876337",
+              "tag": "photo",
+              "bd": {
+                "percent": 4.981245102228567,
+                "low": 85.25416271,
+                "high": 93.91371725
+              }
+            },
+            {
+              "image": "c4c2bb0181ff7fb9",
+              "tag": "photo",
+              "bd": {
+                "percent": 0.680425402526337,
+                "low": 82.22936488,
+                "high": 91.51417506
+              }
+            },
+            {
+              "image": "c9001781b6df3848",
+              "tag": "photo",
+              "bd": {
+                "percent": 0.006691988102405598,
+                "low": 81.34706525,
+                "high": 93.7421562
+              }
+            },
+            {
+              "image": "d45ddbd7bdfcf3a1",
+              "tag": "photo",
+              "bd": {
+                "percent": -1.7291960878926347,
+                "low": 85.06927274,
+                "high": 93.79599815
+              }
+            },
+            {
+              "image": "e5ec5f52940abea0",
+              "tag": "photo",
+              "bd": {
+                "percent": 3.5243628771696436,
+                "low": 84.7271407,
+                "high": 93.42035108
+              }
+            },
+            {
+              "image": "eeb7a856af68561f",
+              "tag": "photo",
+              "bd": {
+                "percent": -4.712153964166293,
+                "low": 86.07622787,
+                "high": 93.49434684
+              }
+            },
+            {
+              "image": "fa8c69f81c21faef",
+              "tag": "photo",
+              "bd": {
+                "percent": 5.105758980588475,
+                "low": 84.73604234,
+                "high": 94.00955619
+              }
+            },
+            {
+              "image": "illustration-03",
+              "tag": "illustration",
+              "bd": {
+                "percent": -1.203891297367117,
+                "low": 88.25580988,
+                "high": 94.77632635
+              }
+            },
+            {
+              "image": "illustration-07",
+              "tag": "illustration",
+              "bd": {
+                "percent": -2.094320324928915,
+                "low": 87.09693088,
+                "high": 95.02281853
+              }
+            },
+            {
+              "image": "illustration-11",
+              "tag": "illustration",
+              "bd": {
+                "percent": 2.9263387490112476,
+                "low": 85.84148585,
+                "high": 95.04947456
+              }
+            },
+            {
+              "image": "lines-03",
+              "tag": "lines",
+              "bd": {
+                "percent": 2.377129228693388,
+                "low": 87.09405875,
+                "high": 94.73089487
+              }
+            },
+            {
+              "image": "lines-07",
+              "tag": "lines",
+              "bd": {
+                "percent": -3.620033167315886,
+                "low": 85.93972905,
+                "high": 94.54728261
+              }
+            },
+            {
+              "image": "lines-11",
+              "tag": "lines",
+              "bd": {
+                "percent": 1.314334479650723,
+                "low": 86.55045415,
+                "high": 94.72157579
+              }
+            },
+            {
+              "image": "gradient-03",
+              "tag": "gradient",
+              "bd": {
+                "percent": 5.006494387411827,
+                "low": 91.85858846,
+                "high": 94.8322423
+              }
+            },
+            {
+              "image": "gradient-07",
+              "tag": "gradient",
+              "bd": {
+                "percent": 4.49784857073154,
+                "low": 91.8218135,
+                "high": 94.81089381
+              }
+            },
+            {
+              "image": "gradient-11",
+              "tag": "gradient",
+              "bd": {
+                "percent": 10.262886377749195,
+                "low": 91.74360972,
+                "high": 94.33326382
+              }
+            },
+            {
+              "image": "texture-03",
+              "tag": "texture",
+              "bd": {
+                "percent": -1.1324507555159724,
+                "low": 85.45751727,
+                "high": 93.98834527
+              }
+            },
+            {
+              "image": "texture-07",
+              "tag": "texture",
+              "bd": {
+                "percent": 0.1109992620452434,
+                "low": 85.71321686,
+                "high": 94.14882662
+              }
+            },
+            {
+              "image": "texture-11",
+              "tag": "texture",
+              "bd": {
+                "percent": -3.3572559901017907,
+                "low": 84.78404738,
+                "high": 94.2371356
+              }
+            },
+            {
+              "image": "noise-03",
+              "tag": "noise",
+              "bd": {
+                "percent": -1.0402989168019987,
+                "low": 79.69570053,
+                "high": 93.06454529
+              }
+            },
+            {
+              "image": "noise-07",
+              "tag": "noise",
+              "bd": {
+                "percent": 0.10702881695885039,
+                "low": 79.16408364,
+                "high": 92.94094419
+              }
+            },
+            {
+              "image": "noise-11",
+              "tag": "noise",
+              "bd": {
+                "percent": 0.5583818010802728,
+                "low": 79.21846905,
+                "high": 92.9966797
+              }
+            },
+            {
+              "image": "wikipe-tan-head",
+              "tag": "anime",
+              "bd": {
+                "percent": -1.7621072137541167,
+                "low": 86.96019054,
+                "high": 94.98207282
+              }
+            },
+            {
+              "image": "moe-manga-lady",
+              "tag": "anime",
+              "bd": {
+                "percent": 2.5519107949133137,
+                "low": 81.19401046,
+                "high": 93.7910193
+              }
+            },
+            {
+              "image": "afro-wikipe-tan",
+              "tag": "anime",
+              "bd": {
+                "percent": -5.181026622038252,
+                "low": 69.85084174,
+                "high": 90.50759679
+              }
+            }
+          ],
+          "selected_grid_samples": {
+            "tree_and_levels": 89370,
+            "current": 42808,
+            "uv_delta": 39896
+          },
+          "classes": {
+            "anime": {
+              "images": 3,
+              "missing": 0,
+              "percent": -1.5144122044827641,
+              "ci95": [
+                -5.181026622038252,
+                2.5519107949133137
+              ]
+            },
+            "gradient": {
+              "images": 3,
+              "missing": 0,
+              "percent": 6.557565248031312,
+              "ci95": [
+                4.49784857073154,
+                10.262886377749195
+              ]
+            },
+            "illustration": {
+              "images": 3,
+              "missing": 0,
+              "percent": -0.147697554992045,
+              "ci95": [
+                -2.094320324928915,
+                2.9263387490112476
+              ]
+            },
+            "lines": {
+              "images": 3,
+              "missing": 0,
+              "percent": -0.010697565334880506,
+              "ci95": [
+                -3.620033167315886,
+                2.377129228693388
+              ]
+            },
+            "noise": {
+              "images": 3,
+              "missing": 0,
+              "percent": -0.12723486709220808,
+              "ci95": [
+                -1.0402989168019987,
+                0.5583818010802728
+              ]
+            },
+            "photo": {
+              "images": 24,
+              "missing": 0,
+              "percent": 1.8692151555153764,
+              "ci95": [
+                -0.003159072383767988,
+                3.7073378518285196
+              ]
+            },
+            "texture": {
+              "images": 3,
+              "missing": 0,
+              "percent": -1.4700476920954275,
+              "ci95": [
+                -3.3572559901017907,
+                0.1109992620452434
+              ]
+            }
+          }
+        }
+      },
+      "fixed_interval_leave_one_out": {
+        "two_trees": {
+          "images": 42,
+          "missing": 0,
+          "percent": 0.35500859048100464,
+          "ci95": [
+            -1.005292654593106,
+            1.7138283848579035
+          ]
+        },
+        "second_tx_depth": {
+          "images": 42,
+          "missing": 0,
+          "percent": 0.31602338277268927,
+          "ci95": [
+            -1.051060631718843,
+            1.6591472335948747
+          ]
+        },
+        "joint_modes_and_depth": {
+          "images": 42,
+          "missing": 0,
+          "percent": 0.29924209000215085,
+          "ci95": [
+            -1.063909014121775,
+            1.6492472201797375
+          ]
+        },
+        "expanded_luma": {
+          "images": 42,
+          "missing": 0,
+          "percent": 0.2954035161047923,
+          "ci95": [
+            -1.064049064459597,
+            1.646946926726431
+          ]
+        },
+        "narrow_cfl": {
+          "images": 42,
+          "missing": 0,
+          "percent": 0.36280655752451174,
+          "ci95": [
+            -0.9716348475311757,
+            1.6894295122887342
+          ]
+        },
+        "level_lower": {
+          "images": 42,
+          "missing": 0,
+          "percent": 0.3168256094882954,
+          "ci95": [
+            -1.0326224135256645,
+            1.6714974302498395
+          ]
+        },
+        "level_both": {
+          "images": 42,
+          "missing": 0,
+          "percent": 0.36580936184613505,
+          "ci95": [
+            -0.9920709059863413,
+            1.713048770189135
+          ]
+        },
+        "remove_tail": {
+          "images": 42,
+          "missing": 0,
+          "percent": 0.3017956844906579,
+          "ci95": [
+            -1.0553998928975092,
+            1.644100715180665
+          ]
+        },
+        "only_winner": {
+          "images": 42,
+          "missing": 0,
+          "percent": 0.2968615463036753,
+          "ci95": [
+            -1.068284025531754,
+            1.651250007571011
+          ]
+        },
+        "uv_delta": {
+          "images": 42,
+          "missing": 0,
+          "percent": 0.48381610022518634,
+          "ci95": [
+            -0.9336623894299482,
+            1.921060191604339
+          ]
+        },
+        "pixel_d": {
+          "images": 42,
+          "missing": 0,
+          "percent": 0.3023641380067414,
+          "ci95": [
+            -1.0601095088623607,
+            1.6489679813165274
+          ]
+        },
+        "level_groups": {
+          "images": 42,
+          "missing": 0,
+          "percent": 0.31141927554781335,
+          "ci95": [
+            -1.0522083437925485,
+            1.6566587010333522
+          ]
+        },
+        "tree_and_levels": {
+          "images": 42,
+          "missing": 0,
+          "percent": 0.44132772842055257,
+          "ci95": [
+            -0.9059089124309444,
+            1.7746697611953066
+          ]
+        }
+      }
+    }
+  }
+}

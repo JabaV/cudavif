@@ -1,0 +1,165 @@
+{
+  "width": 720,
+  "height": 719,
+  "count": 64,
+  "source_sha256": "2da3f3bd605f463937a69a1fe639c5c3b936fbb3bfb238215ee3d1e8aad9eb7d",
+  "binaries": {
+    "full": "b2d04deca9d2cd22c34e157dae976969d9e8a31a775dea1744ca3a690bbdaea9",
+    "strong": "61033d6e3bf53f055021cee49077f2a5783de0200b103ec7371c718a8bd2cdb8",
+    "aomenc": "cc21b30e74b7b83e7b75bf33fd9275e9634ce4f6266a6de11398b4e725dd3135",
+    "mux": "28a2a1a6c296eca69a036bb458dadc300074e48e6a0a0dc665ea9a343c84799a",
+    "ssimulacra2": "279f55c9e5f877c0afea0a81f9b16d1b60f22411c25bf3b26489d2507135bfec"
+  },
+  "options_strong": {
+    "bin": "/home/mamalbu/ai/AVIFCUDA/avif-archive-cuda/build-refs/goal-search/branch-objective/encoder",
+    "COEFF_COLORS": 5,
+    "PARALLEL_TREE": 0.87,
+    "CFL_RD": 2,
+    "COUNTS": "/home/mamalbu/ai/AVIFCUDA/avif-archive-cuda/build-refs/goal-search/reference-rate/counts.txt",
+    "PRIOR": 500,
+    "SCOPE": 0,
+    "BRANCH_LOW": 0.75
+  },
+  "raw_fixture": "one 720x719 8-bit 4:4:4 full range still photo repeated 64 times",
+  "quality": {
+    "full": {
+      "ssimulacra2": 88.55161588,
+      "butteraugli": 1.1724705696,
+      "avif_bytes": 179599,
+      "output_sha256": "ef76364bd21bedd5b92ab0abec37882047eb6e29cd90740e115b1f36d602478f",
+      "qindex": 48
+    },
+    "strong": {
+      "ssimulacra2": 88.36363278,
+      "butteraugli": 1.2136850357,
+      "avif_bytes": 175947,
+      "output_sha256": "c85e3e30cf6c76099efcdfd45e85c01f7f2f0d94f2211a8e1c79d631399244e3",
+      "qindex": 48
+    },
+    "aom0": {
+      "ssimulacra2": 88.72863403,
+      "butteraugli": 1.1291235685,
+      "avif_bytes": 174258,
+      "output_sha256": "0c6a581b983dc9aaf07d5166efc6dd6a385bb26c03bf58e8b71fa478f0188c13",
+      "cq": 14,
+      "tried": {
+        "14": {
+          "ssimulacra2": 88.72863403,
+          "butteraugli": 1.1291235685,
+          "avif_bytes": 174258,
+          "output_sha256": "0c6a581b983dc9aaf07d5166efc6dd6a385bb26c03bf58e8b71fa478f0188c13"
+        },
+        "13": {
+          "ssimulacra2": 89.14832347,
+          "butteraugli": 1.2676893473,
+          "avif_bytes": 182094,
+          "output_sha256": "bdc7b09a1dd9946853d3e03e8bc4da0192eed78c03d2766e361e7178e4212bb2"
+        },
+        "15": {
+          "ssimulacra2": 88.0741697,
+          "butteraugli": 1.2669862509,
+          "avif_bytes": 167398,
+          "output_sha256": "7995afdb97c58d9508518eac5391a43a08c2c66bab27de2cd7d73b5ead38df95"
+        }
+      }
+    },
+    "aom2": {
+      "ssimulacra2": 88.49691879,
+      "butteraugli": 1.1271440983,
+      "avif_bytes": 172750,
+      "output_sha256": "0d672bbb81b8170b337f0eb8f4917dc6d471bf68f202c0297cf12bc6abf63cf5",
+      "cq": 14,
+      "tried": {
+        "13": {
+          "ssimulacra2": 88.9727499,
+          "butteraugli": 1.2796018124,
+          "avif_bytes": 180311,
+          "output_sha256": "772f2df7f25ab17d953877706d5e11752f01869944eff7a8424e221fec69c994"
+        },
+        "14": {
+          "ssimulacra2": 88.49691879,
+          "butteraugli": 1.1271440983,
+          "avif_bytes": 172750,
+          "output_sha256": "0d672bbb81b8170b337f0eb8f4917dc6d471bf68f202c0297cf12bc6abf63cf5"
+        },
+        "15": {
+          "ssimulacra2": 87.98632811,
+          "butteraugli": 1.2071527243,
+          "avif_bytes": 166348,
+          "output_sha256": "83851f27e55e44d36e33054a605e35e68f19f047ce89236a8eff2e9ea23e4832"
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "mode": "full",
+      "batch": 8,
+      "output_batch": 8,
+      "seconds": 8.039909552084282,
+      "images_s": 7.960288556157764,
+      "search_batch_counts": {
+        "8": 64
+      },
+      "batch_end_to_end_ms_p50": 926.5570855
+    },
+    {
+      "mode": "full",
+      "batch": 64,
+      "output_batch": 64,
+      "seconds": 2.580132475006394,
+      "images_s": 24.80492789419326,
+      "search_batch_counts": {
+        "64": 64
+      },
+      "batch_end_to_end_ms_p50": 2423.544593
+    },
+    {
+      "mode": "strong",
+      "batch": 64,
+      "output_batch": 64,
+      "seconds": 4.521135243936442,
+      "images_s": 14.155736678267727,
+      "search_batch_counts": {
+        "64": 64
+      },
+      "batch_end_to_end_ms_p50": 4363.796428
+    },
+    {
+      "mode": "aom2",
+      "workers": 12,
+      "threads_per_worker": 1,
+      "seconds": 109.87444468692411,
+      "images_s": 0.5824830349073563
+    },
+    {
+      "mode": "aom0",
+      "workers": 12,
+      "threads_per_worker": 1,
+      "seconds": 480.3642577769933,
+      "images_s": 0.13323222734384138
+    },
+    {
+      "mode": "full",
+      "batch": 64,
+      "output_batch": 64,
+      "seconds": 2.606957065057941,
+      "images_s": 24.549694683436442,
+      "search_batch_counts": {
+        "64": 64
+      },
+      "batch_end_to_end_ms_p50": 2451.464855
+    },
+    {
+      "mode": "strong",
+      "batch": 64,
+      "output_batch": 64,
+      "seconds": 4.6096351880114526,
+      "images_s": 13.883962046811977,
+      "search_batch_counts": {
+        "64": 64
+      },
+      "batch_end_to_end_ms_p50": 4450.495205
+    }
+  ]
+}

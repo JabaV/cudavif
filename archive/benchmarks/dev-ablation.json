@@ -1,0 +1,322 @@
+{
+  "images": 9,
+  "split": "development pilot",
+  "anchor": "libaom cpu-used=0",
+  "configurations": [
+    {
+      "quantizer_trials": 1,
+      "luma_lambda_multiplier": 1,
+      "chroma_lambda_multiplier": 1.0,
+      "spatial_ssim_lambda": false,
+      "scores": {
+        "ssimulacra2": {
+          "images": 9,
+          "missing": 0,
+          "percent": 11.404946225095257,
+          "ci95": [
+            7.832422889049645,
+            15.719814849902367
+          ]
+        },
+        "neg_butteraugli": {
+          "images": 9,
+          "missing": 0,
+          "percent": 11.446458345079632,
+          "ci95": [
+            5.23261686369417,
+            20.047273649576205
+          ]
+        },
+        "ssim_y": {
+          "images": 9,
+          "missing": 0,
+          "percent": 13.260157900005257,
+          "ci95": [
+            6.756563448715372,
+            25.51669201669603
+          ]
+        }
+      }
+    },
+    {
+      "quantizer_trials": 1,
+      "luma_lambda_multiplier": 1,
+      "chroma_lambda_multiplier": 1.0,
+      "spatial_ssim_lambda": true,
+      "scores": {
+        "ssimulacra2": {
+          "images": 9,
+          "missing": 0,
+          "percent": 12.332060926164534,
+          "ci95": [
+            8.717024354675237,
+            16.248914663381584
+          ]
+        },
+        "neg_butteraugli": {
+          "images": 9,
+          "missing": 0,
+          "percent": 13.853122189607122,
+          "ci95": [
+            7.18764848664676,
+            21.969778947126667
+          ]
+        },
+        "ssim_y": {
+          "images": 9,
+          "missing": 0,
+          "percent": 13.265679063885969,
+          "ci95": [
+            6.682399441484269,
+            25.61253162989544
+          ]
+        }
+      }
+    },
+    {
+      "quantizer_trials": 1,
+      "luma_lambda_multiplier": 0.65,
+      "chroma_lambda_multiplier": 1.0,
+      "spatial_ssim_lambda": false,
+      "scores": {
+        "ssimulacra2": {
+          "images": 9,
+          "missing": 0,
+          "percent": 9.745644723539183,
+          "ci95": [
+            6.952630527145454,
+            12.687604177980836
+          ]
+        },
+        "neg_butteraugli": {
+          "images": 9,
+          "missing": 0,
+          "percent": 11.64980383214918,
+          "ci95": [
+            6.716342448819811,
+            18.420072472270594
+          ]
+        },
+        "ssim_y": {
+          "images": 9,
+          "missing": 0,
+          "percent": 12.1391878629969,
+          "ci95": [
+            6.395447926334835,
+            23.461193320858424
+          ]
+        }
+      }
+    },
+    {
+      "quantizer_trials": 1,
+      "luma_lambda_multiplier": 1.55,
+      "chroma_lambda_multiplier": 1.0,
+      "spatial_ssim_lambda": false,
+      "scores": {
+        "ssimulacra2": {
+          "images": 9,
+          "missing": 0,
+          "percent": 12.46959593979621,
+          "ci95": [
+            7.752360651579049,
+            17.653665623754996
+          ]
+        },
+        "neg_butteraugli": {
+          "images": 9,
+          "missing": 0,
+          "percent": 17.043278278438972,
+          "ci95": [
+            5.984023189565881,
+            31.53627855992072
+          ]
+        },
+        "ssim_y": {
+          "images": 9,
+          "missing": 0,
+          "percent": 15.192067856442911,
+          "ci95": [
+            7.799641297591324,
+            28.66230389818177
+          ]
+        }
+      }
+    },
+    {
+      "quantizer_trials": 3,
+      "luma_lambda_multiplier": 1,
+      "chroma_lambda_multiplier": 1.0,
+      "spatial_ssim_lambda": false,
+      "scores": {
+        "ssimulacra2": {
+          "images": 9,
+          "missing": 0,
+          "percent": 8.03865159376532,
+          "ci95": [
+            4.348064837433196,
+            12.103022040811986
+          ]
+        },
+        "neg_butteraugli": {
+          "images": 8,
+          "missing": 1,
+          "percent": 7.934706834064404,
+          "ci95": [
+            3.462481832822318,
+            12.635084440220693
+          ]
+        },
+        "ssim_y": {
+          "images": 9,
+          "missing": 0,
+          "percent": 12.454002188062082,
+          "ci95": [
+            4.517083598775247,
+            26.040033497449187
+          ]
+        }
+      }
+    },
+    {
+      "quantizer_trials": 3,
+      "luma_lambda_multiplier": 0.65,
+      "chroma_lambda_multiplier": 1.0,
+      "spatial_ssim_lambda": false,
+      "scores": {
+        "ssimulacra2": {
+          "images": 9,
+          "missing": 0,
+          "percent": 5.0345838218337065,
+          "ci95": [
+            3.0764872718272858,
+            7.1870591648432045
+          ]
+        },
+        "neg_butteraugli": {
+          "images": 9,
+          "missing": 0,
+          "percent": 7.799616663444564,
+          "ci95": [
+            2.66474603722586,
+            13.840312981019585
+          ]
+        },
+        "ssim_y": {
+          "images": 9,
+          "missing": 0,
+          "percent": 10.711326298568748,
+          "ci95": [
+            4.11768167763843,
+            22.870954581884202
+          ]
+        }
+      }
+    },
+    {
+      "quantizer_trials": 3,
+      "luma_lambda_multiplier": 0.45,
+      "chroma_lambda_multiplier": 1.0,
+      "spatial_ssim_lambda": false,
+      "scores": {
+        "ssimulacra2": {
+          "images": 9,
+          "missing": 0,
+          "percent": 7.239782479471785,
+          "ci95": [
+            3.3791520558555757,
+            11.956439279870686
+          ]
+        },
+        "neg_butteraugli": {
+          "images": 9,
+          "missing": 0,
+          "percent": 7.9598335961408875,
+          "ci95": [
+            2.3557528531824805,
+            16.4444239712134
+          ]
+        },
+        "ssim_y": {
+          "images": 9,
+          "missing": 0,
+          "percent": 10.55891773139767,
+          "ci95": [
+            4.183113413907203,
+            22.22462568500278
+          ]
+        }
+      }
+    },
+    {
+      "quantizer_trials": 3,
+      "luma_lambda_multiplier": 0.65,
+      "chroma_lambda_multiplier": 0.65,
+      "spatial_ssim_lambda": false,
+      "scores": {
+        "ssimulacra2": {
+          "images": 9,
+          "missing": 0,
+          "percent": 4.826388051201947,
+          "ci95": [
+            2.9217978373986253,
+            7.026503965929548
+          ]
+        },
+        "neg_butteraugli": {
+          "images": 9,
+          "missing": 0,
+          "percent": 7.004083990283102,
+          "ci95": [
+            2.0575689958350663,
+            14.10129079194653
+          ]
+        },
+        "ssim_y": {
+          "images": 9,
+          "missing": 0,
+          "percent": 11.811055215970692,
+          "ci95": [
+            4.915173416941919,
+            24.56606309082176
+          ]
+        }
+      }
+    },
+    {
+      "quantizer_trials": 3,
+      "luma_lambda_multiplier": 0.65,
+      "chroma_lambda_multiplier": 1.4,
+      "spatial_ssim_lambda": false,
+      "scores": {
+        "ssimulacra2": {
+          "images": 9,
+          "missing": 0,
+          "percent": 9.007148013604985,
+          "ci95": [
+            4.941117055447303,
+            13.200949000962902
+          ]
+        },
+        "neg_butteraugli": {
+          "images": 9,
+          "missing": 0,
+          "percent": 11.346714976067892,
+          "ci95": [
+            3.1348593835338923,
+            22.705925180295914
+          ]
+        },
+        "ssim_y": {
+          "images": 9,
+          "missing": 0,
+          "percent": 9.59626262433593,
+          "ci95": [
+            3.279309766509612,
+            20.581781294181773
+          ]
+        }
+      }
+    }
+  ]
+}

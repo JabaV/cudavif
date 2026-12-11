@@ -1,0 +1,2207 @@
+{
+  "method": "Compact cumulative CDF records preserve N-1 boundaries and the adaptation count. Keep all intra pred and TX CDFs. Rank coefficient contexts by event count in independent, previously collected training samples (the existing learned price table input), pooled across the four base Q contexts. For contexts outside the budget, use the existing learned/frozen estimate.",
+  "check": "The packed 512-CDF state equals the projection of the full row-neighbor state word for word, before and after updating each SB on all measured pictures. For smaller budgets, independence across CDFs makes the retained states a projection of this state.",
+  "training_sha256": "39ac43870ff300195ac3bc5f27e607e7e50832e72c4d141f47200437e58fb2f8",
+  "summary": {
+    "six_original_photos": {
+      "images": 6,
+      "superblocks": 1200,
+      "models": {
+        "32": {
+          "state_bytes": 2842,
+          "scores": {
+            "prediction": {
+              "absolute_error_percent": 1.6868415295130061,
+              "signed_error_percent": 0.7491213437560434
+            },
+            "transform": {
+              "absolute_error_percent": 4.781238581737705,
+              "signed_error_percent": 3.9555081368207934
+            },
+            "coefficients": {
+              "absolute_error_percent": 3.6102794496689463,
+              "signed_error_percent": 3.609678152424466
+            }
+          },
+          "state_reduction_percent": 77.28580562659847
+        },
+        "64": {
+          "state_bytes": 3074,
+          "scores": {
+            "prediction": {
+              "absolute_error_percent": 1.6868415295130061,
+              "signed_error_percent": 0.7491213437560434
+            },
+            "transform": {
+              "absolute_error_percent": 4.781238581737705,
+              "signed_error_percent": 3.9555081368207934
+            },
+            "coefficients": {
+              "absolute_error_percent": 2.220351052763187,
+              "signed_error_percent": 2.2154322730041613
+            }
+          },
+          "state_reduction_percent": 75.43158567774935
+        },
+        "128": {
+          "state_bytes": 3556,
+          "scores": {
+            "prediction": {
+              "absolute_error_percent": 1.6868415295130061,
+              "signed_error_percent": 0.7491213437560434
+            },
+            "transform": {
+              "absolute_error_percent": 4.781238581737705,
+              "signed_error_percent": 3.9555081368207934
+            },
+            "coefficients": {
+              "absolute_error_percent": 1.3485776084938872,
+              "signed_error_percent": 1.3292367494471133
+            }
+          },
+          "state_reduction_percent": 71.57928388746804
+        },
+        "256": {
+          "state_bytes": 4512,
+          "scores": {
+            "prediction": {
+              "absolute_error_percent": 1.6868415295130061,
+              "signed_error_percent": 0.7491213437560434
+            },
+            "transform": {
+              "absolute_error_percent": 4.781238581737705,
+              "signed_error_percent": 3.9555081368207934
+            },
+            "coefficients": {
+              "absolute_error_percent": 0.7804204769485853,
+              "signed_error_percent": 0.6458885916580476
+            }
+          },
+          "state_reduction_percent": 63.9386189258312
+        },
+        "512": {
+          "state_bytes": 6444,
+          "scores": {
+            "prediction": {
+              "absolute_error_percent": 1.6868415295130061,
+              "signed_error_percent": 0.7491213437560434
+            },
+            "transform": {
+              "absolute_error_percent": 4.781238581737705,
+              "signed_error_percent": 3.9555081368207934
+            },
+            "coefficients": {
+              "absolute_error_percent": 0.5727558033295701,
+              "signed_error_percent": 0.36498013367427024
+            }
+          },
+          "state_reduction_percent": 48.49744245524297
+        },
+        "full": {
+          "state_bytes": 12512,
+          "scores": {
+            "prediction": {
+              "absolute_error_percent": 1.6868415295130061,
+              "signed_error_percent": 0.7491213437560434
+            },
+            "transform": {
+              "absolute_error_percent": 4.781238581737705,
+              "signed_error_percent": 3.9555081368207934
+            },
+            "coefficients": {
+              "absolute_error_percent": 0.5682646682761796,
+              "signed_error_percent": 0.35955730660666746
+            }
+          },
+          "state_reduction_percent": 0.0
+        }
+      }
+    },
+    "eight_photos_1to8mp": {
+      "images": 8,
+      "superblocks": 8026,
+      "models": {
+        "32": {
+          "state_bytes": 2842,
+          "scores": {
+            "prediction": {
+              "absolute_error_percent": 1.8312236486618247,
+              "signed_error_percent": 0.14702892281998367
+            },
+            "transform": {
+              "absolute_error_percent": 9.527187118185973,
+              "signed_error_percent": 7.552200470930831
+            },
+            "coefficients": {
+              "absolute_error_percent": 6.268133180447219,
+              "signed_error_percent": 6.245587357513051
+            }
+          },
+          "state_reduction_percent": 77.28580562659847
+        },
+        "64": {
+          "state_bytes": 3074,
+          "scores": {
+            "prediction": {
+              "absolute_error_percent": 1.8312236486618247,
+              "signed_error_percent": 0.14702892281998367
+            },
+            "transform": {
+              "absolute_error_percent": 9.527187118185973,
+              "signed_error_percent": 7.552200470930831
+            },
+            "coefficients": {
+              "absolute_error_percent": 3.92339438108821,
+              "signed_error_percent": 3.8793461545229584
+            }
+          },
+          "state_reduction_percent": 75.43158567774935
+        },
+        "128": {
+          "state_bytes": 3556,
+          "scores": {
+            "prediction": {
+              "absolute_error_percent": 1.8312236486618247,
+              "signed_error_percent": 0.14702892281998367
+            },
+            "transform": {
+              "absolute_error_percent": 9.527187118185973,
+              "signed_error_percent": 7.552200470930831
+            },
+            "coefficients": {
+              "absolute_error_percent": 1.613174557692642,
+              "signed_error_percent": 1.4812196658219625
+            }
+          },
+          "state_reduction_percent": 71.57928388746804
+        },
+        "256": {
+          "state_bytes": 4512,
+          "scores": {
+            "prediction": {
+              "absolute_error_percent": 1.8312236486618247,
+              "signed_error_percent": 0.14702892281998367
+            },
+            "transform": {
+              "absolute_error_percent": 9.527187118185973,
+              "signed_error_percent": 7.552200470930831
+            },
+            "coefficients": {
+              "absolute_error_percent": 0.6533042005647707,
+              "signed_error_percent": 0.23850744699262294
+            }
+          },
+          "state_reduction_percent": 63.9386189258312
+        },
+        "512": {
+          "state_bytes": 6444,
+          "scores": {
+            "prediction": {
+              "absolute_error_percent": 1.8312236486618247,
+              "signed_error_percent": 0.14702892281998367
+            },
+            "transform": {
+              "absolute_error_percent": 9.527187118185973,
+              "signed_error_percent": 7.552200470930831
+            },
+            "coefficients": {
+              "absolute_error_percent": 0.6070191528896585,
+              "signed_error_percent": 0.03148710151488947
+            }
+          },
+          "state_reduction_percent": 48.49744245524297
+        },
+        "full": {
+          "state_bytes": 12512,
+          "scores": {
+            "prediction": {
+              "absolute_error_percent": 1.8312236486618247,
+              "signed_error_percent": 0.14702892281998367
+            },
+            "transform": {
+              "absolute_error_percent": 9.527187118185973,
+              "signed_error_percent": 7.552200470930831
+            },
+            "coefficients": {
+              "absolute_error_percent": 0.6058851767248554,
+              "signed_error_percent": 0.02940724876682955
+            }
+          },
+          "state_reduction_percent": 0.0
+        }
+      }
+    }
+  },
+  "pictures": {
+    "six_original_photos": [
+      {
+        "image": "0c73e9f99274d223",
+        "width": 1024,
+        "height": 768,
+        "superblocks": 192,
+        "reference_state_bytes": 12512,
+        "prediction_and_tx_state_bytes": 2590,
+        "selected_512_events": 346855,
+        "total_events": 348387,
+        "models": {
+          "32": {
+            "state_bytes": 2842,
+            "tracked_coeff_events": 78111,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 54659.567089749,
+                "signed_error_bits": 492.91487381694,
+                "absolute_error_bits": 862.78040539177
+              },
+              "transform": {
+                "adaptive_bits": 9566.4320887236,
+                "signed_error_bits": 1194.0051588144,
+                "absolute_error_bits": 1249.1189787145
+              },
+              "coefficients": {
+                "adaptive_bits": 410774.225734,
+                "signed_error_bits": 27275.092342936,
+                "absolute_error_bits": 27290.90392924
+              }
+            }
+          },
+          "64": {
+            "state_bytes": 3074,
+            "tracked_coeff_events": 139493,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 54659.567089749,
+                "signed_error_bits": 492.91487381694,
+                "absolute_error_bits": 862.78040539177
+              },
+              "transform": {
+                "adaptive_bits": 9566.4320887236,
+                "signed_error_bits": 1194.0051588144,
+                "absolute_error_bits": 1249.1189787145
+              },
+              "coefficients": {
+                "adaptive_bits": 410774.225734,
+                "signed_error_bits": 20957.85902927,
+                "absolute_error_bits": 21007.094409062
+              }
+            }
+          },
+          "128": {
+            "state_bytes": 3556,
+            "tracked_coeff_events": 208958,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 54659.567089749,
+                "signed_error_bits": 492.91487381694,
+                "absolute_error_bits": 862.78040539177
+              },
+              "transform": {
+                "adaptive_bits": 9566.4320887236,
+                "signed_error_bits": 1194.0051588144,
+                "absolute_error_bits": 1249.1189787145
+              },
+              "coefficients": {
+                "adaptive_bits": 410774.225734,
+                "signed_error_bits": 13545.667314389,
+                "absolute_error_bits": 13629.15269763
+              }
+            }
+          },
+          "256": {
+            "state_bytes": 4512,
+            "tracked_coeff_events": 279145,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 54659.567089749,
+                "signed_error_bits": 492.91487381694,
+                "absolute_error_bits": 862.78040539177
+              },
+              "transform": {
+                "adaptive_bits": 9566.4320887236,
+                "signed_error_bits": 1194.0051588144,
+                "absolute_error_bits": 1249.1189787145
+              },
+              "coefficients": {
+                "adaptive_bits": 410774.225734,
+                "signed_error_bits": 6729.7201931708,
+                "absolute_error_bits": 7205.1671064658
+              }
+            }
+          },
+          "512": {
+            "state_bytes": 6444,
+            "tracked_coeff_events": 309998,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 54659.567089749,
+                "signed_error_bits": 492.91487381694,
+                "absolute_error_bits": 862.78040539177
+              },
+              "transform": {
+                "adaptive_bits": 9566.4320887236,
+                "signed_error_bits": 1194.0051588144,
+                "absolute_error_bits": 1249.1189787145
+              },
+              "coefficients": {
+                "adaptive_bits": 410774.225734,
+                "signed_error_bits": 4130.3892327579,
+                "absolute_error_bits": 5095.5623267755
+              }
+            }
+          },
+          "full": {
+            "state_bytes": 12512,
+            "tracked_coeff_events": 0,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 54659.567089749,
+                "signed_error_bits": 492.91487381694,
+                "absolute_error_bits": 862.78040539177
+              },
+              "transform": {
+                "adaptive_bits": 9566.4320887236,
+                "signed_error_bits": 1194.0051588144,
+                "absolute_error_bits": 1249.1189787145
+              },
+              "coefficients": {
+                "adaptive_bits": 410774.225734,
+                "signed_error_bits": 4108.1678894137,
+                "absolute_error_bits": 5073.1134697264
+              }
+            }
+          }
+        }
+      },
+      {
+        "image": "2cd2ae64c42b5ed7",
+        "width": 1024,
+        "height": 768,
+        "superblocks": 192,
+        "reference_state_bytes": 12512,
+        "prediction_and_tx_state_bytes": 2590,
+        "selected_512_events": 707119,
+        "total_events": 707239,
+        "models": {
+          "32": {
+            "state_bytes": 2842,
+            "tracked_coeff_events": 289676,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 75066.675589673,
+                "signed_error_bits": 133.12018205221,
+                "absolute_error_bits": 1456.9862892179
+              },
+              "transform": {
+                "adaptive_bits": 23652.689189015,
+                "signed_error_bits": 650.4897023983,
+                "absolute_error_bits": 1058.8890201086
+              },
+              "coefficients": {
+                "adaptive_bits": 839110.4818431,
+                "signed_error_bits": 29386.333990112,
+                "absolute_error_bits": 29386.333990112
+              }
+            }
+          },
+          "64": {
+            "state_bytes": 3074,
+            "tracked_coeff_events": 417395,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 75066.675589673,
+                "signed_error_bits": 133.12018205221,
+                "absolute_error_bits": 1456.9862892179
+              },
+              "transform": {
+                "adaptive_bits": 23652.689189015,
+                "signed_error_bits": 650.4897023983,
+                "absolute_error_bits": 1058.8890201086
+              },
+              "coefficients": {
+                "adaptive_bits": 839110.4818431,
+                "signed_error_bits": 12235.637250425,
+                "absolute_error_bits": 12235.637250425
+              }
+            }
+          },
+          "128": {
+            "state_bytes": 3556,
+            "tracked_coeff_events": 526149,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 75066.675589673,
+                "signed_error_bits": 133.12018205221,
+                "absolute_error_bits": 1456.9862892179
+              },
+              "transform": {
+                "adaptive_bits": 23652.689189015,
+                "signed_error_bits": 650.4897023983,
+                "absolute_error_bits": 1058.8890201086
+              },
+              "coefficients": {
+                "adaptive_bits": 839110.4818431,
+                "signed_error_bits": 5670.3604437676,
+                "absolute_error_bits": 6041.6337234237
+              }
+            }
+          },
+          "256": {
+            "state_bytes": 4512,
+            "tracked_coeff_events": 625397,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 75066.675589673,
+                "signed_error_bits": 133.12018205221,
+                "absolute_error_bits": 1456.9862892179
+              },
+              "transform": {
+                "adaptive_bits": 23652.689189015,
+                "signed_error_bits": 650.4897023983,
+                "absolute_error_bits": 1058.8890201086
+              },
+              "coefficients": {
+                "adaptive_bits": 839110.4818431,
+                "signed_error_bits": 873.55054196963,
+                "absolute_error_bits": 2859.0171121394
+              }
+            }
+          },
+          "512": {
+            "state_bytes": 6444,
+            "tracked_coeff_events": 652126,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 75066.675589673,
+                "signed_error_bits": 133.12018205221,
+                "absolute_error_bits": 1456.9862892179
+              },
+              "transform": {
+                "adaptive_bits": 23652.689189015,
+                "signed_error_bits": 650.4897023983,
+                "absolute_error_bits": 1058.8890201086
+              },
+              "coefficients": {
+                "adaptive_bits": 839110.4818431,
+                "signed_error_bits": 3.2340569691637,
+                "absolute_error_bits": 2710.1855306185
+              }
+            }
+          },
+          "full": {
+            "state_bytes": 12512,
+            "tracked_coeff_events": 0,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 75066.675589673,
+                "signed_error_bits": 133.12018205221,
+                "absolute_error_bits": 1456.9862892179
+              },
+              "transform": {
+                "adaptive_bits": 23652.689189015,
+                "signed_error_bits": 650.4897023983,
+                "absolute_error_bits": 1058.8890201086
+              },
+              "coefficients": {
+                "adaptive_bits": 839110.4818431,
+                "signed_error_bits": 0.39907230791414,
+                "absolute_error_bits": 2711.9933639435
+              }
+            }
+          }
+        }
+      },
+      {
+        "image": "63e2c41f873864a3",
+        "width": 1024,
+        "height": 683,
+        "superblocks": 176,
+        "reference_state_bytes": 12512,
+        "prediction_and_tx_state_bytes": 2590,
+        "selected_512_events": 1042389,
+        "total_events": 1042469,
+        "models": {
+          "32": {
+            "state_bytes": 2842,
+            "tracked_coeff_events": 425263,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 121439.08010768,
+                "signed_error_bits": 670.06648073145,
+                "absolute_error_bits": 1068.1790836745
+              },
+              "transform": {
+                "adaptive_bits": 29218.908647637,
+                "signed_error_bits": 898.47058852299,
+                "absolute_error_bits": 1051.6315955998
+              },
+              "coefficients": {
+                "adaptive_bits": 1395968.5278476,
+                "signed_error_bits": 35620.866648933,
+                "absolute_error_bits": 35620.866648933
+              }
+            }
+          },
+          "64": {
+            "state_bytes": 3074,
+            "tracked_coeff_events": 650120,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 121439.08010768,
+                "signed_error_bits": 670.06648073145,
+                "absolute_error_bits": 1068.1790836745
+              },
+              "transform": {
+                "adaptive_bits": 29218.908647637,
+                "signed_error_bits": 898.47058852299,
+                "absolute_error_bits": 1051.6315955998
+              },
+              "coefficients": {
+                "adaptive_bits": 1395968.5278476,
+                "signed_error_bits": 20549.247767276,
+                "absolute_error_bits": 20631.167801072
+              }
+            }
+          },
+          "128": {
+            "state_bytes": 3556,
+            "tracked_coeff_events": 833023,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 121439.08010768,
+                "signed_error_bits": 670.06648073145,
+                "absolute_error_bits": 1068.1790836745
+              },
+              "transform": {
+                "adaptive_bits": 29218.908647637,
+                "signed_error_bits": 898.47058852299,
+                "absolute_error_bits": 1051.6315955998
+              },
+              "coefficients": {
+                "adaptive_bits": 1395968.5278476,
+                "signed_error_bits": 8427.4368209931,
+                "absolute_error_bits": 8668.8778638036
+              }
+            }
+          },
+          "256": {
+            "state_bytes": 4512,
+            "tracked_coeff_events": 950227,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 121439.08010768,
+                "signed_error_bits": 670.06648073145,
+                "absolute_error_bits": 1068.1790836745
+              },
+              "transform": {
+                "adaptive_bits": 29218.908647637,
+                "signed_error_bits": 898.47058852299,
+                "absolute_error_bits": 1051.6315955998
+              },
+              "coefficients": {
+                "adaptive_bits": 1395968.5278476,
+                "signed_error_bits": 4396.2890167932,
+                "absolute_error_bits": 5866.8689848348
+              }
+            }
+          },
+          "512": {
+            "state_bytes": 6444,
+            "tracked_coeff_events": 970495,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 121439.08010768,
+                "signed_error_bits": 670.06648073145,
+                "absolute_error_bits": 1068.1790836745
+              },
+              "transform": {
+                "adaptive_bits": 29218.908647637,
+                "signed_error_bits": 898.47058852299,
+                "absolute_error_bits": 1051.6315955998
+              },
+              "coefficients": {
+                "adaptive_bits": 1395968.5278476,
+                "signed_error_bits": 4041.7913374961,
+                "absolute_error_bits": 5739.7432120666
+              }
+            }
+          },
+          "full": {
+            "state_bytes": 12512,
+            "tracked_coeff_events": 0,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 121439.08010768,
+                "signed_error_bits": 670.06648073145,
+                "absolute_error_bits": 1068.1790836745
+              },
+              "transform": {
+                "adaptive_bits": 29218.908647637,
+                "signed_error_bits": 898.47058852299,
+                "absolute_error_bits": 1051.6315955998
+              },
+              "coefficients": {
+                "adaptive_bits": 1395968.5278476,
+                "signed_error_bits": 4041.937001629,
+                "absolute_error_bits": 5739.586741722
+              }
+            }
+          }
+        }
+      },
+      {
+        "image": "98224ef7ddddcbe3",
+        "width": 1024,
+        "height": 1011,
+        "superblocks": 256,
+        "reference_state_bytes": 12512,
+        "prediction_and_tx_state_bytes": 2590,
+        "selected_512_events": 500158,
+        "total_events": 503596,
+        "models": {
+          "32": {
+            "state_bytes": 2842,
+            "tracked_coeff_events": 264291,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 46299.745677314,
+                "signed_error_bits": 1085.7428579693,
+                "absolute_error_bits": 1926.9669729768
+              },
+              "transform": {
+                "adaptive_bits": 11445.733696414,
+                "signed_error_bits": 344.09868534653,
+                "absolute_error_bits": 405.44694128376
+              },
+              "coefficients": {
+                "adaptive_bits": 430300.18925182,
+                "signed_error_bits": 16039.741603747,
+                "absolute_error_bits": 16049.188128528
+              }
+            }
+          },
+          "64": {
+            "state_bytes": 3074,
+            "tracked_coeff_events": 299604,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 46299.745677314,
+                "signed_error_bits": 1085.7428579693,
+                "absolute_error_bits": 1926.9669729768
+              },
+              "transform": {
+                "adaptive_bits": 11445.733696414,
+                "signed_error_bits": 344.09868534653,
+                "absolute_error_bits": 405.44694128376
+              },
+              "coefficients": {
+                "adaptive_bits": 430300.18925182,
+                "signed_error_bits": 13181.487835894,
+                "absolute_error_bits": 13194.752787967
+              }
+            }
+          },
+          "128": {
+            "state_bytes": 3556,
+            "tracked_coeff_events": 338273,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 46299.745677314,
+                "signed_error_bits": 1085.7428579693,
+                "absolute_error_bits": 1926.9669729768
+              },
+              "transform": {
+                "adaptive_bits": 11445.733696414,
+                "signed_error_bits": 344.09868534653,
+                "absolute_error_bits": 405.44694128376
+              },
+              "coefficients": {
+                "adaptive_bits": 430300.18925182,
+                "signed_error_bits": 10941.391408996,
+                "absolute_error_bits": 10981.967505092
+              }
+            }
+          },
+          "256": {
+            "state_bytes": 4512,
+            "tracked_coeff_events": 406612,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 46299.745677314,
+                "signed_error_bits": 1085.7428579693,
+                "absolute_error_bits": 1926.9669729768
+              },
+              "transform": {
+                "adaptive_bits": 11445.733696414,
+                "signed_error_bits": 344.09868534653,
+                "absolute_error_bits": 405.44694128376
+              },
+              "coefficients": {
+                "adaptive_bits": 430300.18925182,
+                "signed_error_bits": 7151.8816618207,
+                "absolute_error_bits": 7520.4881195265
+              }
+            }
+          },
+          "512": {
+            "state_bytes": 6444,
+            "tracked_coeff_events": 472324,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 46299.745677314,
+                "signed_error_bits": 1085.7428579693,
+                "absolute_error_bits": 1926.9669729768
+              },
+              "transform": {
+                "adaptive_bits": 11445.733696414,
+                "signed_error_bits": 344.09868534653,
+                "absolute_error_bits": 405.44694128376
+              },
+              "coefficients": {
+                "adaptive_bits": 430300.18925182,
+                "signed_error_bits": 3132.9615169314,
+                "absolute_error_bits": 4243.5384452065
+              }
+            }
+          },
+          "full": {
+            "state_bytes": 12512,
+            "tracked_coeff_events": 0,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 46299.745677314,
+                "signed_error_bits": 1085.7428579693,
+                "absolute_error_bits": 1926.9669729768
+              },
+              "transform": {
+                "adaptive_bits": 11445.733696414,
+                "signed_error_bits": 344.09868534653,
+                "absolute_error_bits": 405.44694128376
+              },
+              "coefficients": {
+                "adaptive_bits": 430300.18925182,
+                "signed_error_bits": 3000.6125266468,
+                "absolute_error_bits": 4119.9747447489
+              }
+            }
+          }
+        }
+      },
+      {
+        "image": "b2dc8e2437e8803f",
+        "width": 1024,
+        "height": 768,
+        "superblocks": 192,
+        "reference_state_bytes": 12512,
+        "prediction_and_tx_state_bytes": 2590,
+        "selected_512_events": 546162,
+        "total_events": 547228,
+        "models": {
+          "32": {
+            "state_bytes": 2842,
+            "tracked_coeff_events": 297193,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 40803.061799282,
+                "signed_error_bits": 126.58992471227,
+                "absolute_error_bits": 497.86590958222
+              },
+              "transform": {
+                "adaptive_bits": 11263.607898101,
+                "signed_error_bits": 599.55206640728,
+                "absolute_error_bits": 610.89924689793
+              },
+              "coefficients": {
+                "adaptive_bits": 464984.51892597,
+                "signed_error_bits": 12979.667958633,
+                "absolute_error_bits": 12979.667958633
+              }
+            }
+          },
+          "64": {
+            "state_bytes": 3074,
+            "tracked_coeff_events": 346130,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 40803.061799282,
+                "signed_error_bits": 126.58992471227,
+                "absolute_error_bits": 497.86590958222
+              },
+              "transform": {
+                "adaptive_bits": 11263.607898101,
+                "signed_error_bits": 599.55206640728,
+                "absolute_error_bits": 610.89924689793
+              },
+              "coefficients": {
+                "adaptive_bits": 464984.51892597,
+                "signed_error_bits": 9914.9179645718,
+                "absolute_error_bits": 9935.1848734258
+              }
+            }
+          },
+          "128": {
+            "state_bytes": 3556,
+            "tracked_coeff_events": 396761,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 40803.061799282,
+                "signed_error_bits": 126.58992471227,
+                "absolute_error_bits": 497.86590958222
+              },
+              "transform": {
+                "adaptive_bits": 11263.607898101,
+                "signed_error_bits": 599.55206640728,
+                "absolute_error_bits": 610.89924689793
+              },
+              "coefficients": {
+                "adaptive_bits": 464984.51892597,
+                "signed_error_bits": 7898.416795609,
+                "absolute_error_bits": 7953.8790822205
+              }
+            }
+          },
+          "256": {
+            "state_bytes": 4512,
+            "tracked_coeff_events": 466370,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 40803.061799282,
+                "signed_error_bits": 126.58992471227,
+                "absolute_error_bits": 497.86590958222
+              },
+              "transform": {
+                "adaptive_bits": 11263.607898101,
+                "signed_error_bits": 599.55206640728,
+                "absolute_error_bits": 610.89924689793
+              },
+              "coefficients": {
+                "adaptive_bits": 464984.51892597,
+                "signed_error_bits": 5338.1400186656,
+                "absolute_error_bits": 5492.488840361
+              }
+            }
+          },
+          "512": {
+            "state_bytes": 6444,
+            "tracked_coeff_events": 520237,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 40803.061799282,
+                "signed_error_bits": 126.58992471227,
+                "absolute_error_bits": 497.86590958222
+              },
+              "transform": {
+                "adaptive_bits": 11263.607898101,
+                "signed_error_bits": 599.55206640728,
+                "absolute_error_bits": 610.89924689793
+              },
+              "coefficients": {
+                "adaptive_bits": 464984.51892597,
+                "signed_error_bits": 2037.5886409999,
+                "absolute_error_bits": 2849.1970347693
+              }
+            }
+          },
+          "full": {
+            "state_bytes": 12512,
+            "tracked_coeff_events": 0,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 40803.061799282,
+                "signed_error_bits": 126.58992471227,
+                "absolute_error_bits": 497.86590958222
+              },
+              "transform": {
+                "adaptive_bits": 11263.607898101,
+                "signed_error_bits": 599.55206640728,
+                "absolute_error_bits": 610.89924689793
+              },
+              "coefficients": {
+                "adaptive_bits": 464984.51892597,
+                "signed_error_bits": 1970.0773429353,
+                "absolute_error_bits": 2807.6193640442
+              }
+            }
+          }
+        }
+      },
+      {
+        "image": "d45ddbd7bdfcf3a1",
+        "width": 768,
+        "height": 1024,
+        "superblocks": 192,
+        "reference_state_bytes": 12512,
+        "prediction_and_tx_state_bytes": 2590,
+        "selected_512_events": 561144,
+        "total_events": 561413,
+        "models": {
+          "32": {
+            "state_bytes": 2842,
+            "tracked_coeff_events": 181951,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 83642.517431908,
+                "signed_error_bits": 652.18839418498,
+                "absolute_error_bits": 1304.1853619236
+              },
+              "transform": {
+                "adaptive_bits": 18782.938185039,
+                "signed_error_bits": 424.35565551204,
+                "absolute_error_bits": 593.17028312699
+              },
+              "coefficients": {
+                "adaptive_bits": 659465.22178387,
+                "signed_error_bits": 30326.552186641,
+                "absolute_error_bits": 30326.552186641
+              }
+            }
+          },
+          "64": {
+            "state_bytes": 3074,
+            "tracked_coeff_events": 277113,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 83642.517431908,
+                "signed_error_bits": 652.18839418498,
+                "absolute_error_bits": 1304.1853619236
+              },
+              "transform": {
+                "adaptive_bits": 18782.938185039,
+                "signed_error_bits": 424.35565551204,
+                "absolute_error_bits": 593.17028312699
+              },
+              "coefficients": {
+                "adaptive_bits": 659465.22178387,
+                "signed_error_bits": 16222.368339367,
+                "absolute_error_bits": 16264.299483108
+              }
+            }
+          },
+          "128": {
+            "state_bytes": 3556,
+            "tracked_coeff_events": 388040,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 83642.517431908,
+                "signed_error_bits": 652.18839418498,
+                "absolute_error_bits": 1304.1853619236
+              },
+              "transform": {
+                "adaptive_bits": 18782.938185039,
+                "signed_error_bits": 424.35565551204,
+                "absolute_error_bits": 593.17028312699
+              },
+              "coefficients": {
+                "adaptive_bits": 659465.22178387,
+                "signed_error_bits": 9352.6881889995,
+                "absolute_error_bits": 9372.8828379161
+              }
+            }
+          },
+          "256": {
+            "state_bytes": 4512,
+            "tracked_coeff_events": 478729,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 83642.517431908,
+                "signed_error_bits": 652.18839418498,
+                "absolute_error_bits": 1304.1853619236
+              },
+              "transform": {
+                "adaptive_bits": 18782.938185039,
+                "signed_error_bits": 424.35565551204,
+                "absolute_error_bits": 593.17028312699
+              },
+              "coefficients": {
+                "adaptive_bits": 659465.22178387,
+                "signed_error_bits": 2641.6351936374,
+                "absolute_error_bits": 3838.3370946981
+              }
+            }
+          },
+          "512": {
+            "state_bytes": 6444,
+            "tracked_coeff_events": 504757,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 83642.517431908,
+                "signed_error_bits": 652.18839418498,
+                "absolute_error_bits": 1304.1853619236
+              },
+              "transform": {
+                "adaptive_bits": 18782.938185039,
+                "signed_error_bits": 424.35565551204,
+                "absolute_error_bits": 593.17028312699
+              },
+              "coefficients": {
+                "adaptive_bits": 659465.22178387,
+                "signed_error_bits": 1985.4022629983,
+                "absolute_error_bits": 3420.9718551596
+              }
+            }
+          },
+          "full": {
+            "state_bytes": 12512,
+            "tracked_coeff_events": 0,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 83642.517431908,
+                "signed_error_bits": 652.18839418498,
+                "absolute_error_bits": 1304.1853619236
+              },
+              "transform": {
+                "adaptive_bits": 18782.938185039,
+                "signed_error_bits": 424.35565551204,
+                "absolute_error_bits": 593.17028312699
+              },
+              "coefficients": {
+                "adaptive_bits": 659465.22178387,
+                "signed_error_bits": 1982.3817697649,
+                "absolute_error_bits": 3418.2559591965
+              }
+            }
+          }
+        }
+      }
+    ],
+    "eight_photos_1to8mp": [
+      {
+        "image": "debbfa04486456e0ffe0",
+        "width": 1500,
+        "height": 1000,
+        "superblocks": 384,
+        "reference_state_bytes": 12512,
+        "prediction_and_tx_state_bytes": 2590,
+        "selected_512_events": 1152029,
+        "total_events": 1152372,
+        "models": {
+          "32": {
+            "state_bytes": 2842,
+            "tracked_coeff_events": 382501,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 116149.41888033,
+                "signed_error_bits": 2200.2306313349,
+                "absolute_error_bits": 2887.7481594134
+              },
+              "transform": {
+                "adaptive_bits": 18919.741838343,
+                "signed_error_bits": 3132.5979601685,
+                "absolute_error_bits": 3274.8934637065
+              },
+              "coefficients": {
+                "adaptive_bits": 1517661.3019889,
+                "signed_error_bits": 93482.804216831,
+                "absolute_error_bits": 93518.477323194
+              }
+            }
+          },
+          "64": {
+            "state_bytes": 3074,
+            "tracked_coeff_events": 660822,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 116149.41888033,
+                "signed_error_bits": 2200.2306313349,
+                "absolute_error_bits": 2887.7481594134
+              },
+              "transform": {
+                "adaptive_bits": 18919.741838343,
+                "signed_error_bits": 3132.5979601685,
+                "absolute_error_bits": 3274.8934637065
+              },
+              "coefficients": {
+                "adaptive_bits": 1517661.3019889,
+                "signed_error_bits": 63017.766641867,
+                "absolute_error_bits": 63054.462592574
+              }
+            }
+          },
+          "128": {
+            "state_bytes": 3556,
+            "tracked_coeff_events": 850499,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 116149.41888033,
+                "signed_error_bits": 2200.2306313349,
+                "absolute_error_bits": 2887.7481594134
+              },
+              "transform": {
+                "adaptive_bits": 18919.741838343,
+                "signed_error_bits": 3132.5979601685,
+                "absolute_error_bits": 3274.8934637065
+              },
+              "coefficients": {
+                "adaptive_bits": 1517661.3019889,
+                "signed_error_bits": 28304.740505075,
+                "absolute_error_bits": 28409.301869794
+              }
+            }
+          },
+          "256": {
+            "state_bytes": 4512,
+            "tracked_coeff_events": 1025546,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 116149.41888033,
+                "signed_error_bits": 2200.2306313349,
+                "absolute_error_bits": 2887.7481594134
+              },
+              "transform": {
+                "adaptive_bits": 18919.741838343,
+                "signed_error_bits": 3132.5979601685,
+                "absolute_error_bits": 3274.8934637065
+              },
+              "coefficients": {
+                "adaptive_bits": 1517661.3019889,
+                "signed_error_bits": 10214.942065714,
+                "absolute_error_bits": 12196.95964015
+              }
+            }
+          },
+          "512": {
+            "state_bytes": 6444,
+            "tracked_coeff_events": 1056342,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 116149.41888033,
+                "signed_error_bits": 2200.2306313349,
+                "absolute_error_bits": 2887.7481594134
+              },
+              "transform": {
+                "adaptive_bits": 18919.741838343,
+                "signed_error_bits": 3132.5979601685,
+                "absolute_error_bits": 3274.8934637065
+              },
+              "coefficients": {
+                "adaptive_bits": 1517661.3019889,
+                "signed_error_bits": 7136.1080186619,
+                "absolute_error_bits": 9920.0790572956
+              }
+            }
+          },
+          "full": {
+            "state_bytes": 12512,
+            "tracked_coeff_events": 0,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 116149.41888033,
+                "signed_error_bits": 2200.2306313349,
+                "absolute_error_bits": 2887.7481594134
+              },
+              "transform": {
+                "adaptive_bits": 18919.741838343,
+                "signed_error_bits": 3132.5979601685,
+                "absolute_error_bits": 3274.8934637065
+              },
+              "coefficients": {
+                "adaptive_bits": 1517661.3019889,
+                "signed_error_bits": 7124.5882713961,
+                "absolute_error_bits": 9908.9667981152
+              }
+            }
+          }
+        }
+      },
+      {
+        "image": "18c5fb3e32a4572e339a",
+        "width": 850,
+        "height": 1352,
+        "superblocks": 308,
+        "reference_state_bytes": 12512,
+        "prediction_and_tx_state_bytes": 2590,
+        "selected_512_events": 910787,
+        "total_events": 911569,
+        "models": {
+          "32": {
+            "state_bytes": 2842,
+            "tracked_coeff_events": 409730,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 52491.952855539,
+                "signed_error_bits": 2064.082334878,
+                "absolute_error_bits": 2106.9897787011
+              },
+              "transform": {
+                "adaptive_bits": 26975.364366625,
+                "signed_error_bits": 713.66879110618,
+                "absolute_error_bits": 795.01676744942
+              },
+              "coefficients": {
+                "adaptive_bits": 1126598.9056305,
+                "signed_error_bits": 17948.358230203,
+                "absolute_error_bits": 18269.39320053
+              }
+            }
+          },
+          "64": {
+            "state_bytes": 3074,
+            "tracked_coeff_events": 553460,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 52491.952855539,
+                "signed_error_bits": 2064.082334878,
+                "absolute_error_bits": 2106.9897787011
+              },
+              "transform": {
+                "adaptive_bits": 26975.364366625,
+                "signed_error_bits": 713.66879110618,
+                "absolute_error_bits": 795.01676744942
+              },
+              "coefficients": {
+                "adaptive_bits": 1126598.9056305,
+                "signed_error_bits": 15134.846148677,
+                "absolute_error_bits": 15539.894736669
+              }
+            }
+          },
+          "128": {
+            "state_bytes": 3556,
+            "tracked_coeff_events": 707035,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 52491.952855539,
+                "signed_error_bits": 2064.082334878,
+                "absolute_error_bits": 2106.9897787011
+              },
+              "transform": {
+                "adaptive_bits": 26975.364366625,
+                "signed_error_bits": 713.66879110618,
+                "absolute_error_bits": 795.01676744942
+              },
+              "coefficients": {
+                "adaptive_bits": 1126598.9056305,
+                "signed_error_bits": 4736.9788030553,
+                "absolute_error_bits": 5775.5680132333
+              }
+            }
+          },
+          "256": {
+            "state_bytes": 4512,
+            "tracked_coeff_events": 819442,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 52491.952855539,
+                "signed_error_bits": 2064.082334878,
+                "absolute_error_bits": 2106.9897787011
+              },
+              "transform": {
+                "adaptive_bits": 26975.364366625,
+                "signed_error_bits": 713.66879110618,
+                "absolute_error_bits": 795.01676744942
+              },
+              "coefficients": {
+                "adaptive_bits": 1126598.9056305,
+                "signed_error_bits": 3279.6121879417,
+                "absolute_error_bits": 4766.8844983091
+              }
+            }
+          },
+          "512": {
+            "state_bytes": 6444,
+            "tracked_coeff_events": 856630,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 52491.952855539,
+                "signed_error_bits": 2064.082334878,
+                "absolute_error_bits": 2106.9897787011
+              },
+              "transform": {
+                "adaptive_bits": 26975.364366625,
+                "signed_error_bits": 713.66879110618,
+                "absolute_error_bits": 795.01676744942
+              },
+              "coefficients": {
+                "adaptive_bits": 1126598.9056305,
+                "signed_error_bits": 457.00976919909,
+                "absolute_error_bits": 4189.577708959
+              }
+            }
+          },
+          "full": {
+            "state_bytes": 12512,
+            "tracked_coeff_events": 0,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 52491.952855539,
+                "signed_error_bits": 2064.082334878,
+                "absolute_error_bits": 2106.9897787011
+              },
+              "transform": {
+                "adaptive_bits": 26975.364366625,
+                "signed_error_bits": 713.66879110618,
+                "absolute_error_bits": 795.01676744942
+              },
+              "coefficients": {
+                "adaptive_bits": 1126598.9056305,
+                "signed_error_bits": 434.45773309798,
+                "absolute_error_bits": 4180.3545937148
+              }
+            }
+          }
+        }
+      },
+      {
+        "image": "8af66a6c8bd6bcb4d61d",
+        "width": 2208,
+        "height": 1472,
+        "superblocks": 805,
+        "reference_state_bytes": 12512,
+        "prediction_and_tx_state_bytes": 2590,
+        "selected_512_events": 2309266,
+        "total_events": 2309473,
+        "models": {
+          "32": {
+            "state_bytes": 2842,
+            "tracked_coeff_events": 785322,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 255378.37566196,
+                "signed_error_bits": -734.16479798884,
+                "absolute_error_bits": 4238.2929751894
+              },
+              "transform": {
+                "adaptive_bits": 45196.657208545,
+                "signed_error_bits": 3724.4322978262,
+                "absolute_error_bits": 4409.1286686487
+              },
+              "coefficients": {
+                "adaptive_bits": 2475214.0451862,
+                "signed_error_bits": 254398.95370939,
+                "absolute_error_bits": 254874.99179249
+              }
+            }
+          },
+          "64": {
+            "state_bytes": 3074,
+            "tracked_coeff_events": 1116340,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 255378.37566196,
+                "signed_error_bits": -734.16479798884,
+                "absolute_error_bits": 4238.2929751894
+              },
+              "transform": {
+                "adaptive_bits": 45196.657208545,
+                "signed_error_bits": 3724.4322978262,
+                "absolute_error_bits": 4409.1286686487
+              },
+              "coefficients": {
+                "adaptive_bits": 2475214.0451862,
+                "signed_error_bits": 178014.60533993,
+                "absolute_error_bits": 179985.93242649
+              }
+            }
+          },
+          "128": {
+            "state_bytes": 3556,
+            "tracked_coeff_events": 1593186,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 255378.37566196,
+                "signed_error_bits": -734.16479798884,
+                "absolute_error_bits": 4238.2929751894
+              },
+              "transform": {
+                "adaptive_bits": 45196.657208545,
+                "signed_error_bits": 3724.4322978262,
+                "absolute_error_bits": 4409.1286686487
+              },
+              "coefficients": {
+                "adaptive_bits": 2475214.0451862,
+                "signed_error_bits": 57305.897623898,
+                "absolute_error_bits": 59779.529129409
+              }
+            }
+          },
+          "256": {
+            "state_bytes": 4512,
+            "tracked_coeff_events": 1982586,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 255378.37566196,
+                "signed_error_bits": -734.16479798884,
+                "absolute_error_bits": 4238.2929751894
+              },
+              "transform": {
+                "adaptive_bits": 45196.657208545,
+                "signed_error_bits": 3724.4322978262,
+                "absolute_error_bits": 4409.1286686487
+              },
+              "coefficients": {
+                "adaptive_bits": 2475214.0451862,
+                "signed_error_bits": 524.26841555264,
+                "absolute_error_bits": 15381.080933999
+              }
+            }
+          },
+          "512": {
+            "state_bytes": 6444,
+            "tracked_coeff_events": 2085818,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 255378.37566196,
+                "signed_error_bits": -734.16479798884,
+                "absolute_error_bits": 4238.2929751894
+              },
+              "transform": {
+                "adaptive_bits": 45196.657208545,
+                "signed_error_bits": 3724.4322978262,
+                "absolute_error_bits": 4409.1286686487
+              },
+              "coefficients": {
+                "adaptive_bits": 2475214.0451862,
+                "signed_error_bits": -8224.1862171886,
+                "absolute_error_bits": 17736.35038464
+              }
+            }
+          },
+          "full": {
+            "state_bytes": 12512,
+            "tracked_coeff_events": 0,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 255378.37566196,
+                "signed_error_bits": -734.16479798884,
+                "absolute_error_bits": 4238.2929751894
+              },
+              "transform": {
+                "adaptive_bits": 45196.657208545,
+                "signed_error_bits": 3724.4322978262,
+                "absolute_error_bits": 4409.1286686487
+              },
+              "coefficients": {
+                "adaptive_bits": 2475214.0451862,
+                "signed_error_bits": -8250.8420871643,
+                "absolute_error_bits": 17755.75539464
+              }
+            }
+          }
+        }
+      },
+      {
+        "image": "d3b0684a38e4443e4911",
+        "width": 1536,
+        "height": 2304,
+        "superblocks": 864,
+        "reference_state_bytes": 12512,
+        "prediction_and_tx_state_bytes": 2590,
+        "selected_512_events": 857094,
+        "total_events": 868667,
+        "models": {
+          "32": {
+            "state_bytes": 2842,
+            "tracked_coeff_events": 252368,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 87514.588536649,
+                "signed_error_bits": 1108.077091682,
+                "absolute_error_bits": 3150.8659588568
+              },
+              "transform": {
+                "adaptive_bits": 19977.943467777,
+                "signed_error_bits": 2602.9344237683,
+                "absolute_error_bits": 2748.8477006454
+              },
+              "coefficients": {
+                "adaptive_bits": 945244.31514168,
+                "signed_error_bits": 47636.294262488,
+                "absolute_error_bits": 48061.327796808
+              }
+            }
+          },
+          "64": {
+            "state_bytes": 3074,
+            "tracked_coeff_events": 361273,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 87514.588536649,
+                "signed_error_bits": 1108.077091682,
+                "absolute_error_bits": 3150.8659588568
+              },
+              "transform": {
+                "adaptive_bits": 19977.943467777,
+                "signed_error_bits": 2602.9344237683,
+                "absolute_error_bits": 2748.8477006454
+              },
+              "coefficients": {
+                "adaptive_bits": 945244.31514168,
+                "signed_error_bits": 38037.496068831,
+                "absolute_error_bits": 38441.226401801
+              }
+            }
+          },
+          "128": {
+            "state_bytes": 3556,
+            "tracked_coeff_events": 528321,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 87514.588536649,
+                "signed_error_bits": 1108.077091682,
+                "absolute_error_bits": 3150.8659588568
+              },
+              "transform": {
+                "adaptive_bits": 19977.943467777,
+                "signed_error_bits": 2602.9344237683,
+                "absolute_error_bits": 2748.8477006454
+              },
+              "coefficients": {
+                "adaptive_bits": 945244.31514168,
+                "signed_error_bits": 24796.226221517,
+                "absolute_error_bits": 25300.793701357
+              }
+            }
+          },
+          "256": {
+            "state_bytes": 4512,
+            "tracked_coeff_events": 680972,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 87514.588536649,
+                "signed_error_bits": 1108.077091682,
+                "absolute_error_bits": 3150.8659588568
+              },
+              "transform": {
+                "adaptive_bits": 19977.943467777,
+                "signed_error_bits": 2602.9344237683,
+                "absolute_error_bits": 2748.8477006454
+              },
+              "coefficients": {
+                "adaptive_bits": 945244.31514168,
+                "signed_error_bits": 18536.395540384,
+                "absolute_error_bits": 19394.412681654
+              }
+            }
+          },
+          "512": {
+            "state_bytes": 6444,
+            "tracked_coeff_events": 797630,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 87514.588536649,
+                "signed_error_bits": 1108.077091682,
+                "absolute_error_bits": 3150.8659588568
+              },
+              "transform": {
+                "adaptive_bits": 19977.943467777,
+                "signed_error_bits": 2602.9344237683,
+                "absolute_error_bits": 2748.8477006454
+              },
+              "coefficients": {
+                "adaptive_bits": 945244.31514168,
+                "signed_error_bits": 11212.810880774,
+                "absolute_error_bits": 13789.841576895
+              }
+            }
+          },
+          "full": {
+            "state_bytes": 12512,
+            "tracked_coeff_events": 0,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 87514.588536649,
+                "signed_error_bits": 1108.077091682,
+                "absolute_error_bits": 3150.8659588568
+              },
+              "transform": {
+                "adaptive_bits": 19977.943467777,
+                "signed_error_bits": 2602.9344237683,
+                "absolute_error_bits": 2748.8477006454
+              },
+              "coefficients": {
+                "adaptive_bits": 945244.31514168,
+                "signed_error_bits": 10910.834208029,
+                "absolute_error_bits": 13599.667352785
+              }
+            }
+          }
+        }
+      },
+      {
+        "image": "cc6aa6258b1f6180c3f4",
+        "width": 2592,
+        "height": 1728,
+        "superblocks": 1107,
+        "reference_state_bytes": 12512,
+        "prediction_and_tx_state_bytes": 2590,
+        "selected_512_events": 2811838,
+        "total_events": 2814340,
+        "models": {
+          "32": {
+            "state_bytes": 2842,
+            "tracked_coeff_events": 838007,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 295279.77262926,
+                "signed_error_bits": -295.16841755258,
+                "absolute_error_bits": 5275.7300239072
+              },
+              "transform": {
+                "adaptive_bits": 46867.90103327,
+                "signed_error_bits": 2897.7138174632,
+                "absolute_error_bits": 3720.6740765313
+              },
+              "coefficients": {
+                "adaptive_bits": 3239595.1873159,
+                "signed_error_bits": 197431.28166974,
+                "absolute_error_bits": 199272.1887811
+              }
+            }
+          },
+          "64": {
+            "state_bytes": 3074,
+            "tracked_coeff_events": 1271060,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 295279.77262926,
+                "signed_error_bits": -295.16841755258,
+                "absolute_error_bits": 5275.7300239072
+              },
+              "transform": {
+                "adaptive_bits": 46867.90103327,
+                "signed_error_bits": 2897.7138174632,
+                "absolute_error_bits": 3720.6740765313
+              },
+              "coefficients": {
+                "adaptive_bits": 3239595.1873159,
+                "signed_error_bits": 136240.58579809,
+                "absolute_error_bits": 139360.24605259
+              }
+            }
+          },
+          "128": {
+            "state_bytes": 3556,
+            "tracked_coeff_events": 1871485,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 295279.77262926,
+                "signed_error_bits": -295.16841755258,
+                "absolute_error_bits": 5275.7300239072
+              },
+              "transform": {
+                "adaptive_bits": 46867.90103327,
+                "signed_error_bits": 2897.7138174632,
+                "absolute_error_bits": 3720.6740765313
+              },
+              "coefficients": {
+                "adaptive_bits": 3239595.1873159,
+                "signed_error_bits": 56007.20034409,
+                "absolute_error_bits": 69814.051497458
+              }
+            }
+          },
+          "256": {
+            "state_bytes": 4512,
+            "tracked_coeff_events": 2432727,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 295279.77262926,
+                "signed_error_bits": -295.16841755258,
+                "absolute_error_bits": 5275.7300239072
+              },
+              "transform": {
+                "adaptive_bits": 46867.90103327,
+                "signed_error_bits": 2897.7138174632,
+                "absolute_error_bits": 3720.6740765313
+              },
+              "coefficients": {
+                "adaptive_bits": 3239595.1873159,
+                "signed_error_bits": 5074.4173642358,
+                "absolute_error_bits": 35844.190001679
+              }
+            }
+          },
+          "512": {
+            "state_bytes": 6444,
+            "tracked_coeff_events": 2594896,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 295279.77262926,
+                "signed_error_bits": -295.16841755258,
+                "absolute_error_bits": 5275.7300239072
+              },
+              "transform": {
+                "adaptive_bits": 46867.90103327,
+                "signed_error_bits": 2897.7138174632,
+                "absolute_error_bits": 3720.6740765313
+              },
+              "coefficients": {
+                "adaptive_bits": 3239595.1873159,
+                "signed_error_bits": -8840.0982592201,
+                "absolute_error_bits": 31749.302427777
+              }
+            }
+          },
+          "full": {
+            "state_bytes": 12512,
+            "tracked_coeff_events": 0,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 295279.77262926,
+                "signed_error_bits": -295.16841755258,
+                "absolute_error_bits": 5275.7300239072
+              },
+              "transform": {
+                "adaptive_bits": 46867.90103327,
+                "signed_error_bits": 2897.7138174632,
+                "absolute_error_bits": 3720.6740765313
+              },
+              "coefficients": {
+                "adaptive_bits": 3239595.1873159,
+                "signed_error_bits": -8926.4410642856,
+                "absolute_error_bits": 31673.354532667
+              }
+            }
+          }
+        }
+      },
+      {
+        "image": "71eb462d896db745e89e",
+        "width": 1861,
+        "height": 2792,
+        "superblocks": 1320,
+        "reference_state_bytes": 12512,
+        "prediction_and_tx_state_bytes": 2590,
+        "selected_512_events": 4133491,
+        "total_events": 4133909,
+        "models": {
+          "32": {
+            "state_bytes": 2842,
+            "tracked_coeff_events": 1493993,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 472156.6726418,
+                "signed_error_bits": -2147.8575722132,
+                "absolute_error_bits": 6779.0604275229
+              },
+              "transform": {
+                "adaptive_bits": 86486.009030993,
+                "signed_error_bits": 3940.7151547171,
+                "absolute_error_bits": 4793.2984759591
+              },
+              "coefficients": {
+                "adaptive_bits": 5160018.8202589,
+                "signed_error_bits": 317782.8543482,
+                "absolute_error_bits": 318044.80872082
+              }
+            }
+          },
+          "64": {
+            "state_bytes": 3074,
+            "tracked_coeff_events": 2264333,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 472156.6726418,
+                "signed_error_bits": -2147.8575722132,
+                "absolute_error_bits": 6779.0604275229
+              },
+              "transform": {
+                "adaptive_bits": 86486.009030993,
+                "signed_error_bits": 3940.7151547171,
+                "absolute_error_bits": 4793.2984759591
+              },
+              "coefficients": {
+                "adaptive_bits": 5160018.8202589,
+                "signed_error_bits": 186220.89431296,
+                "absolute_error_bits": 187746.72820973
+              }
+            }
+          },
+          "128": {
+            "state_bytes": 3556,
+            "tracked_coeff_events": 3079404,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 472156.6726418,
+                "signed_error_bits": -2147.8575722132,
+                "absolute_error_bits": 6779.0604275229
+              },
+              "transform": {
+                "adaptive_bits": 86486.009030993,
+                "signed_error_bits": 3940.7151547171,
+                "absolute_error_bits": 4793.2984759591
+              },
+              "coefficients": {
+                "adaptive_bits": 5160018.8202589,
+                "signed_error_bits": 61001.221647708,
+                "absolute_error_bits": 65573.316079724
+              }
+            }
+          },
+          "256": {
+            "state_bytes": 4512,
+            "tracked_coeff_events": 3643383,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 472156.6726418,
+                "signed_error_bits": -2147.8575722132,
+                "absolute_error_bits": 6779.0604275229
+              },
+              "transform": {
+                "adaptive_bits": 86486.009030993,
+                "signed_error_bits": 3940.7151547171,
+                "absolute_error_bits": 4793.2984759591
+              },
+              "coefficients": {
+                "adaptive_bits": 5160018.8202589,
+                "signed_error_bits": 4713.5812331457,
+                "absolute_error_bits": 22388.188136075
+              }
+            }
+          },
+          "512": {
+            "state_bytes": 6444,
+            "tracked_coeff_events": 3739918,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 472156.6726418,
+                "signed_error_bits": -2147.8575722132,
+                "absolute_error_bits": 6779.0604275229
+              },
+              "transform": {
+                "adaptive_bits": 86486.009030993,
+                "signed_error_bits": 3940.7151547171,
+                "absolute_error_bits": 4793.2984759591
+              },
+              "coefficients": {
+                "adaptive_bits": 5160018.8202589,
+                "signed_error_bits": -563.33493340139,
+                "absolute_error_bits": 22220.937829976
+              }
+            }
+          },
+          "full": {
+            "state_bytes": 12512,
+            "tracked_coeff_events": 0,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 472156.6726418,
+                "signed_error_bits": -2147.8575722132,
+                "absolute_error_bits": 6779.0604275229
+              },
+              "transform": {
+                "adaptive_bits": 86486.009030993,
+                "signed_error_bits": 3940.7151547171,
+                "absolute_error_bits": 4793.2984759591
+              },
+              "coefficients": {
+                "adaptive_bits": 5160018.8202589,
+                "signed_error_bits": -581.83042903784,
+                "absolute_error_bits": 22220.127420248
+              }
+            }
+          }
+        }
+      },
+      {
+        "image": "f20ee5fb5b45f2bb194e",
+        "width": 3000,
+        "height": 2000,
+        "superblocks": 1504,
+        "reference_state_bytes": 12512,
+        "prediction_and_tx_state_bytes": 2590,
+        "selected_512_events": 4859348,
+        "total_events": 4860625,
+        "models": {
+          "32": {
+            "state_bytes": 2842,
+            "tracked_coeff_events": 1770046,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 625280.3331885,
+                "signed_error_bits": -1704.6884302227,
+                "absolute_error_bits": 10938.935446674
+              },
+              "transform": {
+                "adaptive_bits": 84427.034198382,
+                "signed_error_bits": 7452.5704290444,
+                "absolute_error_bits": 11495.214361652
+              },
+              "coefficients": {
+                "adaptive_bits": 5986102.0933337,
+                "signed_error_bits": 352167.46731533,
+                "absolute_error_bits": 353856.21709576
+              }
+            }
+          },
+          "64": {
+            "state_bytes": 3074,
+            "tracked_coeff_events": 2638611,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 625280.3331885,
+                "signed_error_bits": -1704.6884302227,
+                "absolute_error_bits": 10938.935446674
+              },
+              "transform": {
+                "adaptive_bits": 84427.034198382,
+                "signed_error_bits": 7452.5704290444,
+                "absolute_error_bits": 11495.214361652
+              },
+              "coefficients": {
+                "adaptive_bits": 5986102.0933337,
+                "signed_error_bits": 201803.91045699,
+                "absolute_error_bits": 204570.23716003
+              }
+            }
+          },
+          "128": {
+            "state_bytes": 3556,
+            "tracked_coeff_events": 3556139,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 625280.3331885,
+                "signed_error_bits": -1704.6884302227,
+                "absolute_error_bits": 10938.935446674
+              },
+              "transform": {
+                "adaptive_bits": 84427.034198382,
+                "signed_error_bits": 7452.5704290444,
+                "absolute_error_bits": 11495.214361652
+              },
+              "coefficients": {
+                "adaptive_bits": 5986102.0933337,
+                "signed_error_bits": 74623.899678138,
+                "absolute_error_bits": 80300.438962059
+              }
+            }
+          },
+          "256": {
+            "state_bytes": 4512,
+            "tracked_coeff_events": 4266220,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 625280.3331885,
+                "signed_error_bits": -1704.6884302227,
+                "absolute_error_bits": 10938.935446674
+              },
+              "transform": {
+                "adaptive_bits": 84427.034198382,
+                "signed_error_bits": 7452.5704290444,
+                "absolute_error_bits": 11495.214361652
+              },
+              "coefficients": {
+                "adaptive_bits": 5986102.0933337,
+                "signed_error_bits": 10.96433323266,
+                "absolute_error_bits": 26519.901554134
+              }
+            }
+          },
+          "512": {
+            "state_bytes": 6444,
+            "tracked_coeff_events": 4403374,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 625280.3331885,
+                "signed_error_bits": -1704.6884302227,
+                "absolute_error_bits": 10938.935446674
+              },
+              "transform": {
+                "adaptive_bits": 84427.034198382,
+                "signed_error_bits": 7452.5704290444,
+                "absolute_error_bits": 11495.214361652
+              },
+              "coefficients": {
+                "adaptive_bits": 5986102.0933337,
+                "signed_error_bits": -6440.3861429834,
+                "absolute_error_bits": 27932.497758128
+              }
+            }
+          },
+          "full": {
+            "state_bytes": 12512,
+            "tracked_coeff_events": 0,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 625280.3331885,
+                "signed_error_bits": -1704.6884302227,
+                "absolute_error_bits": 10938.935446674
+              },
+              "transform": {
+                "adaptive_bits": 84427.034198382,
+                "signed_error_bits": 7452.5704290444,
+                "absolute_error_bits": 11495.214361652
+              },
+              "coefficients": {
+                "adaptive_bits": 5986102.0933337,
+                "signed_error_bits": -6492.617175752,
+                "absolute_error_bits": 27940.068435459
+              }
+            }
+          }
+        }
+      },
+      {
+        "image": "b28cb8f0667f940aca2b",
+        "width": 2137,
+        "height": 3206,
+        "superblocks": 1734,
+        "reference_state_bytes": 12512,
+        "prediction_and_tx_state_bytes": 2590,
+        "selected_512_events": 6268194,
+        "total_events": 6269291,
+        "models": {
+          "32": {
+            "state_bytes": 2842,
+            "tracked_coeff_events": 2304651,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 678990.45209988,
+                "signed_error_bits": 3307.6014091365,
+                "absolute_error_bits": 11927.307697434
+              },
+              "transform": {
+                "adaptive_bits": 91515.654414201,
+                "signed_error_bits": 7282.2732339022,
+                "absolute_error_bits": 8812.0109977366
+              },
+              "coefficients": {
+                "adaptive_bits": 7990494.9548849,
+                "signed_error_bits": 495455.09118735,
+                "absolute_error_bits": 496817.94186263
+              }
+            }
+          },
+          "64": {
+            "state_bytes": 3074,
+            "tracked_coeff_events": 3566573,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 678990.45209988,
+                "signed_error_bits": 3307.6014091365,
+                "absolute_error_bits": 11927.307697434
+              },
+              "transform": {
+                "adaptive_bits": 91515.654414201,
+                "signed_error_bits": 7282.2732339022,
+                "absolute_error_bits": 8812.0109977366
+              },
+              "coefficients": {
+                "adaptive_bits": 7990494.9548849,
+                "signed_error_bits": 284852.00490182,
+                "absolute_error_bits": 287151.10720721
+              }
+            }
+          },
+          "128": {
+            "state_bytes": 3556,
+            "tracked_coeff_events": 4680031,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 678990.45209988,
+                "signed_error_bits": 3307.6014091365,
+                "absolute_error_bits": 11927.307697434
+              },
+              "transform": {
+                "adaptive_bits": 91515.654414201,
+                "signed_error_bits": 7282.2732339022,
+                "absolute_error_bits": 8812.0109977366
+              },
+              "coefficients": {
+                "adaptive_bits": 7990494.9548849,
+                "signed_error_bits": 114496.47790595,
+                "absolute_error_bits": 123848.84140842
+              }
+            }
+          },
+          "256": {
+            "state_bytes": 4512,
+            "tracked_coeff_events": 5600708,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 678990.45209988,
+                "signed_error_bits": 3307.6014091365,
+                "absolute_error_bits": 11927.307697434
+              },
+              "transform": {
+                "adaptive_bits": 91515.654414201,
+                "signed_error_bits": 7282.2732339022,
+                "absolute_error_bits": 8812.0109977366
+              },
+              "coefficients": {
+                "adaptive_bits": 7990494.9548849,
+                "signed_error_bits": 25479.554006346,
+                "absolute_error_bits": 49314.170465568
+              }
+            }
+          },
+          "512": {
+            "state_bytes": 6444,
+            "tracked_coeff_events": 5778891,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 678990.45209988,
+                "signed_error_bits": 3307.6014091365,
+                "absolute_error_bits": 11927.307697434
+              },
+              "transform": {
+                "adaptive_bits": 91515.654414201,
+                "signed_error_bits": 7282.2732339022,
+                "absolute_error_bits": 8812.0109977366
+              },
+              "coefficients": {
+                "adaptive_bits": 7990494.9548849,
+                "signed_error_bits": 14217.301266564,
+                "absolute_error_bits": 45103.303332304
+              }
+            }
+          },
+          "full": {
+            "state_bytes": 12512,
+            "tracked_coeff_events": 0,
+            "scores": {
+              "prediction": {
+                "adaptive_bits": 678990.45209988,
+                "signed_error_bits": 3307.6014091365,
+                "absolute_error_bits": 11927.307697434
+              },
+              "transform": {
+                "adaptive_bits": 91515.654414201,
+                "signed_error_bits": 7282.2732339022,
+                "absolute_error_bits": 8812.0109977366
+              },
+              "coefficients": {
+                "adaptive_bits": 7990494.9548849,
+                "signed_error_bits": 14145.545469769,
+                "absolute_error_bits": 45041.082185364
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "training_metadata": {
+    "depth": 8,
+    "format": "YUV444",
+    "qlevels": [
+      4,
+      9,
+      16,
+      27,
+      42
+    ],
+    "aomenc_sha256": "cc21b30e74b7b83e7b75bf33fd9275e9634ce4f6266a6de11398b4e725dd3135",
+    "files": 90,
+    "images": [
+      "09b5c9a79c959dbc",
+      "1ddc1e0404798264",
+      "3fa5da93895d2de8",
+      "6734c320b449681f",
+      "8f5244eec98887a6",
+      "a4057b0f894f18e1",
+      "bfbf87f0676be455",
+      "d5b340573162192c",
+      "gradient-01",
+      "gradient-06",
+      "illustration-01",
+      "illustration-06",
+      "lines-01",
+      "lines-06",
+      "noise-01",
+      "noise-06",
+      "texture-01",
+      "texture-06"
+    ],
+    "counts_sha256": "39ac43870ff300195ac3bc5f27e607e7e50832e72c4d141f47200437e58fb2f8"
+  }
+}

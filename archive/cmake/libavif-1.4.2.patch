@@ -1,0 +1,359 @@
+diff --git a/apps/shared/avifpng.c b/apps/shared/avifpng.c
+index 6f35a02..1b36ffd 100644
+--- a/apps/shared/avifpng.c
++++ b/apps/shared/avifpng.c
+@@ -2,6 +2,7 @@
+ // SPDX-License-Identifier: BSD-2-Clause
+ 
+ #include "avifpng.h"
++#include "avif/internal.h"
+ #include "avifexif.h"
+ #include "avifutil.h"
+ #include "iccmaker.h"
+@@ -131,17 +132,7 @@ static avifBool avifExtractExifAndXMP(png_structp png, png_infop info, avifBool
+                 fprintf(stderr, "Exif extraction failed: out of memory\n");
+                 return AVIF_FALSE;
+             }
+-            // According to the Extensions to the PNG 1.2 Specification, Version 1.5.0, section 3.7:
+-            //   "It is recommended that unless a decoder has independent knowledge of the validity of the Exif data,
+-            //    the data should be considered to be of historical value only."
+-            // Try to remove any Exif orientation data to be safe.
+-            // It is easier to set it to 1 (the default top-left) than actually removing the tag.
+-            // libheif has the same behavior, see
+-            // https://github.com/strukturag/libheif/blob/18291ddebc23c924440a8a3c9a7267fe3beb5901/examples/heif_enc.cc#L703
+-            // However note that some software does use Exif orientation, e.g. Chrome, see also
+-            // https://github.com/AOMediaCodec/libavif/issues/3070
+-            // Ignore errors because not being able to set Exif orientation now means it cannot be parsed later either.
+-            (void)avifSetExifOrientation(&avif->exif, 1);
++            // Archive mode preserves embedded historical Exif bytes and PNG pixel orientation.
+             *ignoreExif = AVIF_TRUE; // Ignore any other Exif chunk.
+         }
+     }
+@@ -167,7 +158,6 @@ static avifBool avifExtractExifAndXMP(png_structp png, png_infop info, avifBool
+                 return AVIF_FALSE;
+             }
+             avifRemoveHeader(&exifApp1Header, &avif->exif); // Ignore the return value because the header is optional.
+-            (void)avifSetExifOrientation(&avif->exif, 1);   // See above.
+             *ignoreExif = AVIF_TRUE;                        // Ignore any other Exif chunk.
+         } else if (!*ignoreXMP && !strcmp(text->key, "Raw profile type xmp")) {
+             if (!avifCopyRawProfile(text->text, textLength, &avif->xmp)) {
+@@ -184,7 +174,6 @@ static avifBool avifExtractExifAndXMP(png_structp png, png_infop info, avifBool
+             if (!*ignoreExif && avifRemoveHeader(&exifApp1Header, &metadata)) {
+                 avifRWDataFree(&avif->exif);
+                 avif->exif = metadata;
+-                (void)avifSetExifOrientation(&avif->exif, 1); // See above.
+                 *ignoreExif = AVIF_TRUE;                      // Ignore any other Exif chunk.
+             } else if (!*ignoreXMP && avifRemoveHeader(&xmpApp1Header, &metadata)) {
+                 avifRWDataFree(&avif->xmp);
+@@ -218,7 +207,7 @@ typedef struct avifUnknownCicpChunkData
+     avifBool cicpChunkRead;
+ } avifUnknownCicpChunkData;
+ 
+-static void avifSetPNGCicp(avifImage * avif,
++static avifBool avifSetPNGCicp(avifImage * avif,
+                            png_byte cicpColorPrimaries,
+                            png_byte cicpTransferCharacteristics,
+                            png_byte cicpMatrixCoefficients,
+@@ -226,18 +215,8 @@ static void avifSetPNGCicp(avifImage * avif,
+ {
+     avif->colorPrimaries = cicpColorPrimaries;
+     avif->transferCharacteristics = cicpTransferCharacteristics;
+-    // PNG specification Third Edition Section 4.3:
+-    //  RGB is currently the only supported color model in PNG, and as such Matrix Coefficients shall be set to 0.
+-    // Note that we don't set avif->matrixCoefficients to this value as the Avif's YUV matrix is independent from the PNG's.
+-    if (cicpMatrixCoefficients != 0) {
+-        fprintf(stderr, "Warning: Unsupported PNG CICP matrix coefficients value %d. Expected to be 0.\n", cicpMatrixCoefficients);
+-    }
+-    // Limited range PNG files are uncommon and would require conversion to full range which we don't support for now for simplicity.
+-    // See also https://github.com/w3c/png/issues/312#issuecomment-2325281113 and https://svgees.us/blog/cICP.html#the-other-two-numbers
+-    // Similarly, we don't set avif->yuvRange to this value as the Avif's YUV range is independent from the PNG's.
+-    if (cicpVideoFullRangeFlag != 1) {
+-        fprintf(stderr, "Warning: Unsupported PNG CICP full range flag value %d. Expected to be 1.\n", cicpVideoFullRangeFlag);
+-    }
++    // PNG samples are RGB. Limited-range PNG requires a range-aware input conversion.
++    return cicpMatrixCoefficients == 0 && cicpVideoFullRangeFlag == 1;
+ }
+ 
+ // Callback for unknown chunks. Used to detect/handle chunks that we are missing support for.
+@@ -245,11 +224,33 @@ static int avifPNGReadUnknownChunk(png_structp png_ptr, png_unknown_chunkp chunk
+ {
+     avifUnknownCicpChunkData * data = (avifUnknownCicpChunkData *)png_get_user_chunk_ptr(png_ptr);
+     avifImage * avif = data->avif;
++    if (!memcmp(chunk->name, "acTL", 4)) {
++        png_error(png_ptr, "APNG is outside the still-picture input contract");
++    }
++    if (!memcmp(chunk->name, "cLLI", 4)) {
++        if (chunk->size != 8) return -1;
++        const uint32_t cll = png_get_uint_32(chunk->data);
++        const uint32_t fall = png_get_uint_32(chunk->data + 4);
++        if ((cll % 10000) || (fall % 10000) || cll / 10000 > UINT16_MAX || fall / 10000 > UINT16_MAX)
++            png_error(png_ptr, "PNG light levels cannot be represented exactly in AVIF clli");
++        avif->clli.maxCLL = (uint16_t)(cll / 10000);
++        avif->clli.maxPALL = (uint16_t)(fall / 10000);
++    }
++    if (!memcmp(chunk->name, "mDCV", 4)) {
++        if (chunk->size != 24) return -1;
++        uint8_t box[24];
++        // PNG stores R, G, B, whereas the ISOBMFF mdcv property stores G, B, R.
++        memcpy(box, chunk->data + 4, 8);
++        memcpy(box + 8, chunk->data, 4);
++        memcpy(box + 12, chunk->data + 12, 12);
++        const uint8_t usertype[16] = { 0 };
++        if (avifImagePushProperty(avif, (const uint8_t *)"mdcv", usertype, box, sizeof(box)) != AVIF_RESULT_OK) return -1;
++    }
+     if (!memcmp(chunk->name, "cICP", 4)) {
+-        if (chunk->size >= 4) {
+-            data->cicpChunkRead = AVIF_TRUE;
+-            avifSetPNGCicp(avif, chunk->data[0], chunk->data[1], chunk->data[2], chunk->data[3]);
++        if (chunk->size != 4 || !avifSetPNGCicp(avif, chunk->data[0], chunk->data[1], chunk->data[2], chunk->data[3])) {
++            return -1;
+         }
++        data->cicpChunkRead = AVIF_TRUE;
+     }
+     return 1;
+ }
+@@ -316,6 +317,8 @@ static avifBool avifPNGReadImpl(FILE * f,
+     }
+ 
+     avifUnknownCicpChunkData unknownChunkData = { avif, AVIF_FALSE };
++    static const png_byte archiveChunks[] = "mDCV\0cLLI\0acTL";
++    png_set_keep_unknown_chunks(png, PNG_HANDLE_CHUNK_ALWAYS, archiveChunks, 3);
+     png_set_read_user_chunk_fn(png, &unknownChunkData, &avifPNGReadUnknownChunk);
+ 
+     png_init_io(png, f);
+@@ -411,12 +414,14 @@ static avifBool avifPNGReadImpl(FILE * f,
+         png_byte cicpMatrixCoefficients;
+         png_byte cicpVideoFullRangeFlag;
+         if (png_get_cICP(png, info, &cicpColorPrimaries, &cicpTransferCharacteristics, &cicpMatrixCoefficients, &cicpVideoFullRangeFlag)) {
+-            avifSetPNGCicp(avif, cicpColorPrimaries, cicpTransferCharacteristics, cicpMatrixCoefficients, cicpVideoFullRangeFlag);
+-        } else
++            if (!avifSetPNGCicp(avif, cicpColorPrimaries, cicpTransferCharacteristics, cicpMatrixCoefficients, cicpVideoFullRangeFlag)) {
++                fprintf(stderr, "Unsupported PNG cICP range or matrix.\n");
++                goto cleanup;
++            }
++            unknownChunkData.cicpChunkRead = AVIF_TRUE;
++        }
+ #endif
+-            if (unknownChunkData.cicpChunkRead) {
+-            // Already handled in avifPNGReadUnknownChunk()
+-        } else if (png_get_iCCP(png, info, &iccpProfileName, &iccpCompression, &iccpData, &iccpDataLen) == PNG_INFO_iCCP) {
++        if (png_get_iCCP(png, info, &iccpProfileName, &iccpCompression, &iccpData, &iccpDataLen) == PNG_INFO_iCCP) {
+             if (!rawColorTypeIsGray && avif->yuvFormat == AVIF_PIXEL_FORMAT_YUV400) {
+                 fprintf(stderr,
+                         "The image contains a color ICC profile which is incompatible with the requested output "
+@@ -433,6 +438,8 @@ static avifBool avifPNGReadImpl(FILE * f,
+                 fprintf(stderr, "Setting ICC profile failed: out of memory.\n");
+                 goto cleanup;
+             }
++        } else if (unknownChunkData.cicpChunkRead) {
++            // cICP already supplies primaries and transfer.
+         } else if (png_get_sRGB(png, info, &srgbIntent) == PNG_INFO_sRGB) {
+             // srgbIntent ignored
+             avif->colorPrimaries = AVIF_COLOR_PRIMARIES_SRGB;
+diff --git a/include/avif/avif.h b/include/avif/avif.h
+index c66ac18..6ea21f6 100644
+--- a/include/avif/avif.h
++++ b/include/avif/avif.h
+@@ -1056,7 +1056,8 @@ typedef enum avifCodecChoice
+     AVIF_CODEC_CHOICE_LIBGAV1, // Decode only
+     AVIF_CODEC_CHOICE_RAV1E,   // Encode only
+     AVIF_CODEC_CHOICE_SVT,     // Encode only
+-    AVIF_CODEC_CHOICE_AVM      // Experimental (AV2)
++    AVIF_CODEC_CHOICE_AVM,     // Experimental (AV2)
++    AVIF_CODEC_CHOICE_ARCHIVE  // Private pre-encoded still sample backend
+ } avifCodecChoice;
+ 
+ typedef enum avifCodecFlag
+diff --git a/src/avif.c b/src/avif.c
+index f44dc49..a7bbe4c 100644
+--- a/src/avif.c
++++ b/src/avif.c
+@@ -1171,6 +1171,9 @@ struct AvailableCodec
+ 
+ // This is the main codec table; it determines all usage/availability in libavif.
+ 
++avifCodec * avifCodecCreateArchive(void);
++static const char * avifCodecVersionArchive(void) { return "1"; }
++
+ static struct AvailableCodec availableCodecs[] = {
+ // Ordered by preference (for AUTO)
+ 
+@@ -1206,6 +1209,7 @@ static struct AvailableCodec availableCodecs[] = {
+ #if defined(AVIF_CODEC_AVM)
+     { AVIF_CODEC_CHOICE_AVM, AVIF_CODEC_TYPE_AV2, "avm", avifCodecVersionAVM, avifCodecCreateAVM, AVIF_CODEC_FLAG_CAN_DECODE | AVIF_CODEC_FLAG_CAN_ENCODE },
+ #endif
++    { AVIF_CODEC_CHOICE_ARCHIVE, AVIF_CODEC_TYPE_AV1, "archive", avifCodecVersionArchive, avifCodecCreateArchive, AVIF_CODEC_FLAG_CAN_ENCODE },
+     { AVIF_CODEC_CHOICE_AUTO, AVIF_CODEC_TYPE_UNKNOWN, NULL, NULL, NULL, 0 }
+ };
+ 
+@@ -1220,7 +1224,8 @@ static struct AvailableCodec * findAvailableCodec(avifCodecChoice choice, avifCo
+         if (requiredFlags && ((availableCodecs[i].flags & requiredFlags) != requiredFlags)) {
+             continue;
+         }
+-        if ((choice == AVIF_CODEC_CHOICE_AUTO) && (availableCodecs[i].choice == AVIF_CODEC_CHOICE_AVM)) {
++        if ((choice == AVIF_CODEC_CHOICE_AUTO) && ((availableCodecs[i].choice == AVIF_CODEC_CHOICE_AVM) ||
++                                             (availableCodecs[i].choice == AVIF_CODEC_CHOICE_ARCHIVE))) {
+             // AV2 is experimental and cannot be the default, it must be explicitly selected.
+             continue;
+         }
+diff --git a/src/write.c b/src/write.c
+--- a/src/write.c
++++ b/src/write.c
+@@ -247,6 +247,8 @@
+     uint16_t primaryItemID;
+     avifEncoderItemIdArray alternativeItemIDs; // list of item ids for an 'altr' box (group of alternatives to each other)
+     avifBool singleImage; // if true, the AVIF_ADD_IMAGE_FLAG_SINGLE flag was set on the first call to avifEncoderAddImage()
++    avifROData archiveSamples[2]; // Borrowed only during the synchronous still write.
++    size_t archiveColorTail; // Bytes following the in-memory color sample header.
+     avifBool alphaPresent;
+     size_t gainMapSizeBytes;
+     // Fields specific to AV1/AV2
+@@ -1881,7 +1883,9 @@
+         encoder->data->primaryItemID = colorItemID;
+ 
+         encoder->data->alphaPresent = (firstCell->alphaPlane != NULL);
+-        if (encoder->data->alphaPresent && (addImageFlags & AVIF_ADD_IMAGE_FLAG_SINGLE)) {
++        // An explicitly supplied alpha plane is part of an archival input, even when every sample is opaque.
++        if (encoder->data->alphaPresent && (addImageFlags & AVIF_ADD_IMAGE_FLAG_SINGLE) &&
++            (encoder->codecChoice != AVIF_CODEC_CHOICE_ARCHIVE)) {
+             // If encoding a single image in which the alpha plane exists but is entirely opaque,
+             // simply skip writing an alpha AV1 payload entirely, as it'll be interpreted as opaque
+             // and is less bytes.
+@@ -2239,7 +2243,8 @@
+ 
+             // Deduplication - See if an identical chunk to this has already been written.
+             // Doing it when item->encodeOutput->samples.count > 1 would require contiguous memory.
+-            if (item->encodeOutput->samples.count == 1) {
++            if (item->encodeOutput->samples.count == 1 &&
++                (!encoder->data->archiveColorTail || item->id != encoder->data->primaryItemID)) {
+                 avifEncodeSample * sample = &item->encodeOutput->samples.sample[0];
+                 chunkOffset = avifEncoderFindExistingChunk(s, mdatStartOffset, sample->data.data, sample->data.size);
+             } else if (item->encodeOutput->samples.count == 0) {
+@@ -2328,6 +2333,14 @@
+         AVIF_ASSERT_OR_RETURN(layerIndex <= AVIF_MAX_AV1_LAYER_COUNT);
+     }
+     AVIF_CHECKRES(avifRWStreamFinishBox(s, mdat));
++    if (encoder->data->archiveColorTail) {
++        // The caller appends the remaining color bytes after this mdat prefix.
++        const size_t end = avifRWStreamOffset(s);
++        AVIF_CHECKERR(encoder->data->archiveColorTail <= UINT32_MAX - (end - mdat), AVIF_RESULT_INVALID_ARGUMENT);
++        avifRWStreamSetOffset(s, mdat);
++        AVIF_CHECKRES(avifRWStreamWriteU32(s, (uint32_t)(end - mdat + encoder->data->archiveColorTail)));
++        avifRWStreamSetOffset(s, end);
++    }
+     return AVIF_RESULT_OK;
+ }
+ 
+@@ -3088,6 +3101,8 @@
+         for (size_t i = 0; i < itemMetadata->numProperties; i++) {
+             avifItemPropertyDedupStart(dedup);
+             const avifImageItemProperty * prop = &itemMetadata->properties[i];
++            if (encoder->codecChoice == AVIF_CODEC_CHOICE_ARCHIVE && item->itemCategory != AVIF_ITEM_COLOR &&
++                !memcmp(prop->boxtype, "mdcv", 4)) continue;
+             avifBoxMarker propMarker;
+             AVIF_CHECKRES(avifRWStreamWriteBox(&dedup->s, (const char *)prop->boxtype, AVIF_BOX_SIZE_TBD, &propMarker));
+             if (memcmp(prop->boxtype, "uuid", 4) == 0) {
+@@ -3298,7 +3313,7 @@
+     }
+     AVIF_CHECKRES(avifRWStreamWriteChars(&s, "mif1", 4));                  // ... compatible_brands[]
+     AVIF_CHECKRES(avifRWStreamWriteChars(&s, "miaf", 4));                  // ... compatible_brands[]
+-    if ((imageMetadata->depth == 8) || (imageMetadata->depth == 10)) {     //
++    if (encoder->codecChoice != AVIF_CODEC_CHOICE_ARCHIVE && ((imageMetadata->depth == 8) || (imageMetadata->depth == 10))) {     //
+         if (imageMetadata->yuvFormat == AVIF_PIXEL_FORMAT_YUV420) {        //
+             AVIF_CHECKRES(avifRWStreamWriteChars(&s, "MA1B", 4));          // ... compatible_brands[]
+         } else if (imageMetadata->yuvFormat == AVIF_PIXEL_FORMAT_YUV444) { //
+@@ -3371,7 +3386,10 @@
+             // * This is an image sequence, but this file should still be a valid single-image avif,
+             //   so there must still be a primary item pointing at a sync sample. Since the first
+             //   frame of the image sequence is guaranteed to be a sync sample, it is chosen here.
+-            contentSize = (uint32_t)item->encodeOutput->samples.sample[0].data.size;
++            const size_t sampleSize = item->encodeOutput->samples.sample[0].data.size;
++            const size_t tail = item->id == encoder->data->primaryItemID ? encoder->data->archiveColorTail : 0;
++            AVIF_CHECKERR(sampleSize <= UINT32_MAX && tail <= UINT32_MAX - sampleSize, AVIF_RESULT_INVALID_ARGUMENT);
++            contentSize = (uint32_t)(sampleSize + tail);
+         }
+ 
+         AVIF_CHECKRES(avifRWStreamWriteU16(&s, 1));                     // unsigned int(16) extent_count;
+@@ -3852,7 +3870,9 @@
+     avifRWStreamFinishWrite(&s);
+ 
+ #if defined(AVIF_ENABLE_COMPLIANCE_WARDEN)
+-    AVIF_CHECKRES(avifIsCompliant(output->data, output->size));
++    if (!encoder->data->archiveColorTail) {
++        AVIF_CHECKRES(avifIsCompliant(output->data, output->size));
++    }
+ #endif
+ 
+     return AVIF_RESULT_OK;
+@@ -3908,3 +3928,71 @@
+     AVIF_CHECKRES(avifRWStreamFinishBox(s, configBox));
+     return AVIF_RESULT_OK;
+ }
++
++// Private API for the archive adapter. Each encoder owns its sample views.
++static avifResult archiveEncodeImage(avifCodec * codec, avifEncoder * encoder, const avifImage * image, avifBool alpha,
++                                     int tileRowsLog2, int tileColsLog2, int quality, avifEncoderChanges changes,
++                                     avifBool disableLag, avifAddImageFlags flags, avifCodecEncodeOutput * output)
++{
++    (void)codec; (void)tileRowsLog2; (void)tileColsLog2; (void)quality; (void)changes; (void)disableLag;
++    if (!(flags & AVIF_ADD_IMAGE_FLAG_SINGLE)) return AVIF_RESULT_NOT_IMPLEMENTED;
++    const avifROData * sample = &encoder->data->archiveSamples[!!alpha];
++    avifSequenceHeader header;
++    if (!sample->size || !avifSequenceHeaderParse(&header, sample, AVIF_CODEC_TYPE_AV1) ||
++        !header.reduced_still_picture_header || header.maxWidth != image->width ||
++        header.maxHeight != image->height || header.bitDepth != image->depth ||
++        header.yuvFormat != (alpha ? AVIF_PIXEL_FORMAT_YUV400 : image->yuvFormat) ||
++        header.range != (alpha ? AVIF_RANGE_FULL : image->yuvRange) ||
++        (alpha && (header.colorPrimaries != AVIF_COLOR_PRIMARIES_UNSPECIFIED ||
++                   header.transferCharacteristics != AVIF_TRANSFER_CHARACTERISTICS_UNSPECIFIED ||
++                   header.matrixCoefficients != AVIF_MATRIX_COEFFICIENTS_UNSPECIFIED)) ||
++        (!alpha && (header.colorPrimaries != image->colorPrimaries ||
++                    header.transferCharacteristics != image->transferCharacteristics ||
++                    header.matrixCoefficients != image->matrixCoefficients ||
++                    header.chromaSamplePosition != image->yuvChromaSamplePosition))) {
++        avifDiagnosticsPrintf(codec->diag, "Encoded sample and image descriptor disagree");
++        return AVIF_RESULT_INCOMPATIBLE_IMAGE;
++    }
++    return avifCodecEncodeOutputAddSample(output, sample->data, sample->size, AVIF_TRUE);
++}
++
++static avifBool archiveFinish(avifCodec * codec, avifCodecEncodeOutput * output)
++{
++    (void)codec; (void)output;
++    return AVIF_TRUE;
++}
++
++static void archiveDestroy(avifCodec * codec) { (void)codec; }
++
++avifCodec * avifCodecCreateArchive(void)
++{
++    avifCodec * codec = avifAlloc(sizeof(*codec));
++    if (codec) {
++        memset(codec, 0, sizeof(*codec));
++        codec->encodeImage = archiveEncodeImage;
++        codec->encodeFinish = archiveFinish;
++        codec->destroyInternal = archiveDestroy;
++    }
++    return codec;
++}
++
++// With colorTailBytes, color holds the complete sequence header and the frame
++// header only. The resulting prefix is followed by colorTailBytes in mdat.
++avifResult avifArchiveWritePrefix(const avifImage * image, avifROData color, size_t colorTailBytes, avifROData alpha, avifRWData * output)
++{
++    avifEncoder * encoder = avifEncoderCreate();
++    if (!encoder) return AVIF_RESULT_OUT_OF_MEMORY;
++    encoder->codecChoice = AVIF_CODEC_CHOICE_ARCHIVE;
++    encoder->data->archiveSamples[0] = color;
++    encoder->data->archiveSamples[1] = alpha;
++    encoder->data->archiveColorTail = colorTailBytes;
++    avifResult result = avifEncoderWrite(encoder, image, output);
++    avifEncoderDestroy(encoder);
++    return result;
++}
++
++
++avifResult avifArchiveWrite(const avifImage * image, avifROData color, avifROData alpha, avifRWData * output)
++{
++    return avifArchiveWritePrefix(image, color, 0, alpha, output);
++}

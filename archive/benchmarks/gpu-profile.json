@@ -1,0 +1,377 @@
+{
+  "device": "RTX 5070 Ti, 70 SM",
+  "image": "720x719 YUV444 qindex 48, batch 8",
+  "nsys": {
+    "kernel": {
+      "Time (%)": "95.3",
+      "Total Time (ns)": "979204605",
+      "Instances": "34",
+      "Avg (ns)": "28800135.4",
+      "Med (ns)": "30858633.5",
+      "Min (ns)": "1986737",
+      "Max (ns)": "34304439",
+      "StdDev (ns)": "7603596.0",
+      "Name": "void k_recon<(int)0, (int)8>(GpBatch, GpParams, const unsigned int *)"
+    },
+    "all_kernel_ns": 1027621544,
+    "copies": [
+      {
+        "Time (%)": "65.7",
+        "Total Time (ns)": "2201003",
+        "Count": "40",
+        "Avg (ns)": "55025.1",
+        "Med (ns)": "12480.0",
+        "Min (ns)": "320",
+        "Max (ns)": "219739",
+        "StdDev (ns)": "83415.4",
+        "Operation": "[CUDA memcpy Device-to-Host]"
+      },
+      {
+        "Time (%)": "33.6",
+        "Total Time (ns)": "1126694",
+        "Count": "120",
+        "Avg (ns)": "9389.1",
+        "Med (ns)": "320.0",
+        "Min (ns)": "224",
+        "Max (ns)": "42399",
+        "StdDev (ns)": "16586.7",
+        "Operation": "[CUDA memcpy Host-to-Device]"
+      },
+      {
+        "Time (%)": "0.7",
+        "Total Time (ns)": "21856",
+        "Count": "32",
+        "Avg (ns)": "683.0",
+        "Med (ns)": "768.0",
+        "Min (ns)": "224",
+        "Max (ns)": "1280",
+        "StdDev (ns)": "317.8",
+        "Operation": "[CUDA memset]"
+      }
+    ]
+  },
+  "ncu": {
+    "launch": "k_recon<0,8> after skipping 12 matching launches; one launch; uncontrolled clocks",
+    "grid": 48,
+    "block": 128,
+    "metrics": [
+      {
+        "Section Name": "Command line profiler metrics",
+        "Metric Name": "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum",
+        "Metric Unit": "sector",
+        "Metric Value": "101246616"
+      },
+      {
+        "Section Name": "Command line profiler metrics",
+        "Metric Name": "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum",
+        "Metric Unit": "sector",
+        "Metric Value": "49708286"
+      },
+      {
+        "Section Name": "Command line profiler metrics",
+        "Metric Name": "smsp__thread_inst_executed_per_inst_executed.ratio",
+        "Metric Unit": "",
+        "Metric Value": "19.83"
+      },
+      {
+        "Section Name": "Command line profiler metrics",
+        "Metric Name": "smsp__warp_issue_stalled_barrier_per_warp_active.pct",
+        "Metric Unit": "%",
+        "Metric Value": "18.10"
+      },
+      {
+        "Section Name": "Command line profiler metrics",
+        "Metric Name": "smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct",
+        "Metric Unit": "%",
+        "Metric Value": "25.22"
+      },
+      {
+        "Section Name": "GPU Speed Of Light Throughput",
+        "Metric Name": "DRAM Frequency",
+        "Metric Unit": "Ghz",
+        "Metric Value": "16.79"
+      },
+      {
+        "Section Name": "GPU Speed Of Light Throughput",
+        "Metric Name": "SM Frequency",
+        "Metric Unit": "Ghz",
+        "Metric Value": "2.98"
+      },
+      {
+        "Section Name": "GPU Speed Of Light Throughput",
+        "Metric Name": "Elapsed Cycles",
+        "Metric Unit": "cycle",
+        "Metric Value": "91538821"
+      },
+      {
+        "Section Name": "GPU Speed Of Light Throughput",
+        "Metric Name": "Memory Throughput",
+        "Metric Unit": "%",
+        "Metric Value": "6.39"
+      },
+      {
+        "Section Name": "GPU Speed Of Light Throughput",
+        "Metric Name": "DRAM Throughput",
+        "Metric Unit": "%",
+        "Metric Value": "0.07"
+      },
+      {
+        "Section Name": "GPU Speed Of Light Throughput",
+        "Metric Name": "Duration",
+        "Metric Unit": "ms",
+        "Metric Value": "30.74"
+      },
+      {
+        "Section Name": "GPU Speed Of Light Throughput",
+        "Metric Name": "L1/TEX Cache Throughput",
+        "Metric Unit": "%",
+        "Metric Value": "9.72"
+      },
+      {
+        "Section Name": "GPU Speed Of Light Throughput",
+        "Metric Name": "L2 Cache Throughput",
+        "Metric Unit": "%",
+        "Metric Value": "4.42"
+      },
+      {
+        "Section Name": "GPU Speed Of Light Throughput",
+        "Metric Name": "SM Active Cycles",
+        "Metric Unit": "cycle",
+        "Metric Value": "60150558.97"
+      },
+      {
+        "Section Name": "GPU Speed Of Light Throughput",
+        "Metric Name": "Compute (SM) Throughput",
+        "Metric Unit": "%",
+        "Metric Value": "6.39"
+      },
+      {
+        "Section Name": "Scheduler Statistics",
+        "Metric Name": "One or More Eligible",
+        "Metric Unit": "%",
+        "Metric Value": "9.52"
+      },
+      {
+        "Section Name": "Scheduler Statistics",
+        "Metric Name": "Issued Warp Per Scheduler",
+        "Metric Unit": "",
+        "Metric Value": "0.10"
+      },
+      {
+        "Section Name": "Scheduler Statistics",
+        "Metric Name": "No Eligible",
+        "Metric Unit": "%",
+        "Metric Value": "90.48"
+      },
+      {
+        "Section Name": "Scheduler Statistics",
+        "Metric Name": "Active Warps Per Scheduler",
+        "Metric Unit": "warp",
+        "Metric Value": "1"
+      },
+      {
+        "Section Name": "Scheduler Statistics",
+        "Metric Name": "Eligible Warps Per Scheduler",
+        "Metric Unit": "warp",
+        "Metric Value": "0.10"
+      },
+      {
+        "Section Name": "Launch Statistics",
+        "Metric Name": "Block Size",
+        "Metric Unit": "",
+        "Metric Value": "128"
+      },
+      {
+        "Section Name": "Launch Statistics",
+        "Metric Name": "Cluster Scheduling Policy",
+        "Metric Unit": "",
+        "Metric Value": "PolicySpread"
+      },
+      {
+        "Section Name": "Launch Statistics",
+        "Metric Name": "Cluster Size",
+        "Metric Unit": "",
+        "Metric Value": "0"
+      },
+      {
+        "Section Name": "Launch Statistics",
+        "Metric Name": "Function Cache Configuration",
+        "Metric Unit": "",
+        "Metric Value": "CachePreferNone"
+      },
+      {
+        "Section Name": "Launch Statistics",
+        "Metric Name": "Grid Size",
+        "Metric Unit": "",
+        "Metric Value": "48"
+      },
+      {
+        "Section Name": "Launch Statistics",
+        "Metric Name": "Preferred Cluster Size",
+        "Metric Unit": "",
+        "Metric Value": "0"
+      },
+      {
+        "Section Name": "Launch Statistics",
+        "Metric Name": "Registers Per Thread",
+        "Metric Unit": "register/thread",
+        "Metric Value": "128"
+      },
+      {
+        "Section Name": "Launch Statistics",
+        "Metric Name": "Shared Memory Configuration Size",
+        "Metric Unit": "Kbyte",
+        "Metric Value": "102.40"
+      },
+      {
+        "Section Name": "Launch Statistics",
+        "Metric Name": "Driver Shared Memory Per Block",
+        "Metric Unit": "Kbyte/block",
+        "Metric Value": "1.02"
+      },
+      {
+        "Section Name": "Launch Statistics",
+        "Metric Name": "Dynamic Shared Memory Per Block",
+        "Metric Unit": "byte/block",
+        "Metric Value": "0"
+      },
+      {
+        "Section Name": "Launch Statistics",
+        "Metric Name": "Static Shared Memory Per Block",
+        "Metric Unit": "Kbyte/block",
+        "Metric Value": "23.42"
+      },
+      {
+        "Section Name": "Launch Statistics",
+        "Metric Name": "# SMs",
+        "Metric Unit": "SM",
+        "Metric Value": "70"
+      },
+      {
+        "Section Name": "Launch Statistics",
+        "Metric Name": "Stack Size",
+        "Metric Unit": "",
+        "Metric Value": "1680"
+      },
+      {
+        "Section Name": "Launch Statistics",
+        "Metric Name": "Threads",
+        "Metric Unit": "thread",
+        "Metric Value": "6144"
+      },
+      {
+        "Section Name": "Launch Statistics",
+        "Metric Name": "# TPCs",
+        "Metric Unit": "",
+        "Metric Value": "35"
+      },
+      {
+        "Section Name": "Launch Statistics",
+        "Metric Name": "Enabled TPC IDs",
+        "Metric Unit": "",
+        "Metric Value": "all"
+      },
+      {
+        "Section Name": "Launch Statistics",
+        "Metric Name": "Uses Green Context",
+        "Metric Unit": "",
+        "Metric Value": "0"
+      },
+      {
+        "Section Name": "Launch Statistics",
+        "Metric Name": "Waves Per SM",
+        "Metric Unit": "",
+        "Metric Value": "0.17"
+      },
+      {
+        "Section Name": "Occupancy",
+        "Metric Name": "Max Active Clusters",
+        "Metric Unit": "cluster",
+        "Metric Value": "0"
+      },
+      {
+        "Section Name": "Occupancy",
+        "Metric Name": "Max Cluster Size",
+        "Metric Unit": "block",
+        "Metric Value": "8"
+      },
+      {
+        "Section Name": "Occupancy",
+        "Metric Name": "Overall GPU Occupancy",
+        "Metric Unit": "%",
+        "Metric Value": "0"
+      },
+      {
+        "Section Name": "Occupancy",
+        "Metric Name": "Cluster Occupancy",
+        "Metric Unit": "%",
+        "Metric Value": "0"
+      },
+      {
+        "Section Name": "Occupancy",
+        "Metric Name": "Block Limit Barriers",
+        "Metric Unit": "block",
+        "Metric Value": "6"
+      },
+      {
+        "Section Name": "Occupancy",
+        "Metric Name": "Block Limit SM",
+        "Metric Unit": "block",
+        "Metric Value": "24"
+      },
+      {
+        "Section Name": "Occupancy",
+        "Metric Name": "Block Limit Registers",
+        "Metric Unit": "block",
+        "Metric Value": "4"
+      },
+      {
+        "Section Name": "Occupancy",
+        "Metric Name": "Block Limit Shared Mem",
+        "Metric Unit": "block",
+        "Metric Value": "4"
+      },
+      {
+        "Section Name": "Occupancy",
+        "Metric Name": "Block Limit Warps",
+        "Metric Unit": "block",
+        "Metric Value": "12"
+      },
+      {
+        "Section Name": "Occupancy",
+        "Metric Name": "Theoretical Active Warps per SM",
+        "Metric Unit": "warp",
+        "Metric Value": "16"
+      },
+      {
+        "Section Name": "Occupancy",
+        "Metric Name": "Theoretical Occupancy",
+        "Metric Unit": "%",
+        "Metric Value": "33.33"
+      },
+      {
+        "Section Name": "Occupancy",
+        "Metric Name": "Achieved Occupancy",
+        "Metric Unit": "%",
+        "Metric Value": "8.33"
+      },
+      {
+        "Section Name": "Occupancy",
+        "Metric Name": "Achieved Active Warps Per SM",
+        "Metric Unit": "warp",
+        "Metric Value": "4.00"
+      }
+    ]
+  },
+  "small_single_image_nsys": {
+    "Time (%)": "97.6",
+    "Total Time (ns)": "395046508",
+    "Instances": "7",
+    "Avg (ns)": "56435215.4",
+    "Med (ns)": "61346052.0",
+    "Min (ns)": "30439623",
+    "Max (ns)": "87991745",
+    "StdDev (ns)": "20416635.7",
+    "Name": "void k_recon<(int)0, (int)8>(GpBatch, GpParams, const unsigned int *)"
+  }
+}

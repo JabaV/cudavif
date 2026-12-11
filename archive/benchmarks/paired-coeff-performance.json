@@ -1,0 +1,121 @@
+{
+  "width": 720,
+  "height": 719,
+  "count": 64,
+  "qindex": 48,
+  "batch": 64,
+  "results": [
+    {
+      "mode": "control",
+      "wall_s": 2.9956503360299394,
+      "pictures_s": 21.364309188641023,
+      "recon_s": 1.685375732421875,
+      "peak_device_bytes": 1590538320
+    },
+    {
+      "mode": "levels",
+      "wall_s": 3.598122652969323,
+      "pictures_s": 17.787053464446103,
+      "recon_s": 2.46512841796875,
+      "peak_device_bytes": 1589876656
+    },
+    {
+      "mode": "levels_fast",
+      "wall_s": 3.3268774929456413,
+      "pictures_s": 19.237257799755632,
+      "recon_s": 2.270878662109375,
+      "peak_device_bytes": 1589876656
+    },
+    {
+      "mode": "low75",
+      "wall_s": 4.77752425102517,
+      "pictures_s": 13.396059682222809,
+      "recon_s": 3.69512646484375,
+      "peak_device_bytes": 2187891184
+    },
+    {
+      "mode": "low75_fast",
+      "wall_s": 4.731375984963961,
+      "pictures_s": 13.526720388189037,
+      "recon_s": 3.60917333984375,
+      "peak_device_bytes": 2187891184
+    },
+    {
+      "mode": "low75_fast",
+      "wall_s": 4.663829502067529,
+      "pictures_s": 13.72262857628652,
+      "recon_s": 3.549421630859375,
+      "peak_device_bytes": 2187891184
+    },
+    {
+      "mode": "low75",
+      "wall_s": 4.740612957044505,
+      "pictures_s": 13.500363893849766,
+      "recon_s": 3.675447021484375,
+      "peak_device_bytes": 2187891184
+    },
+    {
+      "mode": "levels_fast",
+      "wall_s": 3.440096087055281,
+      "pictures_s": 18.604131506914953,
+      "recon_s": 2.3687802734375,
+      "peak_device_bytes": 1589876656
+    },
+    {
+      "mode": "levels",
+      "wall_s": 3.5044550530146807,
+      "pictures_s": 18.262468495620876,
+      "recon_s": 2.4194814453125,
+      "peak_device_bytes": 1589876656
+    },
+    {
+      "mode": "control",
+      "wall_s": 2.5940235240850598,
+      "pictures_s": 24.67209699749099,
+      "recon_s": 1.5632698974609376,
+      "peak_device_bytes": 1590538320
+    }
+  ],
+  "quality": {
+    "control": {
+      "ssimulacra2": 88.55161588,
+      "butteraugli": 1.1724705696,
+      "sha256": "ef76364bd21bedd5b92ab0abec37882047eb6e29cd90740e115b1f36d602478f",
+      "bytes": 179599
+    },
+    "levels": {
+      "ssimulacra2": 88.58665057,
+      "butteraugli": 1.3621935844,
+      "sha256": "9828ae71b287b647a95de99bc6871e4f9bbac2eb84bddae5055838916f1bb92b",
+      "bytes": 178881
+    },
+    "levels_fast": {
+      "ssimulacra2": 88.58665057,
+      "butteraugli": 1.3621935844,
+      "sha256": "9828ae71b287b647a95de99bc6871e4f9bbac2eb84bddae5055838916f1bb92b",
+      "bytes": 178881
+    },
+    "low75": {
+      "ssimulacra2": 88.36363278,
+      "butteraugli": 1.2136850357,
+      "sha256": "c85e3e30cf6c76099efcdfd45e85c01f7f2f0d94f2211a8e1c79d631399244e3",
+      "bytes": 175947
+    },
+    "low75_fast": {
+      "ssimulacra2": 88.36363278,
+      "butteraugli": 1.2136850357,
+      "sha256": "c85e3e30cf6c76099efcdfd45e85c01f7f2f0d94f2211a8e1c79d631399244e3",
+      "bytes": 175947
+    }
+  },
+  "verified_pairs": {
+    "levels": 288,
+    "low75": 288
+  },
+  "verified_output": "Identical SHA-256 and metrics for old and new kernels, cross-checked by libaom and dav1d.",
+  "speedup_percent": {
+    "levels": 4.970571727937201,
+    "low75": 1.3121647471262765
+  },
+  "encoder_sha256": "88d5909bb0fb93ed590ab5711d3a4963856409f37e7323d68d89d1de8f48d357"
+}

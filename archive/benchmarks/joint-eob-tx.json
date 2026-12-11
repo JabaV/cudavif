@@ -1,0 +1,490 @@
+{
+  "points": 312,
+  "decoder_agreement": 312,
+  "matching_prior_control_points": 156,
+  "encoder_sha256": "88d220205c2143e3a344f81d8b43c4ebf01f60655872d822661567a25a82f1e0",
+  "modes": {
+    "control": 8,
+    "four-cuts": 14,
+    "tx-eob": 16,
+    "tx-only": 18
+  },
+  "results": {
+    "dev-photos": {
+      "comparisons": {
+        "four-cuts_vs_control": {
+          "ssimulacra2": {
+            "images": 4,
+            "missing": 0,
+            "percent": 0.05218970341294985,
+            "ci95": [
+              -0.24523248993947455,
+              0.35049867103498145
+            ]
+          },
+          "neg_butteraugli": {
+            "images": 4,
+            "missing": 0,
+            "percent": 0.944800375991661,
+            "ci95": [
+              -2.185525447482981,
+              4.515059460427899
+            ]
+          },
+          "ssim_y": {
+            "images": 4,
+            "missing": 0,
+            "percent": 0.10548742785203157,
+            "ci95": [
+              0.050650514630489946,
+              0.1477359321198152
+            ]
+          }
+        },
+        "tx-eob_vs_four-cuts": {
+          "ssimulacra2": {
+            "images": 4,
+            "missing": 0,
+            "percent": -0.01575444399824483,
+            "ci95": [
+              -0.28993562830183744,
+              0.4302117909328727
+            ]
+          },
+          "neg_butteraugli": {
+            "images": 4,
+            "missing": 0,
+            "percent": 2.228342097822012,
+            "ci95": [
+              -2.3493959433746068,
+              8.59063723926328
+            ]
+          },
+          "ssim_y": {
+            "images": 4,
+            "missing": 0,
+            "percent": -0.031270730909988734,
+            "ci95": [
+              -0.1543282870470946,
+              0.08567944631988694
+            ]
+          }
+        },
+        "tx-only_vs_control": {
+          "ssimulacra2": {
+            "images": 4,
+            "missing": 0,
+            "percent": 0.11088381695614306,
+            "ci95": [
+              -0.21645696477498177,
+              0.43929844297185616
+            ]
+          },
+          "neg_butteraugli": {
+            "images": 4,
+            "missing": 0,
+            "percent": -1.1631036686646319,
+            "ci95": [
+              -2.324184868358242,
+              0.03281283126166768
+            ]
+          },
+          "ssim_y": {
+            "images": 4,
+            "missing": 0,
+            "percent": 0.00208499797684247,
+            "ci95": [
+              -0.047909664434174645,
+              0.05210466703115439
+            ]
+          }
+        },
+        "tx-eob_vs_tx-only": {
+          "ssimulacra2": {
+            "images": 4,
+            "missing": 0,
+            "percent": -0.07796299524585447,
+            "ci95": [
+              -0.4015178913640712,
+              0.3636365763905061
+            ]
+          },
+          "neg_butteraugli": {
+            "images": 4,
+            "missing": 0,
+            "percent": 4.376178066417489,
+            "ci95": [
+              -1.7566905152734853,
+              12.039865506222093
+            ]
+          },
+          "ssim_y": {
+            "images": 4,
+            "missing": 0,
+            "percent": 0.07016911512003728,
+            "ci95": [
+              0.009829761464186659,
+              0.13054487357337918
+            ]
+          }
+        }
+      },
+      "vs_aom": {
+        "control": {
+          "images": 4,
+          "missing": 0,
+          "percent": 4.082702001244675,
+          "ci95": [
+            2.7390994169901917,
+            5.431184808836935
+          ]
+        },
+        "four-cuts": {
+          "images": 4,
+          "missing": 0,
+          "percent": 4.115610095590993,
+          "ci95": [
+            3.067891079286131,
+            5.153464693933111
+          ]
+        },
+        "tx-eob": {
+          "images": 4,
+          "missing": 0,
+          "percent": 4.086887334466479,
+          "ci95": [
+            2.7188795813341944,
+            5.272599686066708
+          ]
+        },
+        "tx-only": {
+          "images": 4,
+          "missing": 0,
+          "percent": 4.135026906449552,
+          "ci95": [
+            3.078285655891774,
+            5.133293850355821
+          ]
+        }
+      }
+    },
+    "dev-crops": {
+      "comparisons": {
+        "four-cuts_vs_control": {
+          "ssimulacra2": {
+            "images": 9,
+            "missing": 0,
+            "percent": 0.6422124669781392,
+            "ci95": [
+              -0.8866074244876657,
+              2.016257230965967
+            ]
+          },
+          "neg_butteraugli": {
+            "images": 9,
+            "missing": 0,
+            "percent": -0.240707037154255,
+            "ci95": [
+              -1.2258670561356055,
+              0.7511652124507366
+            ]
+          },
+          "ssim_y": {
+            "images": 9,
+            "missing": 0,
+            "percent": 0.14204344366365237,
+            "ci95": [
+              -0.004127961047796608,
+              0.30146887461689204
+            ]
+          }
+        },
+        "tx-eob_vs_four-cuts": {
+          "ssimulacra2": {
+            "images": 9,
+            "missing": 0,
+            "percent": 0.05975638379439766,
+            "ci95": [
+              -0.8069778022682306,
+              1.0054819825282784
+            ]
+          },
+          "neg_butteraugli": {
+            "images": 9,
+            "missing": 0,
+            "percent": 1.0357822439145035,
+            "ci95": [
+              0.13359516553896825,
+              2.53130542596508
+            ]
+          },
+          "ssim_y": {
+            "images": 9,
+            "missing": 0,
+            "percent": -0.0405421545211258,
+            "ci95": [
+              -0.1255413755393527,
+              0.03414027664173726
+            ]
+          }
+        },
+        "tx-only_vs_control": {
+          "ssimulacra2": {
+            "images": 9,
+            "missing": 0,
+            "percent": 0.20310146221559638,
+            "ci95": [
+              -0.4232492225195623,
+              0.9300846056696304
+            ]
+          },
+          "neg_butteraugli": {
+            "images": 9,
+            "missing": 0,
+            "percent": -0.23386412903782008,
+            "ci95": [
+              -0.7036442209062156,
+              0.13196647281651924
+            ]
+          },
+          "ssim_y": {
+            "images": 9,
+            "missing": 0,
+            "percent": 0.03120650062679303,
+            "ci95": [
+              -0.04771088696590961,
+              0.1139802796085278
+            ]
+          }
+        },
+        "tx-eob_vs_tx-only": {
+          "ssimulacra2": {
+            "images": 9,
+            "missing": 0,
+            "percent": 0.4890065487028938,
+            "ci95": [
+              -0.25480243214058024,
+              1.3045608480629372
+            ]
+          },
+          "neg_butteraugli": {
+            "images": 9,
+            "missing": 0,
+            "percent": 1.0406626790212294,
+            "ci95": [
+              -0.8802263349743988,
+              3.661099003717839
+            ]
+          },
+          "ssim_y": {
+            "images": 9,
+            "missing": 0,
+            "percent": 0.07139663268771745,
+            "ci95": [
+              -0.054448157123395596,
+              0.20893370445838466
+            ]
+          }
+        }
+      },
+      "vs_aom": {
+        "control": {
+          "images": 9,
+          "missing": 0,
+          "percent": 4.119855778628833,
+          "ci95": [
+            1.4143778578916302,
+            6.883344862964097
+          ]
+        },
+        "four-cuts": {
+          "images": 9,
+          "missing": 0,
+          "percent": 4.891748426417079,
+          "ci95": [
+            2.0208920871100715,
+            7.684941843791875
+          ]
+        },
+        "tx-eob": {
+          "images": 9,
+          "missing": 0,
+          "percent": 4.931535965776688,
+          "ci95": [
+            2.190918397227589,
+            7.442086864988519
+          ]
+        },
+        "tx-only": {
+          "images": 9,
+          "missing": 0,
+          "percent": 4.374745394444281,
+          "ci95": [
+            1.8174889115780013,
+            6.883235519646832
+          ]
+        }
+      }
+    }
+  },
+  "performance": {
+    "width": 720,
+    "height": 719,
+    "qindex": 48,
+    "input": "repeated photograph from matched-720",
+    "contention": "CPU anchor encodes, device compiler and other workloads present; no isolated throughput claim",
+    "first_sequence": {
+      "width": 720,
+      "height": 719,
+      "count": 64,
+      "qindex": 48,
+      "batch": 64,
+      "results": [
+        {
+          "mode": "control",
+          "wall_s": 3.507142769987695,
+          "pictures_s": 18.248472958580056,
+          "recon_s": 2.243541015625,
+          "peak_device_bytes": 1589876656
+        },
+        {
+          "mode": "four-cuts",
+          "wall_s": 6.815092300996184,
+          "pictures_s": 9.390921967505108,
+          "recon_s": 2.3867822265625,
+          "peak_device_bytes": 1590103088
+        },
+        {
+          "mode": "tx-eob",
+          "wall_s": 3.771865103044547,
+          "pictures_s": 16.96773300517586,
+          "recon_s": 2.66908251953125,
+          "peak_device_bytes": 1589816368
+        }
+      ],
+      "quality": {
+        "control": {
+          "ssimulacra2": 88.58665057,
+          "butteraugli": 1.3621935844,
+          "sha256": "9828ae71b287b647a95de99bc6871e4f9bbac2eb84bddae5055838916f1bb92b",
+          "bytes": 178881
+        },
+        "four-cuts": {
+          "ssimulacra2": 88.56663255,
+          "butteraugli": 1.3592526913,
+          "sha256": "7541b7a59c6b44cb161d303757ccb39c47b38ef785576ecc067b1464237b92cd",
+          "bytes": 178475
+        },
+        "tx-eob": {
+          "ssimulacra2": 88.48913127,
+          "butteraugli": 1.1574844122,
+          "sha256": "b495eef64535857b1c763ca9918ec6f2fbbb003033d186d86c82be71c9759428",
+          "bytes": 178483
+        }
+      },
+      "failure": {
+        "mode": "tx-only",
+        "count": 64,
+        "timeout_s": 180
+      }
+    },
+    "repeat": [
+      {
+        "mode": "control",
+        "count": 64,
+        "wall_s": 6.160581981996074,
+        "pictures_s": 10.388628896918522,
+        "recon_s": 3.128087646484375,
+        "sha256": "9828ae71b287b647a95de99bc6871e4f9bbac2eb84bddae5055838916f1bb92b"
+      },
+      {
+        "mode": "four-cuts",
+        "count": 64,
+        "wall_s": 6.830243100994267,
+        "pictures_s": 9.370091086609147,
+        "recon_s": 4.87472216796875,
+        "sha256": "7541b7a59c6b44cb161d303757ccb39c47b38ef785576ecc067b1464237b92cd"
+      },
+      {
+        "mode": "tx-eob",
+        "count": 64,
+        "wall_s": 4.970488829072565,
+        "pictures_s": 12.875997150554236,
+        "recon_s": 2.749271728515625,
+        "sha256": "b495eef64535857b1c763ca9918ec6f2fbbb003033d186d86c82be71c9759428"
+      },
+      {
+        "mode": "tx-only",
+        "count": 64,
+        "error": "timeout",
+        "timeout_s": 25,
+        "stdout_len": 0,
+        "stderr_tail": ""
+      },
+      {
+        "mode": "tx-only",
+        "count": 64,
+        "wall_s": 8.175474599003792,
+        "pictures_s": 7.828291706489873,
+        "recon_s": 4.977810546875,
+        "sha256": "769447bfeebd56606921d293c70e80fa66456314a82fce86ee8a2de5c51905a8"
+      },
+      {
+        "mode": "tx-eob",
+        "count": 64,
+        "wall_s": 4.067263041972183,
+        "pictures_s": 15.735397327281524,
+        "recon_s": 2.664680419921875,
+        "sha256": "b495eef64535857b1c763ca9918ec6f2fbbb003033d186d86c82be71c9759428"
+      },
+      {
+        "mode": "four-cuts",
+        "count": 64,
+        "wall_s": 4.152538896072656,
+        "pictures_s": 15.41225780221571,
+        "recon_s": 2.463765380859375,
+        "sha256": "7541b7a59c6b44cb161d303757ccb39c47b38ef785576ecc067b1464237b92cd"
+      },
+      {
+        "mode": "control",
+        "count": 64,
+        "wall_s": 6.000994521076791,
+        "pictures_s": 10.66489892220667,
+        "recon_s": 2.27919677734375,
+        "sha256": "9828ae71b287b647a95de99bc6871e4f9bbac2eb84bddae5055838916f1bb92b"
+      },
+      {
+        "mode": "tx-only",
+        "count": 1,
+        "wall_s": 3.979413597029634,
+        "pictures_s": 0.25129330631689883,
+        "recon_s": 2.939627685546875,
+        "sha256": "769447bfeebd56606921d293c70e80fa66456314a82fce86ee8a2de5c51905a8"
+      },
+      {
+        "mode": "tx-only",
+        "count": 8,
+        "wall_s": 3.960699093993753,
+        "pictures_s": 2.0198454389356892,
+        "recon_s": 2.770693115234375,
+        "sha256": "769447bfeebd56606921d293c70e80fa66456314a82fce86ee8a2de5c51905a8"
+      },
+      {
+        "mode": "tx-only",
+        "count": 16,
+        "wall_s": 3.73017321806401,
+        "pictures_s": 4.289345042347424,
+        "recon_s": 1.8666834716796874,
+        "sha256": "769447bfeebd56606921d293c70e80fa66456314a82fce86ee8a2de5c51905a8"
+      },
+      {
+        "mode": "tx-only",
+        "count": 32,
+        "wall_s": 4.617271197028458,
+        "pictures_s": 6.930500426441114,
+        "recon_s": 1.6459044189453125,
+        "sha256": "769447bfeebd56606921d293c70e80fa66456314a82fce86ee8a2de5c51905a8"
+      }
+    ]
+  }
+}

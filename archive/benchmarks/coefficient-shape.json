@@ -1,0 +1,3733 @@
+{
+  "method": "CUDA qindex 48; interpolation of libaom speed 0 without restoration at the same SSIMULACRA2, segment-linear counts by each image and plane",
+  "matched": {
+    "0c73e9f99274d223": {
+      "matched_ssimulacra2": 89.87559442,
+      "current_bytes": 76285,
+      "interpolated_aom_bytes": 65916.80550764244,
+      "relative_bytes": 1.1572921262265277,
+      "relative_syntax_per_plane": [
+        {
+          "nonempty": 0.7401595651462358,
+          "eob": 1.0873916721292887,
+          "nonzero": 0.9735351541584929,
+          "q1": 0.8864122284385259,
+          "q2": 0.9779327862543651,
+          "q3to14": 1.1029059530436889,
+          "q15plus": 1.108821843713789,
+          "tail1": 0.6854713292325234
+        },
+        {
+          "nonempty": 1.8501175549538553,
+          "eob": 1.3639540012867601,
+          "nonzero": 1.3481317520184766,
+          "q1": 2.928480161056129,
+          "q2": 0.7116938469391304,
+          "q3to14": 0.839869864446903,
+          "q15plus": 0.9371999162321768,
+          "tail1": 4.204268031298711
+        },
+        {
+          "nonempty": 1.8675132077720842,
+          "eob": 1.4037978801319753,
+          "nonzero": 1.3463448511671277,
+          "q1": 3.5673978344960395,
+          "q2": 0.7355330133060097,
+          "q3to14": 0.7961089391269036,
+          "q15plus": 0.5402672008941873,
+          "tail1": 4.906475695875595
+        }
+      ]
+    },
+    "2cd2ae64c42b5ed7": {
+      "matched_ssimulacra2": 88.681045,
+      "current_bytes": 153096,
+      "interpolated_aom_bytes": 149489.38460154342,
+      "relative_bytes": 1.0241262308228094,
+      "relative_syntax_per_plane": [
+        {
+          "nonempty": 0.9013947920981678,
+          "eob": 0.9879593645257198,
+          "nonzero": 0.9865782959709642,
+          "q1": 0.966421968521535,
+          "q2": 1.0008429724816879,
+          "q3to14": 1.0239669353923024,
+          "q15plus": 1.0350892934945526,
+          "tail1": 0.881714482437653
+        },
+        {
+          "nonempty": 1.5284265108247381,
+          "eob": 0.858016235339486,
+          "nonzero": 0.9551713951268384,
+          "q1": 1.0423817618922897,
+          "q2": 0.8985458692553676,
+          "q3to14": 0.6918423164345378,
+          "q15plus": 0.09398189507618655,
+          "tail1": 1.5182948780964833
+        },
+        {
+          "nonempty": 1.4056099215577496,
+          "eob": 0.8045789068409052,
+          "nonzero": 0.9090018496061992,
+          "q1": 0.9283461773026058,
+          "q2": 0.9983125421862671,
+          "q3to14": 0.632351319438503,
+          "q15plus": 0.37834986668305415,
+          "tail1": 1.3383103457154888
+        }
+      ]
+    },
+    "63e2c41f873864a3": {
+      "matched_ssimulacra2": 88.05452946,
+      "current_bytes": 252277,
+      "interpolated_aom_bytes": 237097.92831291535,
+      "relative_bytes": 1.0640202628301827,
+      "relative_syntax_per_plane": [
+        {
+          "nonempty": 1.2635384827756915,
+          "eob": 0.9845127169628721,
+          "nonzero": 0.9846772071318183,
+          "q1": 0.9713647005452801,
+          "q2": 1.0282237749355947,
+          "q3to14": 0.9895809907603491,
+          "q15plus": 0.8328912199825274,
+          "tail1": 1.2479306379190227
+        },
+        {
+          "nonempty": 2.6715871111997926,
+          "eob": 0.9263243419139761,
+          "nonzero": 1.104407379447271,
+          "q1": 1.4428539057189664,
+          "q2": 0.7752147762829509,
+          "q3to14": 0.8007167651969441,
+          "q15plus": 0.19715752055985833,
+          "tail1": 2.8905832161348166
+        },
+        {
+          "nonempty": 2.7952091565364507,
+          "eob": 0.9520143383110607,
+          "nonzero": 1.139502036394691,
+          "q1": 1.6445006538657712,
+          "q2": 0.7876968243096474,
+          "q3to14": 0.8409642860517996,
+          "q15plus": 0.3249890611038487,
+          "tail1": 3.0186112551813
+        }
+      ]
+    },
+    "98224ef7ddddcbe3": {
+      "matched_ssimulacra2": 87.23454616,
+      "current_bytes": 82178,
+      "interpolated_aom_bytes": 81683.76124965046,
+      "relative_bytes": 1.0060506365376467,
+      "relative_syntax_per_plane": [
+        {
+          "nonempty": 0.786477923141986,
+          "eob": 1.07503024018667,
+          "nonzero": 0.9463826356413321,
+          "q1": 0.9220963821217366,
+          "q2": 1.0342905438694994,
+          "q3to14": 1.0748926889873784,
+          "q15plus": 0.7756231347984429,
+          "tail1": 0.7803678975016227
+        },
+        {
+          "nonempty": 1.1215469240641103,
+          "eob": 1.1923500262520625,
+          "nonzero": 1.0968870701901092,
+          "q1": 1.1755558588574766,
+          "q2": 1.0923355762755265,
+          "q3to14": 0.9907226527313842,
+          "q15plus": 0.5903047023799132,
+          "tail1": 1.1852203049437628
+        },
+        {
+          "nonempty": 1.1099091303405348,
+          "eob": 1.1784241275766547,
+          "nonzero": 1.0733534789792392,
+          "q1": 1.1753695069857153,
+          "q2": 1.0918805213908065,
+          "q3to14": 0.941111342993036,
+          "q15plus": 0.47916453530883024,
+          "tail1": 1.16228314302349
+        }
+      ]
+    },
+    "b2dc8e2437e8803f": {
+      "matched_ssimulacra2": 85.78262769,
+      "current_bytes": 83733,
+      "interpolated_aom_bytes": 84315.67349526327,
+      "relative_bytes": 0.993089380999892,
+      "relative_syntax_per_plane": [
+        {
+          "nonempty": 0.5069143090256709,
+          "eob": 1.2148147077527816,
+          "nonzero": 1.0343761859278964,
+          "q1": 0.9783660277747477,
+          "q2": 1.1461348420857433,
+          "q3to14": 1.285501388439858,
+          "q15plus": 1.8126299162216424,
+          "tail1": 0.5085734540168788
+        },
+        {
+          "nonempty": 0.6589227171427884,
+          "eob": 1.3272609355079756,
+          "nonzero": 1.0231431374925115,
+          "q1": 1.0689635379030986,
+          "q2": 0.7406056637022967,
+          "q3to14": 1.1422754845138676,
+          "q15plus": 2.893171217656322,
+          "tail1": 0.7007651150684698
+        },
+        {
+          "nonempty": 0.6208749135799025,
+          "eob": 1.4625046714137715,
+          "nonzero": 1.0350806640754906,
+          "q1": 1.0895285859933057,
+          "q2": 0.8184698578924169,
+          "q3to14": 0.8947364013099914,
+          "q15plus": 1.6702339394205055,
+          "tail1": 0.6514085632453968
+        }
+      ]
+    },
+    "d45ddbd7bdfcf3a1": {
+      "matched_ssimulacra2": 88.62712242,
+      "current_bytes": 122005,
+      "interpolated_aom_bytes": 114203.73955659567,
+      "relative_bytes": 1.0683100262188725,
+      "relative_syntax_per_plane": [
+        {
+          "nonempty": 0.9857691568590049,
+          "eob": 1.0051404378656166,
+          "nonzero": 0.9642330360178003,
+          "q1": 0.953047453406991,
+          "q2": 0.9805387844330693,
+          "q3to14": 0.9880500823233659,
+          "q15plus": 0.7933124828872823,
+          "tail1": 0.9926881226292433
+        },
+        {
+          "nonempty": 2.2299883639682663,
+          "eob": 1.0361934134133235,
+          "nonzero": 1.0586045894204377,
+          "q1": 1.4250454512359285,
+          "q2": 0.8095626075292411,
+          "q3to14": 0.690930269387198,
+          "q15plus": 0.05539197052921436,
+          "tail1": 2.666549592968707
+        },
+        {
+          "nonempty": 2.2600264675746677,
+          "eob": 1.0825277931726531,
+          "nonzero": 1.083901117371649,
+          "q1": 1.5179323192571215,
+          "q2": 0.803421312230735,
+          "q3to14": 0.6996222299364655,
+          "q15plus": 0.0679423391447709,
+          "tail1": 2.8549388058111074
+        }
+      ]
+    }
+  },
+  "relative_metrics_percent": {
+    "nonempty": [
+      -16.816434603024998,
+      52.239713724812084,
+      50.08063020413198
+    ],
+    "eob": [
+      5.621090502093629,
+      10.06347028503589,
+      12.303280569141295
+    ],
+    "nonzero": [
+      -1.8740078992858122,
+      9.134611085940513,
+      9.024424382400632
+    ],
+    "q1": [
+      -5.4279413646515895,
+      41.08723467902165,
+      48.18133421807651
+    ],
+    "q2": [
+      2.6481058140154445,
+      -17.09612273491601,
+      -13.62431760781787
+    ],
+    "q3to14": [
+      7.295637050413162,
+      -15.50924288131803,
+      -20.661369530457684
+    ],
+    "q15plus": [
+      1.07381924100991,
+      -65.64965023900886,
+      -60.82921880695365
+    ],
+    "tail1": [
+      -18.311246199606302,
+      85.59183690075088,
+      87.06073943955452
+    ]
+  },
+  "points": [
+    {
+      "image": "0c73e9f99274d223",
+      "q": 4,
+      "codec": "cuda",
+      "file_bytes": 130258,
+      "ssimulacra2": 93.59818864,
+      "planes": [
+        {
+          "blocks": 11854,
+          "zeros": 1387,
+          "nonempty_area": 718240,
+          "eob": 189761,
+          "q1": 27385,
+          "q2": 16495,
+          "q3to14": 55823,
+          "q15plus": 8493,
+          "tail1": 5120,
+          "nonzero": 108196,
+          "nonempty": 10467
+        },
+        {
+          "blocks": 10464,
+          "zeros": 3765,
+          "nonempty_area": 495728,
+          "eob": 41648,
+          "q1": 12568,
+          "q2": 3524,
+          "q3to14": 6850,
+          "q15plus": 287,
+          "tail1": 5176,
+          "nonzero": 23229,
+          "nonempty": 6699
+        },
+        {
+          "blocks": 10464,
+          "zeros": 2708,
+          "nonempty_area": 580400,
+          "eob": 55911,
+          "q1": 16434,
+          "q2": 4459,
+          "q3to14": 8956,
+          "q15plus": 630,
+          "tail1": 6142,
+          "nonzero": 30479,
+          "nonempty": 7756
+        }
+      ]
+    },
+    {
+      "image": "0c73e9f99274d223",
+      "q": 8,
+      "codec": "cuda",
+      "file_bytes": 95500,
+      "ssimulacra2": 91.96680412,
+      "planes": [
+        {
+          "blocks": 8854,
+          "zeros": 540,
+          "nonempty_area": 725616,
+          "eob": 174058,
+          "q1": 33993,
+          "q2": 18333,
+          "q3to14": 38256,
+          "q15plus": 3586,
+          "tail1": 5068,
+          "nonzero": 94168,
+          "nonempty": 8314
+        },
+        {
+          "blocks": 8067,
+          "zeros": 2513,
+          "nonempty_area": 525536,
+          "eob": 20762,
+          "q1": 7340,
+          "q2": 2642,
+          "q3to14": 3799,
+          "q15plus": 102,
+          "tail1": 3828,
+          "nonzero": 13883,
+          "nonempty": 5554
+        },
+        {
+          "blocks": 8067,
+          "zeros": 1833,
+          "nonempty_area": 602736,
+          "eob": 27223,
+          "q1": 9102,
+          "q2": 3298,
+          "q3to14": 5098,
+          "q15plus": 260,
+          "tail1": 4417,
+          "nonzero": 17758,
+          "nonempty": 6234
+        }
+      ]
+    },
+    {
+      "image": "0c73e9f99274d223",
+      "q": 12,
+      "codec": "cuda",
+      "file_bytes": 76285,
+      "ssimulacra2": 89.87559442,
+      "planes": [
+        {
+          "blocks": 7297,
+          "zeros": 380,
+          "nonempty_area": 685904,
+          "eob": 153619,
+          "q1": 35055,
+          "q2": 16322,
+          "q3to14": 26563,
+          "q15plus": 2100,
+          "tail1": 4714,
+          "nonzero": 80040,
+          "nonempty": 6917
+        },
+        {
+          "blocks": 6744,
+          "zeros": 1980,
+          "nonempty_area": 571440,
+          "eob": 16233,
+          "q1": 6219,
+          "q2": 2052,
+          "q3to14": 2462,
+          "q15plus": 71,
+          "tail1": 3297,
+          "nonzero": 10804,
+          "nonempty": 4764
+        },
+        {
+          "blocks": 6744,
+          "zeros": 1382,
+          "nonempty_area": 634336,
+          "eob": 20648,
+          "q1": 7662,
+          "q2": 2536,
+          "q3to14": 3475,
+          "q15plus": 176,
+          "tail1": 3785,
+          "nonzero": 13849,
+          "nonempty": 5362
+        }
+      ]
+    },
+    {
+      "image": "0c73e9f99274d223",
+      "q": 16,
+      "codec": "cuda",
+      "file_bytes": 65399,
+      "ssimulacra2": 87.99834282,
+      "planes": [
+        {
+          "blocks": 6355,
+          "zeros": 354,
+          "nonempty_area": 656080,
+          "eob": 139987,
+          "q1": 34866,
+          "q2": 13907,
+          "q3to14": 19770,
+          "q15plus": 1454,
+          "tail1": 4533,
+          "nonzero": 69997,
+          "nonempty": 6001
+        },
+        {
+          "blocks": 5913,
+          "zeros": 1648,
+          "nonempty_area": 595296,
+          "eob": 14762,
+          "q1": 6052,
+          "q2": 1745,
+          "q3to14": 1763,
+          "q15plus": 48,
+          "tail1": 3187,
+          "nonzero": 9608,
+          "nonempty": 4265
+        },
+        {
+          "blocks": 5913,
+          "zeros": 1127,
+          "nonempty_area": 659808,
+          "eob": 19014,
+          "q1": 7203,
+          "q2": 2289,
+          "q3to14": 2731,
+          "q15plus": 126,
+          "tail1": 3516,
+          "nonzero": 12349,
+          "nonempty": 4786
+        }
+      ]
+    },
+    {
+      "image": "0c73e9f99274d223",
+      "q": 20,
+      "codec": "cuda",
+      "file_bytes": 56910,
+      "ssimulacra2": 86.07661083,
+      "planes": [
+        {
+          "blocks": 5599,
+          "zeros": 377,
+          "nonempty_area": 606416,
+          "eob": 124370,
+          "q1": 32803,
+          "q2": 12680,
+          "q3to14": 14967,
+          "q15plus": 1053,
+          "tail1": 4105,
+          "nonzero": 61503,
+          "nonempty": 5222
+        },
+        {
+          "blocks": 5284,
+          "zeros": 1409,
+          "nonempty_area": 619600,
+          "eob": 13459,
+          "q1": 5679,
+          "q2": 1469,
+          "q3to14": 1400,
+          "q15plus": 42,
+          "tail1": 3017,
+          "nonzero": 8590,
+          "nonempty": 3875
+        },
+        {
+          "blocks": 5284,
+          "zeros": 933,
+          "nonempty_area": 674928,
+          "eob": 17328,
+          "q1": 6808,
+          "q2": 1924,
+          "q3to14": 2246,
+          "q15plus": 101,
+          "tail1": 3290,
+          "nonzero": 11079,
+          "nonempty": 4351
+        }
+      ]
+    },
+    {
+      "image": "0c73e9f99274d223",
+      "q": 24,
+      "codec": "cuda",
+      "file_bytes": 50980,
+      "ssimulacra2": 84.60841184,
+      "planes": [
+        {
+          "blocks": 5404,
+          "zeros": 504,
+          "nonempty_area": 604272,
+          "eob": 113407,
+          "q1": 31324,
+          "q2": 10983,
+          "q3to14": 12037,
+          "q15plus": 855,
+          "tail1": 3963,
+          "nonzero": 55199,
+          "nonempty": 4900
+        },
+        {
+          "blocks": 4996,
+          "zeros": 1372,
+          "nonempty_area": 618400,
+          "eob": 12247,
+          "q1": 5271,
+          "q2": 1348,
+          "q3to14": 1072,
+          "q15plus": 32,
+          "tail1": 2837,
+          "nonzero": 7723,
+          "nonempty": 3624
+        },
+        {
+          "blocks": 4996,
+          "zeros": 948,
+          "nonempty_area": 675520,
+          "eob": 16029,
+          "q1": 6564,
+          "q2": 1697,
+          "q3to14": 1847,
+          "q15plus": 80,
+          "tail1": 3204,
+          "nonzero": 10188,
+          "nonempty": 4048
+        }
+      ]
+    },
+    {
+      "image": "0c73e9f99274d223",
+      "q": 4,
+      "codec": "aom0_no_restoration",
+      "file_bytes": 113227,
+      "ssimulacra2": 93.78035072,
+      "planes": [
+        {
+          "blocks": 12786,
+          "zeros": 993,
+          "nonempty_area": 742784,
+          "eob": 175002,
+          "q1": 8270,
+          "q2": 13792,
+          "q3to14": 63541,
+          "q15plus": 12140,
+          "tail1": 3081,
+          "nonzero": 97743,
+          "nonempty": 11793
+        },
+        {
+          "blocks": 5860,
+          "zeros": 2107,
+          "nonempty_area": 539552,
+          "eob": 34976,
+          "q1": 6954,
+          "q2": 1134,
+          "q3to14": 7044,
+          "q15plus": 875,
+          "tail1": 2663,
+          "nonzero": 16007,
+          "nonempty": 3753
+        },
+        {
+          "blocks": 5860,
+          "zeros": 1514,
+          "nonempty_area": 606368,
+          "eob": 48029,
+          "q1": 9798,
+          "q2": 1481,
+          "q3to14": 8425,
+          "q15plus": 1982,
+          "tail1": 3366,
+          "nonzero": 21686,
+          "nonempty": 4346
+        }
+      ]
+    },
+    {
+      "image": "0c73e9f99274d223",
+      "q": 8,
+      "codec": "aom0_no_restoration",
+      "file_bytes": 85845,
+      "ssimulacra2": 92.78315872,
+      "planes": [
+        {
+          "blocks": 11920,
+          "zeros": 585,
+          "nonempty_area": 753104,
+          "eob": 148259,
+          "q1": 15426,
+          "q2": 24098,
+          "q3to14": 46111,
+          "q15plus": 6452,
+          "tail1": 2883,
+          "nonzero": 92087,
+          "nonempty": 11335
+        },
+        {
+          "blocks": 4105,
+          "zeros": 1334,
+          "nonempty_area": 567840,
+          "eob": 13368,
+          "q1": 1355,
+          "q2": 1416,
+          "q3to14": 5964,
+          "q15plus": 406,
+          "tail1": 644,
+          "nonzero": 9141,
+          "nonempty": 2771
+        },
+        {
+          "blocks": 4105,
+          "zeros": 967,
+          "nonempty_area": 632736,
+          "eob": 17240,
+          "q1": 1949,
+          "q2": 1341,
+          "q3to14": 7731,
+          "q15plus": 998,
+          "tail1": 905,
+          "nonzero": 12019,
+          "nonempty": 3138
+        }
+      ]
+    },
+    {
+      "image": "0c73e9f99274d223",
+      "q": 12,
+      "codec": "aom0_no_restoration",
+      "file_bytes": 74033,
+      "ssimulacra2": 91.88554434,
+      "planes": [
+        {
+          "blocks": 11754,
+          "zeros": 473,
+          "nonempty_area": 755840,
+          "eob": 144791,
+          "q1": 32016,
+          "q2": 20492,
+          "q3to14": 33401,
+          "q15plus": 3547,
+          "tail1": 6675,
+          "nonzero": 89456,
+          "nonempty": 11281
+        },
+        {
+          "blocks": 3607,
+          "zeros": 879,
+          "nonempty_area": 599520,
+          "eob": 11891,
+          "q1": 1075,
+          "q2": 3669,
+          "q3to14": 3389,
+          "q15plus": 179,
+          "tail1": 413,
+          "nonzero": 8312,
+          "nonempty": 2728
+        },
+        {
+          "blocks": 3607,
+          "zeros": 581,
+          "nonempty_area": 664704,
+          "eob": 14750,
+          "q1": 1163,
+          "q2": 4019,
+          "q3to14": 4882,
+          "q15plus": 562,
+          "tail1": 437,
+          "nonzero": 10626,
+          "nonempty": 3026
+        }
+      ]
+    },
+    {
+      "image": "0c73e9f99274d223",
+      "q": 16,
+      "codec": "aom0_no_restoration",
+      "file_bytes": 67379,
+      "ssimulacra2": 90.28492594,
+      "planes": [
+        {
+          "blocks": 10269,
+          "zeros": 419,
+          "nonempty_area": 754896,
+          "eob": 142620,
+          "q1": 39859,
+          "q2": 16902,
+          "q3to14": 25432,
+          "q15plus": 2007,
+          "tail1": 7184,
+          "nonzero": 84200,
+          "nonempty": 9850
+        },
+        {
+          "blocks": 3483,
+          "zeros": 877,
+          "nonempty_area": 593184,
+          "eob": 11848,
+          "q1": 1853,
+          "q2": 3081,
+          "q3to14": 3030,
+          "q15plus": 82,
+          "tail1": 679,
+          "nonzero": 8046,
+          "nonempty": 2606
+        },
+        {
+          "blocks": 3483,
+          "zeros": 576,
+          "nonempty_area": 661184,
+          "eob": 14649,
+          "q1": 1861,
+          "q2": 3661,
+          "q3to14": 4470,
+          "q15plus": 350,
+          "tail1": 671,
+          "nonzero": 10342,
+          "nonempty": 2907
+        }
+      ]
+    },
+    {
+      "image": "0c73e9f99274d223",
+      "q": 20,
+      "codec": "aom0_no_restoration",
+      "file_bytes": 59415,
+      "ssimulacra2": 88.05545767,
+      "planes": [
+        {
+          "blocks": 7320,
+          "zeros": 219,
+          "nonempty_area": 760384,
+          "eob": 135283,
+          "q1": 38160,
+          "q2": 15749,
+          "q3to14": 18093,
+          "q15plus": 1391,
+          "tail1": 5512,
+          "nonzero": 73393,
+          "nonempty": 7101
+        },
+        {
+          "blocks": 3243,
+          "zeros": 806,
+          "nonempty_area": 598880,
+          "eob": 12139,
+          "q1": 3327,
+          "q2": 2004,
+          "q3to14": 2493,
+          "q15plus": 48,
+          "tail1": 1252,
+          "nonzero": 7872,
+          "nonempty": 2437
+        },
+        {
+          "blocks": 3243,
+          "zeros": 531,
+          "nonempty_area": 663136,
+          "eob": 14974,
+          "q1": 3423,
+          "q2": 2500,
+          "q3to14": 3898,
+          "q15plus": 218,
+          "tail1": 1218,
+          "nonzero": 10039,
+          "nonempty": 2712
+        }
+      ]
+    },
+    {
+      "image": "0c73e9f99274d223",
+      "q": 24,
+      "codec": "aom0_no_restoration",
+      "file_bytes": 53303,
+      "ssimulacra2": 86.34127266,
+      "planes": [
+        {
+          "blocks": 6494,
+          "zeros": 316,
+          "nonempty_area": 743536,
+          "eob": 123703,
+          "q1": 37031,
+          "q2": 13020,
+          "q3to14": 14332,
+          "q15plus": 1018,
+          "tail1": 4911,
+          "nonzero": 65401,
+          "nonempty": 6178
+        },
+        {
+          "blocks": 3119,
+          "zeros": 730,
+          "nonempty_area": 604000,
+          "eob": 12086,
+          "q1": 4228,
+          "q2": 1786,
+          "q3to14": 1762,
+          "q15plus": 31,
+          "tail1": 1557,
+          "nonzero": 7807,
+          "nonempty": 2389
+        },
+        {
+          "blocks": 3119,
+          "zeros": 473,
+          "nonempty_area": 670976,
+          "eob": 14701,
+          "q1": 4456,
+          "q2": 2188,
+          "q3to14": 3096,
+          "q15plus": 145,
+          "tail1": 1608,
+          "nonzero": 9885,
+          "nonempty": 2646
+        }
+      ]
+    },
+    {
+      "image": "2cd2ae64c42b5ed7",
+      "q": 4,
+      "codec": "cuda",
+      "file_bytes": 272342,
+      "ssimulacra2": 93.70245648,
+      "planes": [
+        {
+          "blocks": 14179,
+          "zeros": 10,
+          "nonempty_area": 784032,
+          "eob": 525691,
+          "q1": 113037,
+          "q2": 63584,
+          "q3to14": 140273,
+          "q15plus": 14125,
+          "tail1": 7800,
+          "nonzero": 331019,
+          "nonempty": 14169
+        },
+        {
+          "blocks": 11997,
+          "zeros": 585,
+          "nonempty_area": 754432,
+          "eob": 80642,
+          "q1": 26398,
+          "q2": 8608,
+          "q3to14": 10327,
+          "q15plus": 187,
+          "tail1": 9257,
+          "nonzero": 45520,
+          "nonempty": 11412
+        },
+        {
+          "blocks": 11997,
+          "zeros": 1238,
+          "nonempty_area": 723440,
+          "eob": 46140,
+          "q1": 18515,
+          "q2": 5472,
+          "q3to14": 5126,
+          "q15plus": 11,
+          "tail1": 8559,
+          "nonzero": 29124,
+          "nonempty": 10759
+        }
+      ]
+    },
+    {
+      "image": "2cd2ae64c42b5ed7",
+      "q": 8,
+      "codec": "cuda",
+      "file_bytes": 200529,
+      "ssimulacra2": 91.32379234,
+      "planes": [
+        {
+          "blocks": 12475,
+          "zeros": 135,
+          "nonempty_area": 783328,
+          "eob": 495023,
+          "q1": 130896,
+          "q2": 56694,
+          "q3to14": 80239,
+          "q15plus": 4723,
+          "tail1": 9586,
+          "nonzero": 272552,
+          "nonempty": 12340
+        },
+        {
+          "blocks": 10414,
+          "zeros": 1036,
+          "nonempty_area": 728880,
+          "eob": 45383,
+          "q1": 16974,
+          "q2": 4492,
+          "q3to14": 4046,
+          "q15plus": 22,
+          "tail1": 7742,
+          "nonzero": 25534,
+          "nonempty": 9378
+        },
+        {
+          "blocks": 10414,
+          "zeros": 1920,
+          "nonempty_area": 676768,
+          "eob": 25588,
+          "q1": 11762,
+          "q2": 2687,
+          "q3to14": 1784,
+          "q15plus": 1,
+          "tail1": 6830,
+          "nonzero": 16234,
+          "nonempty": 8494
+        }
+      ]
+    },
+    {
+      "image": "2cd2ae64c42b5ed7",
+      "q": 12,
+      "codec": "cuda",
+      "file_bytes": 153096,
+      "ssimulacra2": 88.681045,
+      "planes": [
+        {
+          "blocks": 12333,
+          "zeros": 535,
+          "nonempty_area": 772448,
+          "eob": 423287,
+          "q1": 120940,
+          "q2": 39367,
+          "q3to14": 50773,
+          "q15plus": 2292,
+          "tail1": 10838,
+          "nonzero": 213372,
+          "nonempty": 11798
+        },
+        {
+          "blocks": 10083,
+          "zeros": 1955,
+          "nonempty_area": 671728,
+          "eob": 30029,
+          "q1": 12272,
+          "q2": 2736,
+          "q3to14": 2076,
+          "q15plus": 7,
+          "tail1": 6716,
+          "nonzero": 17091,
+          "nonempty": 8128
+        },
+        {
+          "blocks": 10083,
+          "zeros": 3378,
+          "nonempty_area": 582208,
+          "eob": 15839,
+          "q1": 7947,
+          "q2": 1627,
+          "q3to14": 708,
+          "q15plus": 1,
+          "tail1": 5459,
+          "nonzero": 10283,
+          "nonempty": 6705
+        }
+      ]
+    },
+    {
+      "image": "2cd2ae64c42b5ed7",
+      "q": 16,
+      "codec": "cuda",
+      "file_bytes": 125343,
+      "ssimulacra2": 86.43367953,
+      "planes": [
+        {
+          "blocks": 12053,
+          "zeros": 1040,
+          "nonempty_area": 759744,
+          "eob": 369951,
+          "q1": 104724,
+          "q2": 31632,
+          "q3to14": 36279,
+          "q15plus": 1467,
+          "tail1": 10265,
+          "nonzero": 174102,
+          "nonempty": 11013
+        },
+        {
+          "blocks": 9347,
+          "zeros": 2809,
+          "nonempty_area": 618848,
+          "eob": 24659,
+          "q1": 10175,
+          "q2": 1842,
+          "q3to14": 1201,
+          "q15plus": 0,
+          "tail1": 5553,
+          "nonzero": 13218,
+          "nonempty": 6538
+        },
+        {
+          "blocks": 9347,
+          "zeros": 4235,
+          "nonempty_area": 531936,
+          "eob": 12158,
+          "q1": 6184,
+          "q2": 979,
+          "q3to14": 317,
+          "q15plus": 0,
+          "tail1": 4418,
+          "nonzero": 7480,
+          "nonempty": 5112
+        }
+      ]
+    },
+    {
+      "image": "2cd2ae64c42b5ed7",
+      "q": 20,
+      "codec": "cuda",
+      "file_bytes": 105008,
+      "ssimulacra2": 84.16909956,
+      "planes": [
+        {
+          "blocks": 11111,
+          "zeros": 1416,
+          "nonempty_area": 746288,
+          "eob": 327451,
+          "q1": 90286,
+          "q2": 26290,
+          "q3to14": 27909,
+          "q15plus": 1014,
+          "tail1": 8929,
+          "nonzero": 145499,
+          "nonempty": 9695
+        },
+        {
+          "blocks": 8402,
+          "zeros": 3163,
+          "nonempty_area": 581872,
+          "eob": 20028,
+          "q1": 8047,
+          "q2": 1368,
+          "q3to14": 825,
+          "q15plus": 2,
+          "tail1": 4504,
+          "nonzero": 10242,
+          "nonempty": 5239
+        },
+        {
+          "blocks": 8402,
+          "zeros": 4547,
+          "nonempty_area": 484352,
+          "eob": 9053,
+          "q1": 4670,
+          "q2": 663,
+          "q3to14": 190,
+          "q15plus": 1,
+          "tail1": 3396,
+          "nonzero": 5524,
+          "nonempty": 3855
+        }
+      ]
+    },
+    {
+      "image": "2cd2ae64c42b5ed7",
+      "q": 24,
+      "codec": "cuda",
+      "file_bytes": 90709,
+      "ssimulacra2": 81.86134834,
+      "planes": [
+        {
+          "blocks": 10633,
+          "zeros": 1708,
+          "nonempty_area": 731520,
+          "eob": 297702,
+          "q1": 80130,
+          "q2": 22527,
+          "q3to14": 21765,
+          "q15plus": 789,
+          "tail1": 8226,
+          "nonzero": 125211,
+          "nonempty": 8925
+        },
+        {
+          "blocks": 7916,
+          "zeros": 3528,
+          "nonempty_area": 546384,
+          "eob": 16289,
+          "q1": 6526,
+          "q2": 1057,
+          "q3to14": 547,
+          "q15plus": 1,
+          "tail1": 3791,
+          "nonzero": 8131,
+          "nonempty": 4388
+        },
+        {
+          "blocks": 7916,
+          "zeros": 4874,
+          "nonempty_area": 435888,
+          "eob": 6664,
+          "q1": 3533,
+          "q2": 437,
+          "q3to14": 120,
+          "q15plus": 1,
+          "tail1": 2727,
+          "nonzero": 4091,
+          "nonempty": 3042
+        }
+      ]
+    },
+    {
+      "image": "2cd2ae64c42b5ed7",
+      "q": 4,
+      "codec": "aom0_no_restoration",
+      "file_bytes": 260378,
+      "ssimulacra2": 93.80808072,
+      "planes": [
+        {
+          "blocks": 12801,
+          "zeros": 7,
+          "nonempty_area": 786320,
+          "eob": 515945,
+          "q1": 95003,
+          "q2": 62100,
+          "q3to14": 152856,
+          "q15plus": 17129,
+          "tail1": 4551,
+          "nonzero": 327088,
+          "nonempty": 12794
+        },
+        {
+          "blocks": 5290,
+          "zeros": 235,
+          "nonempty_area": 773312,
+          "eob": 70187,
+          "q1": 11205,
+          "q2": 5930,
+          "q3to14": 14909,
+          "q15plus": 1609,
+          "tail1": 3126,
+          "nonzero": 33653,
+          "nonempty": 5055
+        },
+        {
+          "blocks": 5290,
+          "zeros": 355,
+          "nonempty_area": 764704,
+          "eob": 37355,
+          "q1": 8162,
+          "q2": 5805,
+          "q3to14": 7602,
+          "q15plus": 274,
+          "tail1": 2865,
+          "nonzero": 21843,
+          "nonempty": 4935
+        }
+      ]
+    },
+    {
+      "image": "2cd2ae64c42b5ed7",
+      "q": 8,
+      "codec": "aom0_no_restoration",
+      "file_bytes": 201771,
+      "ssimulacra2": 91.92830418,
+      "planes": [
+        {
+          "blocks": 12164,
+          "zeros": 19,
+          "nonempty_area": 786080,
+          "eob": 496335,
+          "q1": 119348,
+          "q2": 68251,
+          "q3to14": 89409,
+          "q15plus": 6659,
+          "tail1": 7033,
+          "nonzero": 283667,
+          "nonempty": 12145
+        },
+        {
+          "blocks": 3836,
+          "zeros": 162,
+          "nonempty_area": 775040,
+          "eob": 48671,
+          "q1": 9748,
+          "q2": 7101,
+          "q3to14": 7780,
+          "q15plus": 515,
+          "tail1": 1890,
+          "nonzero": 25144,
+          "nonempty": 3674
+        },
+        {
+          "blocks": 3836,
+          "zeros": 235,
+          "nonempty_area": 768656,
+          "eob": 28058,
+          "q1": 9898,
+          "q2": 3908,
+          "q3to14": 3268,
+          "q15plus": 29,
+          "tail1": 2491,
+          "nonzero": 17103,
+          "nonempty": 3601
+        }
+      ]
+    },
+    {
+      "image": "2cd2ae64c42b5ed7",
+      "q": 12,
+      "codec": "aom0_no_restoration",
+      "file_bytes": 161032,
+      "ssimulacra2": 89.51411106,
+      "planes": [
+        {
+          "blocks": 13273,
+          "zeros": 283,
+          "nonempty_area": 780192,
+          "eob": 449354,
+          "q1": 129515,
+          "q2": 42804,
+          "q3to14": 57302,
+          "q15plus": 2810,
+          "tail1": 12026,
+          "nonzero": 232431,
+          "nonempty": 12990
+        },
+        {
+          "blocks": 5986,
+          "zeros": 949,
+          "nonempty_area": 720720,
+          "eob": 39254,
+          "q1": 12518,
+          "q2": 3471,
+          "q3to14": 3766,
+          "q15plus": 117,
+          "tail1": 4114,
+          "nonzero": 19872,
+          "nonempty": 5037
+        },
+        {
+          "blocks": 5986,
+          "zeros": 1347,
+          "nonempty_area": 690272,
+          "eob": 22300,
+          "q1": 9394,
+          "q2": 1874,
+          "q3to14": 1524,
+          "q15plus": 4,
+          "tail1": 3918,
+          "nonzero": 12796,
+          "nonempty": 4639
+        }
+      ]
+    },
+    {
+      "image": "2cd2ae64c42b5ed7",
+      "q": 16,
+      "codec": "aom0_no_restoration",
+      "file_bytes": 135513,
+      "ssimulacra2": 87.67232633,
+      "planes": [
+        {
+          "blocks": 13703,
+          "zeros": 495,
+          "nonempty_area": 774384,
+          "eob": 403129,
+          "q1": 119847,
+          "q2": 35132,
+          "q3to14": 40240,
+          "q15plus": 1493,
+          "tail1": 12614,
+          "nonzero": 196712,
+          "nonempty": 13208
+        },
+        {
+          "blocks": 7335,
+          "zeros": 1677,
+          "nonempty_area": 669616,
+          "eob": 29845,
+          "q1": 10871,
+          "q2": 2529,
+          "q3to14": 2074,
+          "q15plus": 23,
+          "tail1": 4798,
+          "nonzero": 15497,
+          "nonempty": 5658
+        },
+        {
+          "blocks": 7335,
+          "zeros": 2406,
+          "nonempty_area": 611168,
+          "eob": 16521,
+          "q1": 7551,
+          "q2": 1334,
+          "q3to14": 630,
+          "q15plus": 1,
+          "tail1": 4274,
+          "nonzero": 9516,
+          "nonempty": 4929
+        }
+      ]
+    },
+    {
+      "image": "2cd2ae64c42b5ed7",
+      "q": 20,
+      "codec": "aom0_no_restoration",
+      "file_bytes": 112629,
+      "ssimulacra2": 85.4768475,
+      "planes": [
+        {
+          "blocks": 13353,
+          "zeros": 894,
+          "nonempty_area": 765088,
+          "eob": 352414,
+          "q1": 103904,
+          "q2": 27911,
+          "q3to14": 28178,
+          "q15plus": 946,
+          "tail1": 11825,
+          "nonzero": 160939,
+          "nonempty": 12459
+        },
+        {
+          "blocks": 7452,
+          "zeros": 2146,
+          "nonempty_area": 624960,
+          "eob": 23351,
+          "q1": 8996,
+          "q2": 1847,
+          "q3to14": 1219,
+          "q15plus": 9,
+          "tail1": 4563,
+          "nonzero": 12071,
+          "nonempty": 5306
+        },
+        {
+          "blocks": 7452,
+          "zeros": 2953,
+          "nonempty_area": 555920,
+          "eob": 12120,
+          "q1": 5900,
+          "q2": 937,
+          "q3to14": 356,
+          "q15plus": 1,
+          "tail1": 3935,
+          "nonzero": 7194,
+          "nonempty": 4499
+        }
+      ]
+    },
+    {
+      "image": "2cd2ae64c42b5ed7",
+      "q": 24,
+      "codec": "aom0_no_restoration",
+      "file_bytes": 96518,
+      "ssimulacra2": 83.42136659,
+      "planes": [
+        {
+          "blocks": 12595,
+          "zeros": 1019,
+          "nonempty_area": 759328,
+          "eob": 316443,
+          "q1": 91331,
+          "q2": 23468,
+          "q3to14": 21364,
+          "q15plus": 643,
+          "tail1": 10981,
+          "nonzero": 136806,
+          "nonempty": 11576
+        },
+        {
+          "blocks": 7294,
+          "zeros": 2610,
+          "nonempty_area": 577728,
+          "eob": 18060,
+          "q1": 7508,
+          "q2": 1210,
+          "q3to14": 756,
+          "q15plus": 1,
+          "tail1": 4116,
+          "nonzero": 9475,
+          "nonempty": 4684
+        },
+        {
+          "blocks": 7294,
+          "zeros": 3399,
+          "nonempty_area": 500000,
+          "eob": 9057,
+          "q1": 4739,
+          "q2": 574,
+          "q3to14": 204,
+          "q15plus": 1,
+          "tail1": 3544,
+          "nonzero": 5518,
+          "nonempty": 3895
+        }
+      ]
+    },
+    {
+      "image": "63e2c41f873864a3",
+      "q": 4,
+      "codec": "cuda",
+      "file_bytes": 406926,
+      "ssimulacra2": 93.56049075,
+      "planes": [
+        {
+          "blocks": 20399,
+          "zeros": 40,
+          "nonempty_area": 703296,
+          "eob": 515842,
+          "q1": 81679,
+          "q2": 60334,
+          "q3to14": 208572,
+          "q15plus": 37184,
+          "tail1": 8149,
+          "nonzero": 387769,
+          "nonempty": 20359
+        },
+        {
+          "blocks": 19063,
+          "zeros": 1338,
+          "nonempty_area": 649648,
+          "eob": 115139,
+          "q1": 39389,
+          "q2": 10993,
+          "q3to14": 16274,
+          "q15plus": 664,
+          "tail1": 14615,
+          "nonzero": 67320,
+          "nonempty": 17725
+        },
+        {
+          "blocks": 19063,
+          "zeros": 656,
+          "nonempty_area": 681744,
+          "eob": 179534,
+          "q1": 56843,
+          "q2": 17895,
+          "q3to14": 29255,
+          "q15plus": 3429,
+          "tail1": 15713,
+          "nonzero": 107422,
+          "nonempty": 18407
+        }
+      ]
+    },
+    {
+      "image": "63e2c41f873864a3",
+      "q": 8,
+      "codec": "cuda",
+      "file_bytes": 308753,
+      "ssimulacra2": 90.90812949,
+      "planes": [
+        {
+          "blocks": 18370,
+          "zeros": 235,
+          "nonempty_area": 698720,
+          "eob": 503641,
+          "q1": 108605,
+          "q2": 75577,
+          "q3to14": 151726,
+          "q15plus": 15905,
+          "tail1": 9954,
+          "nonzero": 351813,
+          "nonempty": 18135
+        },
+        {
+          "blocks": 16840,
+          "zeros": 2197,
+          "nonempty_area": 622240,
+          "eob": 55776,
+          "q1": 22395,
+          "q2": 6086,
+          "q3to14": 7668,
+          "q15plus": 154,
+          "tail1": 11456,
+          "nonzero": 36303,
+          "nonempty": 14643
+        },
+        {
+          "blocks": 16840,
+          "zeros": 1174,
+          "nonempty_area": 664032,
+          "eob": 105104,
+          "q1": 36350,
+          "q2": 10272,
+          "q3to14": 14727,
+          "q15plus": 1281,
+          "tail1": 13067,
+          "nonzero": 62630,
+          "nonempty": 15666
+        }
+      ]
+    },
+    {
+      "image": "63e2c41f873864a3",
+      "q": 12,
+      "codec": "cuda",
+      "file_bytes": 252277,
+      "ssimulacra2": 88.05452946,
+      "planes": [
+        {
+          "blocks": 16887,
+          "zeros": 351,
+          "nonempty_area": 692272,
+          "eob": 479640,
+          "q1": 132731,
+          "q2": 67202,
+          "q3to14": 102181,
+          "q15plus": 8414,
+          "tail1": 12500,
+          "nonzero": 310528,
+          "nonempty": 16536
+        },
+        {
+          "blocks": 15335,
+          "zeros": 2851,
+          "nonempty_area": 597184,
+          "eob": 39594,
+          "q1": 16971,
+          "q2": 4379,
+          "q3to14": 4853,
+          "q15plus": 61,
+          "tail1": 9736,
+          "nonzero": 26264,
+          "nonempty": 12484
+        },
+        {
+          "blocks": 15335,
+          "zeros": 1541,
+          "nonempty_area": 649824,
+          "eob": 77225,
+          "q1": 27970,
+          "q2": 7472,
+          "q3to14": 10043,
+          "q15plus": 673,
+          "tail1": 11393,
+          "nonzero": 46158,
+          "nonempty": 13794
+        }
+      ]
+    },
+    {
+      "image": "63e2c41f873864a3",
+      "q": 16,
+      "codec": "cuda",
+      "file_bytes": 220268,
+      "ssimulacra2": 85.91641027,
+      "planes": [
+        {
+          "blocks": 16135,
+          "zeros": 606,
+          "nonempty_area": 684528,
+          "eob": 457074,
+          "q1": 142563,
+          "q2": 53873,
+          "q3to14": 80725,
+          "q15plus": 4789,
+          "tail1": 13645,
+          "nonzero": 281950,
+          "nonempty": 15529
+        },
+        {
+          "blocks": 14630,
+          "zeros": 3479,
+          "nonempty_area": 568192,
+          "eob": 32295,
+          "q1": 14652,
+          "q2": 3440,
+          "q3to14": 3420,
+          "q15plus": 25,
+          "tail1": 8896,
+          "nonzero": 21537,
+          "nonempty": 11151
+        },
+        {
+          "blocks": 14630,
+          "zeros": 1949,
+          "nonempty_area": 635136,
+          "eob": 65231,
+          "q1": 24638,
+          "q2": 6042,
+          "q3to14": 7692,
+          "q15plus": 386,
+          "tail1": 10697,
+          "nonzero": 38758,
+          "nonempty": 12681
+        }
+      ]
+    },
+    {
+      "image": "63e2c41f873864a3",
+      "q": 20,
+      "codec": "cuda",
+      "file_bytes": 195076,
+      "ssimulacra2": 83.53124168,
+      "planes": [
+        {
+          "blocks": 16592,
+          "zeros": 868,
+          "nonempty_area": 677120,
+          "eob": 427231,
+          "q1": 140628,
+          "q2": 47614,
+          "q3to14": 64022,
+          "q15plus": 3087,
+          "tail1": 14403,
+          "nonzero": 255351,
+          "nonempty": 15724
+        },
+        {
+          "blocks": 14901,
+          "zeros": 4482,
+          "nonempty_area": 526096,
+          "eob": 24646,
+          "q1": 12137,
+          "q2": 2744,
+          "q3to14": 2501,
+          "q15plus": 10,
+          "tail1": 8258,
+          "nonzero": 17392,
+          "nonempty": 10419
+        },
+        {
+          "blocks": 14901,
+          "zeros": 2709,
+          "nonempty_area": 603632,
+          "eob": 52251,
+          "q1": 20533,
+          "q2": 4952,
+          "q3to14": 6090,
+          "q15plus": 246,
+          "tail1": 10127,
+          "nonzero": 31821,
+          "nonempty": 12192
+        }
+      ]
+    },
+    {
+      "image": "63e2c41f873864a3",
+      "q": 24,
+      "codec": "cuda",
+      "file_bytes": 175131,
+      "ssimulacra2": 80.98344054,
+      "planes": [
+        {
+          "blocks": 17831,
+          "zeros": 1175,
+          "nonempty_area": 669968,
+          "eob": 393409,
+          "q1": 131441,
+          "q2": 41313,
+          "q3to14": 51038,
+          "q15plus": 2171,
+          "tail1": 15347,
+          "nonzero": 225963,
+          "nonempty": 16656
+        },
+        {
+          "blocks": 15855,
+          "zeros": 6015,
+          "nonempty_area": 478960,
+          "eob": 19677,
+          "q1": 10169,
+          "q2": 2317,
+          "q3to14": 1906,
+          "q15plus": 4,
+          "tail1": 7701,
+          "nonzero": 14396,
+          "nonempty": 9840
+        },
+        {
+          "blocks": 15855,
+          "zeros": 3846,
+          "nonempty_area": 568912,
+          "eob": 43397,
+          "q1": 17846,
+          "q2": 4136,
+          "q3to14": 4927,
+          "q15plus": 150,
+          "tail1": 9825,
+          "nonzero": 27059,
+          "nonempty": 12009
+        }
+      ]
+    },
+    {
+      "image": "63e2c41f873864a3",
+      "q": 4,
+      "codec": "aom0_no_restoration",
+      "file_bytes": 390115,
+      "ssimulacra2": 93.39555987,
+      "planes": [
+        {
+          "blocks": 17965,
+          "zeros": 73,
+          "nonempty_area": 702992,
+          "eob": 507333,
+          "q1": 54387,
+          "q2": 49297,
+          "q3to14": 223729,
+          "q15plus": 44520,
+          "tail1": 4853,
+          "nonzero": 371933,
+          "nonempty": 17892
+        },
+        {
+          "blocks": 10679,
+          "zeros": 582,
+          "nonempty_area": 675392,
+          "eob": 107050,
+          "q1": 26444,
+          "q2": 8438,
+          "q3to14": 18862,
+          "q15plus": 1840,
+          "tail1": 8017,
+          "nonzero": 55584,
+          "nonempty": 10097
+        },
+        {
+          "blocks": 10679,
+          "zeros": 216,
+          "nonempty_area": 694752,
+          "eob": 170746,
+          "q1": 39202,
+          "q2": 12844,
+          "q3to14": 30712,
+          "q15plus": 6816,
+          "tail1": 8675,
+          "nonzero": 89574,
+          "nonempty": 10463
+        }
+      ]
+    },
+    {
+      "image": "63e2c41f873864a3",
+      "q": 8,
+      "codec": "aom0_no_restoration",
+      "file_bytes": 295623,
+      "ssimulacra2": 91.38737887,
+      "planes": [
+        {
+          "blocks": 13081,
+          "zeros": 68,
+          "nonempty_area": 702960,
+          "eob": 498842,
+          "q1": 69636,
+          "q2": 80575,
+          "q3to14": 170143,
+          "q15plus": 23820,
+          "tail1": 3640,
+          "nonzero": 344174,
+          "nonempty": 13013
+        },
+        {
+          "blocks": 5096,
+          "zeros": 282,
+          "nonempty_area": 682720,
+          "eob": 52820,
+          "q1": 9572,
+          "q2": 6191,
+          "q3to14": 12042,
+          "q15plus": 892,
+          "tail1": 2744,
+          "nonzero": 28697,
+          "nonempty": 4814
+        },
+        {
+          "blocks": 5096,
+          "zeros": 108,
+          "nonempty_area": 698272,
+          "eob": 107036,
+          "q1": 16284,
+          "q2": 9262,
+          "q3to14": 21033,
+          "q15plus": 3933,
+          "tail1": 3343,
+          "nonzero": 50512,
+          "nonempty": 4988
+        }
+      ]
+    },
+    {
+      "image": "63e2c41f873864a3",
+      "q": 12,
+      "codec": "aom0_no_restoration",
+      "file_bytes": 250003,
+      "ssimulacra2": 88.90865684,
+      "planes": [
+        {
+          "blocks": 13863,
+          "zeros": 134,
+          "nonempty_area": 701216,
+          "eob": 491282,
+          "q1": 125394,
+          "q2": 73765,
+          "q3to14": 113882,
+          "q15plus": 12004,
+          "tail1": 9200,
+          "nonzero": 325045,
+          "nonempty": 13729
+        },
+        {
+          "blocks": 5472,
+          "zeros": 458,
+          "nonempty_area": 676592,
+          "eob": 43885,
+          "q1": 11385,
+          "q2": 6248,
+          "q3to14": 6709,
+          "q15plus": 390,
+          "tail1": 3408,
+          "nonzero": 24732,
+          "nonempty": 5014
+        },
+        {
+          "blocks": 5472,
+          "zeros": 208,
+          "nonempty_area": 693280,
+          "eob": 83703,
+          "q1": 16408,
+          "q2": 10444,
+          "q3to14": 12814,
+          "q15plus": 2328,
+          "tail1": 3887,
+          "nonzero": 41994,
+          "nonempty": 5264
+        }
+      ]
+    },
+    {
+      "image": "63e2c41f873864a3",
+      "q": 16,
+      "codec": "aom0_no_restoration",
+      "file_bytes": 223105,
+      "ssimulacra2": 87.12840185,
+      "planes": [
+        {
+          "blocks": 12595,
+          "zeros": 204,
+          "nonempty_area": 698768,
+          "eob": 482743,
+          "q1": 148842,
+          "q2": 56241,
+          "q3to14": 91736,
+          "q15plus": 8040,
+          "tail1": 10902,
+          "nonzero": 304859,
+          "nonempty": 12391
+        },
+        {
+          "blocks": 4913,
+          "zeros": 610,
+          "nonempty_area": 663808,
+          "eob": 41505,
+          "q1": 12171,
+          "q2": 4999,
+          "q3to14": 5358,
+          "q15plus": 222,
+          "tail1": 3325,
+          "nonzero": 22750,
+          "nonempty": 4303
+        },
+        {
+          "blocks": 4913,
+          "zeros": 335,
+          "nonempty_area": 684672,
+          "eob": 78314,
+          "q1": 17659,
+          "q2": 8447,
+          "q3to14": 10997,
+          "q15plus": 1792,
+          "tail1": 3652,
+          "nonzero": 38895,
+          "nonempty": 4578
+        }
+      ]
+    },
+    {
+      "image": "63e2c41f873864a3",
+      "q": 20,
+      "codec": "aom0_no_restoration",
+      "file_bytes": 200586,
+      "ssimulacra2": 84.9799341,
+      "planes": [
+        {
+          "blocks": 12707,
+          "zeros": 370,
+          "nonempty_area": 694608,
+          "eob": 468210,
+          "q1": 152727,
+          "q2": 51333,
+          "q3to14": 73351,
+          "q15plus": 5282,
+          "tail1": 11732,
+          "nonzero": 282693,
+          "nonempty": 12337
+        },
+        {
+          "blocks": 5121,
+          "zeros": 745,
+          "nonempty_area": 651696,
+          "eob": 38220,
+          "q1": 12841,
+          "q2": 3673,
+          "q3to14": 4174,
+          "q15plus": 121,
+          "tail1": 3672,
+          "nonzero": 20809,
+          "nonempty": 4376
+        },
+        {
+          "blocks": 5121,
+          "zeros": 449,
+          "nonempty_area": 676752,
+          "eob": 71483,
+          "q1": 19347,
+          "q2": 6027,
+          "q3to14": 9160,
+          "q15plus": 1275,
+          "tail1": 3975,
+          "nonzero": 35809,
+          "nonempty": 4672
+        }
+      ]
+    },
+    {
+      "image": "63e2c41f873864a3",
+      "q": 24,
+      "codec": "aom0_no_restoration",
+      "file_bytes": 180531,
+      "ssimulacra2": 82.54465932,
+      "planes": [
+        {
+          "blocks": 14426,
+          "zeros": 536,
+          "nonempty_area": 688912,
+          "eob": 440816,
+          "q1": 145609,
+          "q2": 45424,
+          "q3to14": 58342,
+          "q15plus": 3403,
+          "tail1": 13162,
+          "nonzero": 252778,
+          "nonempty": 13890
+        },
+        {
+          "blocks": 6615,
+          "zeros": 1270,
+          "nonempty_area": 623392,
+          "eob": 32177,
+          "q1": 11883,
+          "q2": 2894,
+          "q3to14": 3202,
+          "q15plus": 51,
+          "tail1": 4391,
+          "nonzero": 18030,
+          "nonempty": 5345
+        },
+        {
+          "blocks": 6615,
+          "zeros": 806,
+          "nonempty_area": 655104,
+          "eob": 60104,
+          "q1": 18214,
+          "q2": 4894,
+          "q3to14": 7398,
+          "q15plus": 860,
+          "tail1": 4855,
+          "nonzero": 31366,
+          "nonempty": 5809
+        }
+      ]
+    },
+    {
+      "image": "98224ef7ddddcbe3",
+      "q": 4,
+      "codec": "cuda",
+      "file_bytes": 249391,
+      "ssimulacra2": 92.52984601,
+      "planes": [
+        {
+          "blocks": 13455,
+          "zeros": 1260,
+          "nonempty_area": 983968,
+          "eob": 687331,
+          "q1": 210916,
+          "q2": 42040,
+          "q3to14": 30184,
+          "q15plus": 2647,
+          "tail1": 11866,
+          "nonzero": 285787,
+          "nonempty": 12195
+        },
+        {
+          "blocks": 11394,
+          "zeros": 817,
+          "nonempty_area": 979936,
+          "eob": 140253,
+          "q1": 40015,
+          "q2": 9090,
+          "q3to14": 10965,
+          "q15plus": 1184,
+          "tail1": 9384,
+          "nonzero": 61254,
+          "nonempty": 10577
+        },
+        {
+          "blocks": 11394,
+          "zeros": 779,
+          "nonempty_area": 979392,
+          "eob": 142608,
+          "q1": 40498,
+          "q2": 8831,
+          "q3to14": 10900,
+          "q15plus": 1222,
+          "tail1": 9509,
+          "nonzero": 61451,
+          "nonempty": 10615
+        }
+      ]
+    },
+    {
+      "image": "98224ef7ddddcbe3",
+      "q": 8,
+      "codec": "cuda",
+      "file_bytes": 138566,
+      "ssimulacra2": 89.98789181,
+      "planes": [
+        {
+          "blocks": 10549,
+          "zeros": 1395,
+          "nonempty_area": 970064,
+          "eob": 490008,
+          "q1": 115394,
+          "q2": 15066,
+          "q3to14": 13984,
+          "q15plus": 1305,
+          "tail1": 8927,
+          "nonzero": 145749,
+          "nonempty": 9154
+        },
+        {
+          "blocks": 8668,
+          "zeros": 1030,
+          "nonempty_area": 957328,
+          "eob": 61381,
+          "q1": 19774,
+          "q2": 4350,
+          "q3to14": 5587,
+          "q15plus": 603,
+          "tail1": 6442,
+          "nonzero": 30314,
+          "nonempty": 7638
+        },
+        {
+          "blocks": 8668,
+          "zeros": 1031,
+          "nonempty_area": 958944,
+          "eob": 60497,
+          "q1": 19243,
+          "q2": 4083,
+          "q3to14": 5355,
+          "q15plus": 603,
+          "tail1": 6475,
+          "nonzero": 29284,
+          "nonempty": 7637
+        }
+      ]
+    },
+    {
+      "image": "98224ef7ddddcbe3",
+      "q": 12,
+      "codec": "cuda",
+      "file_bytes": 82178,
+      "ssimulacra2": 87.23454616,
+      "planes": [
+        {
+          "blocks": 7110,
+          "zeros": 1396,
+          "nonempty_area": 948480,
+          "eob": 309105,
+          "q1": 58111,
+          "q2": 7808,
+          "q3to14": 9098,
+          "q15plus": 1003,
+          "tail1": 5496,
+          "nonzero": 76020,
+          "nonempty": 5714
+        },
+        {
+          "blocks": 5634,
+          "zeros": 843,
+          "nonempty_area": 949936,
+          "eob": 39450,
+          "q1": 12084,
+          "q2": 2816,
+          "q3to14": 3673,
+          "q15plus": 470,
+          "tail1": 4020,
+          "nonzero": 19043,
+          "nonempty": 4791
+        },
+        {
+          "blocks": 5634,
+          "zeros": 931,
+          "nonempty_area": 944384,
+          "eob": 37687,
+          "q1": 11755,
+          "q2": 2659,
+          "q3to14": 3496,
+          "q15plus": 463,
+          "tail1": 3956,
+          "nonzero": 18373,
+          "nonempty": 4703
+        }
+      ]
+    },
+    {
+      "image": "98224ef7ddddcbe3",
+      "q": 16,
+      "codec": "cuda",
+      "file_bytes": 60308,
+      "ssimulacra2": 85.24766137,
+      "planes": [
+        {
+          "blocks": 6576,
+          "zeros": 1428,
+          "nonempty_area": 898656,
+          "eob": 201432,
+          "q1": 34661,
+          "q2": 5518,
+          "q3to14": 6792,
+          "q15plus": 725,
+          "tail1": 4900,
+          "nonzero": 47696,
+          "nonempty": 5148
+        },
+        {
+          "blocks": 5063,
+          "zeros": 960,
+          "nonempty_area": 934880,
+          "eob": 32479,
+          "q1": 10184,
+          "q2": 2346,
+          "q3to14": 3013,
+          "q15plus": 338,
+          "tail1": 3516,
+          "nonzero": 15881,
+          "nonempty": 4103
+        },
+        {
+          "blocks": 5063,
+          "zeros": 1074,
+          "nonempty_area": 925760,
+          "eob": 32207,
+          "q1": 9905,
+          "q2": 2202,
+          "q3to14": 3036,
+          "q15plus": 349,
+          "tail1": 3438,
+          "nonzero": 15492,
+          "nonempty": 3989
+        }
+      ]
+    },
+    {
+      "image": "98224ef7ddddcbe3",
+      "q": 20,
+      "codec": "cuda",
+      "file_bytes": 46178,
+      "ssimulacra2": 82.95266558,
+      "planes": [
+        {
+          "blocks": 5106,
+          "zeros": 1279,
+          "nonempty_area": 845408,
+          "eob": 135424,
+          "q1": 22637,
+          "q2": 4418,
+          "q3to14": 5688,
+          "q15plus": 623,
+          "tail1": 3598,
+          "nonzero": 33366,
+          "nonempty": 3827
+        },
+        {
+          "blocks": 4022,
+          "zeros": 823,
+          "nonempty_area": 935536,
+          "eob": 28029,
+          "q1": 8643,
+          "q2": 2007,
+          "q3to14": 2580,
+          "q15plus": 325,
+          "tail1": 2802,
+          "nonzero": 13555,
+          "nonempty": 3199
+        },
+        {
+          "blocks": 4022,
+          "zeros": 925,
+          "nonempty_area": 927120,
+          "eob": 26763,
+          "q1": 8367,
+          "q2": 1885,
+          "q3to14": 2658,
+          "q15plus": 336,
+          "tail1": 2709,
+          "nonzero": 13246,
+          "nonempty": 3097
+        }
+      ]
+    },
+    {
+      "image": "98224ef7ddddcbe3",
+      "q": 24,
+      "codec": "cuda",
+      "file_bytes": 38662,
+      "ssimulacra2": 81.63709725,
+      "planes": [
+        {
+          "blocks": 4622,
+          "zeros": 1331,
+          "nonempty_area": 797456,
+          "eob": 99805,
+          "q1": 17415,
+          "q2": 3671,
+          "q3to14": 4759,
+          "q15plus": 495,
+          "tail1": 3076,
+          "nonzero": 26340,
+          "nonempty": 3291
+        },
+        {
+          "blocks": 3533,
+          "zeros": 726,
+          "nonempty_area": 937360,
+          "eob": 25802,
+          "q1": 7711,
+          "q2": 1833,
+          "q3to14": 2429,
+          "q15plus": 284,
+          "tail1": 2423,
+          "nonzero": 12257,
+          "nonempty": 2807
+        },
+        {
+          "blocks": 3533,
+          "zeros": 894,
+          "nonempty_area": 919296,
+          "eob": 23309,
+          "q1": 7075,
+          "q2": 1775,
+          "q3to14": 2388,
+          "q15plus": 280,
+          "tail1": 2283,
+          "nonzero": 11518,
+          "nonempty": 2639
+        }
+      ]
+    },
+    {
+      "image": "98224ef7ddddcbe3",
+      "q": 4,
+      "codec": "aom0_no_restoration",
+      "file_bytes": 276534,
+      "ssimulacra2": 93.17615882,
+      "planes": [
+        {
+          "blocks": 27844,
+          "zeros": 1563,
+          "nonempty_area": 987616,
+          "eob": 665133,
+          "q1": 243539,
+          "q2": 44477,
+          "q3to14": 32288,
+          "q15plus": 2191,
+          "tail1": 25819,
+          "nonzero": 322495,
+          "nonempty": 26281
+        },
+        {
+          "blocks": 17937,
+          "zeros": 2126,
+          "nonempty_area": 950432,
+          "eob": 116123,
+          "q1": 37791,
+          "q2": 9601,
+          "q3to14": 13873,
+          "q15plus": 2184,
+          "tail1": 12736,
+          "nonzero": 63449,
+          "nonempty": 15811
+        },
+        {
+          "blocks": 17937,
+          "zeros": 1954,
+          "nonempty_area": 956368,
+          "eob": 118187,
+          "q1": 38347,
+          "q2": 9418,
+          "q3to14": 14165,
+          "q15plus": 2526,
+          "tail1": 12830,
+          "nonzero": 64456,
+          "nonempty": 15983
+        }
+      ]
+    },
+    {
+      "image": "98224ef7ddddcbe3",
+      "q": 8,
+      "codec": "aom0_no_restoration",
+      "file_bytes": 154851,
+      "ssimulacra2": 90.81724581,
+      "planes": [
+        {
+          "blocks": 16637,
+          "zeros": 2168,
+          "nonempty_area": 958400,
+          "eob": 515579,
+          "q1": 146144,
+          "q2": 16420,
+          "q3to14": 14736,
+          "q15plus": 1626,
+          "tail1": 14208,
+          "nonzero": 178926,
+          "nonempty": 14469
+        },
+        {
+          "blocks": 9788,
+          "zeros": 2114,
+          "nonempty_area": 919696,
+          "eob": 54794,
+          "q1": 17618,
+          "q2": 4534,
+          "q3to14": 6147,
+          "q15plus": 1137,
+          "tail1": 5933,
+          "nonzero": 29436,
+          "nonempty": 7674
+        },
+        {
+          "blocks": 9788,
+          "zeros": 2046,
+          "nonempty_area": 924368,
+          "eob": 53628,
+          "q1": 17397,
+          "q2": 4327,
+          "q3to14": 6146,
+          "q15plus": 1363,
+          "tail1": 5959,
+          "nonzero": 29233,
+          "nonempty": 7742
+        }
+      ]
+    },
+    {
+      "image": "98224ef7ddddcbe3",
+      "q": 12,
+      "codec": "aom0_no_restoration",
+      "file_bytes": 90670,
+      "ssimulacra2": 87.94766976,
+      "planes": [
+        {
+          "blocks": 9663,
+          "zeros": 1630,
+          "nonempty_area": 785024,
+          "eob": 318009,
+          "q1": 72753,
+          "q2": 8533,
+          "q3to14": 9328,
+          "q15plus": 1425,
+          "tail1": 7786,
+          "nonzero": 92039,
+          "nonempty": 8033
+        },
+        {
+          "blocks": 6094,
+          "zeros": 1424,
+          "nonempty_area": 919792,
+          "eob": 34624,
+          "q1": 10875,
+          "q2": 2765,
+          "q3to14": 3996,
+          "q15plus": 897,
+          "tail1": 3657,
+          "nonzero": 18533,
+          "nonempty": 4670
+        },
+        {
+          "blocks": 6094,
+          "zeros": 1424,
+          "nonempty_area": 920240,
+          "eob": 33563,
+          "q1": 10604,
+          "q2": 2638,
+          "q3to14": 3975,
+          "q15plus": 1064,
+          "tail1": 3698,
+          "nonzero": 18281,
+          "nonempty": 4670
+        }
+      ]
+    },
+    {
+      "image": "98224ef7ddddcbe3",
+      "q": 16,
+      "codec": "aom0_no_restoration",
+      "file_bytes": 67224,
+      "ssimulacra2": 86.08705862,
+      "planes": [
+        {
+          "blocks": 7493,
+          "zeros": 1463,
+          "nonempty_area": 740912,
+          "eob": 238490,
+          "q1": 47360,
+          "q2": 5966,
+          "q3to14": 7074,
+          "q15plus": 1081,
+          "tail1": 5847,
+          "nonzero": 61481,
+          "nonempty": 6030
+        },
+        {
+          "blocks": 4747,
+          "zeros": 1116,
+          "nonempty_area": 927056,
+          "eob": 30611,
+          "q1": 9321,
+          "q2": 2277,
+          "q3to14": 3243,
+          "q15plus": 634,
+          "tail1": 2965,
+          "nonzero": 15475,
+          "nonempty": 3631
+        },
+        {
+          "blocks": 4747,
+          "zeros": 1206,
+          "nonempty_area": 919664,
+          "eob": 29435,
+          "q1": 9031,
+          "q2": 2109,
+          "q3to14": 3296,
+          "q15plus": 809,
+          "tail1": 2930,
+          "nonzero": 15245,
+          "nonempty": 3541
+        }
+      ]
+    },
+    {
+      "image": "98224ef7ddddcbe3",
+      "q": 20,
+      "codec": "aom0_no_restoration",
+      "file_bytes": 51966,
+      "ssimulacra2": 84.08133169,
+      "planes": [
+        {
+          "blocks": 5808,
+          "zeros": 1146,
+          "nonempty_area": 732096,
+          "eob": 182444,
+          "q1": 32714,
+          "q2": 4853,
+          "q3to14": 5775,
+          "q15plus": 880,
+          "tail1": 4497,
+          "nonzero": 44222,
+          "nonempty": 4662
+        },
+        {
+          "blocks": 3829,
+          "zeros": 873,
+          "nonempty_area": 935776,
+          "eob": 26064,
+          "q1": 8105,
+          "q2": 1828,
+          "q3to14": 2695,
+          "q15plus": 492,
+          "tail1": 2483,
+          "nonzero": 13120,
+          "nonempty": 2956
+        },
+        {
+          "blocks": 3829,
+          "zeros": 966,
+          "nonempty_area": 925776,
+          "eob": 24150,
+          "q1": 7526,
+          "q2": 1760,
+          "q3to14": 2722,
+          "q15plus": 567,
+          "tail1": 2369,
+          "nonzero": 12575,
+          "nonempty": 2863
+        }
+      ]
+    },
+    {
+      "image": "98224ef7ddddcbe3",
+      "q": 24,
+      "codec": "aom0_no_restoration",
+      "file_bytes": 43737,
+      "ssimulacra2": 82.79380068,
+      "planes": [
+        {
+          "blocks": 5346,
+          "zeros": 1135,
+          "nonempty_area": 753824,
+          "eob": 139900,
+          "q1": 24838,
+          "q2": 4007,
+          "q3to14": 4975,
+          "q15plus": 656,
+          "tail1": 4047,
+          "nonzero": 34476,
+          "nonempty": 4211
+        },
+        {
+          "blocks": 3574,
+          "zeros": 883,
+          "nonempty_area": 926000,
+          "eob": 23011,
+          "q1": 7236,
+          "q2": 1695,
+          "q3to14": 2383,
+          "q15plus": 389,
+          "tail1": 2266,
+          "nonzero": 11703,
+          "nonempty": 2691
+        },
+        {
+          "blocks": 3574,
+          "zeros": 947,
+          "nonempty_area": 920144,
+          "eob": 21756,
+          "q1": 6830,
+          "q2": 1561,
+          "q3to14": 2455,
+          "q15plus": 446,
+          "tail1": 2211,
+          "nonzero": 11292,
+          "nonempty": 2627
+        }
+      ]
+    },
+    {
+      "image": "b2dc8e2437e8803f",
+      "q": 4,
+      "codec": "cuda",
+      "file_bytes": 242535,
+      "ssimulacra2": 92.6685575,
+      "planes": [
+        {
+          "blocks": 12205,
+          "zeros": 2,
+          "nonempty_area": 786352,
+          "eob": 530424,
+          "q1": 159282,
+          "q2": 59918,
+          "q3to14": 47169,
+          "q15plus": 2186,
+          "tail1": 7780,
+          "nonzero": 268555,
+          "nonempty": 12203
+        },
+        {
+          "blocks": 11611,
+          "zeros": 257,
+          "nonempty_area": 773088,
+          "eob": 150383,
+          "q1": 45924,
+          "q2": 10000,
+          "q3to14": 7079,
+          "q15plus": 28,
+          "tail1": 10151,
+          "nonzero": 63031,
+          "nonempty": 11354
+        },
+        {
+          "blocks": 11611,
+          "zeros": 177,
+          "nonempty_area": 780048,
+          "eob": 183341,
+          "q1": 52338,
+          "q2": 13035,
+          "q3to14": 8054,
+          "q15plus": 52,
+          "tail1": 10185,
+          "nonzero": 73479,
+          "nonempty": 11434
+        }
+      ]
+    },
+    {
+      "image": "b2dc8e2437e8803f",
+      "q": 8,
+      "codec": "cuda",
+      "file_bytes": 154803,
+      "ssimulacra2": 89.96327899,
+      "planes": [
+        {
+          "blocks": 11006,
+          "zeros": 45,
+          "nonempty_area": 785472,
+          "eob": 491584,
+          "q1": 139834,
+          "q2": 23525,
+          "q3to14": 21875,
+          "q15plus": 783,
+          "tail1": 10663,
+          "nonzero": 186017,
+          "nonempty": 10961
+        },
+        {
+          "blocks": 10288,
+          "zeros": 1036,
+          "nonempty_area": 731152,
+          "eob": 72208,
+          "q1": 21113,
+          "q2": 2902,
+          "q3to14": 2785,
+          "q15plus": 8,
+          "tail1": 8202,
+          "nonzero": 26808,
+          "nonempty": 9252
+        },
+        {
+          "blocks": 10288,
+          "zeros": 950,
+          "nonempty_area": 738800,
+          "eob": 97166,
+          "q1": 25856,
+          "q2": 3445,
+          "q3to14": 2967,
+          "q15plus": 9,
+          "tail1": 8462,
+          "nonzero": 32277,
+          "nonempty": 9338
+        }
+      ]
+    },
+    {
+      "image": "b2dc8e2437e8803f",
+      "q": 12,
+      "codec": "cuda",
+      "file_bytes": 83733,
+      "ssimulacra2": 85.78262769,
+      "planes": [
+        {
+          "blocks": 5454,
+          "zeros": 112,
+          "nonempty_area": 754240,
+          "eob": 353098,
+          "q1": 71230,
+          "q2": 12519,
+          "q3to14": 13032,
+          "q15plus": 725,
+          "tail1": 5217,
+          "nonzero": 97506,
+          "nonempty": 5342
+        },
+        {
+          "blocks": 4927,
+          "zeros": 940,
+          "nonempty_area": 721808,
+          "eob": 36241,
+          "q1": 8958,
+          "q2": 1342,
+          "q3to14": 1190,
+          "q15plus": 6,
+          "tail1": 3393,
+          "nonzero": 11496,
+          "nonempty": 3987
+        },
+        {
+          "blocks": 4927,
+          "zeros": 1096,
+          "nonempty_area": 719872,
+          "eob": 57962,
+          "q1": 11269,
+          "q2": 1507,
+          "q3to14": 1067,
+          "q15plus": 8,
+          "tail1": 3312,
+          "nonzero": 13851,
+          "nonempty": 3831
+        }
+      ]
+    },
+    {
+      "image": "b2dc8e2437e8803f",
+      "q": 16,
+      "codec": "cuda",
+      "file_bytes": 58290,
+      "ssimulacra2": 83.08024749,
+      "planes": [
+        {
+          "blocks": 4945,
+          "zeros": 239,
+          "nonempty_area": 675536,
+          "eob": 236681,
+          "q1": 45854,
+          "q2": 9123,
+          "q3to14": 9402,
+          "q15plus": 479,
+          "tail1": 4514,
+          "nonzero": 64858,
+          "nonempty": 4706
+        },
+        {
+          "blocks": 4452,
+          "zeros": 1184,
+          "nonempty_area": 694128,
+          "eob": 21386,
+          "q1": 6230,
+          "q2": 1023,
+          "q3to14": 665,
+          "q15plus": 6,
+          "tail1": 2821,
+          "nonzero": 7924,
+          "nonempty": 3268
+        },
+        {
+          "blocks": 4452,
+          "zeros": 1444,
+          "nonempty_area": 683904,
+          "eob": 38751,
+          "q1": 7876,
+          "q2": 1074,
+          "q3to14": 644,
+          "q15plus": 5,
+          "tail1": 2651,
+          "nonzero": 9599,
+          "nonempty": 3008
+        }
+      ]
+    },
+    {
+      "image": "b2dc8e2437e8803f",
+      "q": 20,
+      "codec": "cuda",
+      "file_bytes": 43181,
+      "ssimulacra2": 80.58864618,
+      "planes": [
+        {
+          "blocks": 3900,
+          "zeros": 226,
+          "nonempty_area": 608768,
+          "eob": 174465,
+          "q1": 33850,
+          "q2": 7132,
+          "q3to14": 7401,
+          "q15plus": 383,
+          "tail1": 3500,
+          "nonzero": 48766,
+          "nonempty": 3674
+        },
+        {
+          "blocks": 3575,
+          "zeros": 1121,
+          "nonempty_area": 684624,
+          "eob": 13468,
+          "q1": 4345,
+          "q2": 781,
+          "q3to14": 471,
+          "q15plus": 1,
+          "tail1": 2122,
+          "nonzero": 5598,
+          "nonempty": 2454
+        },
+        {
+          "blocks": 3575,
+          "zeros": 1425,
+          "nonempty_area": 662336,
+          "eob": 22338,
+          "q1": 5145,
+          "q2": 737,
+          "q3to14": 470,
+          "q15plus": 1,
+          "tail1": 1909,
+          "nonzero": 6353,
+          "nonempty": 2150
+        }
+      ]
+    },
+    {
+      "image": "b2dc8e2437e8803f",
+      "q": 24,
+      "codec": "cuda",
+      "file_bytes": 35272,
+      "ssimulacra2": 78.34864598,
+      "planes": [
+        {
+          "blocks": 3271,
+          "zeros": 182,
+          "nonempty_area": 580304,
+          "eob": 141172,
+          "q1": 27401,
+          "q2": 5803,
+          "q3to14": 6223,
+          "q15plus": 329,
+          "tail1": 2909,
+          "nonzero": 39756,
+          "nonempty": 3089
+        },
+        {
+          "blocks": 3114,
+          "zeros": 1037,
+          "nonempty_area": 675232,
+          "eob": 10112,
+          "q1": 3556,
+          "q2": 633,
+          "q3to14": 334,
+          "q15plus": 1,
+          "tail1": 1821,
+          "nonzero": 4524,
+          "nonempty": 2077
+        },
+        {
+          "blocks": 3114,
+          "zeros": 1370,
+          "nonempty_area": 644208,
+          "eob": 15384,
+          "q1": 4091,
+          "q2": 590,
+          "q3to14": 349,
+          "q15plus": 2,
+          "tail1": 1589,
+          "nonzero": 5032,
+          "nonempty": 1744
+        }
+      ]
+    },
+    {
+      "image": "b2dc8e2437e8803f",
+      "q": 4,
+      "codec": "aom0_no_restoration",
+      "file_bytes": 234638,
+      "ssimulacra2": 92.88341052,
+      "planes": [
+        {
+          "blocks": 12311,
+          "zeros": 3,
+          "nonempty_area": 786336,
+          "eob": 525126,
+          "q1": 155721,
+          "q2": 68531,
+          "q3to14": 53618,
+          "q15plus": 2787,
+          "tail1": 6043,
+          "nonzero": 280657,
+          "nonempty": 12308
+        },
+        {
+          "blocks": 7448,
+          "zeros": 88,
+          "nonempty_area": 780496,
+          "eob": 145061,
+          "q1": 33008,
+          "q2": 12794,
+          "q3to14": 7134,
+          "q15plus": 144,
+          "tail1": 5170,
+          "nonzero": 53080,
+          "nonempty": 7360
+        },
+        {
+          "blocks": 7448,
+          "zeros": 45,
+          "nonempty_area": 783536,
+          "eob": 173036,
+          "q1": 35397,
+          "q2": 16505,
+          "q3to14": 7836,
+          "q15plus": 213,
+          "tail1": 5253,
+          "nonzero": 59951,
+          "nonempty": 7403
+        }
+      ]
+    },
+    {
+      "image": "b2dc8e2437e8803f",
+      "q": 8,
+      "codec": "aom0_no_restoration",
+      "file_bytes": 166801,
+      "ssimulacra2": 90.8116262,
+      "planes": [
+        {
+          "blocks": 12054,
+          "zeros": 21,
+          "nonempty_area": 786032,
+          "eob": 508291,
+          "q1": 162949,
+          "q2": 26928,
+          "q3to14": 24916,
+          "q15plus": 920,
+          "tail1": 11740,
+          "nonzero": 215713,
+          "nonempty": 12033
+        },
+        {
+          "blocks": 6840,
+          "zeros": 307,
+          "nonempty_area": 763952,
+          "eob": 100900,
+          "q1": 25923,
+          "q2": 2958,
+          "q3to14": 3174,
+          "q15plus": 23,
+          "tail1": 6253,
+          "nonzero": 32078,
+          "nonempty": 6533
+        },
+        {
+          "blocks": 6840,
+          "zeros": 232,
+          "nonempty_area": 771328,
+          "eob": 124089,
+          "q1": 30931,
+          "q2": 3374,
+          "q3to14": 3387,
+          "q15plus": 25,
+          "tail1": 6291,
+          "nonzero": 37717,
+          "nonempty": 6608
+        }
+      ]
+    },
+    {
+      "image": "b2dc8e2437e8803f",
+      "q": 12,
+      "codec": "aom0_no_restoration",
+      "file_bytes": 106225,
+      "ssimulacra2": 87.52814128,
+      "planes": [
+        {
+          "blocks": 12599,
+          "zeros": 254,
+          "nonempty_area": 782144,
+          "eob": 369645,
+          "q1": 94342,
+          "q2": 13491,
+          "q3to14": 12781,
+          "q15plus": 434,
+          "tail1": 12104,
+          "nonzero": 121048,
+          "nonempty": 12345
+        },
+        {
+          "blocks": 9243,
+          "zeros": 1885,
+          "nonempty_area": 667184,
+          "eob": 37280,
+          "q1": 10547,
+          "q2": 2291,
+          "q3to14": 1549,
+          "q15plus": 4,
+          "tail1": 5803,
+          "nonzero": 14391,
+          "nonempty": 7358
+        },
+        {
+          "blocks": 9243,
+          "zeros": 1734,
+          "nonempty_area": 681328,
+          "eob": 52430,
+          "q1": 13360,
+          "q2": 2317,
+          "q3to14": 1728,
+          "q15plus": 8,
+          "tail1": 6172,
+          "nonzero": 17413,
+          "nonempty": 7509
+        }
+      ]
+    },
+    {
+      "image": "b2dc8e2437e8803f",
+      "q": 16,
+      "codec": "aom0_no_restoration",
+      "file_bytes": 72101,
+      "ssimulacra2": 84.80948602,
+      "planes": [
+        {
+          "blocks": 9856,
+          "zeros": 325,
+          "nonempty_area": 718560,
+          "eob": 246625,
+          "q1": 60798,
+          "q2": 9491,
+          "q3to14": 8664,
+          "q15plus": 381,
+          "tail1": 9229,
+          "nonzero": 79334,
+          "nonempty": 9531
+        },
+        {
+          "blocks": 7400,
+          "zeros": 2078,
+          "nonempty_area": 627600,
+          "eob": 21744,
+          "q1": 7172,
+          "q2": 1545,
+          "q3to14": 759,
+          "q15plus": 1,
+          "tail1": 4306,
+          "nonzero": 9477,
+          "nonempty": 5322
+        },
+        {
+          "blocks": 7400,
+          "zeros": 1976,
+          "nonempty_area": 640832,
+          "eob": 32497,
+          "q1": 8661,
+          "q2": 1576,
+          "q3to14": 894,
+          "q15plus": 3,
+          "tail1": 4478,
+          "nonzero": 11134,
+          "nonempty": 5424
+        }
+      ]
+    },
+    {
+      "image": "b2dc8e2437e8803f",
+      "q": 20,
+      "codec": "aom0_no_restoration",
+      "file_bytes": 49678,
+      "ssimulacra2": 81.72831344,
+      "planes": [
+        {
+          "blocks": 5607,
+          "zeros": 162,
+          "nonempty_area": 558864,
+          "eob": 181033,
+          "q1": 41868,
+          "q2": 7503,
+          "q3to14": 7246,
+          "q15plus": 421,
+          "tail1": 5277,
+          "nonzero": 57038,
+          "nonempty": 5445
+        },
+        {
+          "blocks": 4411,
+          "zeros": 1393,
+          "nonempty_area": 651296,
+          "eob": 16070,
+          "q1": 5043,
+          "q2": 926,
+          "q3to14": 513,
+          "q15plus": 1,
+          "tail1": 2563,
+          "nonzero": 6483,
+          "nonempty": 3018
+        },
+        {
+          "blocks": 4411,
+          "zeros": 1516,
+          "nonempty_area": 646112,
+          "eob": 24889,
+          "q1": 6009,
+          "q2": 922,
+          "q3to14": 557,
+          "q15plus": 7,
+          "tail1": 2503,
+          "nonzero": 7495,
+          "nonempty": 2895
+        }
+      ]
+    },
+    {
+      "image": "b2dc8e2437e8803f",
+      "q": 24,
+      "codec": "aom0_no_restoration",
+      "file_bytes": 40499,
+      "ssimulacra2": 79.93490718,
+      "planes": [
+        {
+          "blocks": 4564,
+          "zeros": 154,
+          "nonempty_area": 552752,
+          "eob": 148328,
+          "q1": 34134,
+          "q2": 6306,
+          "q3to14": 6046,
+          "q15plus": 344,
+          "tail1": 4261,
+          "nonzero": 46830,
+          "nonempty": 4410
+        },
+        {
+          "blocks": 3647,
+          "zeros": 1147,
+          "nonempty_area": 655680,
+          "eob": 11871,
+          "q1": 4122,
+          "q2": 757,
+          "q3to14": 413,
+          "q15plus": 2,
+          "tail1": 2153,
+          "nonzero": 5294,
+          "nonempty": 2500
+        },
+        {
+          "blocks": 3647,
+          "zeros": 1305,
+          "nonempty_area": 642144,
+          "eob": 18840,
+          "q1": 4872,
+          "q2": 706,
+          "q3to14": 455,
+          "q15plus": 6,
+          "tail1": 2083,
+          "nonzero": 6039,
+          "nonempty": 2342
+        }
+      ]
+    },
+    {
+      "image": "d45ddbd7bdfcf3a1",
+      "q": 4,
+      "codec": "cuda",
+      "file_bytes": 205643,
+      "ssimulacra2": 93.05757457,
+      "planes": [
+        {
+          "blocks": 13199,
+          "zeros": 98,
+          "nonempty_area": 783040,
+          "eob": 331107,
+          "q1": 57927,
+          "q2": 43661,
+          "q3to14": 95392,
+          "q15plus": 7324,
+          "tail1": 5529,
+          "nonzero": 204304,
+          "nonempty": 13101
+        },
+        {
+          "blocks": 12236,
+          "zeros": 1485,
+          "nonempty_area": 687952,
+          "eob": 71640,
+          "q1": 22883,
+          "q2": 6840,
+          "q3to14": 9971,
+          "q15plus": 287,
+          "tail1": 8749,
+          "nonzero": 39981,
+          "nonempty": 10751
+        },
+        {
+          "blocks": 12236,
+          "zeros": 1177,
+          "nonempty_area": 709008,
+          "eob": 80710,
+          "q1": 25209,
+          "q2": 8045,
+          "q3to14": 12286,
+          "q15plus": 505,
+          "tail1": 8998,
+          "nonzero": 46045,
+          "nonempty": 11059
+        }
+      ]
+    },
+    {
+      "image": "d45ddbd7bdfcf3a1",
+      "q": 8,
+      "codec": "cuda",
+      "file_bytes": 154209,
+      "ssimulacra2": 91.17574269,
+      "planes": [
+        {
+          "blocks": 12564,
+          "zeros": 137,
+          "nonempty_area": 780496,
+          "eob": 317822,
+          "q1": 84127,
+          "q2": 39407,
+          "q3to14": 54151,
+          "q15plus": 2258,
+          "tail1": 7974,
+          "nonzero": 179943,
+          "nonempty": 12427
+        },
+        {
+          "blocks": 11667,
+          "zeros": 1831,
+          "nonempty_area": 665712,
+          "eob": 35225,
+          "q1": 14137,
+          "q2": 4103,
+          "q3to14": 4770,
+          "q15plus": 65,
+          "tail1": 7517,
+          "nonzero": 23075,
+          "nonempty": 9836
+        },
+        {
+          "blocks": 11667,
+          "zeros": 1436,
+          "nonempty_area": 695664,
+          "eob": 41929,
+          "q1": 16088,
+          "q2": 4925,
+          "q3to14": 5961,
+          "q15plus": 122,
+          "tail1": 7926,
+          "nonzero": 27096,
+          "nonempty": 10231
+        }
+      ]
+    },
+    {
+      "image": "d45ddbd7bdfcf3a1",
+      "q": 12,
+      "codec": "cuda",
+      "file_bytes": 122005,
+      "ssimulacra2": 88.62712242,
+      "planes": [
+        {
+          "blocks": 11308,
+          "zeros": 373,
+          "nonempty_area": 765472,
+          "eob": 288009,
+          "q1": 85138,
+          "q2": 29581,
+          "q3to14": 30306,
+          "q15plus": 1036,
+          "tail1": 8646,
+          "nonzero": 146061,
+          "nonempty": 10935
+        },
+        {
+          "blocks": 10347,
+          "zeros": 1867,
+          "nonempty_area": 659056,
+          "eob": 26356,
+          "q1": 11439,
+          "q2": 2902,
+          "q3to14": 2897,
+          "q15plus": 28,
+          "tail1": 6652,
+          "nonzero": 17266,
+          "nonempty": 8480
+        },
+        {
+          "blocks": 10347,
+          "zeros": 1551,
+          "nonempty_area": 686624,
+          "eob": 32201,
+          "q1": 13351,
+          "q2": 3452,
+          "q3to14": 3640,
+          "q15plus": 41,
+          "tail1": 6977,
+          "nonzero": 20484,
+          "nonempty": 8796
+        }
+      ]
+    },
+    {
+      "image": "d45ddbd7bdfcf3a1",
+      "q": 16,
+      "codec": "cuda",
+      "file_bytes": 101920,
+      "ssimulacra2": 86.45519335,
+      "planes": [
+        {
+          "blocks": 11520,
+          "zeros": 725,
+          "nonempty_area": 746048,
+          "eob": 254569,
+          "q1": 76330,
+          "q2": 20899,
+          "q3to14": 20061,
+          "q15plus": 556,
+          "tail1": 9731,
+          "nonzero": 117846,
+          "nonempty": 10795
+        },
+        {
+          "blocks": 10278,
+          "zeros": 2543,
+          "nonempty_area": 629376,
+          "eob": 22148,
+          "q1": 10117,
+          "q2": 2312,
+          "q3to14": 1935,
+          "q15plus": 12,
+          "tail1": 6240,
+          "nonzero": 14376,
+          "nonempty": 7735
+        },
+        {
+          "blocks": 10278,
+          "zeros": 2185,
+          "nonempty_area": 657936,
+          "eob": 27938,
+          "q1": 11878,
+          "q2": 2751,
+          "q3to14": 2601,
+          "q15plus": 18,
+          "tail1": 6477,
+          "nonzero": 17248,
+          "nonempty": 8093
+        }
+      ]
+    },
+    {
+      "image": "d45ddbd7bdfcf3a1",
+      "q": 20,
+      "codec": "cuda",
+      "file_bytes": 86831,
+      "ssimulacra2": 84.00258602,
+      "planes": [
+        {
+          "blocks": 11450,
+          "zeros": 1111,
+          "nonempty_area": 720128,
+          "eob": 223472,
+          "q1": 66071,
+          "q2": 16055,
+          "q3to14": 14772,
+          "q15plus": 340,
+          "tail1": 9539,
+          "nonzero": 97238,
+          "nonempty": 10339
+        },
+        {
+          "blocks": 9992,
+          "zeros": 3209,
+          "nonempty_area": 592640,
+          "eob": 18180,
+          "q1": 8486,
+          "q2": 1888,
+          "q3to14": 1412,
+          "q15plus": 8,
+          "tail1": 5453,
+          "nonzero": 11794,
+          "nonempty": 6783
+        },
+        {
+          "blocks": 9992,
+          "zeros": 2633,
+          "nonempty_area": 632400,
+          "eob": 23428,
+          "q1": 10282,
+          "q2": 2271,
+          "q3to14": 1914,
+          "q15plus": 14,
+          "tail1": 5897,
+          "nonzero": 14481,
+          "nonempty": 7359
+        }
+      ]
+    },
+    {
+      "image": "d45ddbd7bdfcf3a1",
+      "q": 24,
+      "codec": "cuda",
+      "file_bytes": 76391,
+      "ssimulacra2": 81.85474828,
+      "planes": [
+        {
+          "blocks": 11617,
+          "zeros": 1543,
+          "nonempty_area": 707328,
+          "eob": 195469,
+          "q1": 57877,
+          "q2": 12848,
+          "q3to14": 11437,
+          "q15plus": 241,
+          "tail1": 9365,
+          "nonzero": 82403,
+          "nonempty": 10074
+        },
+        {
+          "blocks": 9902,
+          "zeros": 3601,
+          "nonempty_area": 567216,
+          "eob": 15841,
+          "q1": 7629,
+          "q2": 1556,
+          "q3to14": 988,
+          "q15plus": 8,
+          "tail1": 5202,
+          "nonzero": 10181,
+          "nonempty": 6301
+        },
+        {
+          "blocks": 9902,
+          "zeros": 3143,
+          "nonempty_area": 608464,
+          "eob": 20758,
+          "q1": 9150,
+          "q2": 1928,
+          "q3to14": 1485,
+          "q15plus": 7,
+          "tail1": 5513,
+          "nonzero": 12570,
+          "nonempty": 6759
+        }
+      ]
+    },
+    {
+      "image": "d45ddbd7bdfcf3a1",
+      "q": 4,
+      "codec": "aom0_no_restoration",
+      "file_bytes": 189406,
+      "ssimulacra2": 93.28190475,
+      "planes": [
+        {
+          "blocks": 12563,
+          "zeros": 46,
+          "nonempty_area": 784880,
+          "eob": 317917,
+          "q1": 36786,
+          "q2": 43282,
+          "q3to14": 104995,
+          "q15plus": 11888,
+          "tail1": 2585,
+          "nonzero": 196951,
+          "nonempty": 12517
+        },
+        {
+          "blocks": 5282,
+          "zeros": 690,
+          "nonempty_area": 718032,
+          "eob": 59560,
+          "q1": 8925,
+          "q2": 3509,
+          "q3to14": 12245,
+          "q15plus": 2217,
+          "tail1": 3296,
+          "nonzero": 26896,
+          "nonempty": 4592
+        },
+        {
+          "blocks": 5282,
+          "zeros": 549,
+          "nonempty_area": 732064,
+          "eob": 69339,
+          "q1": 10523,
+          "q2": 3941,
+          "q3to14": 14135,
+          "q15plus": 2733,
+          "tail1": 3450,
+          "nonzero": 31332,
+          "nonempty": 4733
+        }
+      ]
+    },
+    {
+      "image": "d45ddbd7bdfcf3a1",
+      "q": 8,
+      "codec": "aom0_no_restoration",
+      "file_bytes": 149746,
+      "ssimulacra2": 91.78778944,
+      "planes": [
+        {
+          "blocks": 12268,
+          "zeros": 58,
+          "nonempty_area": 784656,
+          "eob": 312117,
+          "q1": 72283,
+          "q2": 43642,
+          "q3to14": 67770,
+          "q15plus": 4799,
+          "tail1": 5399,
+          "nonzero": 188494,
+          "nonempty": 12210
+        },
+        {
+          "blocks": 4116,
+          "zeros": 429,
+          "nonempty_area": 725632,
+          "eob": 29693,
+          "q1": 5033,
+          "q2": 4565,
+          "q3to14": 7924,
+          "q15plus": 1138,
+          "tail1": 1458,
+          "nonzero": 18660,
+          "nonempty": 3687
+        },
+        {
+          "blocks": 4116,
+          "zeros": 338,
+          "nonempty_area": 737760,
+          "eob": 35455,
+          "q1": 5555,
+          "q2": 5075,
+          "q3to14": 9503,
+          "q15plus": 1425,
+          "tail1": 1540,
+          "nonzero": 21558,
+          "nonempty": 3778
+        }
+      ]
+    },
+    {
+      "image": "d45ddbd7bdfcf3a1",
+      "q": 12,
+      "codec": "aom0_no_restoration",
+      "file_bytes": 125362,
+      "ssimulacra2": 89.98384832,
+      "planes": [
+        {
+          "blocks": 11737,
+          "zeros": 180,
+          "nonempty_area": 781312,
+          "eob": 300838,
+          "q1": 91462,
+          "q2": 36982,
+          "q3to14": 38602,
+          "q15plus": 1946,
+          "tail1": 7806,
+          "nonzero": 168992,
+          "nonempty": 11557
+        },
+        {
+          "blocks": 4121,
+          "zeros": 440,
+          "nonempty_area": 726768,
+          "eob": 26329,
+          "q1": 7580,
+          "q2": 3876,
+          "q3to14": 4751,
+          "q15plus": 689,
+          "tail1": 2202,
+          "nonzero": 16896,
+          "nonempty": 3681
+        },
+        {
+          "blocks": 4121,
+          "zeros": 340,
+          "nonempty_area": 738960,
+          "eob": 30728,
+          "q1": 8303,
+          "q2": 4605,
+          "q3to14": 5771,
+          "q15plus": 833,
+          "tail1": 2196,
+          "nonzero": 19512,
+          "nonempty": 3781
+        }
+      ]
+    },
+    {
+      "image": "d45ddbd7bdfcf3a1",
+      "q": 16,
+      "codec": "aom0_no_restoration",
+      "file_bytes": 107668,
+      "ssimulacra2": 87.83244594,
+      "planes": [
+        {
+          "blocks": 11316,
+          "zeros": 495,
+          "nonempty_area": 774016,
+          "eob": 278159,
+          "q1": 88085,
+          "q2": 26177,
+          "q3to14": 26028,
+          "q15plus": 931,
+          "tail1": 9239,
+          "nonzero": 141221,
+          "nonempty": 10821
+        },
+        {
+          "blocks": 4495,
+          "zeros": 621,
+          "nonempty_area": 716208,
+          "eob": 24912,
+          "q1": 8289,
+          "q2": 3414,
+          "q3to14": 3866,
+          "q15plus": 398,
+          "tail1": 2666,
+          "nonzero": 15967,
+          "nonempty": 3874
+        },
+        {
+          "blocks": 4495,
+          "zeros": 538,
+          "nonempty_area": 727088,
+          "eob": 29171,
+          "q1": 9084,
+          "q2": 4116,
+          "q3to14": 4870,
+          "q15plus": 469,
+          "tail1": 2589,
+          "nonzero": 18539,
+          "nonempty": 3957
+        }
+      ]
+    },
+    {
+      "image": "d45ddbd7bdfcf3a1",
+      "q": 20,
+      "codec": "aom0_no_restoration",
+      "file_bytes": 92965,
+      "ssimulacra2": 85.59964474,
+      "planes": [
+        {
+          "blocks": 10860,
+          "zeros": 524,
+          "nonempty_area": 765056,
+          "eob": 253180,
+          "q1": 80024,
+          "q2": 19695,
+          "q3to14": 18401,
+          "q15plus": 532,
+          "tail1": 9807,
+          "nonzero": 118652,
+          "nonempty": 10336
+        },
+        {
+          "blocks": 4837,
+          "zeros": 791,
+          "nonempty_area": 702016,
+          "eob": 23138,
+          "q1": 9032,
+          "q2": 2740,
+          "q3to14": 2762,
+          "q15plus": 184,
+          "tail1": 3207,
+          "nonzero": 14718,
+          "nonempty": 4046
+        },
+        {
+          "blocks": 4837,
+          "zeros": 673,
+          "nonempty_area": 714688,
+          "eob": 27171,
+          "q1": 9952,
+          "q2": 3331,
+          "q3to14": 3586,
+          "q15plus": 234,
+          "tail1": 3216,
+          "nonzero": 17103,
+          "nonempty": 4164
+        }
+      ]
+    },
+    {
+      "image": "d45ddbd7bdfcf3a1",
+      "q": 24,
+      "codec": "aom0_no_restoration",
+      "file_bytes": 82338,
+      "ssimulacra2": 83.77978517,
+      "planes": [
+        {
+          "blocks": 11449,
+          "zeros": 1191,
+          "nonempty_area": 744464,
+          "eob": 229528,
+          "q1": 71754,
+          "q2": 15662,
+          "q3to14": 14049,
+          "q15plus": 333,
+          "tail1": 9998,
+          "nonzero": 101798,
+          "nonempty": 10258
+        },
+        {
+          "blocks": 5422,
+          "zeros": 1174,
+          "nonempty_area": 676288,
+          "eob": 20925,
+          "q1": 9008,
+          "q2": 2146,
+          "q3to14": 2070,
+          "q15plus": 100,
+          "tail1": 3494,
+          "nonzero": 13324,
+          "nonempty": 4248
+        },
+        {
+          "blocks": 5422,
+          "zeros": 986,
+          "nonempty_area": 697440,
+          "eob": 24906,
+          "q1": 10157,
+          "q2": 2631,
+          "q3to14": 2760,
+          "q15plus": 121,
+          "tail1": 3654,
+          "nonzero": 15669,
+          "nonempty": 4436
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "context_combinations": 8400,
+  "photos": [
+    {
+      "image": "0c73e9f99274d223",
+      "width": 1024,
+      "height": 768,
+      "superblocks": 192,
+      "tiles": 1,
+      "byte_exact": true
+    },
+    {
+      "image": "2cd2ae64c42b5ed7",
+      "width": 1024,
+      "height": 768,
+      "superblocks": 192,
+      "tiles": 1,
+      "byte_exact": true
+    },
+    {
+      "image": "63e2c41f873864a3",
+      "width": 1024,
+      "height": 683,
+      "superblocks": 176,
+      "tiles": 1,
+      "byte_exact": true
+    },
+    {
+      "image": "98224ef7ddddcbe3",
+      "width": 1024,
+      "height": 1011,
+      "superblocks": 256,
+      "tiles": 1,
+      "byte_exact": true
+    },
+    {
+      "image": "b2dc8e2437e8803f",
+      "width": 1024,
+      "height": 768,
+      "superblocks": 192,
+      "tiles": 1,
+      "byte_exact": true
+    },
+    {
+      "image": "d45ddbd7bdfcf3a1",
+      "width": 768,
+      "height": 1024,
+      "superblocks": 192,
+      "tiles": 1,
+      "byte_exact": true
+    },
+    {
+      "image": "debbfa04486456e0ffe0",
+      "width": 1500,
+      "height": 1000,
+      "superblocks": 384,
+      "tiles": 1,
+      "byte_exact": true
+    },
+    {
+      "image": "18c5fb3e32a4572e339a",
+      "width": 850,
+      "height": 1352,
+      "superblocks": 308,
+      "tiles": 1,
+      "byte_exact": true
+    },
+    {
+      "image": "8af66a6c8bd6bcb4d61d",
+      "width": 2208,
+      "height": 1472,
+      "superblocks": 805,
+      "tiles": 1,
+      "byte_exact": true
+    },
+    {
+      "image": "d3b0684a38e4443e4911",
+      "width": 1536,
+      "height": 2304,
+      "superblocks": 864,
+      "tiles": 1,
+      "byte_exact": true
+    },
+    {
+      "image": "cc6aa6258b1f6180c3f4",
+      "width": 2592,
+      "height": 1728,
+      "superblocks": 1107,
+      "tiles": 1,
+      "byte_exact": true
+    },
+    {
+      "image": "71eb462d896db745e89e",
+      "width": 1861,
+      "height": 2792,
+      "superblocks": 1320,
+      "tiles": 1,
+      "byte_exact": true
+    },
+    {
+      "image": "f20ee5fb5b45f2bb194e",
+      "width": 3000,
+      "height": 2000,
+      "superblocks": 1504,
+      "tiles": 1,
+      "byte_exact": true
+    },
+    {
+      "image": "b28cb8f0667f940aca2b",
+      "width": 2137,
+      "height": 3206,
+      "superblocks": 1734,
+      "tiles": 1,
+      "byte_exact": true
+    }
+  ],
+  "superblocks": 9226,
+  "configuration": "GP_TX_DEPTH_CONTEXT=1 enables use of tile-local reconstructed neighbor context in the CUDA depth trial",
+  "validation": "Host-only symbol walk with the production encoder.cpp and the previous OBU fixtures; compares exact OBU bytes. CUDA compilation, execution, RD and throughput were not measured."
+}

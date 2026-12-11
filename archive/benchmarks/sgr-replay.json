@@ -1,0 +1,1135 @@
+{
+  "method": "Fixed AV1 block decisions from the tree-cfl-prior experiment, four development photos, six searched points per configuration. AVIF sizes include the source container overhead and measured replacement sample length.",
+  "decoders": [
+    "libaom",
+    "dav1d"
+  ],
+  "settings": {
+    "control": [
+      128,
+      0,
+      0,
+      0
+    ],
+    "y64": [
+      64,
+      1,
+      0,
+      1
+    ],
+    "y128": [
+      128,
+      1,
+      0,
+      1
+    ],
+    "y128_low": [
+      128,
+      1,
+      0,
+      0.25
+    ],
+    "y256_uv_wiener": [
+      256,
+      1,
+      6,
+      1
+    ],
+    "all128": [
+      128,
+      7,
+      0,
+      1
+    ]
+  },
+  "cdef_settings": {
+    "control": [
+      128,
+      0,
+      0,
+      0
+    ],
+    "cdef_half": [
+      128,
+      0,
+      0,
+      0,
+      0.5
+    ],
+    "cdef_half_sgr": [
+      128,
+      1,
+      0,
+      0.25,
+      0.5
+    ],
+    "cdef_off": [
+      128,
+      0,
+      0,
+      0,
+      0
+    ],
+    "cdef_off_sgr": [
+      128,
+      1,
+      0,
+      0.25,
+      0
+    ]
+  },
+  "settings_columns": [
+    "unit_size",
+    "sgr_mask",
+    "wiener_mask",
+    "sse_per_bit_scale",
+    "optional_luma_cdef_scale"
+  ],
+  "conformance": [
+    {
+      "format": "444",
+      "depth": 8,
+      "width": 1024,
+      "height": 1025,
+      "unit": 64,
+      "chroma_shift": 0,
+      "sgr_mask": 7,
+      "wiener_mask": 0,
+      "rate": -1,
+      "reconstruction_sha256": "8e6db17e8377312c625e0b448d6093a1a9681a4ac49e35236525f39e8ab6bcf2",
+      "encoded_sha256": "6b19b3da736e1c6efd1c8dbc9bff75b0c16ebe70e554e5be8904aa9018cf3995",
+      "selected": [
+        220,
+        220,
+        220
+      ],
+      "units": [
+        256,
+        256,
+        256
+      ],
+      "obu_bytes": 1466049,
+      "avif_bytes": 1466311
+    },
+    {
+      "format": "444",
+      "depth": 8,
+      "width": 1024,
+      "height": 1025,
+      "unit": 64,
+      "chroma_shift": 0,
+      "sgr_mask": 7,
+      "wiener_mask": 0,
+      "rate": 1,
+      "reconstruction_sha256": "5a76bace8a1e36471e0a9f8703f6769659f4a2cff59588874b525e4312233896",
+      "encoded_sha256": "142fdbabf467847e807ccd443c4ece0b8a38e163adde3eaa4ea665e020e63a6a",
+      "selected": [
+        100,
+        256,
+        256
+      ],
+      "units": [
+        256,
+        256,
+        256
+      ],
+      "obu_bytes": 1465329,
+      "avif_bytes": 1465591
+    },
+    {
+      "format": "444",
+      "depth": 10,
+      "width": 203,
+      "height": 137,
+      "unit": 64,
+      "chroma_shift": 0,
+      "sgr_mask": 7,
+      "wiener_mask": 0,
+      "rate": -1,
+      "reconstruction_sha256": "54fba2e460cf1132a5c0380f681dd85bea9e625d7aafa734289d1c294b5d3b6d",
+      "encoded_sha256": "95b837a3f787747636005a262fb074bb1edcf996f60b97bc83805ee73cc05b2e",
+      "selected": [
+        5,
+        5,
+        5
+      ],
+      "units": [
+        6,
+        6,
+        6
+      ],
+      "obu_bytes": 40586,
+      "avif_bytes": 40848
+    },
+    {
+      "format": "444",
+      "depth": 10,
+      "width": 203,
+      "height": 137,
+      "unit": 64,
+      "chroma_shift": 0,
+      "sgr_mask": 7,
+      "wiener_mask": 0,
+      "rate": 1,
+      "reconstruction_sha256": "043fd34fbdd4e7d7e5e8ca6e30ea90e0044e42f634de79b4fa9540285ec12009",
+      "encoded_sha256": "bce2f4567acd9966fbc498e69aa602017d980e2b903e6d5b1e464a456110ee31",
+      "selected": [
+        6,
+        6,
+        6
+      ],
+      "units": [
+        6,
+        6,
+        6
+      ],
+      "obu_bytes": 40576,
+      "avif_bytes": 40838
+    },
+    {
+      "format": "444",
+      "depth": 12,
+      "width": 127,
+      "height": 199,
+      "unit": 128,
+      "chroma_shift": 0,
+      "sgr_mask": 1,
+      "wiener_mask": 6,
+      "rate": -1,
+      "reconstruction_sha256": "bd9a4acf804178b67dc8d2f46db1e74d73e6271c2d9a5096fe5e8453f88aba70",
+      "encoded_sha256": "78e018394374aeafc96564042ef94603860dd686795a3c3b046a40fa7ff8849d",
+      "selected": [
+        2,
+        2,
+        2
+      ],
+      "units": [
+        2,
+        2,
+        2
+      ],
+      "obu_bytes": 37498,
+      "avif_bytes": 37760
+    },
+    {
+      "format": "444",
+      "depth": 12,
+      "width": 127,
+      "height": 199,
+      "unit": 128,
+      "chroma_shift": 0,
+      "sgr_mask": 1,
+      "wiener_mask": 6,
+      "rate": 1,
+      "reconstruction_sha256": "2f4aceec2e4d8c45079557f276b7685bc0006fd0019ea0553e04da59f29d25bb",
+      "encoded_sha256": "ac080e6bed36d04968359da99f8b9e399c5aebecf23af1eac9d4eca423bc8467",
+      "selected": [
+        2,
+        2,
+        2
+      ],
+      "units": [
+        2,
+        2,
+        2
+      ],
+      "obu_bytes": 37500,
+      "avif_bytes": 37762
+    },
+    {
+      "format": "420",
+      "depth": 8,
+      "width": 261,
+      "height": 127,
+      "unit": 64,
+      "chroma_shift": 1,
+      "sgr_mask": 6,
+      "wiener_mask": 1,
+      "rate": -1,
+      "reconstruction_sha256": "372ab6d6641613ce717adbfc147521cde6e20f5c6d8b489c86121914527c07a9",
+      "encoded_sha256": "fc0397b609ab515d07654adb8da527ef640dadf4cb9680c1b8ea689fc508778b",
+      "selected": [
+        7,
+        7,
+        7
+      ],
+      "units": [
+        8,
+        8,
+        8
+      ],
+      "obu_bytes": 29033,
+      "avif_bytes": 29295
+    },
+    {
+      "format": "420",
+      "depth": 8,
+      "width": 261,
+      "height": 127,
+      "unit": 64,
+      "chroma_shift": 1,
+      "sgr_mask": 6,
+      "wiener_mask": 1,
+      "rate": 1,
+      "reconstruction_sha256": "7546e1cc69c6620603da9e4f9d9eafa21e1575a4920e3866c1deb88391a58512",
+      "encoded_sha256": "5d3ba5ae97a28d6677ac4f705b6692d280f374100f33be51f9fc3aa0674e3de7",
+      "selected": [
+        8,
+        8,
+        8
+      ],
+      "units": [
+        8,
+        8,
+        8
+      ],
+      "obu_bytes": 29024,
+      "avif_bytes": 29286
+    },
+    {
+      "format": "420",
+      "depth": 10,
+      "width": 129,
+      "height": 143,
+      "unit": 128,
+      "chroma_shift": 1,
+      "sgr_mask": 7,
+      "wiener_mask": 0,
+      "rate": -1,
+      "reconstruction_sha256": "af3fdca144da71fd44b969af62a5b30190ba30270dd7dce8a757c3f28edb8805",
+      "encoded_sha256": "fe09afd869eb952dacbffb9e125f07adccf517d877e1d1a9deab774ec8999b95",
+      "selected": [
+        1,
+        1,
+        1
+      ],
+      "units": [
+        1,
+        1,
+        1
+      ],
+      "obu_bytes": 16445,
+      "avif_bytes": 16707
+    },
+    {
+      "format": "420",
+      "depth": 10,
+      "width": 129,
+      "height": 143,
+      "unit": 128,
+      "chroma_shift": 1,
+      "sgr_mask": 7,
+      "wiener_mask": 0,
+      "rate": 1,
+      "reconstruction_sha256": "4b91d3d136ce23b39acf5bd3e45af03a3e034592e76e4d054d8d1f9859338e37",
+      "encoded_sha256": "58906511bc55ee3fc9655bc8677619df404d5a4c1eeb31235e9ecfe624af3cb2",
+      "selected": [
+        1,
+        1,
+        1
+      ],
+      "units": [
+        1,
+        1,
+        1
+      ],
+      "obu_bytes": 16443,
+      "avif_bytes": 16705
+    },
+    {
+      "format": "420",
+      "depth": 12,
+      "width": 255,
+      "height": 183,
+      "unit": 256,
+      "chroma_shift": 0,
+      "sgr_mask": 7,
+      "wiener_mask": 0,
+      "rate": -1,
+      "reconstruction_sha256": "633506869b18bd9bb05b611000b2ddcd0806bf59140712587154a71a10485af3",
+      "encoded_sha256": "9d16b1458cedb139cd1e7a056a3aa092a755ba64226f931a62bd82e619a40eab",
+      "selected": [
+        1,
+        1,
+        1
+      ],
+      "units": [
+        1,
+        1,
+        1
+      ],
+      "obu_bytes": 41195,
+      "avif_bytes": 41457
+    },
+    {
+      "format": "420",
+      "depth": 12,
+      "width": 255,
+      "height": 183,
+      "unit": 256,
+      "chroma_shift": 0,
+      "sgr_mask": 7,
+      "wiener_mask": 0,
+      "rate": 1,
+      "reconstruction_sha256": "01fa355aa897e0690d796e4caab709fb306459d2a2963a1187272e9bf97857f8",
+      "encoded_sha256": "22498ca1b4fc76592bf66bba31068aee79b0b952f88b06259b724c9e070c6ca6",
+      "selected": [
+        1,
+        1,
+        1
+      ],
+      "units": [
+        1,
+        1,
+        1
+      ],
+      "obu_bytes": 41195,
+      "avif_bytes": 41457
+    },
+    {
+      "format": "400",
+      "depth": 8,
+      "width": 1,
+      "height": 1,
+      "unit": 64,
+      "chroma_shift": 0,
+      "sgr_mask": 1,
+      "wiener_mask": 0,
+      "rate": -1,
+      "reconstruction_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "encoded_sha256": "c014b84ea0f04f36a797486fc346b58af8bbeebe6d9066ec9a2809bc654ba701",
+      "selected": [
+        1,
+        0,
+        0
+      ],
+      "units": [
+        1,
+        0,
+        0
+      ],
+      "obu_bytes": 30,
+      "avif_bytes": 290
+    },
+    {
+      "format": "400",
+      "depth": 8,
+      "width": 1,
+      "height": 1,
+      "unit": 64,
+      "chroma_shift": 0,
+      "sgr_mask": 1,
+      "wiener_mask": 0,
+      "rate": 1,
+      "reconstruction_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "encoded_sha256": "5bc34c57cc3c1b14c13aaa5b61776a384b20dd7d9969261b1281a43d36b93dd1",
+      "selected": [
+        0,
+        0,
+        0
+      ],
+      "units": [
+        1,
+        0,
+        0
+      ],
+      "obu_bytes": 26,
+      "avif_bytes": 286
+    },
+    {
+      "format": "400",
+      "depth": 10,
+      "width": 4101,
+      "height": 17,
+      "unit": 64,
+      "chroma_shift": 0,
+      "sgr_mask": 1,
+      "wiener_mask": 0,
+      "rate": -1,
+      "reconstruction_sha256": "28e6a92b0c1f0f04aafbb2b5085f32471971d2550572c4fab378e88e4cfc818b",
+      "encoded_sha256": "b30ebeee306155c4f999d45d46f64fdda96f2fce524a7eefc65001c28ca3ffdb",
+      "selected": [
+        55,
+        0,
+        0
+      ],
+      "units": [
+        64,
+        0,
+        0
+      ],
+      "obu_bytes": 40661,
+      "avif_bytes": 40921
+    },
+    {
+      "format": "400",
+      "depth": 10,
+      "width": 4101,
+      "height": 17,
+      "unit": 64,
+      "chroma_shift": 0,
+      "sgr_mask": 1,
+      "wiener_mask": 0,
+      "rate": 1,
+      "reconstruction_sha256": "dd34875aec4f604acaacb2637a4c997c7a5c495c27a4a7f2874a3b54ae66c4c7",
+      "encoded_sha256": "9320e81d51ffb2879fdd6164c7c154121534bff8b7f32ba9a5db4da3e09664ea",
+      "selected": [
+        24,
+        0,
+        0
+      ],
+      "units": [
+        64,
+        0,
+        0
+      ],
+      "obu_bytes": 40570,
+      "avif_bytes": 40830
+    },
+    {
+      "format": "444",
+      "depth": 8,
+      "width": 4101,
+      "height": 77,
+      "unit": 128,
+      "chroma_shift": 0,
+      "sgr_mask": 7,
+      "wiener_mask": 0,
+      "rate": -1,
+      "reconstruction_sha256": "103bd7925a36f73bd8eb5ca1b74b1521b5d98960588ae999eb62a7f8f6f6b0c6",
+      "encoded_sha256": "17c079a8944c1997b5220e77f800d074195903578b9015b06c569cad312327b4",
+      "selected": [
+        28,
+        28,
+        28
+      ],
+      "units": [
+        32,
+        32,
+        32
+      ],
+      "obu_bytes": 453744,
+      "avif_bytes": 454006
+    },
+    {
+      "format": "444",
+      "depth": 8,
+      "width": 4101,
+      "height": 77,
+      "unit": 128,
+      "chroma_shift": 0,
+      "sgr_mask": 7,
+      "wiener_mask": 0,
+      "rate": 1,
+      "reconstruction_sha256": "bc5f0fd03d262829ce79c89ec989e32ba314506cfa456d9e28fd2462a3b8b25b",
+      "encoded_sha256": "bd86cb87c2e57e6ba7617de36f706b3abe2bb226f0d979a04aca0f2c398b49bf",
+      "selected": [
+        22,
+        32,
+        32
+      ],
+      "units": [
+        32,
+        32,
+        32
+      ],
+      "obu_bytes": 453663,
+      "avif_bytes": 453925
+    }
+  ],
+  "results": {
+    "sgr-dev-photos": {
+      "points": 144,
+      "metrics": {
+        "control": {
+          "ssimulacra2": {
+            "aom0": {
+              "images": 4,
+              "missing": 0,
+              "percent": 3.6858435639127927,
+              "ci95": [
+                2.738666085086663,
+                4.593671242662289
+              ]
+            },
+            "control": {
+              "images": 4,
+              "missing": 0,
+              "percent": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "neg_butteraugli": {
+            "control": {
+              "images": 4,
+              "missing": 0,
+              "percent": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "ssim_y": {
+            "aom0": {
+              "images": 4,
+              "missing": 0,
+              "percent": 5.917578638228677,
+              "ci95": [
+                3.5985617542186454,
+                8.288505888727018
+              ]
+            },
+            "control": {
+              "images": 4,
+              "missing": 0,
+              "percent": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "y64": {
+          "ssimulacra2": {
+            "aom0": {
+              "images": 4,
+              "missing": 0,
+              "percent": 3.8189477449455764,
+              "ci95": [
+                2.9066300858558947,
+                4.688069696680393
+              ]
+            },
+            "control": {
+              "images": 4,
+              "missing": 0,
+              "percent": 0.13395097129956152,
+              "ci95": [
+                0.04767499531978994,
+                0.22030134724946343
+              ]
+            }
+          },
+          "neg_butteraugli": {
+            "control": {
+              "images": 4,
+              "missing": 0,
+              "percent": 1.1977446788386834,
+              "ci95": [
+                -0.5268603150292003,
+                4.001432793370936
+              ]
+            }
+          },
+          "ssim_y": {
+            "aom0": {
+              "images": 4,
+              "missing": 0,
+              "percent": 5.863953793339682,
+              "ci95": [
+                3.5688878531562733,
+                8.209877937941181
+              ]
+            },
+            "control": {
+              "images": 4,
+              "missing": 0,
+              "percent": -0.041158296275772145,
+              "ci95": [
+                -0.06660627930098839,
+                0.00024535659191757096
+              ]
+            }
+          }
+        },
+        "y128": {
+          "ssimulacra2": {
+            "aom0": {
+              "images": 4,
+              "missing": 0,
+              "percent": 3.8982195205902985,
+              "ci95": [
+                3.010041117813209,
+                4.779677525903405
+              ]
+            },
+            "control": {
+              "images": 4,
+              "missing": 0,
+              "percent": 0.2049865201860453,
+              "ci95": [
+                0.06784232012654738,
+                0.34541030926949096
+              ]
+            }
+          },
+          "neg_butteraugli": {
+            "control": {
+              "images": 4,
+              "missing": 0,
+              "percent": 0.2469618207776565,
+              "ci95": [
+                -0.5858916450678731,
+                0.7332086890048702
+              ]
+            }
+          },
+          "ssim_y": {
+            "aom0": {
+              "images": 4,
+              "missing": 0,
+              "percent": 5.882169951713964,
+              "ci95": [
+                3.5744932231157316,
+                8.241262542634999
+              ]
+            },
+            "control": {
+              "images": 4,
+              "missing": 0,
+              "percent": -0.02633155989359421,
+              "ci95": [
+                -0.0530507956287837,
+                0.0007171353181916492
+              ]
+            }
+          }
+        },
+        "y128_low": {
+          "ssimulacra2": {
+            "aom0": {
+              "images": 4,
+              "missing": 0,
+              "percent": 3.860112226345419,
+              "ci95": [
+                3.02689466868156,
+                4.609765930439011
+              ]
+            },
+            "control": {
+              "images": 4,
+              "missing": 0,
+              "percent": 0.18483905063016035,
+              "ci95": [
+                -0.09327754480172726,
+                0.3729799220911564
+              ]
+            }
+          },
+          "neg_butteraugli": {
+            "control": {
+              "images": 4,
+              "missing": 0,
+              "percent": 0.2714758124240959,
+              "ci95": [
+                -0.5748560091725436,
+                0.7600175130573841
+              ]
+            }
+          },
+          "ssim_y": {
+            "aom0": {
+              "images": 4,
+              "missing": 0,
+              "percent": 5.879148788861829,
+              "ci95": [
+                3.5832361443300558,
+                8.225950120284752
+              ]
+            },
+            "control": {
+              "images": 4,
+              "missing": 0,
+              "percent": -0.02851658493784166,
+              "ci95": [
+                -0.06332917579190947,
+                0.012132234543434178
+              ]
+            }
+          }
+        },
+        "y256_uv_wiener": {
+          "ssimulacra2": {
+            "aom0": {
+              "images": 4,
+              "missing": 0,
+              "percent": 4.2880619558303605,
+              "ci95": [
+                3.1179866855961613,
+                5.471414018814482
+              ]
+            },
+            "control": {
+              "images": 4,
+              "missing": 0,
+              "percent": 0.5077347642789428,
+              "ci95": [
+                0.30038572682462794,
+                0.8183893235543076
+              ]
+            }
+          },
+          "neg_butteraugli": {
+            "control": {
+              "images": 4,
+              "missing": 0,
+              "percent": 1.3618555978298423,
+              "ci95": [
+                -1.1201478803110783,
+                5.24097357466589
+              ]
+            }
+          },
+          "ssim_y": {
+            "aom0": {
+              "images": 4,
+              "missing": 0,
+              "percent": 5.950215860352074,
+              "ci95": [
+                3.652159217933609,
+                8.299222375610716
+              ]
+            },
+            "control": {
+              "images": 4,
+              "missing": 0,
+              "percent": 0.041029680506516196,
+              "ci95": [
+                0.02294906434393921,
+                0.06078193944614745
+              ]
+            }
+          }
+        },
+        "all128": {
+          "ssimulacra2": {
+            "aom0": {
+              "images": 4,
+              "missing": 0,
+              "percent": 4.136453290967813,
+              "ci95": [
+                3.0978278080472332,
+                5.017732414180039
+              ]
+            },
+            "control": {
+              "images": 4,
+              "missing": 0,
+              "percent": 0.37454104362061763,
+              "ci95": [
+                0.2660388165513605,
+                0.5424392153301761
+              ]
+            }
+          },
+          "neg_butteraugli": {
+            "control": {
+              "images": 4,
+              "missing": 0,
+              "percent": 0.40284289114650496,
+              "ci95": [
+                -0.6877545667055672,
+                1.0518932250249928
+              ]
+            }
+          },
+          "ssim_y": {
+            "aom0": {
+              "images": 4,
+              "missing": 0,
+              "percent": 6.018396489271823,
+              "ci95": [
+                3.7044513973996684,
+                8.383972362812944
+              ]
+            },
+            "control": {
+              "images": 4,
+              "missing": 0,
+              "percent": 0.10135978619278026,
+              "ci95": [
+                0.07107062393803758,
+                0.12428146657736813
+              ]
+            }
+          }
+        }
+      }
+    },
+    "sgr-joint-photos": {
+      "points": 120,
+      "metrics": {
+        "control": {
+          "ssimulacra2": {
+            "aom0": {
+              "images": 4,
+              "missing": 0,
+              "percent": 3.6858435639127927,
+              "ci95": [
+                2.738666085086663,
+                4.593671242662289
+              ]
+            },
+            "control": {
+              "images": 4,
+              "missing": 0,
+              "percent": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "neg_butteraugli": {
+            "control": {
+              "images": 4,
+              "missing": 0,
+              "percent": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "ssim_y": {
+            "aom0": {
+              "images": 4,
+              "missing": 0,
+              "percent": 5.917578638228677,
+              "ci95": [
+                3.5985617542186454,
+                8.288505888727018
+              ]
+            },
+            "control": {
+              "images": 4,
+              "missing": 0,
+              "percent": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "cdef_half": {
+          "ssimulacra2": {
+            "aom0": {
+              "images": 4,
+              "missing": 0,
+              "percent": 3.5249890290744013,
+              "ci95": [
+                2.6696866142620244,
+                4.3614089434740775
+              ]
+            },
+            "control": {
+              "images": 4,
+              "missing": 0,
+              "percent": -0.15607477086722207,
+              "ci95": [
+                -0.28429133172098114,
+                -0.02769334645588799
+              ]
+            }
+          },
+          "neg_butteraugli": {
+            "control": {
+              "images": 4,
+              "missing": 0,
+              "percent": 0.17969675750580993,
+              "ci95": [
+                -0.21313289549381242,
+                0.7751228030585295
+              ]
+            }
+          },
+          "ssim_y": {
+            "aom0": {
+              "images": 4,
+              "missing": 0,
+              "percent": 5.971566224385963,
+              "ci95": [
+                3.689456043969403,
+                8.30390356457615
+              ]
+            },
+            "control": {
+              "images": 4,
+              "missing": 0,
+              "percent": 0.06271628999545328,
+              "ci95": [
+                0.002844435177587824,
+                0.15476347672264806
+              ]
+            }
+          }
+        },
+        "cdef_half_sgr": {
+          "ssimulacra2": {
+            "aom0": {
+              "images": 4,
+              "missing": 0,
+              "percent": 3.775661910065762,
+              "ci95": [
+                2.9886637361763775,
+                4.485350097425274
+              ]
+            },
+            "control": {
+              "images": 4,
+              "missing": 0,
+              "percent": 0.10694158085445629,
+              "ci95": [
+                -0.15148013429850507,
+                0.2770538607430148
+              ]
+            }
+          },
+          "neg_butteraugli": {
+            "control": {
+              "images": 4,
+              "missing": 0,
+              "percent": 0.07471363300699456,
+              "ci95": [
+                -1.0944932882995906,
+                0.8353766434046141
+              ]
+            }
+          },
+          "ssim_y": {
+            "aom0": {
+              "images": 4,
+              "missing": 0,
+              "percent": 5.890061230578154,
+              "ci95": [
+                3.5930556693019646,
+                8.237999110767467
+              ]
+            },
+            "control": {
+              "images": 4,
+              "missing": 0,
+              "percent": -0.01405775991260708,
+              "ci95": [
+                -0.04089365171016372,
+                0.018595780400435604
+              ]
+            }
+          }
+        },
+        "cdef_off": {
+          "ssimulacra2": {
+            "aom0": {
+              "images": 4,
+              "missing": 0,
+              "percent": 3.327109124536143,
+              "ci95": [
+                2.5145103075990396,
+                4.061175543365332
+              ]
+            },
+            "control": {
+              "images": 4,
+              "missing": 0,
+              "percent": -0.38884386362776857,
+              "ci95": [
+                -0.5331774661111847,
+                -0.2478313110902738
+              ]
+            }
+          },
+          "neg_butteraugli": {
+            "control": {
+              "images": 4,
+              "missing": 0,
+              "percent": 0.8209304144608974,
+              "ci95": [
+                0.20213470394958385,
+                1.4305869753802525
+              ]
+            }
+          },
+          "ssim_y": {
+            "aom0": {
+              "images": 4,
+              "missing": 0,
+              "percent": 6.223818996073202,
+              "ci95": [
+                3.9358886037684364,
+                8.562113372852933
+              ]
+            },
+            "control": {
+              "images": 4,
+              "missing": 0,
+              "percent": 0.328224264566374,
+              "ci95": [
+                -0.02612771927764565,
+                0.6800390342501614
+              ]
+            }
+          }
+        },
+        "cdef_off_sgr": {
+          "ssimulacra2": {
+            "aom0": {
+              "images": 4,
+              "missing": 0,
+              "percent": 3.8353475779632364,
+              "ci95": [
+                3.048004558940603,
+                4.583651050389278
+              ]
+            },
+            "control": {
+              "images": 4,
+              "missing": 0,
+              "percent": 0.14168234366355914,
+              "ci95": [
+                -0.2573796886730245,
+                0.3874030203044813
+              ]
+            }
+          },
+          "neg_butteraugli": {
+            "control": {
+              "images": 4,
+              "missing": 0,
+              "percent": -0.08206711591983137,
+              "ci95": [
+                -0.7617934608177226,
+                1.179275065257588
+              ]
+            }
+          },
+          "ssim_y": {
+            "aom0": {
+              "images": 4,
+              "missing": 0,
+              "percent": 5.8181158130403325,
+              "ci95": [
+                3.545014697326345,
+                8.141117821591738
+              ]
+            },
+            "control": {
+              "images": 4,
+              "missing": 0,
+              "percent": -0.08231884388693532,
+              "ci95": [
+                -0.13618938751904291,
+                -0.03161727237434116
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

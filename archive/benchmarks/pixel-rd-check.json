@@ -1,0 +1,7 @@
+{
+  "results": [
+    "depth 8: 3456 tests, 1767 full, 1689 partial, 982 zero EOB, 1080 clipping, 0 range events, 0 mismatches",
+    "depth 10: 3456 tests, 1757 full, 1699 partial, 1089 zero EOB, 1093 clipping, 0 range events, 0 mismatches"
+  ],
+  "method": "Integer SSE clipped to the visible footprint, compared with CPU av1g inverse transform and clipping for the same quantized levels and predictor."
+}

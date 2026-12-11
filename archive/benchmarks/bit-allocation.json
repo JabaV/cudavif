@@ -1,0 +1,348 @@
+{
+  "method": "one-tile pinned libaom decoder CONFIG_ACCOUNTING=1, fractional symbols, eighth_bits / 64 gives bytes; visible 4x4 cells clipped to 720x719",
+  "complete_files": {
+    "cuda": {
+      "file_bytes": 179861,
+      "color_obu_bytes": 179590,
+      "ssimulacra2": 88.5594203,
+      "file_sha256": "49769b73774505e70e3a06fd295d40d97f79f79a8f64c7695044c04f42b44f19"
+    },
+    "aom2": {
+      "file_bytes": 172750,
+      "color_obu_bytes": 172479,
+      "ssimulacra2": 88.49691879,
+      "file_sha256": "0d672bbb81b8170b337f0eb8f4917dc6d471bf68f202c0297cf12bc6abf63cf5"
+    },
+    "percent": 4.116353111432702
+  },
+  "accounting": {
+    "cuda": {
+      "symbols": {
+        "read_partition": {
+          "samples": 7638,
+          "bits_eighths": 113242
+        },
+        "read_skip_txfm": {
+          "samples": 11530,
+          "bits_eighths": 2591
+        },
+        "read_cdef": {
+          "samples": 144,
+          "bits_eighths": 3448
+        },
+        "read_delta_qindex": {
+          "samples": 386,
+          "bits_eighths": 5717
+        },
+        "read_intra_mode": {
+          "samples": 11530,
+          "bits_eighths": 260845
+        },
+        "read_intra_mode_uv": {
+          "samples": 11530,
+          "bits_eighths": 289731
+        },
+        "read_filter_intra_mode_info": {
+          "samples": 9395,
+          "bits_eighths": 87841
+        },
+        "read_selected_tx_size": {
+          "samples": 8342,
+          "bits_eighths": 40547
+        },
+        "read_coeffs_txb": {
+          "samples": 452860,
+          "bits_eighths": 3421117
+        },
+        "av1_read_tx_type": {
+          "samples": 13240,
+          "bits_eighths": 210846
+        },
+        "read_coeffs_reverse_2d": {
+          "samples": 499152,
+          "bits_eighths": 6283430
+        },
+        "read_coeffs_reverse": {
+          "samples": 47457,
+          "bits_eighths": 588741
+        },
+        "read_golomb": {
+          "samples": 14692,
+          "bits_eighths": 117475
+        },
+        "read_angle_delta": {
+          "samples": 2399,
+          "bits_eighths": 52223
+        },
+        "cfl:signs": {
+          "samples": 523,
+          "bits_eighths": 7941
+        },
+        "cfl:alpha_u": {
+          "samples": 470,
+          "bits_eighths": 3094
+        },
+        "cfl:alpha_v": {
+          "samples": 340,
+          "bits_eighths": 2586
+        }
+      },
+      "bytes_by_group": {
+        "partition_syntax": 1769.40625,
+        "other_traced_syntax": 183.6875,
+        "intra_prediction_parameters": 11004.078125,
+        "transform_size_and_type": 3928.015625,
+        "coefficients_including_eob_and_txb_skip": 162668.171875,
+        "unattributed_av1_bytes": 36.640625,
+        "container": 271
+      },
+      "visible_pixel_histograms": {
+        "block": {
+          "16x16": 61632,
+          "16x32": 2048,
+          "16x4": 11264,
+          "16x8": 34336,
+          "32x16": 1504,
+          "4x16": 13280,
+          "4x4": 50912,
+          "4x8": 75272,
+          "8x16": 39800,
+          "8x4": 77464,
+          "8x8": 150168
+        },
+        "luma_mode": {
+          "0": 236512,
+          "1": 24272,
+          "10": 24956,
+          "11": 14672,
+          "12": 2952,
+          "2": 11424,
+          "3": 15500,
+          "4": 30688,
+          "5": 26300,
+          "6": 16504,
+          "7": 17036,
+          "8": 23664,
+          "9": 73200
+        },
+        "qindex": {
+          "30": 960,
+          "31": 960,
+          "32": 7344,
+          "33": 20416,
+          "34": 34688,
+          "35": 50112,
+          "36": 101184,
+          "37": 78848,
+          "38": 110592,
+          "39": 57344,
+          "40": 20480,
+          "41": 28672,
+          "42": 5056,
+          "48": 1024
+        },
+        "transform": {
+          "16x16": 50384,
+          "16x32": 2048,
+          "16x4": 8768,
+          "16x8": 25008,
+          "32x16": 1504,
+          "4x16": 10924,
+          "4x4": 89716,
+          "4x8": 66672,
+          "8x16": 32128,
+          "8x4": 67648,
+          "8x8": 162880
+        }
+      },
+      "percent_under_or_equal_64_samples": {
+        "block": 73.08762169680111,
+        "transform": 78.54427445526194
+      }
+    },
+    "aom2": {
+      "symbols": {
+        "loop_restoration_read_sb_coeffs": {
+          "samples": 108,
+          "bits_eighths": 753
+        },
+        "read_wiener_filter": {
+          "samples": 787,
+          "bits_eighths": 10726
+        },
+        "read_partition": {
+          "samples": 9772,
+          "bits_eighths": 120473
+        },
+        "read_skip_txfm": {
+          "samples": 13968,
+          "bits_eighths": 47
+        },
+        "read_cdef": {
+          "samples": 144,
+          "bits_eighths": 2301
+        },
+        "read_delta_qindex": {
+          "samples": 405,
+          "bits_eighths": 6090
+        },
+        "read_intra_mode": {
+          "samples": 13968,
+          "bits_eighths": 280644
+        },
+        "read_angle_delta": {
+          "samples": 2103,
+          "bits_eighths": 46242
+        },
+        "read_intra_mode_uv": {
+          "samples": 13968,
+          "bits_eighths": 379134
+        },
+        "read_selected_tx_size": {
+          "samples": 12216,
+          "bits_eighths": 91599
+        },
+        "read_coeffs_txb": {
+          "samples": 489133,
+          "bits_eighths": 3576131
+        },
+        "av1_read_tx_type": {
+          "samples": 19383,
+          "bits_eighths": 302274
+        },
+        "read_coeffs_reverse_2d": {
+          "samples": 414262,
+          "bits_eighths": 5255263
+        },
+        "read_coeffs_reverse": {
+          "samples": 65041,
+          "bits_eighths": 833104
+        },
+        "read_golomb": {
+          "samples": 8768,
+          "bits_eighths": 70099
+        },
+        "read_filter_intra_mode_info": {
+          "samples": 8906,
+          "bits_eighths": 43367
+        },
+        "cfl:signs": {
+          "samples": 792,
+          "bits_eighths": 12108
+        },
+        "cfl:alpha_u": {
+          "samples": 636,
+          "bits_eighths": 3134
+        },
+        "cfl:alpha_v": {
+          "samples": 501,
+          "bits_eighths": 3152
+        }
+      },
+      "bytes_by_group": {
+        "other_traced_syntax": 311.203125,
+        "partition_syntax": 1882.390625,
+        "intra_prediction_parameters": 11996.578125,
+        "transform_size_and_type": 6154.265625,
+        "coefficients_including_eob_and_txb_skip": 152103.078125,
+        "unattributed_av1_bytes": 31.484375,
+        "container": 271
+      },
+      "visible_pixel_histograms": {
+        "block": {
+          "16x16": 5328,
+          "16x4": 8416,
+          "16x8": 13008,
+          "4x16": 13312,
+          "4x4": 28024,
+          "4x8": 154344,
+          "8x16": 11752,
+          "8x4": 153120,
+          "8x8": 130376
+        },
+        "luma_mode": {
+          "0": 194804,
+          "1": 34044,
+          "12": 7344,
+          "2": 10768,
+          "3": 9408,
+          "4": 36336,
+          "5": 25020,
+          "6": 13244,
+          "7": 12324,
+          "8": 21920,
+          "9": 152468
+        },
+        "qindex": {
+          "35": 960,
+          "37": 2224,
+          "38": 8128,
+          "39": 28544,
+          "40": 32704,
+          "41": 66496,
+          "42": 76608,
+          "43": 54272,
+          "44": 90112,
+          "45": 65536,
+          "46": 36864,
+          "47": 24576,
+          "48": 29632,
+          "56": 1024
+        },
+        "transform": {
+          "16x16": 2544,
+          "16x4": 4208,
+          "16x8": 5216,
+          "4x16": 5760,
+          "4x4": 174448,
+          "4x8": 110880,
+          "8x16": 4720,
+          "8x4": 96960,
+          "8x8": 112944
+        }
+      },
+      "percent_under_or_equal_64_samples": {
+        "block": 94.18791531448,
+        "transform": 97.58924432081595
+      }
+    }
+  },
+  "restoration_ablation": [
+    {
+      "cq": 14,
+      "restoration": false,
+      "file_bytes": 172570,
+      "ssimulacra2": 88.4508313
+    },
+    {
+      "cq": 13,
+      "restoration": true,
+      "file_bytes": 180311,
+      "ssimulacra2": 88.9727499
+    },
+    {
+      "cq": 13,
+      "restoration": false,
+      "file_bytes": 180154,
+      "ssimulacra2": 88.89527502
+    },
+    {
+      "cq": 15,
+      "restoration": true,
+      "file_bytes": 166348,
+      "ssimulacra2": 87.98632811
+    },
+    {
+      "cq": 15,
+      "restoration": false,
+      "file_bytes": 166148,
+      "ssimulacra2": 87.94521149
+    },
+    {
+      "cq": 14,
+      "restoration": true,
+      "file_bytes": 172750,
+      "ssimulacra2": 88.49691879
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "images": 512,
+  "equal_avifs": 512,
+  "cuda_activity_span_s": 44.775772351,
+  "cuda_active_union_s": 23.067473338,
+  "kernel_total_s": 22.932592755,
+  "idle_gaps_over_100ms_s": [
+    0.103987512,
+    2.621541177,
+    2.608126039,
+    2.604816363,
+    2.635669662,
+    2.677255045,
+    2.656908608,
+    2.601500954,
+    2.164466623
+  ],
+  "nsys_version": "2026.3.2",
+  "traced_completed_ms": 48063.175745,
+  "memcpy_by_kind": {
+    "8": {
+      "calls": 14,
+      "bytes": 167552641,
+      "total_s": 0.000248098
+    },
+    "1": {
+      "calls": 1713,
+      "bytes": 1789542242,
+      "total_s": 0.128605117
+    },
+    "2": {
+      "calls": 73,
+      "bytes": 61823226,
+      "total_s": 0.004351258
+    }
+  },
+  "max_download_bytes": 61624134,
+  "host_stream_synchronizes": [
+    [
+      "cudaStreamSynchronize_v3020",
+      85,
+      22404774237
+    ]
+  ],
+  "sm_count": 70,
+  "recon": {
+    "calls": 564,
+    "total_s": 17.820010071,
+    "grid_percentiles": {
+      "min": 1,
+      "median": 308.0,
+      "max": 494
+    },
+    "grid_under_sm_count": 109,
+    "block_sizes": [
+      128
+    ],
+    "registers_per_thread": [
+      128
+    ],
+    "duration_by_cta_grid": [
+      {
+        "min_cta": 1,
+        "max_cta": 69,
+        "launches": 109,
+        "duration_s": 2.25847387,
+        "share_of_k_recon_duration_percent": 12.673808045010054
+      },
+      {
+        "min_cta": 70,
+        "max_cta": 139,
+        "launches": 50,
+        "duration_s": 1.2971,
+        "share_of_k_recon_duration_percent": 7.2788959985543435
+      },
+      {
+        "min_cta": 140,
+        "max_cta": 279,
+        "launches": 96,
+        "duration_s": 2.99467745,
+        "share_of_k_recon_duration_percent": 16.80513893128203
+      },
+      {
+        "min_cta": 280,
+        "max_cta": null,
+        "launches": 309,
+        "duration_s": 11.269758751,
+        "share_of_k_recon_duration_percent": 63.24215702515357
+      }
+    ]
+  }
+}

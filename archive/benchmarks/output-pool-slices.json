@@ -1,0 +1,36 @@
+{
+  "sha256": "ef76364bd21bedd5b92ab0abec37882047eb6e29cd90740e115b1f36d602478f",
+  "runs": [
+    {
+      "binary": "control",
+      "batch": 64,
+      "output_batch": 512,
+      "images_s": 31.229626486832508,
+      "wall_s": 16.39468855690211,
+      "max_rss_kib": 910580,
+      "pool_bytes": 91954688,
+      "images": 512
+    },
+    {
+      "binary": "slices",
+      "batch": 64,
+      "output_batch": 512,
+      "images_s": 31.31132583274667,
+      "wall_s": 16.35191057494376,
+      "max_rss_kib": 834600,
+      "pool_bytes": 91954688,
+      "images": 512
+    },
+    {
+      "binary": "slices",
+      "batch": 64,
+      "output_batch": 256,
+      "images_s": 31.53676081124494,
+      "wall_s": 16.235021823085845,
+      "max_rss_kib": 827336,
+      "pool_bytes": 45977344,
+      "images": 512
+    }
+  ],
+  "sample_equal": true
+}

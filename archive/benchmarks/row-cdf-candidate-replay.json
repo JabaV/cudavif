@@ -1,0 +1,103 @@
+{
+  "total": {
+    "trials": 22077,
+    "tx_blocks": 6478,
+    "default_disagreements": 423,
+    "default_regret_rd_bit_equivalent": 427.6501,
+    "row_disagreements": 202,
+    "row_regret_rd_bit_equivalent": 126.2405,
+    "default_disagreements_pct": 6.5298,
+    "row_disagreements_pct": 3.1182
+  },
+  "images": [
+    {
+      "image": "0c73e9f99274d223",
+      "trials": 2472,
+      "tx_blocks": 721,
+      "default_disagreements": 67,
+      "default_regret_rd_bit_equivalent": 80.1603,
+      "row_disagreements": 26,
+      "row_regret_rd_bit_equivalent": 12.0793,
+      "obu_matches": true,
+      "width": 1024,
+      "height": 768,
+      "av1_base_q_idx": 48
+    },
+    {
+      "image": "2cd2ae64c42b5ed7",
+      "trials": 4362,
+      "tx_blocks": 1245,
+      "default_disagreements": 75,
+      "default_regret_rd_bit_equivalent": 67.7834,
+      "row_disagreements": 56,
+      "row_regret_rd_bit_equivalent": 26.629,
+      "obu_matches": true,
+      "width": 1024,
+      "height": 768,
+      "av1_base_q_idx": 48
+    },
+    {
+      "image": "63e2c41f873864a3",
+      "trials": 6521,
+      "tx_blocks": 1928,
+      "default_disagreements": 136,
+      "default_regret_rd_bit_equivalent": 136.763,
+      "row_disagreements": 44,
+      "row_regret_rd_bit_equivalent": 28.6631,
+      "obu_matches": true,
+      "width": 1024,
+      "height": 683,
+      "av1_base_q_idx": 48
+    },
+    {
+      "image": "98224ef7ddddcbe3",
+      "trials": 2141,
+      "tx_blocks": 644,
+      "default_disagreements": 25,
+      "default_regret_rd_bit_equivalent": 24.9138,
+      "row_disagreements": 14,
+      "row_regret_rd_bit_equivalent": 16.3579,
+      "obu_matches": true,
+      "width": 1024,
+      "height": 1011,
+      "av1_base_q_idx": 48
+    },
+    {
+      "image": "b2dc8e2437e8803f",
+      "trials": 2280,
+      "tx_blocks": 680,
+      "default_disagreements": 27,
+      "default_regret_rd_bit_equivalent": 28.7527,
+      "row_disagreements": 19,
+      "row_regret_rd_bit_equivalent": 17.2626,
+      "obu_matches": true,
+      "width": 1024,
+      "height": 768,
+      "av1_base_q_idx": 48
+    },
+    {
+      "image": "d45ddbd7bdfcf3a1",
+      "trials": 4301,
+      "tx_blocks": 1260,
+      "default_disagreements": 93,
+      "default_regret_rd_bit_equivalent": 89.2769,
+      "row_disagreements": 43,
+      "row_regret_rd_bit_equivalent": 25.2486,
+      "obu_matches": true,
+      "width": 768,
+      "height": 1024,
+      "av1_base_q_idx": 48
+    }
+  ],
+  "method": {
+    "scope": "Saved CUDA YUV444 8-bit photo streams, luma and chroma, existing TX sizes and types",
+    "sampling": "Fixed deterministic hash of TX coordinates, plane and size, one of sixteen buckets; counts require a distinct valid alternative",
+    "candidates": "Original recorded vector and up to three alternate rounding/dead-zone vectors after a shared forward transform",
+    "distortion": "Reconstruction-domain SSE within visible image; same archived RD formula and quantization-matrix distortion correction for all estimators",
+    "reference": "Incremental arithmetic interval cost from the actual tile prefix with local CDF adaptation and the same spatial contexts",
+    "frozen_models": "Default q-dependent CDF and CDF of left/top-right 3:1 at start of SB, held fixed within each candidate",
+    "regret": "Sum of local excess RD score over reference winner divided by local lambda. These units do not predict bytes saved in an encode.",
+    "output_check": "Identical raw OBU after stripping optional leading temporal delimiter; zero fixed transforms",
+    "gpu": "Offline CPU replay only"
+  }
+}
