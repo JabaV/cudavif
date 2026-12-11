@@ -84,6 +84,9 @@ The benchmark script downloads source photographs from the Open Images Dataset
 V4 validation set. `bench/openimages_v4_validation_100.csv` lists their authors,
 titles, source links and licenses.
 
+- `docs/img/hero-car.jpg` is an encoding comparison made from
+  [Untitled](https://www.flickr.com/photos/yakobusan/20438833739) by Jakob Montrasio,
+  licensed under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
 - `archive/benchmarks/matched-720-cuda.avif` and `matched-720-aom2.avif` are
   resized and re-encoded versions of [Secured manhole cover](https://www.flickr.com/photos/exfordy/409219323)
   by Brian Snelson, licensed under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
