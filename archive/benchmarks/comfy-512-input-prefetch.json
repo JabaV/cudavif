@@ -1,0 +1,43 @@
+{
+  "images": 512,
+  "identical_avifs": 512,
+  "manifest_sha256": "641be63a07ea70db91697b02aa01289cfcbd794a29a2ff861499b9280212d5eb",
+  "control": {
+    "elapsed_s": 49.43,
+    "peak_rss_kib": 987712,
+    "images_s": 10.35808213635444,
+    "mp_s": 11.682186850091039,
+    "groups": [
+      48,
+      55,
+      57,
+      58,
+      59
+    ],
+    "output_pool_images": 512
+  },
+  "prefetch": {
+    "elapsed_s": 30.54,
+    "peak_rss_kib": 1170008,
+    "images_s": 16.764898493778652,
+    "mp_s": 18.908005762933858,
+    "groups": [
+      48,
+      55,
+      57,
+      58,
+      59
+    ],
+    "output_pool_images": 512
+  },
+  "prefetch_throughput_change_percent": 61.853307138179446,
+  "merged": {
+    "elapsed_s": 40.25,
+    "peak_rss_kib": 1119120,
+    "images_s": 12.720496894409937,
+    "mp_s": 14.346596173913044,
+    "concurrent_aomenc_processes": 6,
+    "avifs_matching_control": 512,
+    "encoder_sha256": "6426ac78214a32ed620fe21d27ec97754ee64eb5124544b0e8c7c3829b424134"
+  }
+}

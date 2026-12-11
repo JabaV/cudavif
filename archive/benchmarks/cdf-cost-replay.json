@@ -1,0 +1,2670 @@
+{
+  "method": "Frozen CUDA Decisions replayed byte-for-byte; libaom --enable-restoration=0 Decisions sampled at two qualities, with the same positions and syntax used by the CPU writer. Compare -log2 of symbol probability at the same position with and without adaptation. Literal coefficient sign and escape bits stay in Other. Four Q-contexts follow the existing cost table.",
+  "training_sha256": "39ac43870ff300195ac3bc5f27e607e7e50832e72c4d141f47200437e58fb2f8",
+  "photos": 6,
+  "cuda": {
+    "y_mode": {
+      "events": 50024.0,
+      "default_bits": 135979.94526079998,
+      "adaptive_bits": 128207.4389231,
+      "learned_bits": 135979.94526079998,
+      "open_loop_y_bits": 152007.384045
+    },
+    "uv_mode": {
+      "events": 50024.0,
+      "default_bits": 158226.7207369,
+      "adaptive_bits": 148947.91272259998,
+      "learned_bits": 158226.7207369,
+      "open_loop_y_bits": 0.0
+    },
+    "angle": {
+      "events": 31579.0,
+      "default_bits": 82998.3671037,
+      "adaptive_bits": 77291.99365116,
+      "learned_bits": 82998.3671037,
+      "open_loop_y_bits": 0.0
+    },
+    "partition": {
+      "events": 46990.0,
+      "default_bits": 71786.25930415999,
+      "adaptive_bits": 55065.30888309,
+      "learned_bits": 71786.25930415999,
+      "open_loop_y_bits": 0.0
+    },
+    "tx_depth": {
+      "events": 45372.0,
+      "default_bits": 31694.18286027,
+      "adaptive_bits": 15517.77850553,
+      "learned_bits": 31694.18286027,
+      "open_loop_y_bits": 0.0
+    },
+    "tx_type": {
+      "events": 52275.0,
+      "default_bits": 110552.59817274,
+      "adaptive_bits": 88412.53119934999,
+      "learned_bits": 110552.59817274,
+      "open_loop_y_bits": 0.0
+    },
+    "filter_intra": {
+      "events": 31602.0,
+      "default_bits": 45264.794399599996,
+      "adaptive_bits": 42213.54194922,
+      "learned_bits": 45264.794399599996,
+      "open_loop_y_bits": 0.0
+    },
+    "cfl": {
+      "events": 13014.0,
+      "default_bits": 30744.2665719,
+      "adaptive_bits": 25249.76044948,
+      "learned_bits": 30744.2665719,
+      "open_loop_y_bits": 0.0
+    },
+    "coeff_cdf": {
+      "events": 3436442.0,
+      "default_bits": 4454803.750294,
+      "adaptive_bits": 4200603.165389,
+      "learned_bits": 4422484.852036,
+      "open_loop_y_bits": 0.0
+    },
+    "other": {
+      "events": 1390446.0,
+      "default_bits": 1348508.815675,
+      "adaptive_bits": 1344651.119197,
+      "learned_bits": 1348508.815675,
+      "open_loop_y_bits": 0.0
+    }
+  },
+  "aom": {
+    "y_mode": {
+      "events": 33122.18842179005,
+      "default_bits": 87722.65550787444,
+      "adaptive_bits": 79513.30723420258,
+      "learned_bits": 87722.65550787444,
+      "open_loop_y_bits": 99030.11357436361
+    },
+    "uv_mode": {
+      "events": 33122.18842179005,
+      "default_bits": 95087.90438826334,
+      "adaptive_bits": 78001.69329308097,
+      "learned_bits": 95087.90438826334,
+      "open_loop_y_bits": 0.0
+    },
+    "angle": {
+      "events": 19657.21931688221,
+      "default_bits": 53411.095277293316,
+      "adaptive_bits": 45879.329082964745,
+      "learned_bits": 53411.095277293316,
+      "open_loop_y_bits": 0.0
+    },
+    "partition": {
+      "events": 27683.877877009174,
+      "default_bits": 51649.00854832439,
+      "adaptive_bits": 43786.652958223116,
+      "learned_bits": 51649.00854832439,
+      "open_loop_y_bits": 0.0
+    },
+    "tx_depth": {
+      "events": 32446.418650955726,
+      "default_bits": 30982.596828023285,
+      "adaptive_bits": 22760.10717544357,
+      "learned_bits": 30982.596828023285,
+      "open_loop_y_bits": 0.0
+    },
+    "tx_type": {
+      "events": 64557.4034859697,
+      "default_bits": 129230.05420759405,
+      "adaptive_bits": 85845.51681196496,
+      "learned_bits": 129230.05420759405,
+      "open_loop_y_bits": 0.0
+    },
+    "filter_intra": {
+      "events": 18860.763465516153,
+      "default_bits": 25911.38145512225,
+      "adaptive_bits": 18705.743294890533,
+      "learned_bits": 25911.38145512225,
+      "open_loop_y_bits": 0.0
+    },
+    "cfl": {
+      "events": 6119.618273247303,
+      "default_bits": 16298.953327349403,
+      "adaptive_bits": 11844.160810197196,
+      "learned_bits": 16298.953327349403,
+      "open_loop_y_bits": 0.0
+    },
+    "coeff_cdf": {
+      "events": 3292928.0681748637,
+      "default_bits": 4478623.170627805,
+      "adaptive_bits": 4100653.220844988,
+      "learned_bits": 4438885.155401054,
+      "open_loop_y_bits": 0.0
+    },
+    "other": {
+      "events": 1449967.403469822,
+      "default_bits": 1422329.7618933031,
+      "adaptive_bits": 1418257.3952282781,
+      "learned_bits": 1422329.7618933031,
+      "open_loop_y_bits": 0.0
+    }
+  },
+  "cuda_depth_pricing": {
+    "depth_8": {
+      "events": 33898.0,
+      "absolute_default_error_bits": 133634.18056506,
+      "absolute_average_error_bits": 148670.27244346,
+      "default_sign_disagrees": 0.0,
+      "average_sign_disagrees": 0.0
+    },
+    "depth_16": {
+      "events": 10168.0,
+      "absolute_default_error_bits": 27004.99162311,
+      "absolute_average_error_bits": 28557.22402732,
+      "default_sign_disagrees": 5391.0,
+      "average_sign_disagrees": 10111.0
+    },
+    "depth_32": {
+      "events": 1237.0,
+      "absolute_default_error_bits": 990.45228830306,
+      "absolute_average_error_bits": 1062.82341677357,
+      "default_sign_disagrees": 0.0,
+      "average_sign_disagrees": 0.0
+    },
+    "depth_64": {
+      "events": 69.0,
+      "absolute_default_error_bits": 56.081286662450005,
+      "absolute_average_error_bits": 64.754959716847,
+      "default_sign_disagrees": 3.0,
+      "average_sign_disagrees": 3.0
+    }
+  },
+  "images": [
+    {
+      "image": "0c73e9f99274d223",
+      "cuda": {
+        "width": 1024,
+        "height": 768,
+        "qindex": 48,
+        "exact_replay": true,
+        "tiles": 1,
+        "syntax": {
+          "y_mode": {
+            "events": 6630.0,
+            "default_bits": 16967.2448045,
+            "adaptive_bits": 16539.133748,
+            "learned_bits": 16967.2448045,
+            "open_loop_y_bits": 18172.7880451
+          },
+          "uv_mode": {
+            "events": 6630.0,
+            "default_bits": 20832.7830381,
+            "adaptive_bits": 20096.6973797,
+            "learned_bits": 20832.7830381,
+            "open_loop_y_bits": 0.0
+          },
+          "angle": {
+            "events": 3644.0,
+            "default_bits": 8231.14764699,
+            "adaptive_bits": 8067.04485376,
+            "learned_bits": 8231.14764699,
+            "open_loop_y_bits": 0.0
+          },
+          "partition": {
+            "events": 6340.0,
+            "default_bits": 10038.6660018,
+            "adaptive_bits": 7745.92425935,
+            "learned_bits": 10038.6660018,
+            "open_loop_y_bits": 0.0
+          },
+          "tx_depth": {
+            "events": 6598.0,
+            "default_bits": 4351.4074821,
+            "adaptive_bits": 1717.67189344,
+            "learned_bits": 4351.4074821,
+            "open_loop_y_bits": 0.0
+          },
+          "tx_type": {
+            "events": 6642.0,
+            "default_bits": 13080.3367479,
+            "adaptive_bits": 7848.76019528,
+            "learned_bits": 13080.3367479,
+            "open_loop_y_bits": 0.0
+          },
+          "filter_intra": {
+            "events": 4482.0,
+            "default_bits": 7105.55878791,
+            "adaptive_bits": 5894.73525139,
+            "learned_bits": 7105.55878791,
+            "open_loop_y_bits": 0.0
+          },
+          "cfl": {
+            "events": 2231.0,
+            "default_bits": 4935.34151781,
+            "adaptive_bits": 4061.95585686,
+            "learned_bits": 4935.34151781,
+            "open_loop_y_bits": 0.0
+          },
+          "coeff_cdf": {
+            "events": 311530.0,
+            "default_bits": 463360.386071,
+            "adaptive_bits": 410774.225734,
+            "learned_bits": 446159.245473,
+            "open_loop_y_bits": 0.0
+          },
+          "other": {
+            "events": 130330.0,
+            "default_bits": 125239.886043,
+            "adaptive_bits": 124628.448483,
+            "learned_bits": 125239.886043,
+            "open_loop_y_bits": 0.0
+          }
+        },
+        "depth": {
+          "depth_8": {
+            "events": 4775.0,
+            "absolute_default_error_bits": 27274.9247738,
+            "absolute_average_error_bits": 29853.5932204,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          },
+          "depth_16": {
+            "events": 1620.0,
+            "absolute_default_error_bits": 3400.45256437,
+            "absolute_average_error_bits": 3467.77019921,
+            "default_sign_disagrees": 1017.0,
+            "average_sign_disagrees": 1612.0
+          },
+          "depth_32": {
+            "events": 170.0,
+            "absolute_default_error_bits": 76.2179572641,
+            "absolute_average_error_bits": 106.965779591,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          },
+          "depth_64": {
+            "events": 33.0,
+            "absolute_default_error_bits": 41.5513701996,
+            "absolute_average_error_bits": 40.6847323483,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          }
+        }
+      },
+      "aom_low": {
+        "width": 1024,
+        "height": 768,
+        "qindex": 80,
+        "exact_replay": false,
+        "tiles": 1,
+        "syntax": {
+          "y_mode": {
+            "events": 3231.0,
+            "default_bits": 7117.27826199,
+            "adaptive_bits": 6493.71261072,
+            "learned_bits": 7117.27826199,
+            "open_loop_y_bits": 8133.86587485
+          },
+          "uv_mode": {
+            "events": 3231.0,
+            "default_bits": 7069.73966861,
+            "adaptive_bits": 3921.850974,
+            "learned_bits": 7069.73966861,
+            "open_loop_y_bits": 0.0
+          },
+          "angle": {
+            "events": 1150.0,
+            "default_bits": 2669.07327388,
+            "adaptive_bits": 2561.20713152,
+            "learned_bits": 2669.07327388,
+            "open_loop_y_bits": 0.0
+          },
+          "partition": {
+            "events": 2992.0,
+            "default_bits": 5185.20662248,
+            "adaptive_bits": 3995.47041018,
+            "learned_bits": 5185.20662248,
+            "open_loop_y_bits": 0.0
+          },
+          "tx_depth": {
+            "events": 3231.0,
+            "default_bits": 3775.58692071,
+            "adaptive_bits": 2557.59026862,
+            "learned_bits": 3775.58692071,
+            "open_loop_y_bits": 0.0
+          },
+          "tx_type": {
+            "events": 6947.0,
+            "default_bits": 12054.6320174,
+            "adaptive_bits": 5574.74807391,
+            "learned_bits": 12054.6320174,
+            "open_loop_y_bits": 0.0
+          },
+          "filter_intra": {
+            "events": 2109.0,
+            "default_bits": 3064.12173847,
+            "adaptive_bits": 1541.11197943,
+            "learned_bits": 3064.12173847,
+            "open_loop_y_bits": 0.0
+          },
+          "cfl": {
+            "events": 183.0,
+            "default_bits": 419.133176718,
+            "adaptive_bits": 319.732725273,
+            "learned_bits": 419.133176718,
+            "open_loop_y_bits": 0.0
+          },
+          "coeff_cdf": {
+            "events": 252336.0,
+            "default_bits": 389788.099574,
+            "adaptive_bits": 335694.747875,
+            "learned_bits": 367311.230183,
+            "open_loop_y_bits": 0.0
+          },
+          "other": {
+            "events": 113194.0,
+            "default_bits": 110601.974934,
+            "adaptive_bits": 110172.349461,
+            "learned_bits": 110601.974934,
+            "open_loop_y_bits": 0.0
+          }
+        },
+        "depth": {
+          "depth_8": {
+            "events": 160.0,
+            "absolute_default_error_bits": 459.699572039,
+            "absolute_average_error_bits": 552.342001448,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          },
+          "depth_16": {
+            "events": 2735.0,
+            "absolute_default_error_bits": 3534.97593619,
+            "absolute_average_error_bits": 4667.70381185,
+            "default_sign_disagrees": 202.0,
+            "average_sign_disagrees": 961.0
+          },
+          "depth_32": {
+            "events": 328.0,
+            "absolute_default_error_bits": 861.889882953,
+            "absolute_average_error_bits": 961.894242398,
+            "default_sign_disagrees": 182.0,
+            "average_sign_disagrees": 182.0
+          },
+          "depth_64": {
+            "events": 8.0,
+            "absolute_default_error_bits": 2.76600085006,
+            "absolute_average_error_bits": 3.86459455345,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          }
+        }
+      },
+      "aom_high": {
+        "width": 1024,
+        "height": 768,
+        "qindex": 64,
+        "exact_replay": false,
+        "tiles": 1,
+        "syntax": {
+          "y_mode": {
+            "events": 3479.0,
+            "default_bits": 6436.57440718,
+            "adaptive_bits": 5168.36680741,
+            "learned_bits": 6436.57440718,
+            "open_loop_y_bits": 7853.40778713
+          },
+          "uv_mode": {
+            "events": 3479.0,
+            "default_bits": 7610.50729793,
+            "adaptive_bits": 3827.27041279,
+            "learned_bits": 7610.50729793,
+            "open_loop_y_bits": 0.0
+          },
+          "angle": {
+            "events": 1162.0,
+            "default_bits": 2303.8506717,
+            "adaptive_bits": 2077.13725675,
+            "learned_bits": 2303.8506717,
+            "open_loop_y_bits": 0.0
+          },
+          "partition": {
+            "events": 3724.0,
+            "default_bits": 5079.32095836,
+            "adaptive_bits": 3308.79330824,
+            "learned_bits": 5079.32095836,
+            "open_loop_y_bits": 0.0
+          },
+          "tx_depth": {
+            "events": 3479.0,
+            "default_bits": 3412.17480636,
+            "adaptive_bits": 1864.09527728,
+            "learned_bits": 3412.17480636,
+            "open_loop_y_bits": 0.0
+          },
+          "tx_type": {
+            "events": 9812.0,
+            "default_bits": 16018.2752953,
+            "adaptive_bits": 3461.64974474,
+            "learned_bits": 16018.2752953,
+            "open_loop_y_bits": 0.0
+          },
+          "filter_intra": {
+            "events": 2530.0,
+            "default_bits": 3679.01488938,
+            "adaptive_bits": 828.417523691,
+            "learned_bits": 3679.01488938,
+            "open_loop_y_bits": 0.0
+          },
+          "cfl": {
+            "events": 234.0,
+            "default_bits": 495.500282749,
+            "adaptive_bits": 417.105496738,
+            "learned_bits": 495.500282749,
+            "open_loop_y_bits": 0.0
+          },
+          "coeff_cdf": {
+            "events": 287049.0,
+            "default_bits": 480175.379094,
+            "adaptive_bits": 390684.960938,
+            "learned_bits": 448578.085882,
+            "open_loop_y_bits": 0.0
+          },
+          "other": {
+            "events": 128136.0,
+            "default_bits": 125560.060031,
+            "adaptive_bits": 124892.821972,
+            "learned_bits": 125560.060031,
+            "open_loop_y_bits": 0.0
+          }
+        },
+        "depth": {
+          "depth_8": {
+            "events": 193.0,
+            "absolute_default_error_bits": 347.866146997,
+            "absolute_average_error_bits": 457.173231366,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          },
+          "depth_16": {
+            "events": 3194.0,
+            "absolute_default_error_bits": 8013.03523036,
+            "absolute_average_error_bits": 9099.82055554,
+            "default_sign_disagrees": 101.0,
+            "average_sign_disagrees": 386.0
+          },
+          "depth_32": {
+            "events": 90.0,
+            "absolute_default_error_bits": 195.295643692,
+            "absolute_average_error_bits": 236.571323565,
+            "default_sign_disagrees": 38.0,
+            "average_sign_disagrees": 38.0
+          },
+          "depth_64": {
+            "events": 2.0,
+            "absolute_default_error_bits": 0.462313407152,
+            "absolute_average_error_bits": 0.520302370182,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          }
+        }
+      },
+      "aom_interpolated": {
+        "y_mode": {
+          "events": 3439.4834802336077,
+          "default_bits": 6545.038307718947,
+          "adaptive_bits": 5379.548475288244,
+          "learned_bits": 6545.038307718947,
+          "open_loop_y_bits": 7898.096204739
+        },
+        "uv_mode": {
+          "events": 3439.4834802336077,
+          "default_bits": 7524.340948280609,
+          "adaptive_bits": 3842.340955598756,
+          "learned_bits": 7524.340948280609,
+          "open_loop_y_bits": 0.0
+        },
+        "angle": {
+          "events": 1160.087910333884,
+          "default_bits": 2362.0455353216903,
+          "adaptive_bits": 2154.2693405188056,
+          "learned_bits": 2362.0455353216903,
+          "open_loop_y_bits": 0.0
+        },
+        "partition": {
+          "events": 3607.3625303669387,
+          "default_bits": 5096.192865372805,
+          "adaptive_bits": 3418.208990788149,
+          "learned_bits": 5096.192865372805,
+          "open_loop_y_bits": 0.0
+        },
+        "tx_depth": {
+          "events": 3439.4834802336077,
+          "default_bits": 3470.081185392493,
+          "adaptive_bits": 1974.5973278170206,
+          "learned_bits": 3470.081185392493,
+          "open_loop_y_bits": 0.0
+        },
+        "tx_type": {
+          "events": 9355.488592214862,
+          "default_bits": 15386.70518264652,
+          "adaptive_bits": 3798.3525346310357,
+          "learned_bits": 15386.70518264652,
+          "open_loop_y_bits": 0.0
+        },
+        "filter_intra": {
+          "events": 2462.917520880439,
+          "default_bits": 3581.037319411636,
+          "adaptive_bits": 941.9788323507113,
+          "learned_bits": 3581.037319411636,
+          "open_loop_y_bits": 0.0
+        },
+        "cfl": {
+          "events": 225.87361891900804,
+          "default_bits": 483.3318865595799,
+          "adaptive_bits": 401.5900408980602,
+          "learned_bits": 483.3318865595799,
+          "open_loop_y_bits": 0.0
+        },
+        "coeff_cdf": {
+          "events": 281517.8026183436,
+          "default_bits": 465772.9971674576,
+          "adaptive_bits": 381922.7760933945,
+          "learned_bits": 435628.9596336851,
+          "open_loop_y_bits": 0.0
+        },
+        "other": {
+          "events": 125755.12968407487,
+          "default_bits": 123176.62670276218,
+          "adaptive_bits": 122547.25002461467,
+          "learned_bits": 123176.62670276218,
+          "open_loop_y_bits": 0.0
+        }
+      },
+      "aom_cq": [
+        20,
+        16
+      ],
+      "target_ssimulacra2": 89.92968067,
+      "upper_weight": 0.8406591944903536,
+      "aom_fixed_q48": {
+        "default_bits": 453290.9037777154,
+        "adaptive_bits": 381922.7760933945,
+        "learned_bits": 443715.0441863711
+      }
+    },
+    {
+      "image": "2cd2ae64c42b5ed7",
+      "cuda": {
+        "width": 1024,
+        "height": 768,
+        "qindex": 48,
+        "exact_replay": true,
+        "tiles": 1,
+        "syntax": {
+          "y_mode": {
+            "events": 9980.0,
+            "default_bits": 25826.2031207,
+            "adaptive_bits": 21054.619028,
+            "learned_bits": 25826.2031207,
+            "open_loop_y_bits": 32632.6201368
+          },
+          "uv_mode": {
+            "events": 9980.0,
+            "default_bits": 29496.1520356,
+            "adaptive_bits": 26542.2070614,
+            "learned_bits": 29496.1520356,
+            "open_loop_y_bits": 0.0
+          },
+          "angle": {
+            "events": 8497.0,
+            "default_bits": 23537.4076907,
+            "adaptive_bits": 19697.1463808,
+            "learned_bits": 23537.4076907,
+            "open_loop_y_bits": 0.0
+          },
+          "partition": {
+            "events": 9816.0,
+            "default_bits": 14499.3438323,
+            "adaptive_bits": 10397.8084682,
+            "learned_bits": 14499.3438323,
+            "open_loop_y_bits": 0.0
+          },
+          "tx_depth": {
+            "events": 9692.0,
+            "default_bits": 6653.67234939,
+            "adaptive_bits": 3785.18602925,
+            "learned_bits": 6653.67234939,
+            "open_loop_y_bits": 0.0
+          },
+          "tx_type": {
+            "events": 11147.0,
+            "default_bits": 23815.0712218,
+            "adaptive_bits": 19867.5031598,
+            "learned_bits": 23815.0712218,
+            "open_loop_y_bits": 0.0
+          },
+          "filter_intra": {
+            "events": 4870.0,
+            "default_bits": 6765.30476397,
+            "adaptive_bits": 6530.62466489,
+            "learned_bits": 6765.30476397,
+            "open_loop_y_bits": 0.0
+          },
+          "cfl": {
+            "events": 827.0,
+            "default_bits": 1663.93413983,
+            "adaptive_bits": 1242.07845458,
+            "learned_bits": 1663.93413983,
+            "open_loop_y_bits": 0.0
+          },
+          "coeff_cdf": {
+            "events": 652246.0,
+            "default_bits": 874588.724979,
+            "adaptive_bits": 839110.481843,
+            "learned_bits": 885475.167343,
+            "open_loop_y_bits": 0.0
+          },
+          "other": {
+            "events": 278618.0,
+            "default_bits": 270081.728882,
+            "adaptive_bits": 269342.134233,
+            "learned_bits": 270081.728882,
+            "open_loop_y_bits": 0.0
+          }
+        },
+        "depth": {
+          "depth_8": {
+            "events": 7848.0,
+            "absolute_default_error_bits": 27755.729667,
+            "absolute_average_error_bits": 31166.4813975,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          },
+          "depth_16": {
+            "events": 1768.0,
+            "absolute_default_error_bits": 4390.83154076,
+            "absolute_average_error_bits": 4385.66053847,
+            "default_sign_disagrees": 1178.0,
+            "average_sign_disagrees": 1762.0
+          },
+          "depth_32": {
+            "events": 76.0,
+            "absolute_default_error_bits": 51.4784346189,
+            "absolute_average_error_bits": 33.5040939839,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          },
+          "depth_64": {
+            "events": 0.0,
+            "absolute_default_error_bits": 0.0,
+            "absolute_average_error_bits": 0.0,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          }
+        }
+      },
+      "aom_low": {
+        "width": 1024,
+        "height": 768,
+        "qindex": 64,
+        "exact_replay": false,
+        "tiles": 1,
+        "syntax": {
+          "y_mode": {
+            "events": 7335.0,
+            "default_bits": 18711.3939019,
+            "adaptive_bits": 14743.6971644,
+            "learned_bits": 18711.3939019,
+            "open_loop_y_bits": 23865.6054628
+          },
+          "uv_mode": {
+            "events": 7335.0,
+            "default_bits": 20152.7223653,
+            "adaptive_bits": 16117.8731031,
+            "learned_bits": 20152.7223653,
+            "open_loop_y_bits": 0.0
+          },
+          "angle": {
+            "events": 6086.0,
+            "default_bits": 17860.036098,
+            "adaptive_bits": 11892.3427004,
+            "learned_bits": 17860.036098,
+            "open_loop_y_bits": 0.0
+          },
+          "partition": {
+            "events": 5960.0,
+            "default_bits": 11927.2874689,
+            "adaptive_bits": 10154.7698725,
+            "learned_bits": 11927.2874689,
+            "open_loop_y_bits": 0.0
+          },
+          "tx_depth": {
+            "events": 7295.0,
+            "default_bits": 6414.19817932,
+            "adaptive_bits": 5341.93664744,
+            "learned_bits": 6414.19817932,
+            "open_loop_y_bits": 0.0
+          },
+          "tx_type": {
+            "events": 13191.0,
+            "default_bits": 27964.4542766,
+            "adaptive_bits": 19265.6906407,
+            "learned_bits": 27964.4542766,
+            "open_loop_y_bits": 0.0
+          },
+          "filter_intra": {
+            "events": 3064.0,
+            "default_bits": 4380.03439274,
+            "adaptive_bits": 3577.2548484,
+            "learned_bits": 4380.03439274,
+            "open_loop_y_bits": 0.0
+          },
+          "cfl": {
+            "events": 94.0,
+            "default_bits": 186.724145198,
+            "adaptive_bits": 156.945442733,
+            "learned_bits": 186.724145198,
+            "open_loop_y_bits": 0.0
+          },
+          "coeff_cdf": {
+            "events": 602474.0,
+            "default_bits": 790506.557993,
+            "adaptive_bits": 749280.369271,
+            "learned_bits": 796255.970589,
+            "open_loop_y_bits": 0.0
+          },
+          "other": {
+            "events": 258357.0,
+            "default_bits": 252121.443349,
+            "adaptive_bits": 251286.109083,
+            "learned_bits": 252121.443349,
+            "open_loop_y_bits": 0.0
+          }
+        },
+        "depth": {
+          "depth_8": {
+            "events": 3866.0,
+            "absolute_default_error_bits": 7538.9815409,
+            "absolute_average_error_bits": 8792.77495211,
+            "default_sign_disagrees": 211.0,
+            "average_sign_disagrees": 211.0
+          },
+          "depth_16": {
+            "events": 3407.0,
+            "absolute_default_error_bits": 3001.10115976,
+            "absolute_average_error_bits": 3842.68374823,
+            "default_sign_disagrees": 274.0,
+            "average_sign_disagrees": 245.0
+          },
+          "depth_32": {
+            "events": 22.0,
+            "absolute_default_error_bits": 16.0080987336,
+            "absolute_average_error_bits": 29.3861360867,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          },
+          "depth_64": {
+            "events": 0.0,
+            "absolute_default_error_bits": 0.0,
+            "absolute_average_error_bits": 0.0,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          }
+        }
+      },
+      "aom_high": {
+        "width": 1024,
+        "height": 768,
+        "qindex": 48,
+        "exact_replay": false,
+        "tiles": 1,
+        "syntax": {
+          "y_mode": {
+            "events": 5986.0,
+            "default_bits": 14960.3544507,
+            "adaptive_bits": 12049.7579419,
+            "learned_bits": 14960.3544507,
+            "open_loop_y_bits": 18964.4022683
+          },
+          "uv_mode": {
+            "events": 5986.0,
+            "default_bits": 16136.0393303,
+            "adaptive_bits": 12366.5452437,
+            "learned_bits": 16136.0393303,
+            "open_loop_y_bits": 0.0
+          },
+          "angle": {
+            "events": 4410.0,
+            "default_bits": 12816.2425738,
+            "adaptive_bits": 8869.02545451,
+            "learned_bits": 12816.2425738,
+            "open_loop_y_bits": 0.0
+          },
+          "partition": {
+            "events": 5116.0,
+            "default_bits": 9820.08541041,
+            "adaptive_bits": 8221.88544658,
+            "learned_bits": 9820.08541041,
+            "open_loop_y_bits": 0.0
+          },
+          "tx_depth": {
+            "events": 5926.0,
+            "default_bits": 5266.40876014,
+            "adaptive_bits": 3856.88408536,
+            "learned_bits": 5266.40876014,
+            "open_loop_y_bits": 0.0
+          },
+          "tx_type": {
+            "events": 12989.0,
+            "default_bits": 26370.4683842,
+            "adaptive_bits": 16972.040722,
+            "learned_bits": 26370.4683842,
+            "open_loop_y_bits": 0.0
+          },
+          "filter_intra": {
+            "events": 2603.0,
+            "default_bits": 3708.90261706,
+            "adaptive_bits": 2667.16043579,
+            "learned_bits": 3708.90261706,
+            "open_loop_y_bits": 0.0
+          },
+          "cfl": {
+            "events": 87.0,
+            "default_bits": 188.185037753,
+            "adaptive_bits": 161.396655727,
+            "learned_bits": 188.185037753,
+            "open_loop_y_bits": 0.0
+          },
+          "coeff_cdf": {
+            "events": 696868.0,
+            "default_bits": 957474.58885,
+            "adaptive_bits": 910033.393464,
+            "learned_bits": 968818.126492,
+            "open_loop_y_bits": 0.0
+          },
+          "other": {
+            "events": 316470.0,
+            "default_bits": 311392.207224,
+            "adaptive_bits": 310726.648336,
+            "learned_bits": 311392.207224,
+            "open_loop_y_bits": 0.0
+          }
+        },
+        "depth": {
+          "depth_8": {
+            "events": 2378.0,
+            "absolute_default_error_bits": 4064.61677011,
+            "absolute_average_error_bits": 4708.8308168,
+            "default_sign_disagrees": 56.0,
+            "average_sign_disagrees": 56.0
+          },
+          "depth_16": {
+            "events": 3547.0,
+            "absolute_default_error_bits": 6832.92957431,
+            "absolute_average_error_bits": 7835.80580271,
+            "default_sign_disagrees": 291.0,
+            "average_sign_disagrees": 60.0
+          },
+          "depth_32": {
+            "events": 1.0,
+            "absolute_default_error_bits": 0.0,
+            "absolute_average_error_bits": 0.553056612429,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          },
+          "depth_64": {
+            "events": 0.0,
+            "absolute_default_error_bits": 0.0,
+            "absolute_average_error_bits": 0.0,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          }
+        }
+      },
+      "aom_interpolated": {
+        "y_mode": {
+          "events": 6530.151970094794,
+          "default_bits": 16473.42747314164,
+          "adaptive_bits": 13136.423868689482,
+          "learned_bits": 16473.42747314164,
+          "open_loop_y_bits": 20941.42181916884
+        },
+        "uv_mode": {
+          "events": 6530.151970094794,
+          "default_bits": 17756.266155164034,
+          "adaptive_bits": 13879.734602605851,
+          "learned_bits": 17756.266155164034,
+          "open_loop_y_bits": 0.0
+        },
+        "angle": {
+          "events": 5086.055375744161,
+          "default_bits": 14850.779403262412,
+          "adaptive_bits": 10088.55402053862,
+          "learned_bits": 14850.779403262412,
+          "open_loop_y_bits": 0.0
+        },
+        "partition": {
+          "events": 5456.447933847298,
+          "default_bits": 10670.076627248502,
+          "adaptive_bits": 9001.561405312328,
+          "learned_bits": 10670.076627248502,
+          "open_loop_y_bits": 0.0
+        },
+        "tx_depth": {
+          "events": 6478.219456678853,
+          "default_bits": 5729.397547167988,
+          "adaptive_bits": 4455.916166420158,
+          "learned_bits": 5729.397547167988,
+          "open_loop_y_bits": 0.0
+        },
+        "tx_type": {
+          "events": 13070.481614498998,
+          "default_bits": 27013.441374305832,
+          "adaptive_bits": 17897.240219382038,
+          "learned_bits": 27013.441374305832,
+          "open_loop_y_bits": 0.0
+        },
+        "filter_intra": {
+          "events": 2788.9555657625647,
+          "default_bits": 3979.6199468817117,
+          "adaptive_bits": 3034.269158987921,
+          "learned_bits": 3979.6199468817117,
+          "open_loop_y_bits": 0.0
+        },
+        "cfl": {
+          "events": 89.82362030442073,
+          "default_bits": 187.59575119858926,
+          "adaptive_bits": 159.60115067140575,
+          "learned_bits": 187.59575119858926,
+          "open_loop_y_bits": 0.0
+        },
+        "coeff_cdf": {
+          "events": 658791.8835692158,
+          "default_bits": 890123.9714047185,
+          "adaptive_bits": 845189.7501628015,
+          "learned_bits": 899210.9826088108,
+          "open_loop_y_bits": 0.0
+        },
+        "other": {
+          "events": 293028.70760702837,
+          "default_bits": 287483.9026045748,
+          "adaptive_bits": 286749.8606873589,
+          "learned_bits": 287483.9026045748,
+          "open_loop_y_bits": 0.0
+        }
+      },
+      "aom_cq": [
+        16,
+        12
+      ],
+      "target_ssimulacra2": 88.77118238,
+      "upper_weight": 0.5966256707970397,
+      "aom_fixed_q48": {
+        "default_bits": 890839.9519749028,
+        "adaptive_bits": 845189.7501628015,
+        "learned_bits": 907292.0520920882
+      }
+    },
+    {
+      "image": "63e2c41f873864a3",
+      "cuda": {
+        "width": 1024,
+        "height": 683,
+        "qindex": 48,
+        "exact_replay": true,
+        "tiles": 1,
+        "syntax": {
+          "y_mode": {
+            "events": 13977.0,
+            "default_bits": 40847.8182751,
+            "adaptive_bits": 40352.6418374,
+            "learned_bits": 40847.8182751,
+            "open_loop_y_bits": 42430.9509332
+          },
+          "uv_mode": {
+            "events": 13977.0,
+            "default_bits": 48631.9631565,
+            "adaptive_bits": 46316.2590554,
+            "learned_bits": 48631.9631565,
+            "open_loop_y_bits": 0.0
+          },
+          "angle": {
+            "events": 6159.0,
+            "default_bits": 16886.1343128,
+            "adaptive_bits": 16622.0766914,
+            "learned_bits": 16886.1343128,
+            "open_loop_y_bits": 0.0
+          },
+          "partition": {
+            "events": 12152.0,
+            "default_bits": 17272.6973506,
+            "adaptive_bits": 12645.0923214,
+            "learned_bits": 17272.6973506,
+            "open_loop_y_bits": 0.0
+          },
+          "tx_depth": {
+            "events": 10105.0,
+            "default_bits": 6309.91700441,
+            "adaptive_bits": 3484.2237809,
+            "learned_bits": 6309.91700441,
+            "open_loop_y_bits": 0.0
+          },
+          "tx_type": {
+            "events": 15048.0,
+            "default_bits": 32462.9257563,
+            "adaptive_bits": 25734.6848667,
+            "learned_bits": 32462.9257563,
+            "open_loop_y_bits": 0.0
+          },
+          "filter_intra": {
+            "events": 9434.0,
+            "default_bits": 13465.3795789,
+            "adaptive_bits": 12513.70807,
+            "learned_bits": 13465.3795789,
+            "open_loop_y_bits": 0.0
+          },
+          "cfl": {
+            "events": 3194.0,
+            "default_bits": 7087.38297081,
+            "adaptive_bits": 5634.39445359,
+            "learned_bits": 7087.38297081,
+            "open_loop_y_bits": 0.0
+          },
+          "coeff_cdf": {
+            "events": 970575.0,
+            "default_bits": 1481179.52852,
+            "adaptive_bits": 1395968.52785,
+            "learned_bits": 1454763.13791,
+            "open_loop_y_bits": 0.0
+          },
+          "other": {
+            "events": 467660.0,
+            "default_bits": 455281.8598,
+            "adaptive_bits": 454214.971699,
+            "learned_bits": 455281.8598,
+            "open_loop_y_bits": 0.0
+          }
+        },
+        "depth": {
+          "depth_8": {
+            "events": 9319.0,
+            "absolute_default_error_bits": 28014.5732581,
+            "absolute_average_error_bits": 31370.3432037,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          },
+          "depth_16": {
+            "events": 777.0,
+            "absolute_default_error_bits": 1752.63726889,
+            "absolute_average_error_bits": 1721.51274372,
+            "default_sign_disagrees": 521.0,
+            "average_sign_disagrees": 759.0
+          },
+          "depth_32": {
+            "events": 8.0,
+            "absolute_default_error_bits": 3.03136632466,
+            "absolute_average_error_bits": 5.59308332757,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          },
+          "depth_64": {
+            "events": 1.0,
+            "absolute_default_error_bits": 0.0,
+            "absolute_average_error_bits": 0.491307888667,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          }
+        }
+      },
+      "aom_low": {
+        "width": 1024,
+        "height": 683,
+        "qindex": 64,
+        "exact_replay": false,
+        "tiles": 1,
+        "syntax": {
+          "y_mode": {
+            "events": 4913.0,
+            "default_bits": 12551.9985149,
+            "adaptive_bits": 12127.400541,
+            "learned_bits": 12551.9985149,
+            "open_loop_y_bits": 13383.5263371
+          },
+          "uv_mode": {
+            "events": 4913.0,
+            "default_bits": 13548.1595892,
+            "adaptive_bits": 11857.4916693,
+            "learned_bits": 13548.1595892,
+            "open_loop_y_bits": 0.0
+          },
+          "angle": {
+            "events": 1854.0,
+            "default_bits": 4972.81362847,
+            "adaptive_bits": 4901.4832759,
+            "learned_bits": 4972.81362847,
+            "open_loop_y_bits": 0.0
+          },
+          "partition": {
+            "events": 4586.0,
+            "default_bits": 7614.91964372,
+            "adaptive_bits": 6310.60444203,
+            "learned_bits": 7614.91964372,
+            "open_loop_y_bits": 0.0
+          },
+          "tx_depth": {
+            "events": 4645.0,
+            "default_bits": 4286.32925864,
+            "adaptive_bits": 2710.90925639,
+            "learned_bits": 4286.32925864,
+            "open_loop_y_bits": 0.0
+          },
+          "tx_type": {
+            "events": 12391.0,
+            "default_bits": 23791.5602032,
+            "adaptive_bits": 13960.4367492,
+            "learned_bits": 23791.5602032,
+            "open_loop_y_bits": 0.0
+          },
+          "filter_intra": {
+            "events": 3279.0,
+            "default_bits": 4692.22022709,
+            "adaptive_bits": 2945.88614214,
+            "learned_bits": 4692.22022709,
+            "open_loop_y_bits": 0.0
+          },
+          "cfl": {
+            "events": 1037.0,
+            "default_bits": 2718.65890207,
+            "adaptive_bits": 1731.21629014,
+            "learned_bits": 2718.65890207,
+            "open_loop_y_bits": 0.0
+          },
+          "coeff_cdf": {
+            "events": 889461.0,
+            "default_bits": 1370532.88795,
+            "adaptive_bits": 1267576.82383,
+            "learned_bits": 1328297.24428,
+            "open_loop_y_bits": 0.0
+          },
+          "other": {
+            "events": 462803.0,
+            "default_bits": 458887.793763,
+            "adaptive_bits": 458071.832325,
+            "learned_bits": 458887.793763,
+            "open_loop_y_bits": 0.0
+          }
+        },
+        "depth": {
+          "depth_8": {
+            "events": 1708.0,
+            "absolute_default_error_bits": 1302.0812652,
+            "absolute_average_error_bits": 1616.52216907,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          },
+          "depth_16": {
+            "events": 2928.0,
+            "absolute_default_error_bits": 11657.5855824,
+            "absolute_average_error_bits": 12702.9985869,
+            "default_sign_disagrees": 77.0,
+            "average_sign_disagrees": 54.0
+          },
+          "depth_32": {
+            "events": 9.0,
+            "absolute_default_error_bits": 4.56877705858,
+            "absolute_average_error_bits": 9.5452377968,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          },
+          "depth_64": {
+            "events": 0.0,
+            "absolute_default_error_bits": 0.0,
+            "absolute_average_error_bits": 0.0,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          }
+        }
+      },
+      "aom_high": {
+        "width": 1024,
+        "height": 683,
+        "qindex": 48,
+        "exact_replay": false,
+        "tiles": 1,
+        "syntax": {
+          "y_mode": {
+            "events": 5472.0,
+            "default_bits": 14512.5386905,
+            "adaptive_bits": 13996.1989895,
+            "learned_bits": 14512.5386905,
+            "open_loop_y_bits": 15265.1593878
+          },
+          "uv_mode": {
+            "events": 5472.0,
+            "default_bits": 16000.639586,
+            "adaptive_bits": 14273.9218373,
+            "learned_bits": 16000.639586,
+            "open_loop_y_bits": 0.0
+          },
+          "angle": {
+            "events": 1841.0,
+            "default_bits": 5024.36248796,
+            "adaptive_bits": 4943.17218846,
+            "learned_bits": 5024.36248796,
+            "open_loop_y_bits": 0.0
+          },
+          "partition": {
+            "events": 4830.0,
+            "default_bits": 8211.83526153,
+            "adaptive_bits": 6826.80227897,
+            "learned_bits": 8211.83526153,
+            "open_loop_y_bits": 0.0
+          },
+          "tx_depth": {
+            "events": 4736.0,
+            "default_bits": 4651.65194097,
+            "adaptive_bits": 2818.94322047,
+            "learned_bits": 4651.65194097,
+            "open_loop_y_bits": 0.0
+          },
+          "tx_type": {
+            "events": 13729.0,
+            "default_bits": 26535.0426775,
+            "adaptive_bits": 15807.459994,
+            "learned_bits": 26535.0426775,
+            "open_loop_y_bits": 0.0
+          },
+          "filter_intra": {
+            "events": 3635.0,
+            "default_bits": 5138.08970948,
+            "adaptive_bits": 3330.17899925,
+            "learned_bits": 5138.08970948,
+            "open_loop_y_bits": 0.0
+          },
+          "cfl": {
+            "events": 1196.0,
+            "default_bits": 3117.49086883,
+            "adaptive_bits": 1953.83270285,
+            "learned_bits": 3117.49086883,
+            "open_loop_y_bits": 0.0
+          },
+          "coeff_cdf": {
+            "events": 978715.0,
+            "default_bits": 1542428.72561,
+            "adaptive_bits": 1422241.13211,
+            "learned_bits": 1516789.20568,
+            "open_loop_y_bits": 0.0
+          },
+          "other": {
+            "events": 516545.0,
+            "default_bits": 512049.046032,
+            "adaptive_bits": 511265.593339,
+            "learned_bits": 512049.046032,
+            "open_loop_y_bits": 0.0
+          }
+        },
+        "depth": {
+          "depth_8": {
+            "events": 1921.0,
+            "absolute_default_error_bits": 859.227268567,
+            "absolute_average_error_bits": 1325.25987441,
+            "default_sign_disagrees": 137.0,
+            "average_sign_disagrees": 137.0
+          },
+          "depth_16": {
+            "events": 2798.0,
+            "absolute_default_error_bits": 15094.9051922,
+            "absolute_average_error_bits": 16136.6921271,
+            "default_sign_disagrees": 30.0,
+            "average_sign_disagrees": 21.0
+          },
+          "depth_32": {
+            "events": 17.0,
+            "absolute_default_error_bits": 0.0163710622859,
+            "absolute_average_error_bits": 9.38561856959,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          },
+          "depth_64": {
+            "events": 0.0,
+            "absolute_default_error_bits": 0.0,
+            "absolute_average_error_bits": 0.0,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          }
+        }
+      },
+      "aom_interpolated": {
+        "y_mode": {
+          "events": 5265.825680999775,
+          "default_bits": 13789.438447965274,
+          "adaptive_bits": 13306.93557721348,
+          "learned_bits": 13789.438447965274,
+          "open_loop_y_bits": 14571.1622270909
+        },
+        "uv_mode": {
+          "events": 5265.825680999775,
+          "default_bits": 15096.098632150422,
+          "adaptive_bits": 13382.677035333993,
+          "learned_bits": 15096.098632150422,
+          "open_loop_y_bits": 0.0
+        },
+        "angle": {
+          "events": 1845.7947516046565,
+          "default_bits": 5005.34987436324,
+          "adaptive_bits": 4927.796189968197,
+          "learned_bits": 5005.34987436324,
+          "open_loop_y_bits": 0.0
+        },
+        "partition": {
+          "events": 4740.006200651064,
+          "default_bits": 7991.676637196233,
+          "adaptive_bits": 6636.414555355521,
+          "learned_bits": 7991.676637196233,
+          "open_loop_y_bits": 0.0
+        },
+        "tx_depth": {
+          "events": 4702.436738767405,
+          "default_bits": 4516.911055022374,
+          "adaptive_bits": 2779.0973725753865,
+          "learned_bits": 4516.911055022374,
+          "open_loop_y_bits": 0.0
+        },
+        "tx_type": {
+          "events": 13235.509411766903,
+          "default_bits": 25523.172139346414,
+          "adaptive_bits": 15126.227865781351,
+          "learned_bits": 25523.172139346414,
+          "open_loop_y_bits": 0.0
+        },
+        "filter_intra": {
+          "events": 3503.6975714417176,
+          "default_bits": 4973.640985160249,
+          "adaptive_bits": 3188.4413997664487,
+          "learned_bits": 4973.640985160249,
+          "open_loop_y_bits": 0.0
+        },
+        "cfl": {
+          "events": 1137.3564996045873,
+          "default_bits": 2970.390852475325,
+          "adaptive_bits": 1871.7257488450673,
+          "learned_bits": 2970.390852475325,
+          "open_loop_y_bits": 0.0
+        },
+        "coeff_cdf": {
+          "events": 945795.7107906153,
+          "default_bits": 1479028.8914981508,
+          "adaptive_bits": 1365196.7520862613,
+          "learned_bits": 1447268.2722655784,
+          "open_loop_y_bits": 0.0
+        },
+        "other": {
+          "events": 496723.4968663504,
+          "default_bits": 492441.73836874374,
+          "adaptive_bits": 491646.2955713396,
+          "learned_bits": 492441.73836874374,
+          "open_loop_y_bits": 0.0
+        }
+      },
+      "aom_cq": [
+        16,
+        12
+      ],
+      "target_ssimulacra2": 88.25205065,
+      "upper_weight": 0.6311729534879698,
+      "aom_fixed_q48": {
+        "default_bits": 1464308.291335718,
+        "adaptive_bits": 1365196.7520862613,
+        "learned_bits": 1449482.6934179033
+      }
+    },
+    {
+      "image": "98224ef7ddddcbe3",
+      "cuda": {
+        "width": 1024,
+        "height": 1011,
+        "qindex": 48,
+        "exact_replay": true,
+        "tiles": 1,
+        "syntax": {
+          "y_mode": {
+            "events": 4730.0,
+            "default_bits": 13146.6933841,
+            "adaptive_bits": 12484.721957,
+            "learned_bits": 13146.6933841,
+            "open_loop_y_bits": 15495.142225
+          },
+          "uv_mode": {
+            "events": 4730.0,
+            "default_bits": 13819.0385447,
+            "adaptive_bits": 13117.045862,
+            "learned_bits": 13819.0385447,
+            "open_loop_y_bits": 0.0
+          },
+          "angle": {
+            "events": 4103.0,
+            "default_bits": 11757.7444745,
+            "adaptive_bits": 11225.6800483,
+            "learned_bits": 11757.7444745,
+            "open_loop_y_bits": 0.0
+          },
+          "partition": {
+            "events": 4666.0,
+            "default_bits": 8214.26316148,
+            "adaptive_bits": 6868.01592615,
+            "learned_bits": 8214.26316148,
+            "open_loop_y_bits": 0.0
+          },
+          "tx_depth": {
+            "events": 4686.0,
+            "default_bits": 4522.53475529,
+            "adaptive_bits": 2767.16428567,
+            "learned_bits": 4522.53475529,
+            "open_loop_y_bits": 0.0
+          },
+          "tx_type": {
+            "events": 4385.0,
+            "default_bits": 9026.34402824,
+            "adaptive_bits": 8678.56941075,
+            "learned_bits": 9026.34402824,
+            "open_loop_y_bits": 0.0
+          },
+          "filter_intra": {
+            "events": 2825.0,
+            "default_bits": 3655.07836954,
+            "adaptive_bits": 3501.92186425,
+            "learned_bits": 3655.07836954,
+            "open_loop_y_bits": 0.0
+          },
+          "cfl": {
+            "events": 2375.0,
+            "default_bits": 7173.06269485,
+            "adaptive_bits": 5970.37594574,
+            "learned_bits": 7173.06269485,
+            "open_loop_y_bits": 0.0
+          },
+          "coeff_cdf": {
+            "events": 475762.0,
+            "default_bits": 451649.634207,
+            "adaptive_bits": 430300.189252,
+            "learned_bits": 454262.093789,
+            "open_loop_y_bits": 0.0
+          },
+          "other": {
+            "events": 149783.0,
+            "default_bits": 146699.463693,
+            "adaptive_bits": 146326.673428,
+            "learned_bits": 146699.463693,
+            "open_loop_y_bits": 0.0
+          }
+        },
+        "depth": {
+          "depth_8": {
+            "events": 1874.0,
+            "absolute_default_error_bits": 2525.24354837,
+            "absolute_average_error_bits": 3310.13503988,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          },
+          "depth_16": {
+            "events": 2280.0,
+            "absolute_default_error_bits": 6549.68691219,
+            "absolute_average_error_bits": 7286.92491644,
+            "default_sign_disagrees": 878.0,
+            "average_sign_disagrees": 2270.0
+          },
+          "depth_32": {
+            "events": 519.0,
+            "absolute_default_error_bits": 414.951067475,
+            "absolute_average_error_bits": 430.714231062,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          },
+          "depth_64": {
+            "events": 13.0,
+            "absolute_default_error_bits": 6.04318543844,
+            "absolute_average_error_bits": 9.28094637488,
+            "default_sign_disagrees": 3.0,
+            "average_sign_disagrees": 3.0
+          }
+        }
+      },
+      "aom_low": {
+        "width": 1024,
+        "height": 1011,
+        "qindex": 64,
+        "exact_replay": false,
+        "tiles": 1,
+        "syntax": {
+          "y_mode": {
+            "events": 4519.0,
+            "default_bits": 13380.5263528,
+            "adaptive_bits": 12511.1010559,
+            "learned_bits": 13380.5263528,
+            "open_loop_y_bits": 15431.5080313
+          },
+          "uv_mode": {
+            "events": 4519.0,
+            "default_bits": 13487.5417055,
+            "adaptive_bits": 12121.1492561,
+            "learned_bits": 13487.5417055,
+            "open_loop_y_bits": 0.0
+          },
+          "angle": {
+            "events": 4326.0,
+            "default_bits": 12389.8493508,
+            "adaptive_bits": 11580.7467759,
+            "learned_bits": 12389.8493508,
+            "open_loop_y_bits": 0.0
+          },
+          "partition": {
+            "events": 3322.0,
+            "default_bits": 7669.75833175,
+            "adaptive_bits": 7193.85193303,
+            "learned_bits": 7669.75833175,
+            "open_loop_y_bits": 0.0
+          },
+          "tx_depth": {
+            "events": 4507.0,
+            "default_bits": 5191.82978176,
+            "adaptive_bits": 4070.35752422,
+            "learned_bits": 5191.82978176,
+            "open_loop_y_bits": 0.0
+          },
+          "tx_type": {
+            "events": 5812.0,
+            "default_bits": 12389.8065706,
+            "adaptive_bits": 11480.1792355,
+            "learned_bits": 12389.8065706,
+            "open_loop_y_bits": 0.0
+          },
+          "filter_intra": {
+            "events": 2384.0,
+            "default_bits": 2812.01830831,
+            "adaptive_bits": 2462.51523815,
+            "learned_bits": 2812.01830831,
+            "open_loop_y_bits": 0.0
+          },
+          "cfl": {
+            "events": 1562.0,
+            "default_bits": 4691.48484079,
+            "adaptive_bits": 3674.19131816,
+            "learned_bits": 4691.48484079,
+            "open_loop_y_bits": 0.0
+          },
+          "coeff_cdf": {
+            "events": 381481.0,
+            "default_bits": 383350.309626,
+            "adaptive_bits": 348263.087252,
+            "learned_bits": 387229.445261,
+            "open_loop_y_bits": 0.0
+          },
+          "other": {
+            "events": 126555.0,
+            "default_bits": 123098.387871,
+            "adaptive_bits": 122351.861267,
+            "learned_bits": 123098.387871,
+            "open_loop_y_bits": 0.0
+          }
+        },
+        "depth": {
+          "depth_8": {
+            "events": 1476.0,
+            "absolute_default_error_bits": 1276.57333827,
+            "absolute_average_error_bits": 1797.82818453,
+            "default_sign_disagrees": 106.0,
+            "average_sign_disagrees": 106.0
+          },
+          "depth_16": {
+            "events": 2602.0,
+            "absolute_default_error_bits": 1411.95243474,
+            "absolute_average_error_bits": 1745.39974521,
+            "default_sign_disagrees": 867.0,
+            "average_sign_disagrees": 1789.0
+          },
+          "depth_32": {
+            "events": 341.0,
+            "absolute_default_error_bits": 1049.55506469,
+            "absolute_average_error_bits": 1148.90168887,
+            "default_sign_disagrees": 274.0,
+            "average_sign_disagrees": 274.0
+          },
+          "depth_64": {
+            "events": 88.0,
+            "absolute_default_error_bits": 215.888228911,
+            "absolute_average_error_bits": 210.108512173,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          }
+        }
+      },
+      "aom_high": {
+        "width": 1024,
+        "height": 1011,
+        "qindex": 48,
+        "exact_replay": false,
+        "tiles": 1,
+        "syntax": {
+          "y_mode": {
+            "events": 5910.0,
+            "default_bits": 17402.9966158,
+            "adaptive_bits": 16359.8027799,
+            "learned_bits": 17402.9966158,
+            "open_loop_y_bits": 19542.1031437
+          },
+          "uv_mode": {
+            "events": 5910.0,
+            "default_bits": 19159.0750925,
+            "adaptive_bits": 17265.066519,
+            "learned_bits": 19159.0750925,
+            "open_loop_y_bits": 0.0
+          },
+          "angle": {
+            "events": 4980.0,
+            "default_bits": 14400.515451,
+            "adaptive_bits": 13223.8658501,
+            "learned_bits": 14400.515451,
+            "open_loop_y_bits": 0.0
+          },
+          "partition": {
+            "events": 4356.0,
+            "default_bits": 9733.51911084,
+            "adaptive_bits": 9218.10227952,
+            "learned_bits": 9733.51911084,
+            "open_loop_y_bits": 0.0
+          },
+          "tx_depth": {
+            "events": 5882.0,
+            "default_bits": 6430.58708485,
+            "adaptive_bits": 5373.42441355,
+            "learned_bits": 6430.58708485,
+            "open_loop_y_bits": 0.0
+          },
+          "tx_type": {
+            "events": 7870.0,
+            "default_bits": 17241.9304965,
+            "adaptive_bits": 15537.6571519,
+            "learned_bits": 17241.9304965,
+            "open_loop_y_bits": 0.0
+          },
+          "filter_intra": {
+            "events": 3290.0,
+            "default_bits": 3942.7801756,
+            "adaptive_bits": 3565.64740038,
+            "learned_bits": 3942.7801756,
+            "open_loop_y_bits": 0.0
+          },
+          "cfl": {
+            "events": 1873.0,
+            "default_bits": 5586.33747891,
+            "adaptive_bits": 4496.66020653,
+            "learned_bits": 5586.33747891,
+            "open_loop_y_bits": 0.0
+          },
+          "coeff_cdf": {
+            "events": 493779.0,
+            "default_bits": 508306.565097,
+            "adaptive_bits": 469817.917036,
+            "learned_bits": 518604.092402,
+            "open_loop_y_bits": 0.0
+          },
+          "other": {
+            "events": 174251.0,
+            "default_bits": 169180.201164,
+            "adaptive_bits": 168616.029943,
+            "learned_bits": 169180.201164,
+            "open_loop_y_bits": 0.0
+          }
+        },
+        "depth": {
+          "depth_8": {
+            "events": 2580.0,
+            "absolute_default_error_bits": 1556.04882934,
+            "absolute_average_error_bits": 1846.28924678,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          },
+          "depth_16": {
+            "events": 2964.0,
+            "absolute_default_error_bits": 2083.21926718,
+            "absolute_average_error_bits": 2456.40903042,
+            "default_sign_disagrees": 1207.0,
+            "average_sign_disagrees": 2331.0
+          },
+          "depth_32": {
+            "events": 272.0,
+            "absolute_default_error_bits": 840.751322416,
+            "absolute_average_error_bits": 907.118115908,
+            "default_sign_disagrees": 170.0,
+            "average_sign_disagrees": 170.0
+          },
+          "depth_64": {
+            "events": 66.0,
+            "absolute_default_error_bits": 153.861714958,
+            "absolute_average_error_bits": 145.625458776,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          }
+        }
+      },
+      "aom_interpolated": {
+        "y_mode": {
+          "events": 5369.93916263449,
+          "default_bits": 15841.257824632747,
+          "adaptive_bits": 14865.530259530824,
+          "learned_bits": 15841.257824632747,
+          "open_loop_y_bits": 17946.14955745031
+        },
+        "uv_mode": {
+          "events": 5369.93916263449,
+          "default_bits": 16957.08151224862,
+          "adaptive_bits": 15267.921828604114,
+          "learned_bits": 16957.08151224862,
+          "open_loop_y_bits": 0.0
+        },
+        "angle": {
+          "events": 4726.082108097021,
+          "default_bits": 13619.866983899743,
+          "adaptive_bits": 12585.918860090154,
+          "learned_bits": 13619.866983899743,
+          "open_loop_y_bits": 0.0
+        },
+        "partition": {
+          "events": 3954.545718306299,
+          "default_bits": 8932.256440475194,
+          "adaptive_bits": 8432.179679115388,
+          "learned_bits": 8932.256440475194,
+          "open_loop_y_bits": 0.0
+        },
+        "tx_depth": {
+          "events": 5348.151221151993,
+          "default_bits": 5949.635031363712,
+          "adaptive_bits": 4867.503928003753,
+          "learned_bits": 5949.635031363712,
+          "open_loop_y_bits": 0.0
+        },
+        "tx_type": {
+          "events": 7070.973973186038,
+          "default_bits": 15358.075636382975,
+          "adaptive_bits": 13962.326511265168,
+          "learned_bits": 15358.075636382975,
+          "open_loop_y_bits": 0.0
+        },
+        "filter_intra": {
+          "events": 2938.2421864463317,
+          "default_bits": 3503.757745039521,
+          "adaptive_bits": 3137.3523038604026,
+          "learned_bits": 3503.757745039521,
+          "open_loop_y_bits": 0.0
+        },
+        "cfl": {
+          "events": 1752.2531125660144,
+          "default_bits": 5238.907669375978,
+          "adaptive_bits": 4177.33365256869,
+          "learned_bits": 5238.907669375978,
+          "open_loop_y_bits": 0.0
+        },
+        "coeff_cdf": {
+          "events": 450178.89078758296,
+          "default_bits": 459791.8419023724,
+          "adaptive_bits": 422623.8098045341,
+          "learned_bits": 467597.40516722866,
+          "open_loop_y_bits": 0.0
+        },
+        "other": {
+          "events": 155732.85355932036,
+          "default_bits": 151288.76861594917,
+          "adaptive_bits": 150653.79725056305,
+          "learned_bits": 151288.76861594917,
+          "open_loop_y_bits": 0.0
+        }
+      },
+      "aom_cq": [
+        16,
+        12
+      ],
+      "target_ssimulacra2": 87.22528068,
+      "upper_weight": 0.6117463426559953,
+      "aom_fixed_q48": {
+        "default_bits": 457412.87873200525,
+        "adaptive_bits": 422623.8098045341,
+        "learned_bits": 466547.37183243234
+      }
+    },
+    {
+      "image": "b2dc8e2437e8803f",
+      "cuda": {
+        "width": 1024,
+        "height": 768,
+        "qindex": 48,
+        "exact_replay": true,
+        "tiles": 1,
+        "syntax": {
+          "y_mode": {
+            "events": 4651.0,
+            "default_bits": 13051.7111564,
+            "adaptive_bits": 13049.9945888,
+            "learned_bits": 13051.7111564,
+            "open_loop_y_bits": 13931.593082
+          },
+          "uv_mode": {
+            "events": 4651.0,
+            "default_bits": 13701.8387207,
+            "adaptive_bits": 13445.4876796,
+            "learned_bits": 13701.8387207,
+            "open_loop_y_bits": 0.0
+          },
+          "angle": {
+            "events": 2335.0,
+            "default_bits": 6394.16645001,
+            "adaptive_bits": 6282.4519745,
+            "learned_bits": 6394.16645001,
+            "open_loop_y_bits": 0.0
+          },
+          "partition": {
+            "events": 3624.0,
+            "default_bits": 7675.78389658,
+            "adaptive_bits": 7394.64559189,
+            "learned_bits": 7675.78389658,
+            "open_loop_y_bits": 0.0
+          },
+          "tx_depth": {
+            "events": 4463.0,
+            "default_bits": 3964.13842645,
+            "adaptive_bits": 1700.86308708,
+            "learned_bits": 3964.13842645,
+            "open_loop_y_bits": 0.0
+          },
+          "tx_type": {
+            "events": 4728.0,
+            "default_bits": 10116.5096229,
+            "adaptive_bits": 9562.74481102,
+            "learned_bits": 10116.5096229,
+            "open_loop_y_bits": 0.0
+          },
+          "filter_intra": {
+            "events": 3055.0,
+            "default_bits": 4090.51839858,
+            "adaptive_bits": 4065.97089465,
+            "learned_bits": 4090.51839858,
+            "open_loop_y_bits": 0.0
+          },
+          "cfl": {
+            "events": 2042.0,
+            "default_bits": 4697.46184585,
+            "adaptive_bits": 3959.15666174,
+            "learned_bits": 4697.46184585,
+            "open_loop_y_bits": 0.0
+          },
+          "coeff_cdf": {
+            "events": 521303.0,
+            "default_bits": 479342.152803,
+            "adaptive_bits": 464984.518926,
+            "learned_bits": 484757.799746,
+            "open_loop_y_bits": 0.0
+          },
+          "other": {
+            "events": 150373.0,
+            "default_bits": 146274.83752,
+            "adaptive_bits": 146004.188314,
+            "learned_bits": 146274.83752,
+            "open_loop_y_bits": 0.0
+          }
+        },
+        "depth": {
+          "depth_8": {
+            "events": 1920.0,
+            "absolute_default_error_bits": 6289.47032969,
+            "absolute_average_error_bits": 7110.62020358,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          },
+          "depth_16": {
+            "events": 2120.0,
+            "absolute_default_error_bits": 7160.64834877,
+            "absolute_average_error_bits": 7915.26560821,
+            "default_sign_disagrees": 760.0,
+            "average_sign_disagrees": 2114.0
+          },
+          "depth_32": {
+            "events": 409.0,
+            "absolute_default_error_bits": 405.56277178,
+            "absolute_average_error_bits": 436.660701947,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          },
+          "depth_64": {
+            "events": 14.0,
+            "absolute_default_error_bits": 6.36219881689,
+            "absolute_average_error_bits": 9.2968143387,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          }
+        }
+      },
+      "aom_low": {
+        "width": 1024,
+        "height": 768,
+        "qindex": 64,
+        "exact_replay": false,
+        "tiles": 1,
+        "syntax": {
+          "y_mode": {
+            "events": 7340.0,
+            "default_bits": 21901.9608152,
+            "adaptive_bits": 21008.1414505,
+            "learned_bits": 21901.9608152,
+            "open_loop_y_bits": 22984.9597043
+          },
+          "uv_mode": {
+            "events": 7340.0,
+            "default_bits": 24208.3224589,
+            "adaptive_bits": 22293.3699727,
+            "learned_bits": 24208.3224589,
+            "open_loop_y_bits": 0.0
+          },
+          "angle": {
+            "events": 4260.0,
+            "default_bits": 11868.691665,
+            "adaptive_bits": 11146.0691998,
+            "learned_bits": 11868.691665,
+            "open_loop_y_bits": 0.0
+          },
+          "partition": {
+            "events": 5132.0,
+            "default_bits": 11545.5414185,
+            "adaptive_bits": 10707.096115,
+            "learned_bits": 11545.5414185,
+            "open_loop_y_bits": 0.0
+          },
+          "tx_depth": {
+            "events": 7320.0,
+            "default_bits": 6621.07581233,
+            "adaptive_bits": 5266.1538448,
+            "learned_bits": 6621.07581233,
+            "open_loop_y_bits": 0.0
+          },
+          "tx_type": {
+            "events": 9504.0,
+            "default_bits": 21152.7446989,
+            "adaptive_bits": 18946.8634047,
+            "learned_bits": 21152.7446989,
+            "open_loop_y_bits": 0.0
+          },
+          "filter_intra": {
+            "events": 4058.0,
+            "default_bits": 5369.11688403,
+            "adaptive_bits": 4919.6552666,
+            "learned_bits": 5369.11688403,
+            "open_loop_y_bits": 0.0
+          },
+          "cfl": {
+            "events": 1809.0,
+            "default_bits": 4435.90994515,
+            "adaptive_bits": 3172.70139238,
+            "learned_bits": 4435.90994515,
+            "open_loop_y_bits": 0.0
+          },
+          "coeff_cdf": {
+            "events": 391529.0,
+            "default_bits": 387017.188752,
+            "adaptive_bits": 363418.359677,
+            "learned_bits": 402243.589666,
+            "open_loop_y_bits": 0.0
+          },
+          "other": {
+            "events": 121002.0,
+            "default_bits": 114515.000909,
+            "adaptive_bits": 113889.289448,
+            "learned_bits": 114515.000909,
+            "open_loop_y_bits": 0.0
+          }
+        },
+        "depth": {
+          "depth_8": {
+            "events": 3801.0,
+            "absolute_default_error_bits": 6190.80285007,
+            "absolute_average_error_bits": 7679.18606413,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          },
+          "depth_16": {
+            "events": 3457.0,
+            "absolute_default_error_bits": 4166.8984817,
+            "absolute_average_error_bits": 4307.38497272,
+            "default_sign_disagrees": 2145.0,
+            "average_sign_disagrees": 3429.0
+          },
+          "depth_32": {
+            "events": 42.0,
+            "absolute_default_error_bits": 101.352665675,
+            "absolute_average_error_bits": 124.685722052,
+            "default_sign_disagrees": 21.0,
+            "average_sign_disagrees": 21.0
+          },
+          "depth_64": {
+            "events": 20.0,
+            "absolute_default_error_bits": 23.8550900308,
+            "absolute_average_error_bits": 19.0579890702,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          }
+        }
+      },
+      "aom_high": {
+        "width": 1024,
+        "height": 768,
+        "qindex": 48,
+        "exact_replay": false,
+        "tiles": 1,
+        "syntax": {
+          "y_mode": {
+            "events": 9243.0,
+            "default_bits": 28341.1252209,
+            "adaptive_bits": 26946.9809857,
+            "learned_bits": 28341.1252209,
+            "open_loop_y_bits": 29110.1591253
+          },
+          "uv_mode": {
+            "events": 9243.0,
+            "default_bits": 30725.9809505,
+            "adaptive_bits": 28182.0062831,
+            "learned_bits": 30725.9809505,
+            "open_loop_y_bits": 0.0
+          },
+          "angle": {
+            "events": 4864.0,
+            "default_bits": 13900.6635801,
+            "adaptive_bits": 12989.0926824,
+            "learned_bits": 13900.6635801,
+            "open_loop_y_bits": 0.0
+          },
+          "partition": {
+            "events": 6432.0,
+            "default_bits": 13995.4676127,
+            "adaptive_bits": 12556.4867605,
+            "learned_bits": 13995.4676127,
+            "open_loop_y_bits": 0.0
+          },
+          "tx_depth": {
+            "events": 9219.0,
+            "default_bits": 7796.18791774,
+            "adaptive_bits": 6535.37119445,
+            "learned_bits": 7796.18791774,
+            "open_loop_y_bits": 0.0
+          },
+          "tx_type": {
+            "events": 12345.0,
+            "default_bits": 27246.7747296,
+            "adaptive_bits": 24343.4917065,
+            "learned_bits": 27246.7747296,
+            "open_loop_y_bits": 0.0
+          },
+          "filter_intra": {
+            "events": 4950.0,
+            "default_bits": 6412.96483892,
+            "adaptive_bits": 6106.00674679,
+            "learned_bits": 6412.96483892,
+            "open_loop_y_bits": 0.0
+          },
+          "cfl": {
+            "events": 3520.0,
+            "default_bits": 9421.21682042,
+            "adaptive_bits": 6334.79308515,
+            "learned_bits": 9421.21682042,
+            "open_loop_y_bits": 0.0
+          },
+          "coeff_cdf": {
+            "events": 583347.0,
+            "default_bits": 589540.567241,
+            "adaptive_bits": 545759.101308,
+            "learned_bits": 612287.264227,
+            "open_loop_y_bits": 0.0
+          },
+          "other": {
+            "events": 187473.0,
+            "default_bits": 178930.261,
+            "adaptive_bits": 178398.25478,
+            "learned_bits": 178930.261,
+            "open_loop_y_bits": 0.0
+          }
+        },
+        "depth": {
+          "depth_8": {
+            "events": 5431.0,
+            "absolute_default_error_bits": 10293.3144938,
+            "absolute_average_error_bits": 12467.6698963,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          },
+          "depth_16": {
+            "events": 3787.0,
+            "absolute_default_error_bits": 2273.03803993,
+            "absolute_average_error_bits": 1642.11110819,
+            "default_sign_disagrees": 2019.0,
+            "average_sign_disagrees": 2660.0
+          },
+          "depth_32": {
+            "events": 1.0,
+            "absolute_default_error_bits": 0.0,
+            "absolute_average_error_bits": 0.553056612429,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          },
+          "depth_64": {
+            "events": 0.0,
+            "absolute_default_error_bits": 0.0,
+            "absolute_average_error_bits": 0.0,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          }
+        }
+      },
+      "aom_interpolated": {
+        "y_mode": {
+          "events": 8165.537876240327,
+          "default_bits": 24695.326084902517,
+          "adaptive_bits": 23584.46145954945,
+          "learned_bits": 24695.326084902517,
+          "open_loop_y_bits": 25642.124245319872
+        },
+        "uv_mode": {
+          "events": 8165.537876240327,
+          "default_bits": 27035.739142670467,
+          "adaptive_bits": 24847.911388169938,
+          "learned_bits": 27035.739142670467,
+          "open_loop_y_bits": 0.0
+        },
+        "angle": {
+          "events": 4522.020429453052,
+          "default_bits": 12750.178674654042,
+          "adaptive_bits": 11945.588743513428,
+          "learned_bits": 12750.178674654042,
+          "open_loop_y_bits": 0.0
+        },
+        "partition": {
+          "events": 5695.95125544531,
+          "default_bits": 12608.340613090339,
+          "adaptive_bits": 11509.377789106567,
+          "learned_bits": 12608.340613090339,
+          "open_loop_y_bits": 0.0
+        },
+        "tx_depth": {
+          "events": 8143.802641608188,
+          "default_bits": 7130.849617818424,
+          "adaptive_bits": 5816.75132000622,
+          "learned_bits": 7130.849617818424,
+          "open_loop_y_bits": 0.0
+        },
+        "tx_type": {
+          "events": 10736.45039747702,
+          "default_bits": 23796.38768854207,
+          "adaptive_bits": 21287.967486216774,
+          "learned_bits": 23796.38768854207,
+          "open_loop_y_bits": 0.0
+        },
+        "filter_intra": {
+          "events": 4444.95732296709,
+          "default_bits": 5821.947164533258,
+          "adaptive_bits": 5434.304810178886,
+          "learned_bits": 5821.947164533258,
+          "open_loop_y_bits": 0.0
+        },
+        "cfl": {
+          "events": 2551.246613897635,
+          "default_bits": 6598.57923060281,
+          "adaptive_bits": 4544.444146203713,
+          "learned_bits": 6598.57923060281,
+          "open_loop_y_bits": 0.0
+        },
+        "coeff_cdf": {
+          "events": 474741.30916692957,
+          "default_bits": 474873.5837949979,
+          "adaptive_bits": 442519.3521090242,
+          "learned_bits": 493362.35425601696,
+          "open_loop_y_bits": 0.0
+        },
+        "other": {
+          "events": 149837.69530823478,
+          "default_bits": 142458.8984460428,
+          "adaptive_bits": 141873.83712989182,
+          "learned_bits": 142458.8984460428,
+          "open_loop_y_bits": 0.0
+        }
+      },
+      "aom_cq": [
+        16,
+        12
+      ],
+      "target_ssimulacra2": 85.98886221,
+      "upper_weight": 0.4338086580348539,
+      "aom_fixed_q48": {
+        "default_bits": 479999.333379817,
+        "adaptive_bits": 442519.3521090242,
+        "learned_bits": 497939.9821580997
+      }
+    },
+    {
+      "image": "d45ddbd7bdfcf3a1",
+      "cuda": {
+        "width": 768,
+        "height": 1024,
+        "qindex": 48,
+        "exact_replay": true,
+        "tiles": 1,
+        "syntax": {
+          "y_mode": {
+            "events": 10056.0,
+            "default_bits": 26140.27452,
+            "adaptive_bits": 24726.3277639,
+            "learned_bits": 26140.27452,
+            "open_loop_y_bits": 29344.2896229
+          },
+          "uv_mode": {
+            "events": 10056.0,
+            "default_bits": 31744.9452413,
+            "adaptive_bits": 29430.2156845,
+            "learned_bits": 31744.9452413,
+            "open_loop_y_bits": 0.0
+          },
+          "angle": {
+            "events": 6841.0,
+            "default_bits": 16191.7665287,
+            "adaptive_bits": 15397.5937024,
+            "learned_bits": 16191.7665287,
+            "open_loop_y_bits": 0.0
+          },
+          "partition": {
+            "events": 10392.0,
+            "default_bits": 14085.5050614,
+            "adaptive_bits": 10013.8223161,
+            "learned_bits": 14085.5050614,
+            "open_loop_y_bits": 0.0
+          },
+          "tx_depth": {
+            "events": 9828.0,
+            "default_bits": 5892.51284263,
+            "adaptive_bits": 2062.66942919,
+            "learned_bits": 5892.51284263,
+            "open_loop_y_bits": 0.0
+          },
+          "tx_type": {
+            "events": 10325.0,
+            "default_bits": 22051.4107956,
+            "adaptive_bits": 16720.2687558,
+            "learned_bits": 22051.4107956,
+            "open_loop_y_bits": 0.0
+          },
+          "filter_intra": {
+            "events": 6936.0,
+            "default_bits": 10182.9545007,
+            "adaptive_bits": 9706.58120404,
+            "learned_bits": 10182.9545007,
+            "open_loop_y_bits": 0.0
+          },
+          "cfl": {
+            "events": 2345.0,
+            "default_bits": 5187.08340275,
+            "adaptive_bits": 4381.79907697,
+            "learned_bits": 5187.08340275,
+            "open_loop_y_bits": 0.0
+          },
+          "coeff_cdf": {
+            "events": 505026.0,
+            "default_bits": 704683.323714,
+            "adaptive_bits": 659465.221784,
+            "learned_bits": 697067.407775,
+            "open_loop_y_bits": 0.0
+          },
+          "other": {
+            "events": 213682.0,
+            "default_bits": 204931.039737,
+            "adaptive_bits": 204134.70304,
+            "learned_bits": 204931.039737,
+            "open_loop_y_bits": 0.0
+          }
+        },
+        "depth": {
+          "depth_8": {
+            "events": 8162.0,
+            "absolute_default_error_bits": 41774.2389881,
+            "absolute_average_error_bits": 45859.0993784,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          },
+          "depth_16": {
+            "events": 1603.0,
+            "absolute_default_error_bits": 3750.73498813,
+            "absolute_average_error_bits": 3780.09002127,
+            "default_sign_disagrees": 1037.0,
+            "average_sign_disagrees": 1594.0
+          },
+          "depth_32": {
+            "events": 55.0,
+            "absolute_default_error_bits": 39.2106908404,
+            "absolute_average_error_bits": 49.3855268621,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          },
+          "depth_64": {
+            "events": 8.0,
+            "absolute_default_error_bits": 2.12453220752,
+            "absolute_average_error_bits": 5.0011587663,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          }
+        }
+      },
+      "aom_low": {
+        "width": 768,
+        "height": 1024,
+        "qindex": 64,
+        "exact_replay": false,
+        "tiles": 1,
+        "syntax": {
+          "y_mode": {
+            "events": 4495.0,
+            "default_bits": 11377.7383949,
+            "adaptive_bits": 10371.4029401,
+            "learned_bits": 11377.7383949,
+            "open_loop_y_bits": 12967.0090501
+          },
+          "uv_mode": {
+            "events": 4495.0,
+            "default_bits": 11086.4117776,
+            "adaptive_bits": 7307.19181344,
+            "learned_bits": 11086.4117776,
+            "open_loop_y_bits": 0.0
+          },
+          "angle": {
+            "events": 2469.0,
+            "default_bits": 5346.9935601,
+            "adaptive_bits": 4735.66769568,
+            "learned_bits": 5346.9935601,
+            "open_loop_y_bits": 0.0
+          },
+          "partition": {
+            "events": 4268.0,
+            "default_bits": 6634.02389451,
+            "adaptive_bits": 5193.9096929,
+            "learned_bits": 6634.02389451,
+            "open_loop_y_bits": 0.0
+          },
+          "tx_depth": {
+            "events": 4475.0,
+            "default_bits": 4385.5073898,
+            "adaptive_bits": 3225.41826564,
+            "learned_bits": 4385.5073898,
+            "open_loop_y_bits": 0.0
+          },
+          "tx_type": {
+            "events": 10801.0,
+            "default_bits": 22467.7711096,
+            "adaptive_bits": 16032.1344918,
+            "learned_bits": 22467.7711096,
+            "open_loop_y_bits": 0.0
+          },
+          "filter_intra": {
+            "events": 2712.0,
+            "default_bits": 4010.27479623,
+            "adaptive_bits": 3290.54629749,
+            "learned_bits": 4010.27479623,
+            "open_loop_y_bits": 0.0
+          },
+          "cfl": {
+            "events": 345.0,
+            "default_bits": 793.262664951,
+            "adaptive_bits": 659.96003645,
+            "learned_bits": 793.262664951,
+            "open_loop_y_bits": 0.0
+          },
+          "coeff_cdf": {
+            "events": 460124.0,
+            "default_bits": 660291.721681,
+            "adaptive_bits": 599633.56446,
+            "learned_bits": 644757.698429,
+            "open_loop_y_bits": 0.0
+          },
+          "other": {
+            "events": 212690.0,
+            "default_bits": 209187.805706,
+            "adaptive_bits": 208443.12471,
+            "learned_bits": 209187.805706,
+            "open_loop_y_bits": 0.0
+          }
+        },
+        "depth": {
+          "depth_8": {
+            "events": 834.0,
+            "absolute_default_error_bits": 229.814278865,
+            "absolute_average_error_bits": 465.371618897,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          },
+          "depth_16": {
+            "events": 3597.0,
+            "absolute_default_error_bits": 6412.09075014,
+            "absolute_average_error_bits": 7784.46314714,
+            "default_sign_disagrees": 13.0,
+            "average_sign_disagrees": 599.0
+          },
+          "depth_32": {
+            "events": 44.0,
+            "absolute_default_error_bits": 71.8280681854,
+            "absolute_average_error_bits": 89.3647957233,
+            "default_sign_disagrees": 6.0,
+            "average_sign_disagrees": 6.0
+          },
+          "depth_64": {
+            "events": 0.0,
+            "absolute_default_error_bits": 0.0,
+            "absolute_average_error_bits": 0.0,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          }
+        }
+      },
+      "aom_high": {
+        "width": 768,
+        "height": 1024,
+        "qindex": 48,
+        "exact_replay": false,
+        "tiles": 1,
+        "syntax": {
+          "y_mode": {
+            "events": 4121.0,
+            "default_bits": 8777.11079296,
+            "adaptive_bits": 7428.84294165,
+            "learned_bits": 8777.11079296,
+            "open_loop_y_bits": 10532.1684476
+          },
+          "uv_mode": {
+            "events": 4121.0,
+            "default_bits": 10128.8822154,
+            "adaptive_bits": 5938.4552289,
+            "learned_bits": 10128.8822154,
+            "open_loop_y_bits": 0.0
+          },
+          "angle": {
+            "events": 2074.0,
+            "default_bits": 3983.37090145,
+            "adaptive_bits": 3282.6829128,
+            "learned_bits": 3983.37090145,
+            "open_loop_y_bits": 0.0
+          },
+          "partition": {
+            "events": 4168.0,
+            "default_bits": 5896.27728118,
+            "adaptive_bits": 4140.20570106,
+            "learned_bits": 5896.27728118,
+            "open_loop_y_bits": 0.0
+          },
+          "tx_depth": {
+            "events": 4109.0,
+            "default_bits": 3865.7180317,
+            "adaptive_bits": 2290.93124107,
+            "learned_bits": 3865.7180317,
+            "open_loop_y_bits": 0.0
+          },
+          "tx_type": {
+            "events": 11549.0,
+            "default_bits": 21646.9237788,
+            "adaptive_bits": 10155.4920041,
+            "learned_bits": 21646.9237788,
+            "open_loop_y_bits": 0.0
+          },
+          "filter_intra": {
+            "events": 2738.0,
+            "default_bits": 4117.21556219,
+            "adaptive_bits": 2454.99759412,
+            "learned_bits": 4117.21556219,
+            "open_loop_y_bits": 0.0
+          },
+          "cfl": {
+            "events": 392.0,
+            "default_bits": 863.211252052,
+            "adaptive_bits": 736.727175505,
+            "learned_bits": 863.211252052,
+            "open_loop_y_bits": 0.0
+          },
+          "coeff_cdf": {
+            "events": 516786.0,
+            "default_bits": 787101.133386,
+            "adaptive_bits": 712984.29385,
+            "learned_bits": 777601.385935,
+            "open_loop_y_bits": 0.0
+          },
+          "other": {
+            "events": 254837.0,
+            "default_bits": 251575.46961,
+            "adaptive_bits": 250964.019759,
+            "learned_bits": 251575.46961,
+            "open_loop_y_bits": 0.0
+          }
+        },
+        "depth": {
+          "depth_8": {
+            "events": 509.0,
+            "absolute_default_error_bits": 394.742674669,
+            "absolute_average_error_bits": 538.903732987,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          },
+          "depth_16": {
+            "events": 3585.0,
+            "absolute_default_error_bits": 9279.11490924,
+            "absolute_average_error_bits": 10421.1275715,
+            "default_sign_disagrees": 213.0,
+            "average_sign_disagrees": 125.0
+          },
+          "depth_32": {
+            "events": 15.0,
+            "absolute_default_error_bits": 13.1644963857,
+            "absolute_average_error_bits": 14.0670435513,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          },
+          "depth_64": {
+            "events": 0.0,
+            "absolute_default_error_bits": 0.0,
+            "absolute_average_error_bits": 0.0,
+            "default_sign_disagrees": 0.0,
+            "average_sign_disagrees": 0.0
+          }
+        }
+      },
+      "aom_interpolated": {
+        "y_mode": {
+          "events": 4351.25025158706,
+          "default_bits": 10378.16736951331,
+          "adaptive_bits": 9240.407593931104,
+          "learned_bits": 10378.16736951331,
+          "open_loop_y_bits": 12031.15952059469
+        },
+        "uv_mode": {
+          "events": 4351.25025158706,
+          "default_bits": 10718.377997749192,
+          "adaptive_bits": 6781.107482768312,
+          "learned_bits": 10718.377997749192,
+          "open_loop_y_bits": 0.0
+        },
+        "angle": {
+          "events": 2317.1787416494353,
+          "default_bits": 4822.874805792188,
+          "adaptive_bits": 4177.201928335536,
+          "learned_bits": 4822.874805792188,
+          "open_loop_y_bits": 0.0
+        },
+        "partition": {
+          "events": 4229.564238392262,
+          "default_bits": 6350.465364941321,
+          "adaptive_bits": 4788.910538545159,
+          "learned_bits": 6350.465364941321,
+          "open_loop_y_bits": 0.0
+        },
+        "tx_depth": {
+          "events": 4334.325112515679,
+          "default_bits": 4185.722391258293,
+          "adaptive_bits": 2866.241060621032,
+          "learned_bits": 4185.722391258293,
+          "open_loop_y_bits": 0.0
+        },
+        "tx_type": {
+          "events": 11088.49949682588,
+          "default_bits": 22152.27218637023,
+          "adaptive_bits": 13773.402194688593,
+          "learned_bits": 22152.27218637023,
+          "open_loop_y_bits": 0.0
+        },
+        "filter_intra": {
+          "events": 2721.9932980180115,
+          "default_bits": 4051.3782940958745,
+          "adaptive_bits": 2969.396789746162,
+          "learned_bits": 4051.3782940958745,
+          "open_loop_y_bits": 0.0
+        },
+        "cfl": {
+          "events": 363.06480795563675,
+          "default_bits": 820.1479371371213,
+          "adaptive_bits": 689.4660710102603,
+          "learned_bits": 820.1479371371213,
+          "open_loop_y_bits": 0.0
+        },
+        "coeff_cdf": {
+          "events": 481902.47124217637,
+          "default_bits": 709031.8848601086,
+          "adaptive_bits": 643200.7805889724,
+          "learned_bits": 695817.1814697343,
+          "open_loop_y_bits": 0.0
+        },
+        "other": {
+          "events": 228889.52044481324,
+          "default_bits": 225479.82715523057,
+          "adaptive_bits": 224786.35456451005,
+          "learned_bits": 225479.82715523057,
+          "open_loop_y_bits": 0.0
+        }
+      },
+      "aom_cq": [
+        16,
+        12
+      ],
+      "target_ssimulacra2": 88.65935383,
+      "upper_weight": 0.38435761607737845,
+      "aom_fixed_q48": {
+        "default_bits": 700590.9642187462,
+        "adaptive_bits": 643200.7805889724,
+        "learned_bits": 698665.4528951476
+      }
+    }
+  ],
+  "aom_coeff_fixed_q48": {
+    "default_bits": 4446442.323418905,
+    "adaptive_bits": 4100653.220844988,
+    "learned_bits": 4463642.596582042
+  },
+  "coeff_gpu_minus_aom_bytes_with_fixed_q48": {
+    "default_bits": 1045.1783593868604,
+    "adaptive_bits": 12493.743068001582,
+    "learned_bits": -5144.718068255228
+  },
+  "scope": "Exactly replayed six CUDA streams. The twelve libaom no-restoration OBU samples are parsed into the project decision representation, with the original per-tile CDF initialization for the adaptive estimate. The fixed-q48 counterfactual only changes frozen initialization, not the stream."
+}

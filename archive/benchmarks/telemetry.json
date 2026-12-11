@@ -1,0 +1,32 @@
+[
+  {
+    "engine": "full",
+    "batch": 8,
+    "count": 32,
+    "warm_batches": 3,
+    "process_s": 5.818462035967968,
+    "process_images_s": 5.499735119381325,
+    "first_batch_ms": 1795.870289,
+    "steady_images_s": 6.1448728149817375,
+    "steady_mpix_s": 3.181077758859746,
+    "warm_batch_p50_ms": 1300.830158,
+    "warm_batch_p95_ms": 1304.5675681999999,
+    "cpu_seconds": 9.301988,
+    "reported_batch_device_bytes": 142482512,
+    "search_batch_ms": 1081.446168,
+    "writer_image_ms": 69.9351295,
+    "mux_image_ms": 0.031029,
+    "avif_bytes": 179861,
+    "analysis_batch_ms": 33.07401657104492,
+    "partition_batch_ms": 0.27852800488471985,
+    "recon_batch_ms": 997.7979125976562,
+    "download_batch_ms": 31.52355194091797,
+    "sampled_host_hwm_bytes": 597606400,
+    "sampled_process_device_peak_bytes": 471859200,
+    "whole_device_util_median_pct": 100.0,
+    "whole_device_util_samples": 34,
+    "w": 720,
+    "h": 719,
+    "qindex": 48
+  }
+]

@@ -72,6 +72,13 @@ in this repository. The Windows zips also contain nvJPEG's DLL from the CUDA
 Toolkit (`nvjpeg64_13.dll`, or `nvjpeg64_12.dll` in the `-cuda12` zip),
 redistributed under the CUDA Toolkit EULA.
 
+## Archive target
+
+The archival target embeds the libavif 1.4.2 writer and PNG helpers. Its manifest
+reader uses Boost.JSON, distributed under the Boost Software License 1.0.
+The applicable texts accompany the source and the archive-runtime installation.
+[libavif license](archive/LICENSE.libavif) · [Boost license](archive/LICENSE.boost)
+
 ## Benchmark images
 
 The benchmark script downloads images from the Open Images Dataset V4

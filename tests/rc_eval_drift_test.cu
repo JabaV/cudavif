@@ -9,6 +9,7 @@
 //     of a warp, as k_recon pairs its tasks
 // The encoder's own tables (gp_init_tables).  Exit status 1 on any difference.
 #include <algorithm>
+#include <cmath>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -49,21 +50,23 @@ __device__ EvalIn case_in(const Case &c) {
 
 // one warp per case: MODE 0 warp_eval_rt, 1 rc_eval<BD, 32>
 template <int BD, int MODE>
-__global__ void k_eval(const Case *cs, const int16_t *res, float *tmp, int16_t *q, Res *out, int n) {
+__global__ void k_eval(const Case *cs, const int16_t *res, float *tmp, int16_t *q, Res *out, int n, int trial, float lambda) {
     const int w = blockIdx.x * (blockDim.x >> 5) + (threadIdx.x >> 5);
     if (w >= n) return;
     const Case c = cs[w];
     const int W = AV1G_T(Tx_Width)[c.txSz], H = AV1G_T(Tx_Height)[c.txSz];
-    const EvalIn e = case_in<BD>(c);
+    EvalIn e = case_in<BD>(c);
+    if (trial == 1) { e.rnd = fmaxf(0.f, e.rnd - 0.18f); e.zbin += 0.15f; }
+    if (trial == 2) { e.rnd = fminf(0.8f, e.rnd + 0.18f); e.zbin = fmaxf(0.f, e.zbin - 0.15f); }
     EvalOut o;
     if (MODE == 0) warp_eval_rt<BD>(res + c.resOff, tmp + (size_t)w * TMP_FLOATS, q + (size_t)w * Q_MAX, e, o, W, H);
-    else o = rc_eval<BD, 32>(res + c.resOff, tmp + (size_t)w * TMP_FLOATS, q + (size_t)w * Q_MAX, e, W, H, rc_warp_lanes());
+    else o = rc_eval<BD, 32>(res + c.resOff, tmp + (size_t)w * TMP_FLOATS, q + (size_t)w * Q_MAX, e, W, H, rc_warp_lanes(), lambda);
     if ((threadIdx.x & 31) == 0) out[w] = Res{o.D, o.R, o.eob};
 }
 
 // rc_eval<BD, 16>: cases ids[2 w] and ids[2 w + 1] (same size) on the two half-warps of warp w
 template <int BD>
-__global__ void k_eval_half(const Case *cs, const int *ids, int m, const int16_t *res, float *tmp, int16_t *q, Res *out) {
+__global__ void k_eval_half(const Case *cs, const int *ids, int m, const int16_t *res, float *tmp, int16_t *q, Res *out, float lambda) {
     const int w = blockIdx.x * (blockDim.x >> 5) + (threadIdx.x >> 5);
     const int k = 2 * w + ((threadIdx.x >> 4) & 1);
     if (k >= m) return;   // (a half-warp at a time: rc_eval<BD, 16> syncs its own half only)
@@ -71,7 +74,7 @@ __global__ void k_eval_half(const Case *cs, const int *ids, int m, const int16_t
     const Case c = cs[i];
     const int W = AV1G_T(Tx_Width)[c.txSz], H = AV1G_T(Tx_Height)[c.txSz];
     const RcLanes<16> L = rc_half_lanes();
-    const EvalOut o = rc_eval<BD, 16>(res + c.resOff, tmp + (size_t)i * TMP_FLOATS, q + (size_t)i * Q_MAX, case_in<BD>(c), W, H, L);
+    const EvalOut o = rc_eval<BD, 16>(res + c.resOff, tmp + (size_t)i * TMP_FLOATS, q + (size_t)i * Q_MAX, case_in<BD>(c), W, H, L, lambda);
     if (L.l == 0) out[i] = Res{o.D, o.R, o.eob};
 }
 
@@ -149,15 +152,24 @@ static int run(int reps) {
     CK(cudaMemcpy(dcs, cs.data(), n * sizeof(Case), cudaMemcpyHostToDevice));
     CK(cudaMemcpy(dres, res.data(), res.size() * 2, cudaMemcpyHostToDevice));
     CK(cudaMemcpy(dids, ids.data(), m * sizeof(int), cudaMemcpyHostToDevice));
-    std::vector<int16_t> q[3];
-    std::vector<Res> out[3];
-    for (int v = 0; v < 3; v++) {   // 0: warp_eval_rt, 1: rc_eval G = 32, 2: rc_eval G = 16 (ids only)
+    // Also compare both lane widths against the host-selected winner of three
+    // separately evaluated reference quantizers. Check actual levels, including EOB.
+    constexpr float lambda = 17.f;
+    enum { Ref, Warp, Half, RefLow, RefHigh, RefinedWarp, RefinedHalf, Variants };
+    std::vector<int16_t> q[Variants];
+    std::vector<Res> out[Variants];
+    for (int v = 0; v < Variants; v++) {
         CK(cudaMemset(dq, 0, (size_t)n * Q_MAX * 2));
         CK(cudaMemset(dtmp, 0, (size_t)n * TMP_FLOATS * 4));
         CK(cudaMemset(dout, 0xff, n * sizeof(Res)));
-        if (v == 0) k_eval<BD, 0><<<(n + 3) / 4, 128>>>(dcs, dres, dtmp, dq, dout, n);
-        else if (v == 1) k_eval<BD, 1><<<(n + 3) / 4, 128>>>(dcs, dres, dtmp, dq, dout, n);
-        else k_eval_half<BD><<<(m / 2 + 3) / 4, 128>>>(dcs, dids, m, dres, dtmp, dq, dout);
+        if (v == Ref || v == RefLow || v == RefHigh) {
+            const int trial = v == Ref ? 0 : v == RefLow ? 1 : 2;
+            k_eval<BD, 0><<<(n + 3) / 4, 128>>>(dcs, dres, dtmp, dq, dout, n, trial, 0.f);
+        } else if (v == Warp || v == RefinedWarp) {
+            k_eval<BD, 1><<<(n + 3) / 4, 128>>>(dcs, dres, dtmp, dq, dout, n, 0, v == Warp ? 0.f : lambda);
+        } else {
+            k_eval_half<BD><<<(m / 2 + 3) / 4, 128>>>(dcs, dids, m, dres, dtmp, dq, dout, v == Half ? 0.f : lambda);
+        }
         CK(cudaGetLastError());
         CK(cudaDeviceSynchronize());
         q[v].resize((size_t)n * Q_MAX);
@@ -188,8 +200,25 @@ static int run(int reps) {
         }
     printf("BitDepth %d: %d cases vs rc_eval<%d, 32>: %d different; %d cases (up to 8x8) vs rc_eval<%d, 16>: %d different "
            "(%d with eob > 0, %d of them 64-point)\n", BD, n, BD, bad[1], m, BD, bad[2], nz, en64);
+    int refinedBad = 0, changed = 0;
+    for (int mode : {RefinedWarp, RefinedHalf}) {
+        const bool half = mode == RefinedHalf;
+        for (int k = 0; k < (half ? m : n); ++k) {
+            const int i = half ? ids[k] : k;
+            int best = Ref;
+            auto cost = [&](int candidate) { return std::fma(lambda, out[candidate][i].R, out[candidate][i].D); };
+            for (int trial : {RefLow, RefHigh})
+                if (cost(trial) < cost(best)) best = trial;
+            if (!half && best != Ref) ++changed;
+            const size_t offset = (size_t)i * Q_MAX;
+            if (memcmp(&out[mode][i], &out[best][i], sizeof(Res)) ||
+                !std::equal(q[best].begin() + offset, q[best].begin() + offset + Q_MAX, q[mode].begin() + offset))
+                ++refinedBad;
+        }
+    }
+    printf("BitDepth %d: %d changed quantizer decisions, %d differences from independent minima\n", BD, changed, refinedBad);
     cudaFree(dcs); cudaFree(dres); cudaFree(dq); cudaFree(dtmp); cudaFree(dout); cudaFree(dids);
-    return bad[1] + bad[2];
+    return bad[1] + bad[2] + refinedBad + (changed == 0);
 }
 
 int main(int argc, char **argv) {

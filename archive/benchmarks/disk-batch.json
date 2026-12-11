@@ -1,0 +1,225 @@
+{
+  "search_batch": 64,
+  "images": 512,
+  "qindex": 48,
+  "results": {
+    "192x192-pool256": [
+      {
+        "version": "before",
+        "images_s": 173.25410045826115,
+        "wall_s": 2.95519701205194,
+        "sha256": "be276501b5ce6aac21c4d9f9a22bfbe7ad7c888c6d9bc6c90b76d9c79c54a662",
+        "search_sizes": [
+          64
+        ],
+        "gpu_pool_counts": {
+          "256": 512
+        },
+        "disk_pool_counts": {
+          "0": 512
+        }
+      },
+      {
+        "version": "after",
+        "images_s": 173.3242303957262,
+        "wall_s": 2.9540012889774516,
+        "sha256": "be276501b5ce6aac21c4d9f9a22bfbe7ad7c888c6d9bc6c90b76d9c79c54a662",
+        "search_sizes": [
+          64
+        ],
+        "gpu_pool_counts": {
+          "256": 512
+        },
+        "disk_pool_counts": {
+          "256": 512
+        }
+      },
+      {
+        "version": "after",
+        "images_s": 173.34921966393406,
+        "wall_s": 2.953575453022495,
+        "sha256": "be276501b5ce6aac21c4d9f9a22bfbe7ad7c888c6d9bc6c90b76d9c79c54a662",
+        "search_sizes": [
+          64
+        ],
+        "gpu_pool_counts": {
+          "256": 512
+        },
+        "disk_pool_counts": {
+          "256": 512
+        }
+      },
+      {
+        "version": "before",
+        "images_s": 172.15075664633034,
+        "wall_s": 2.9741373780416325,
+        "sha256": "be276501b5ce6aac21c4d9f9a22bfbe7ad7c888c6d9bc6c90b76d9c79c54a662",
+        "search_sizes": [
+          64
+        ],
+        "gpu_pool_counts": {
+          "256": 512
+        },
+        "disk_pool_counts": {
+          "0": 512
+        }
+      }
+    ],
+    "192x192-pool512": [
+      {
+        "version": "before",
+        "images_s": 170.39029468462596,
+        "wall_s": 3.004865981056355,
+        "sha256": "be276501b5ce6aac21c4d9f9a22bfbe7ad7c888c6d9bc6c90b76d9c79c54a662",
+        "search_sizes": [
+          64
+        ],
+        "gpu_pool_counts": {
+          "512": 512
+        },
+        "disk_pool_counts": {
+          "0": 512
+        }
+      },
+      {
+        "version": "after",
+        "images_s": 171.7257908676332,
+        "wall_s": 2.981497405911796,
+        "sha256": "be276501b5ce6aac21c4d9f9a22bfbe7ad7c888c6d9bc6c90b76d9c79c54a662",
+        "search_sizes": [
+          64
+        ],
+        "gpu_pool_counts": {
+          "512": 512
+        },
+        "disk_pool_counts": {
+          "512": 512
+        }
+      },
+      {
+        "version": "after",
+        "images_s": 171.4935003387549,
+        "wall_s": 2.9855358890490606,
+        "sha256": "be276501b5ce6aac21c4d9f9a22bfbe7ad7c888c6d9bc6c90b76d9c79c54a662",
+        "search_sizes": [
+          64
+        ],
+        "gpu_pool_counts": {
+          "512": 512
+        },
+        "disk_pool_counts": {
+          "512": 512
+        }
+      },
+      {
+        "version": "before",
+        "images_s": 169.96636461944092,
+        "wall_s": 3.012360717053525,
+        "sha256": "be276501b5ce6aac21c4d9f9a22bfbe7ad7c888c6d9bc6c90b76d9c79c54a662",
+        "search_sizes": [
+          64
+        ],
+        "gpu_pool_counts": {
+          "512": 512
+        },
+        "disk_pool_counts": {
+          "0": 512
+        }
+      }
+    ],
+    "720x719-pool512": [
+      {
+        "version": "before",
+        "images_s": 29.700217397221206,
+        "wall_s": 17.238931054016575,
+        "sha256": "ef76364bd21bedd5b92ab0abec37882047eb6e29cd90740e115b1f36d602478f",
+        "search_sizes": [
+          64
+        ],
+        "gpu_pool_counts": {
+          "384": 384,
+          "128": 128
+        },
+        "disk_pool_counts": {
+          "0": 512
+        }
+      },
+      {
+        "version": "after",
+        "images_s": 29.87735842664444,
+        "wall_s": 17.13672248693183,
+        "sha256": "ef76364bd21bedd5b92ab0abec37882047eb6e29cd90740e115b1f36d602478f",
+        "search_sizes": [
+          64
+        ],
+        "gpu_pool_counts": {
+          "384": 384,
+          "128": 128
+        },
+        "disk_pool_counts": {
+          "384": 384,
+          "128": 128
+        }
+      },
+      {
+        "version": "after",
+        "images_s": 29.85642605862013,
+        "wall_s": 17.148737058974802,
+        "sha256": "ef76364bd21bedd5b92ab0abec37882047eb6e29cd90740e115b1f36d602478f",
+        "search_sizes": [
+          64
+        ],
+        "gpu_pool_counts": {
+          "384": 384,
+          "128": 128
+        },
+        "disk_pool_counts": {
+          "384": 384,
+          "128": 128
+        }
+      },
+      {
+        "version": "before",
+        "images_s": 29.866509895125226,
+        "wall_s": 17.14294712699484,
+        "sha256": "ef76364bd21bedd5b92ab0abec37882047eb6e29cd90740e115b1f36d602478f",
+        "search_sizes": [
+          64
+        ],
+        "gpu_pool_counts": {
+          "384": 384,
+          "128": 128
+        },
+        "disk_pool_counts": {
+          "0": 512
+        }
+      }
+    ]
+  },
+  "bin_sha256": {
+    "before": "bf4e2a63f4a2743ce076e19ad28826f8dc0b2310d36c9cf20be52ddae25cc70b",
+    "after": "921655298b30fec0a83253f6f4c84dc7ab10b957aafee83489d19ee6e3afdd08"
+  },
+  "ctest": {
+    "full": [
+      "    Start 27: archive_api",
+      "1/2 Test #27: archive_api ......................   Passed    1.50 sec",
+      "    Start 28: archive_conformance",
+      "2/2 Test #28: archive_conformance ..............   Passed   23.04 sec",
+      "",
+      "100% tests passed, 0 tests failed out of 2",
+      "",
+      "Total Test time (real) =  24.55 sec"
+    ],
+    "fixed": [
+      "    Start 1: archive_api",
+      "1/2 Test #1: archive_api ......................   Passed    0.37 sec",
+      "    Start 2: archive_conformance",
+      "2/2 Test #2: archive_conformance ..............   Passed    7.29 sec",
+      "",
+      "100% tests passed, 0 tests failed out of 2",
+      "",
+      "Total Test time (real) =   7.66 sec"
+    ]
+  }
+}

@@ -4,6 +4,7 @@
 #include "dev_common.cuh"
 #include "k_dp.cuh"
 #include "av1g/symstream.h"
+#include <cub/block/block_scan.cuh>
 
 #include <cmath>
 #include <cstdio>
@@ -23,6 +24,7 @@ int gp_upload_tables_recon_444_8(const GpHostTables *);
 int gp_upload_tables_recon_420_10(const GpHostTables *);
 int gp_upload_tables_recon_444_10(const GpHostTables *);
 int gp_upload_tables_an_uv(const GpHostTables *);
+int gp_upload_tables_leafprep(const GpHostTables *);
 int gp_upload_tables_ll(const GpHostTables *);
 int gp_upload_tables_pal(const GpHostTables *);
 int gp_upload_tables_an_x(const GpHostTables *);   // the staged analysis (k_an_x.cu): gp_staged_prepare
@@ -36,6 +38,97 @@ void gp_launch_an_c(const GpBatch &B, const GpParams &P, const uint32_t *shTotal
                     uint32_t mask);
 void gp_launch_an_d(const GpBatch &B, const GpParams &P, const uint32_t *shTotal, cudaStream_t st, int bd, const GpAnX *xs,
                     uint32_t mask);
+
+namespace {
+constexpr int pack_threads = 128;
+using PackScan = cub::BlockScan<GpPackTotals, pack_threads>;
+
+__global__ void k_pack_frame_offsets(GpBatch batch, GpPackOff *offsets, GpPackTotals *bases) {
+    const unsigned frame = blockIdx.x;
+    const auto &img = batch.img[frame];
+    const int count = img.sbRows * img.sbCols;
+    __shared__ PackScan::TempStorage scan;
+    GpPackTotals prefix{};
+    for (int start = 0; start < count; start += pack_threads) {
+        const int index = start + threadIdx.x;
+        unsigned sb = 0, tile = 0;
+        GpPackTotals value{};
+        if (index < count) {
+            // Each tile row holds sbCols times its height in decode order.
+            // Inside it, each tile holds its width times the same height.
+            const int row = index / img.sbCols;
+            int tr = 0, tc = 0;
+            while (tr + 1 < img.tileRows && row >= (img.tileRowStart[tr + 1] >> 4))
+                ++tr;
+            const int y0 = img.tileRowStart[tr] >> 4;
+            const int height = ((img.tileRowStart[tr + 1] + 15) >> 4) - y0;
+            const int within_row = index - y0 * img.sbCols, col = within_row / height;
+            while (tc + 1 < img.tileCols && col >= (img.tileColStart[tc + 1] >> 4))
+                ++tc;
+            const int x0 = img.tileColStart[tc] >> 4;
+            const int width = ((img.tileColStart[tc + 1] + 15) >> 4) - x0;
+            const int within_tile = within_row - x0 * height;
+            sb = img.sbBase + (y0 + within_tile / width) * img.sbCols + x0 + within_tile % width;
+            tile = tr * img.tileCols + tc;
+            const auto counts = batch.sbOut[sb];
+            value = {counts.nCoeffs, counts.nMap, counts.nBlocks, counts.nTxb, counts.nPal, 0};
+        }
+        GpPackTotals relative, chunk;
+        PackScan(scan).ExclusiveScan(value, relative, GpPackTotals{}, cuda::std::plus<GpPackTotals>(), chunk);
+        relative = relative + prefix;
+        if (index < count) {
+            offsets[sb] = {relative.blocks, relative.txbs, relative.coeffs, relative.txbs,
+                           uint32_t(relative.coeffs), frame, tile, relative.palettes,
+                           relative.blocks, relative.maps, relative.maps};
+        }
+        prefix = prefix + chunk;
+        __syncthreads();
+    }
+    if (threadIdx.x == 0) {
+        prefix.tiles = img.tileCols * img.tileRows;
+        bases[frame] = prefix;
+    }
+}
+
+__global__ void k_pack_batch_offsets(GpPackTotals *bases, unsigned frames) {
+    __shared__ PackScan::TempStorage scan;
+    GpPackTotals prefix{};
+    for (unsigned start = 0; start < frames; start += pack_threads) {
+        const unsigned i = start + threadIdx.x;
+        const auto value = i < frames ? bases[i] : GpPackTotals{};
+        GpPackTotals relative, chunk;
+        PackScan(scan).ExclusiveScan(value, relative, GpPackTotals{}, cuda::std::plus<GpPackTotals>(), chunk);
+        if (i < frames)
+            bases[i] = relative + prefix;
+        prefix = prefix + chunk;
+        __syncthreads();
+    }
+    if (threadIdx.x == 0)
+        bases[frames] = prefix;
+}
+
+__global__ void k_pack_global_offsets(unsigned count, GpPackOff *offsets, const GpPackTotals *bases) {
+    const unsigned idx = blockIdx.x * blockDim.x + threadIdx.x;
+    if (idx >= count)
+        return;
+    auto &offset = offsets[idx];
+    const auto base = bases[offset.img];
+    offset.gBlk += base.blocks;
+    offset.gTxb += base.txbs;
+    offset.gCoef += base.coeffs;
+    offset.gPal += base.palettes;
+    offset.gMap += base.maps;
+    offset.tile += base.tiles;
+}
+} // namespace
+
+cudaError_t gp_device_pack_offsets(const GpBatch &batch, unsigned superblocks, GpPackOff *offsets,
+                                  GpPackTotals *frame_bases, cudaStream_t stream) {
+    k_pack_frame_offsets<<<batch.nimg, pack_threads, 0, stream>>>(batch, offsets, frame_bases);
+    k_pack_batch_offsets<<<1, pack_threads, 0, stream>>>(frame_bases, batch.nimg);
+    k_pack_global_offsets<<<(superblocks + pack_threads - 1) / pack_threads, pack_threads, 0, stream>>>(superblocks, offsets, frame_bases);
+    return cudaGetLastError();
+}
 
 // ---------------------------------------------------------------------------
 // pack: per-SB output slots -> DecisionRecord arrays (decode order, one CTA per SB).  aux.blockFrame (if set): each
@@ -521,7 +614,7 @@ void cost_field(const av1g_cdfs &c, const Arr &field, float *out) {
 static GpHostTables hostTables;   // kept for gp_recon_prepare
 const GpHostTables *gp_host_tables() { return &hostTables; }   // (tests/rc_eval_drift_test: its own module's copy)
 
-int gp_init_tables(char *err, int errlen) {
+static bool make_host_tables() {
     GpHostTables &H = hostTables;
     // forward matrices
     std::vector<float> fwd(GP_FWD_FLOATS, 0.f);
@@ -554,7 +647,7 @@ int gp_init_tables(char *err, int errlen) {
             for (size_t i = 0; i < (size_t)n * n; i++) fwd[at + i] = (float)F[i];
             at += (size_t)n * n;
         }
-    if (at != GP_FWD_FLOATS) { snprintf(err, errlen, "fwd table size %zu != %d", at, (int)GP_FWD_FLOATS); return -1; }
+    if (at != GP_FWD_FLOATS) return false;
     float txg[19][16], txScale[19];
     for (int t = 0; t < 19; t++) {
         const int lw = AV1G_T(Tx_Width_Log2)[t], lh = AV1G_T(Tx_Height_Log2)[t];
@@ -634,45 +727,53 @@ int gp_init_tables(char *err, int errlen) {
     memcpy(H.avgYMode, avgY, sizeof H.avgYMode);
     memcpy(H.avgPart, avgPart, sizeof H.avgPart);
     H.avgSkip0 = avgSkip0;
-    // (not the k_recon modules: gp_recon_prepare uploads theirs on first use)
-    int (*ups[])(const GpHostTables *) = {gp_upload_tables_misc, gp_upload_tables_an_a, gp_upload_tables_an_b,
-                                          gp_upload_tables_an_c, gp_upload_tables_an_d, gp_upload_tables_an_uv,
-                                          gp_upload_tables_ll, gp_upload_tables_pal};
-    for (auto f : ups)
-        if (f(&H)) { snprintf(err, errlen, "table upload failed"); return -1; }
-    return 0;
+    return true;
 }
 
-// The first upload to a k_recon instantiation's module loads it (lazy loading): 39 MB of sm_120 code each, about
-// 35 ms on an RTX PRO 4500, so a process loads only the ones its images use.  The copies come from pageable memory
-// on this thread's default stream and the kernels run on others, so they are synchronised before any thread goes on.
-int gp_recon_prepare(int bd, bool k420, bool k444) {
-    static std::once_flag once[4];
-    static int rc[4];
-    auto prep = [](int v) {   // v: 4:2:0 8-bit, 4:4:4 8-bit, 4:2:0 10-bit, 4:4:4 10-bit
-        std::call_once(once[v], [v]() {
-            int (*const up[])(const GpHostTables *) = {gp_upload_tables_recon, gp_upload_tables_recon_444_8,
-                                                       gp_upload_tables_recon_420_10, gp_upload_tables_recon_444_10};
-            rc[v] = up[v](&hostTables);
-            if (!rc[v] && cudaStreamSynchronize(cudaStreamPerThread) != cudaSuccess) rc[v] = -1;
-        });
-        return rc[v];
+namespace {
+// The marker lives in the CUDA context that owns the constant tables. A fresh
+// context (also after cudaDeviceReset) gets a fresh, zero-initialized marker.
+__device__ unsigned uploadedTableModules;
+enum { FirstRecon = 8, Staged = 12, Leafprep = 13 };
+int ensure_tables(unsigned required) {
+    static std::mutex mutex;
+    std::lock_guard<std::mutex> lock(mutex);
+    unsigned ready = 0;
+    if (cudaMemcpyFromSymbolAsync(&ready, uploadedTableModules, sizeof ready, 0,
+                                  cudaMemcpyDeviceToHost, cudaStreamPerThread) != cudaSuccess ||
+        cudaStreamSynchronize(cudaStreamPerThread) != cudaSuccess) return -1;
+    const unsigned missing = required & ~ready;
+    if (!missing) return 0;
+    int (*const upload[])(const GpHostTables *) = {
+        gp_upload_tables_misc, gp_upload_tables_an_a, gp_upload_tables_an_b, gp_upload_tables_an_c,
+        gp_upload_tables_an_d, gp_upload_tables_an_uv, gp_upload_tables_ll, gp_upload_tables_pal,
+        gp_upload_tables_recon, gp_upload_tables_recon_444_8, gp_upload_tables_recon_420_10,
+        gp_upload_tables_recon_444_10, gp_upload_tables_an_x, gp_upload_tables_leafprep
     };
-    const int v = bd == 10 ? 2 : 0;
-    if (k420 && prep(v)) return -1;
-    if (k444 && prep(v + 1)) return -1;
+    for (unsigned i = 0; i < sizeof(upload)/sizeof(upload[0]); ++i)
+        if ((missing & (1u << i)) && upload[i](&hostTables)) return -1;
+    ready |= missing;
+    if (cudaStreamSynchronize(cudaStreamPerThread) != cudaSuccess) return -1;
+    if (cudaMemcpyToSymbolAsync(uploadedTableModules, &ready, sizeof ready, 0,
+                                cudaMemcpyHostToDevice, cudaStreamPerThread) != cudaSuccess) return -1;
+    return cudaStreamSynchronize(cudaStreamPerThread) == cudaSuccess ? 0 : -1;
+}
+}  // namespace
+
+int gp_init_tables(char *err, int errlen) {
+    static const bool built = make_host_tables();
+    if (!built) { snprintf(err, errlen, "invalid forward table size"); return -1; }
+    if (ensure_tables((1u << FirstRecon) - 1)) {
+        snprintf(err, errlen, "CUDA table upload failed");
+        return -1;
+    }
     return 0;
 }
 
-// The staged analysis' module (k_an_x.cu: MODE 1 analysis, k_an_list, the DP stages; an_stage.h), likewise
-// once per process, by GpEncoder::init of an encoder with --topdown / --prune-41 on (after gp_init_tables): a process
-// without the switches never touches it, so lazy loading never loads it.
-int gp_staged_prepare() {
-    static std::once_flag once;
-    static int rc;
-    std::call_once(once, []() {
-        rc = gp_upload_tables_an_x(&hostTables);
-        if (!rc && cudaStreamSynchronize(cudaStreamPerThread) != cudaSuccess) rc = -1;
-    });
-    return rc;
+int gp_recon_prepare(int bd, bool k420, bool k444) {
+    const int first = FirstRecon + (bd == 10 ? 2 : 0);
+    return ensure_tables(((unsigned)k420 << first) | ((unsigned)k444 << (first + 1)));
 }
+
+int gp_staged_prepare() { return ensure_tables(1u << Staged); }
+int gp_leafprep_prepare() { return ensure_tables(1u << Leafprep); }

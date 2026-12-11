@@ -1,0 +1,1255 @@
+{
+  "corpus": "6 SDR 4:4:4 photos, one existing encoding point per photo",
+  "method": "Fixed coding decisions. Reserialize actual AV1 restoration syntax and compare complete AVIF size and SSIMULACRA2.",
+  "reconstruction": "Every result compared sample-for-sample against libaom and dav1d",
+  "records": [
+    {
+      "image": "0c73e9f99274d223",
+      "width": 1024,
+      "height": 768,
+      "unit": 128,
+      "plane_mask": 0,
+      "rate_scale": 0,
+      "ssimulacra2": 89.92968067,
+      "sse": [
+        501882,
+        279584,
+        357690
+      ],
+      "selected": [
+        0,
+        0,
+        0
+      ],
+      "units": [
+        0,
+        0,
+        0
+      ],
+      "obu_bytes": 75970,
+      "avif_bytes": 76232
+    },
+    {
+      "image": "0c73e9f99274d223",
+      "width": 1024,
+      "height": 768,
+      "unit": 128,
+      "plane_mask": 7,
+      "rate_scale": -1,
+      "ssimulacra2": 85.16477941,
+      "sse": [
+        1297490,
+        274378,
+        346775
+      ],
+      "selected": [
+        39,
+        39,
+        39
+      ],
+      "units": [
+        48,
+        48,
+        48
+      ],
+      "obu_bytes": 76243,
+      "avif_bytes": 76505
+    },
+    {
+      "image": "0c73e9f99274d223",
+      "width": 1024,
+      "height": 768,
+      "unit": 64,
+      "plane_mask": 6,
+      "rate_scale": 1,
+      "ssimulacra2": 89.96458681,
+      "sse": [
+        501882,
+        259981,
+        317030
+      ],
+      "selected": [
+        0,
+        81,
+        128
+      ],
+      "units": [
+        0,
+        192,
+        192
+      ],
+      "obu_bytes": 76562,
+      "avif_bytes": 76824
+    },
+    {
+      "image": "0c73e9f99274d223",
+      "width": 1024,
+      "height": 768,
+      "unit": 128,
+      "plane_mask": 6,
+      "rate_scale": 1,
+      "ssimulacra2": 89.8791708,
+      "sse": [
+        501882,
+        257622,
+        317441
+      ],
+      "selected": [
+        0,
+        44,
+        46
+      ],
+      "units": [
+        0,
+        48,
+        48
+      ],
+      "obu_bytes": 76209,
+      "avif_bytes": 76471
+    },
+    {
+      "image": "0c73e9f99274d223",
+      "width": 1024,
+      "height": 768,
+      "unit": 256,
+      "plane_mask": 6,
+      "rate_scale": 1,
+      "ssimulacra2": 89.97676772,
+      "sse": [
+        501882,
+        258695,
+        318809
+      ],
+      "selected": [
+        0,
+        12,
+        12
+      ],
+      "units": [
+        0,
+        12,
+        12
+      ],
+      "obu_bytes": 76036,
+      "avif_bytes": 76298
+    },
+    {
+      "image": "0c73e9f99274d223",
+      "width": 1024,
+      "height": 768,
+      "unit": 64,
+      "plane_mask": 1,
+      "rate_scale": 1,
+      "ssimulacra2": 89.88536443,
+      "sse": [
+        500863,
+        279584,
+        357690
+      ],
+      "selected": [
+        6,
+        0,
+        0
+      ],
+      "units": [
+        192,
+        0,
+        0
+      ],
+      "obu_bytes": 76001,
+      "avif_bytes": 76263
+    },
+    {
+      "image": "0c73e9f99274d223",
+      "width": 1024,
+      "height": 768,
+      "unit": 128,
+      "plane_mask": 1,
+      "rate_scale": 1,
+      "ssimulacra2": 89.93264001,
+      "sse": [
+        501093,
+        279584,
+        357690
+      ],
+      "selected": [
+        3,
+        0,
+        0
+      ],
+      "units": [
+        48,
+        0,
+        0
+      ],
+      "obu_bytes": 75986,
+      "avif_bytes": 76248
+    },
+    {
+      "image": "0c73e9f99274d223",
+      "width": 1024,
+      "height": 768,
+      "unit": 128,
+      "plane_mask": 7,
+      "rate_scale": 1,
+      "ssimulacra2": 89.86516677,
+      "sse": [
+        501093,
+        257622,
+        317441
+      ],
+      "selected": [
+        3,
+        44,
+        46
+      ],
+      "units": [
+        48,
+        48,
+        48
+      ],
+      "obu_bytes": 76232,
+      "avif_bytes": 76494
+    },
+    {
+      "image": "2cd2ae64c42b5ed7",
+      "width": 1024,
+      "height": 768,
+      "unit": 128,
+      "plane_mask": 0,
+      "rate_scale": 0,
+      "ssimulacra2": 88.77118238,
+      "sse": [
+        1759644,
+        651741,
+        420119
+      ],
+      "selected": [
+        0,
+        0,
+        0
+      ],
+      "units": [
+        0,
+        0,
+        0
+      ],
+      "obu_bytes": 152224,
+      "avif_bytes": 152486
+    },
+    {
+      "image": "2cd2ae64c42b5ed7",
+      "width": 1024,
+      "height": 768,
+      "unit": 128,
+      "plane_mask": 7,
+      "rate_scale": -1,
+      "ssimulacra2": 78.99637322,
+      "sse": [
+        8698076,
+        647370,
+        416776
+      ],
+      "selected": [
+        39,
+        39,
+        39
+      ],
+      "units": [
+        48,
+        48,
+        48
+      ],
+      "obu_bytes": 152497,
+      "avif_bytes": 152759
+    },
+    {
+      "image": "2cd2ae64c42b5ed7",
+      "width": 1024,
+      "height": 768,
+      "unit": 64,
+      "plane_mask": 6,
+      "rate_scale": 1,
+      "ssimulacra2": 88.78082902,
+      "sse": [
+        1759644,
+        608019,
+        391197
+      ],
+      "selected": [
+        0,
+        147,
+        125
+      ],
+      "units": [
+        0,
+        192,
+        192
+      ],
+      "obu_bytes": 152926,
+      "avif_bytes": 153188
+    },
+    {
+      "image": "2cd2ae64c42b5ed7",
+      "width": 1024,
+      "height": 768,
+      "unit": 128,
+      "plane_mask": 6,
+      "rate_scale": 1,
+      "ssimulacra2": 88.75468591,
+      "sse": [
+        1759644,
+        607153,
+        388018
+      ],
+      "selected": [
+        0,
+        47,
+        48
+      ],
+      "units": [
+        0,
+        48,
+        48
+      ],
+      "obu_bytes": 152452,
+      "avif_bytes": 152714
+    },
+    {
+      "image": "2cd2ae64c42b5ed7",
+      "width": 1024,
+      "height": 768,
+      "unit": 256,
+      "plane_mask": 6,
+      "rate_scale": 1,
+      "ssimulacra2": 88.77486176,
+      "sse": [
+        1759644,
+        609672,
+        388259
+      ],
+      "selected": [
+        0,
+        12,
+        12
+      ],
+      "units": [
+        0,
+        12,
+        12
+      ],
+      "obu_bytes": 152285,
+      "avif_bytes": 152547
+    },
+    {
+      "image": "2cd2ae64c42b5ed7",
+      "width": 1024,
+      "height": 768,
+      "unit": 64,
+      "plane_mask": 1,
+      "rate_scale": 1,
+      "ssimulacra2": 88.77241236,
+      "sse": [
+        1741353,
+        651741,
+        420119
+      ],
+      "selected": [
+        66,
+        0,
+        0
+      ],
+      "units": [
+        192,
+        0,
+        0
+      ],
+      "obu_bytes": 152432,
+      "avif_bytes": 152694
+    },
+    {
+      "image": "2cd2ae64c42b5ed7",
+      "width": 1024,
+      "height": 768,
+      "unit": 128,
+      "plane_mask": 1,
+      "rate_scale": 1,
+      "ssimulacra2": 88.77968166,
+      "sse": [
+        1741714,
+        651741,
+        420119
+      ],
+      "selected": [
+        22,
+        0,
+        0
+      ],
+      "units": [
+        48,
+        0,
+        0
+      ],
+      "obu_bytes": 152291,
+      "avif_bytes": 152553
+    },
+    {
+      "image": "2cd2ae64c42b5ed7",
+      "width": 1024,
+      "height": 768,
+      "unit": 128,
+      "plane_mask": 7,
+      "rate_scale": 1,
+      "ssimulacra2": 88.78178052,
+      "sse": [
+        1741714,
+        607153,
+        388018
+      ],
+      "selected": [
+        22,
+        47,
+        48
+      ],
+      "units": [
+        48,
+        48,
+        48
+      ],
+      "obu_bytes": 152522,
+      "avif_bytes": 152784
+    },
+    {
+      "image": "63e2c41f873864a3",
+      "width": 1024,
+      "height": 683,
+      "unit": 128,
+      "plane_mask": 0,
+      "rate_scale": 0,
+      "ssimulacra2": 88.25205065,
+      "sse": [
+        1988135,
+        1318336,
+        2167313
+      ],
+      "selected": [
+        0,
+        0,
+        0
+      ],
+      "units": [
+        0,
+        0,
+        0
+      ],
+      "obu_bytes": 251757,
+      "avif_bytes": 252019
+    },
+    {
+      "image": "63e2c41f873864a3",
+      "width": 1024,
+      "height": 683,
+      "unit": 128,
+      "plane_mask": 7,
+      "rate_scale": -1,
+      "ssimulacra2": 71.01183848,
+      "sse": [
+        19642602,
+        1261468,
+        2119600
+      ],
+      "selected": [
+        32,
+        32,
+        32
+      ],
+      "units": [
+        40,
+        40,
+        40
+      ],
+      "obu_bytes": 251982,
+      "avif_bytes": 252244
+    },
+    {
+      "image": "63e2c41f873864a3",
+      "width": 1024,
+      "height": 683,
+      "unit": 64,
+      "plane_mask": 6,
+      "rate_scale": 1,
+      "ssimulacra2": 88.3094693,
+      "sse": [
+        1988135,
+        1127784,
+        1773423
+      ],
+      "selected": [
+        0,
+        165,
+        175
+      ],
+      "units": [
+        0,
+        176,
+        176
+      ],
+      "obu_bytes": 252626,
+      "avif_bytes": 252888
+    },
+    {
+      "image": "63e2c41f873864a3",
+      "width": 1024,
+      "height": 683,
+      "unit": 128,
+      "plane_mask": 6,
+      "rate_scale": 1,
+      "ssimulacra2": 88.30311022,
+      "sse": [
+        1988135,
+        1134712,
+        1788697
+      ],
+      "selected": [
+        0,
+        40,
+        40
+      ],
+      "units": [
+        0,
+        40,
+        40
+      ],
+      "obu_bytes": 251933,
+      "avif_bytes": 252195
+    },
+    {
+      "image": "63e2c41f873864a3",
+      "width": 1024,
+      "height": 683,
+      "unit": 256,
+      "plane_mask": 6,
+      "rate_scale": 1,
+      "ssimulacra2": 88.32850158,
+      "sse": [
+        1988135,
+        1137113,
+        1793635
+      ],
+      "selected": [
+        0,
+        12,
+        12
+      ],
+      "units": [
+        0,
+        12,
+        12
+      ],
+      "obu_bytes": 251812,
+      "avif_bytes": 252074
+    },
+    {
+      "image": "63e2c41f873864a3",
+      "width": 1024,
+      "height": 683,
+      "unit": 64,
+      "plane_mask": 1,
+      "rate_scale": 1,
+      "ssimulacra2": 88.25205065,
+      "sse": [
+        1988135,
+        1318336,
+        2167313
+      ],
+      "selected": [
+        0,
+        0,
+        0
+      ],
+      "units": [
+        176,
+        0,
+        0
+      ],
+      "obu_bytes": 251757,
+      "avif_bytes": 252019
+    },
+    {
+      "image": "63e2c41f873864a3",
+      "width": 1024,
+      "height": 683,
+      "unit": 128,
+      "plane_mask": 1,
+      "rate_scale": 1,
+      "ssimulacra2": 88.25205065,
+      "sse": [
+        1988135,
+        1318336,
+        2167313
+      ],
+      "selected": [
+        0,
+        0,
+        0
+      ],
+      "units": [
+        40,
+        0,
+        0
+      ],
+      "obu_bytes": 251757,
+      "avif_bytes": 252019
+    },
+    {
+      "image": "63e2c41f873864a3",
+      "width": 1024,
+      "height": 683,
+      "unit": 128,
+      "plane_mask": 7,
+      "rate_scale": 1,
+      "ssimulacra2": 88.30311022,
+      "sse": [
+        1988135,
+        1134712,
+        1788697
+      ],
+      "selected": [
+        0,
+        40,
+        40
+      ],
+      "units": [
+        40,
+        40,
+        40
+      ],
+      "obu_bytes": 251933,
+      "avif_bytes": 252195
+    },
+    {
+      "image": "98224ef7ddddcbe3",
+      "width": 1024,
+      "height": 1011,
+      "unit": 128,
+      "plane_mask": 0,
+      "rate_scale": 0,
+      "ssimulacra2": 87.22528068,
+      "sse": [
+        1454046,
+        656923,
+        654544
+      ],
+      "selected": [
+        0,
+        0,
+        0
+      ],
+      "units": [
+        0,
+        0,
+        0
+      ],
+      "obu_bytes": 80126,
+      "avif_bytes": 80388
+    },
+    {
+      "image": "98224ef7ddddcbe3",
+      "width": 1024,
+      "height": 1011,
+      "unit": 128,
+      "plane_mask": 7,
+      "rate_scale": -1,
+      "ssimulacra2": 86.70954605,
+      "sse": [
+        1583780,
+        655082,
+        651867
+      ],
+      "selected": [
+        51,
+        51,
+        51
+      ],
+      "units": [
+        64,
+        64,
+        64
+      ],
+      "obu_bytes": 80482,
+      "avif_bytes": 80744
+    },
+    {
+      "image": "98224ef7ddddcbe3",
+      "width": 1024,
+      "height": 1011,
+      "unit": 64,
+      "plane_mask": 6,
+      "rate_scale": 1,
+      "ssimulacra2": 87.18285947,
+      "sse": [
+        1454046,
+        623818,
+        624611
+      ],
+      "selected": [
+        0,
+        186,
+        184
+      ],
+      "units": [
+        0,
+        256,
+        256
+      ],
+      "obu_bytes": 81125,
+      "avif_bytes": 81387
+    },
+    {
+      "image": "98224ef7ddddcbe3",
+      "width": 1024,
+      "height": 1011,
+      "unit": 128,
+      "plane_mask": 6,
+      "rate_scale": 1,
+      "ssimulacra2": 87.16024663,
+      "sse": [
+        1454046,
+        624208,
+        624389
+      ],
+      "selected": [
+        0,
+        63,
+        63
+      ],
+      "units": [
+        0,
+        64,
+        64
+      ],
+      "obu_bytes": 80447,
+      "avif_bytes": 80709
+    },
+    {
+      "image": "98224ef7ddddcbe3",
+      "width": 1024,
+      "height": 1011,
+      "unit": 256,
+      "plane_mask": 6,
+      "rate_scale": 1,
+      "ssimulacra2": 87.02508266,
+      "sse": [
+        1454046,
+        630412,
+        625969
+      ],
+      "selected": [
+        0,
+        16,
+        16
+      ],
+      "units": [
+        0,
+        16,
+        16
+      ],
+      "obu_bytes": 80210,
+      "avif_bytes": 80472
+    },
+    {
+      "image": "98224ef7ddddcbe3",
+      "width": 1024,
+      "height": 1011,
+      "unit": 64,
+      "plane_mask": 1,
+      "rate_scale": 1,
+      "ssimulacra2": 87.23000054,
+      "sse": [
+        1445845,
+        656923,
+        654544
+      ],
+      "selected": [
+        49,
+        0,
+        0
+      ],
+      "units": [
+        256,
+        0,
+        0
+      ],
+      "obu_bytes": 80322,
+      "avif_bytes": 80584
+    },
+    {
+      "image": "98224ef7ddddcbe3",
+      "width": 1024,
+      "height": 1011,
+      "unit": 128,
+      "plane_mask": 1,
+      "rate_scale": 1,
+      "ssimulacra2": 87.20543107,
+      "sse": [
+        1443614,
+        656923,
+        654544
+      ],
+      "selected": [
+        44,
+        0,
+        0
+      ],
+      "units": [
+        64,
+        0,
+        0
+      ],
+      "obu_bytes": 80280,
+      "avif_bytes": 80542
+    },
+    {
+      "image": "98224ef7ddddcbe3",
+      "width": 1024,
+      "height": 1011,
+      "unit": 128,
+      "plane_mask": 7,
+      "rate_scale": 1,
+      "ssimulacra2": 87.11402701,
+      "sse": [
+        1443614,
+        624208,
+        624389
+      ],
+      "selected": [
+        44,
+        63,
+        63
+      ],
+      "units": [
+        64,
+        64,
+        64
+      ],
+      "obu_bytes": 80603,
+      "avif_bytes": 80865
+    },
+    {
+      "image": "b2dc8e2437e8803f",
+      "width": 1024,
+      "height": 768,
+      "unit": 128,
+      "plane_mask": 0,
+      "rate_scale": 0,
+      "ssimulacra2": 85.98886221,
+      "sse": [
+        1358560,
+        879081,
+        1077338
+      ],
+      "selected": [
+        0,
+        0,
+        0
+      ],
+      "units": [
+        0,
+        0,
+        0
+      ],
+      "obu_bytes": 83736,
+      "avif_bytes": 83998
+    },
+    {
+      "image": "b2dc8e2437e8803f",
+      "width": 1024,
+      "height": 768,
+      "unit": 128,
+      "plane_mask": 7,
+      "rate_scale": -1,
+      "ssimulacra2": 84.8751797,
+      "sse": [
+        1595101,
+        875871,
+        1074320
+      ],
+      "selected": [
+        39,
+        39,
+        39
+      ],
+      "units": [
+        48,
+        48,
+        48
+      ],
+      "obu_bytes": 84009,
+      "avif_bytes": 84271
+    },
+    {
+      "image": "b2dc8e2437e8803f",
+      "width": 1024,
+      "height": 768,
+      "unit": 64,
+      "plane_mask": 6,
+      "rate_scale": 1,
+      "ssimulacra2": 86.00053848,
+      "sse": [
+        1358560,
+        869168,
+        1066902
+      ],
+      "selected": [
+        0,
+        72,
+        81
+      ],
+      "units": [
+        0,
+        192,
+        192
+      ],
+      "obu_bytes": 84174,
+      "avif_bytes": 84436
+    },
+    {
+      "image": "b2dc8e2437e8803f",
+      "width": 1024,
+      "height": 768,
+      "unit": 128,
+      "plane_mask": 6,
+      "rate_scale": 1,
+      "ssimulacra2": 86.00256565,
+      "sse": [
+        1358560,
+        867289,
+        1064028
+      ],
+      "selected": [
+        0,
+        45,
+        46
+      ],
+      "units": [
+        0,
+        48,
+        48
+      ],
+      "obu_bytes": 83955,
+      "avif_bytes": 84217
+    },
+    {
+      "image": "b2dc8e2437e8803f",
+      "width": 1024,
+      "height": 768,
+      "unit": 256,
+      "plane_mask": 6,
+      "rate_scale": 1,
+      "ssimulacra2": 86.00847764,
+      "sse": [
+        1358560,
+        867778,
+        1065516
+      ],
+      "selected": [
+        0,
+        12,
+        12
+      ],
+      "units": [
+        0,
+        12,
+        12
+      ],
+      "obu_bytes": 83792,
+      "avif_bytes": 84054
+    },
+    {
+      "image": "b2dc8e2437e8803f",
+      "width": 1024,
+      "height": 768,
+      "unit": 64,
+      "plane_mask": 1,
+      "rate_scale": 1,
+      "ssimulacra2": 85.9666108,
+      "sse": [
+        1354088,
+        879081,
+        1077338
+      ],
+      "selected": [
+        31,
+        0,
+        0
+      ],
+      "units": [
+        192,
+        0,
+        0
+      ],
+      "obu_bytes": 83860,
+      "avif_bytes": 84122
+    },
+    {
+      "image": "b2dc8e2437e8803f",
+      "width": 1024,
+      "height": 768,
+      "unit": 128,
+      "plane_mask": 1,
+      "rate_scale": 1,
+      "ssimulacra2": 85.98736965,
+      "sse": [
+        1352167,
+        879081,
+        1077338
+      ],
+      "selected": [
+        25,
+        0,
+        0
+      ],
+      "units": [
+        48,
+        0,
+        0
+      ],
+      "obu_bytes": 83819,
+      "avif_bytes": 84081
+    },
+    {
+      "image": "b2dc8e2437e8803f",
+      "width": 1024,
+      "height": 768,
+      "unit": 128,
+      "plane_mask": 7,
+      "rate_scale": 1,
+      "ssimulacra2": 85.98861952,
+      "sse": [
+        1352167,
+        867289,
+        1064028
+      ],
+      "selected": [
+        25,
+        45,
+        46
+      ],
+      "units": [
+        48,
+        48,
+        48
+      ],
+      "obu_bytes": 84039,
+      "avif_bytes": 84301
+    },
+    {
+      "image": "d45ddbd7bdfcf3a1",
+      "width": 768,
+      "height": 1024,
+      "unit": 128,
+      "plane_mask": 0,
+      "rate_scale": 0,
+      "ssimulacra2": 88.65935383,
+      "sse": [
+        809665,
+        505904,
+        572602
+      ],
+      "selected": [
+        0,
+        0,
+        0
+      ],
+      "units": [
+        0,
+        0,
+        0
+      ],
+      "obu_bytes": 122069,
+      "avif_bytes": 122331
+    },
+    {
+      "image": "d45ddbd7bdfcf3a1",
+      "width": 768,
+      "height": 1024,
+      "unit": 128,
+      "plane_mask": 7,
+      "rate_scale": -1,
+      "ssimulacra2": 82.07408233,
+      "sse": [
+        2566919,
+        493049,
+        557059
+      ],
+      "selected": [
+        39,
+        39,
+        39
+      ],
+      "units": [
+        48,
+        48,
+        48
+      ],
+      "obu_bytes": 122342,
+      "avif_bytes": 122604
+    },
+    {
+      "image": "d45ddbd7bdfcf3a1",
+      "width": 768,
+      "height": 1024,
+      "unit": 64,
+      "plane_mask": 6,
+      "rate_scale": 1,
+      "ssimulacra2": 88.7045499,
+      "sse": [
+        809665,
+        445222,
+        500723
+      ],
+      "selected": [
+        0,
+        158,
+        167
+      ],
+      "units": [
+        0,
+        192,
+        192
+      ],
+      "obu_bytes": 122921,
+      "avif_bytes": 123183
+    },
+    {
+      "image": "d45ddbd7bdfcf3a1",
+      "width": 768,
+      "height": 1024,
+      "unit": 128,
+      "plane_mask": 6,
+      "rate_scale": 1,
+      "ssimulacra2": 88.67713943,
+      "sse": [
+        809665,
+        447398,
+        502514
+      ],
+      "selected": [
+        0,
+        46,
+        47
+      ],
+      "units": [
+        0,
+        48,
+        48
+      ],
+      "obu_bytes": 122308,
+      "avif_bytes": 122570
+    },
+    {
+      "image": "d45ddbd7bdfcf3a1",
+      "width": 768,
+      "height": 1024,
+      "unit": 256,
+      "plane_mask": 6,
+      "rate_scale": 1,
+      "ssimulacra2": 88.74100631,
+      "sse": [
+        809665,
+        449572,
+        504661
+      ],
+      "selected": [
+        0,
+        12,
+        12
+      ],
+      "units": [
+        0,
+        12,
+        12
+      ],
+      "obu_bytes": 122129,
+      "avif_bytes": 122391
+    },
+    {
+      "image": "d45ddbd7bdfcf3a1",
+      "width": 768,
+      "height": 1024,
+      "unit": 64,
+      "plane_mask": 1,
+      "rate_scale": 1,
+      "ssimulacra2": 88.65935383,
+      "sse": [
+        809665,
+        505904,
+        572602
+      ],
+      "selected": [
+        0,
+        0,
+        0
+      ],
+      "units": [
+        192,
+        0,
+        0
+      ],
+      "obu_bytes": 122069,
+      "avif_bytes": 122331
+    },
+    {
+      "image": "d45ddbd7bdfcf3a1",
+      "width": 768,
+      "height": 1024,
+      "unit": 128,
+      "plane_mask": 1,
+      "rate_scale": 1,
+      "ssimulacra2": 88.65935383,
+      "sse": [
+        809665,
+        505904,
+        572602
+      ],
+      "selected": [
+        0,
+        0,
+        0
+      ],
+      "units": [
+        48,
+        0,
+        0
+      ],
+      "obu_bytes": 122069,
+      "avif_bytes": 122331
+    },
+    {
+      "image": "d45ddbd7bdfcf3a1",
+      "width": 768,
+      "height": 1024,
+      "unit": 128,
+      "plane_mask": 7,
+      "rate_scale": 1,
+      "ssimulacra2": 88.67713943,
+      "sse": [
+        809665,
+        447398,
+        502514
+      ],
+      "selected": [
+        0,
+        46,
+        47
+      ],
+      "units": [
+        48,
+        48,
+        48
+      ],
+      "obu_bytes": 122308,
+      "avif_bytes": 122570
+    }
+  ]
+}

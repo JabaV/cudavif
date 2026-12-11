@@ -1,0 +1,68 @@
+{
+  "images": 256,
+  "equal_avifs": 256,
+  "kernel_total_s": 91.526217972,
+  "cuda_activity_span_s": 109.038481205,
+  "cuda_active_union_s": 92.0215194,
+  "device_copies": [
+    {
+      "kind": 1,
+      "count": 1057,
+      "bytes": 3570159807,
+      "duration_s": 0.47867303
+    },
+    {
+      "kind": 2,
+      "count": 162,
+      "bytes": 201036741,
+      "duration_s": 0.014101137
+    },
+    {
+      "kind": 8,
+      "count": 27,
+      "bytes": 558465907,
+      "duration_s": 0.001200943
+    }
+  ],
+  "recon": {
+    "calls": 2598,
+    "total_s": 74.147914391,
+    "share_of_kernel_duration": 0.8101275900385567,
+    "median_cta": 111.0,
+    "min_cta": 1,
+    "max_cta": 286,
+    "registers_per_thread": [
+      128
+    ],
+    "duration_by_cta_grid": [
+      {
+        "min_cta": 1,
+        "max_cta": 69,
+        "launches": 888,
+        "duration_s": 20.455463511,
+        "share_of_k_recon_duration_percent": 27.58737542250125
+      },
+      {
+        "min_cta": 70,
+        "max_cta": 139,
+        "launches": 667,
+        "duration_s": 19.327118133,
+        "share_of_k_recon_duration_percent": 26.065626109297426
+      },
+      {
+        "min_cta": 140,
+        "max_cta": 279,
+        "launches": 1038,
+        "duration_s": 34.196668104,
+        "share_of_k_recon_duration_percent": 46.119527952833096
+      },
+      {
+        "min_cta": 280,
+        "max_cta": null,
+        "launches": 5,
+        "duration_s": 0.168664643,
+        "share_of_k_recon_duration_percent": 0.22747051536822774
+      }
+    ]
+  }
+}

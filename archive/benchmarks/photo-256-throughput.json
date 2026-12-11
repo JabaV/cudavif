@@ -1,0 +1,35 @@
+{
+  "images": 256,
+  "elapsed_s": 105.73,
+  "mp": 1159.555272,
+  "images_s": 2.4212617043412465,
+  "mp_s": 10.967135836564836,
+  "manifest_sha256": "161753ee0864c05cc1a99feca93a325d8f90395f287e0a38961302bdd834e013",
+  "encoder_sha256": "6426ac78214a32ed620fe21d27ec97754ee64eb5124544b0e8c7c3829b424134",
+  "max_device_workspace_bytes": 2726248871,
+  "peak_rss_kib": 1255704,
+  "qindex": 48,
+  "search_batch_limit": 64,
+  "output_batch_limit": 256,
+  "output_batch_mib": 128,
+  "actual_search_groups": [
+    4,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    22
+  ],
+  "output_pool_image_counts": {
+    "188": 188,
+    "68": 68
+  },
+  "avif_bytes": 200932917,
+  "decoder_agreement": 256,
+  "aom0_baseline_running": true
+}

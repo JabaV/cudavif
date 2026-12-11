@@ -8,39 +8,70 @@
 #include "av1g/blockinfo.h"
 #include "av1g/levels_gen.h"
 
+#include <algorithm>
 #include <cstring>
 
-// OBUs ([TD] + sequence header + OBU_FRAME) from per-tile payloads.
-int gp_assemble_obus(const av1g_frame_params *fp, const std::vector<std::vector<uint8_t>> &tileData, bool td,
-                     std::vector<uint8_t> &obu, std::string &err) {
+// Headers for [TD] + sequence header + OBU_FRAME. The caller appends
+// each encoded tile, with a little-endian size before every non-final tile.
+int gp_obu_header(const av1g_frame_params *fp, const uint64_t *tile_offsets, size_t tile_count, bool td,
+                  std::vector<uint8_t> &header, unsigned &tile_size_bytes, std::string &err) {
     av1g::TileInfo tiles;
-    if (!av1g::compute_tiles(fp->width, fp->height, fp->tile_cols_log2, fp->tile_rows_log2, tiles)) { err = "tiles"; return -1; }
-    const int ntiles = (int)tileData.size();
-    if ((uint32_t)ntiles != tiles.cols * tiles.rows) { err = "tile count mismatch"; return -1; }
-    uint64_t maxSz = 0;
-    for (int i = 0; i + 1 < ntiles; i++)
-        if (tileData[i].size() - 1 > maxSz) maxSz = tileData[i].size() - 1;
-    tiles.tileSizeBytes = maxSz < (1u << 8) ? 1 : maxSz < (1u << 16) ? 2 : maxSz < (1u << 24) ? 3 : 4;
-    const int level = av1g::choose_level(fp->width, fp->height, ntiles, (int)tiles.cols);
+    if (!av1g::compute_tiles(fp->width, fp->height, fp->tile_cols_log2, fp->tile_rows_log2, tiles)) {
+        err = "tiles";
+        return -1;
+    }
+    if (tile_count != tiles.cols * tiles.rows) {
+        err = "tile count mismatch";
+        return -1;
+    }
+    uint64_t max_size = 0;
+    for (size_t i = 0; i < tile_count; ++i) {
+        if (tile_offsets[i + 1] <= tile_offsets[i] || tile_offsets[i + 1] - tile_offsets[i] > UINT32_MAX) {
+            err = "invalid compressed tile length";
+            return -1;
+        }
+        if (i + 1 < tile_count)
+            max_size = std::max(max_size, tile_offsets[i + 1] - tile_offsets[i] - 1);
+    }
+    tile_size_bytes = max_size < (1u << 8) ? 1 : max_size < (1u << 16) ? 2 : max_size < (1u << 24) ? 3 : 4;
+    tiles.tileSizeBytes = tile_size_bytes;
+    const int level = av1g::choose_level(fp->width, fp->height, (int)tile_count, (int)tiles.cols);
     av1g::BitWriter seq, fh;
     av1g::write_headers(fp, tiles, level, seq, fh);
-    std::vector<uint8_t> frame = fh.buf;
-    if (ntiles > 1) frame.push_back(0);
-    for (int i = 0; i < ntiles; i++) {
-        if (i + 1 < ntiles) {
-            const uint64_t v = tileData[i].size() - 1;
-            for (int k = 0; k < tiles.tileSizeBytes; k++) frame.push_back((uint8_t)(v >> (8 * k)));
-        }
-        frame.insert(frame.end(), tileData[i].begin(), tileData[i].end());
+    const uint64_t frame_size = fh.buf.size() + (tile_count > 1) + (tile_count - 1) * tile_size_bytes +
+                                tile_offsets[tile_count] - tile_offsets[0];
+    header.clear();
+    if (td) {
+        header.push_back(0x12);
+        header.push_back(0x00);
     }
-    obu.clear();
-    if (td) { obu.push_back(0x12); obu.push_back(0x00); }
-    obu.push_back(0x0A);
-    av1g::put_leb128(obu, seq.buf.size());
-    obu.insert(obu.end(), seq.buf.begin(), seq.buf.end());
-    obu.push_back(0x32);
-    av1g::put_leb128(obu, frame.size());
-    obu.insert(obu.end(), frame.begin(), frame.end());
+    header.push_back(0x0A);
+    av1g::put_leb128(header, seq.buf.size());
+    header.insert(header.end(), seq.buf.begin(), seq.buf.end());
+    header.push_back(0x32);
+    av1g::put_leb128(header, frame_size);
+    header.insert(header.end(), fh.buf.begin(), fh.buf.end());
+    if (tile_count > 1)
+        header.push_back(0);
+    return 0;
+}
+
+int gp_assemble_obus(const av1g_frame_params *fp, const std::vector<std::vector<uint8_t>> &tileData, bool td,
+                     std::vector<uint8_t> &obu, std::string &err) {
+    std::vector<uint64_t> offsets{0};
+    for (const auto &tile : tileData)
+        offsets.push_back(offsets.back() + tile.size());
+    unsigned tile_size_bytes;
+    if (gp_obu_header(fp, offsets.data(), tileData.size(), td, obu, tile_size_bytes, err))
+        return -1;
+    for (size_t i = 0; i < tileData.size(); ++i) {
+        if (i + 1 < tileData.size()) {
+            const uint64_t size = tileData[i].size() - 1;
+            for (unsigned k = 0; k < tile_size_bytes; ++k)
+                obu.push_back((uint8_t)(size >> (8 * k)));
+        }
+        obu.insert(obu.end(), tileData[i].begin(), tileData[i].end());
+    }
     return 0;
 }
 

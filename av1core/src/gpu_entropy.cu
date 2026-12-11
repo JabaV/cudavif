@@ -672,13 +672,11 @@ __device__ void w_block(Walk &w, int r, int c, int bsize) {
     if (F.txsel && bsize > AV1G_BLOCK_4X4) {
         const int maxRect = AV1G_T(Max_Tx_Size_Rect)[bsize];
         const int maxTxDepth = AV1G_T(Max_Tx_Depth)[bsize];
-        const int aboveW = aU ? AV1G_T(Tx_Width)[w.map(w.mTx, r - 1, c)] : 0;
-        const int leftH = aL ? AV1G_T(Tx_Height)[w.map(w.mTx, r, c - 1)] : 0;
-        const int ctx = (aboveW >= AV1G_T(Tx_Width)[maxRect]) + (leftH >= AV1G_T(Tx_Height)[maxRect]);
-        if (maxTxDepth == 4) o.sym(CID(tx_64x64[ctx]), k.tx_depth, 3);
-        else if (maxTxDepth == 3) o.sym(CID(tx_32x32[ctx]), k.tx_depth, 3);
-        else if (maxTxDepth == 2) o.sym(CID(tx_16x16[ctx]), k.tx_depth, 3);
-        else o.sym(CID(tx_8x8[ctx]), k.tx_depth, 2);
+        const int aboveTx = aU ? w.map(w.mTx, r - 1, c) : -1;
+        const int leftTx = aL ? w.map(w.mTx, r, c - 1) : -1;
+        const int ctx = av1g_tx_depth_ctx(maxRect, aboveTx, leftTx);
+        const uint32_t cid = (uint32_t)(av1g_tx_depth_cdf(&g_cdf_layout, maxTxDepth, ctx) - (const uint16_t *)&g_cdf_layout);
+        o.sym(cid, k.tx_depth, maxTxDepth == 1 ? 2 : 3);
     }
     if (!w.syms) w.itemCount[item] = o.n;
 }
@@ -1522,6 +1520,7 @@ int build_plan(const DevBatch &b, Plan &P, std::string &err) {
     for (uint32_t f = 0; f < P.nF; f++) {
         const DevFrame &d = b.frames[f];
         const av1g_frame_params &fp = d.fp;
+        if (av1g_bit_depth(&fp) == 12) { err = "12-bit records require the CPU entropy writer"; return -1; }
         if (d.blockBase != b0 + P.nB || d.txbBase != t0 + P.nT) {
             err = "frames must be stored in order and contiguously in blocks/blockTxb and txb (frame " + std::to_string(f) + ")";
             return -1;

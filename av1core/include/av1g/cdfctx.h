@@ -70,6 +70,14 @@ typedef struct av1g_cdfs {
     uint16_t pad_[4];                   /* sizeof a multiple of 16 bytes: the GPU coder copies the state in uint4 units */
 } av1g_cdfs;
 
+/* max_depth is the uncapped Max_Tx_Depth table entry. */
+AV1G_HD uint16_t *av1g_tx_depth_cdf(av1g_cdfs *cdf, int max_depth, int ctx) {
+    if (max_depth == 4) return cdf->tx_64x64[ctx];
+    if (max_depth == 3) return cdf->tx_32x32[ctx];
+    if (max_depth == 2) return cdf->tx_16x16[ctx];
+    return cdf->tx_8x8[ctx];
+}
+
 /* the colour-index CDF of palette size n (2..8) and context ctx: uv = 0 luma, 1 chroma */
 AV1G_HDI uint16_t *av1g_palette_color_cdf(av1g_cdfs *c, int uv, int n, int ctx) {
     switch (n) {

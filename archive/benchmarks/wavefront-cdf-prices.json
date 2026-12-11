@@ -1,0 +1,2155 @@
+{
+  "method": "Hold coded decisions fixed. At start of each SB, estimate cost using CDFs frozen for that SB. Compare each syntax group's SB total to ideal bits under per-symbol adaptation in the actual tile order. Use only prediction, transform and coefficient CDFs; excludes partition and literals.",
+  "availability": "A wave is col + 2*row within a tile. Only strictly earlier waves are available. The ready-prefix model uses the contiguous raster prefix. The prior-waves model replays earlier waves, with raster ordering within each wave. The histogram model blends completed wave counts. Row-neighbor weighting uses 3:1 for the left and top-right post-SB states, as in libaom row-mt. All models use the same saved choices.",
+  "oracle": "The serial-prefix comparator snapshots the actual raster prefix just before the SB, including preceding SBs which may be unavailable in the current wavefront.",
+  "summary": {
+    "six_original_photos": {
+      "pictures": 6,
+      "superblocks": 1200,
+      "models": {
+        "initial": {
+          "prediction": {
+            "absolute_error_share_percent": 7.714649640620597,
+            "signed_error_share_percent": 7.419449247895578,
+            "actual_bits": 421910.647695606,
+            "absolute_error_bits": 32548.9282661891
+          },
+          "transform": {
+            "absolute_error_share_percent": 36.96750526262259,
+            "signed_error_share_percent": 36.8674657439688,
+            "actual_bits": 103930.30970492959,
+            "absolute_error_bits": 38420.4427096298
+          },
+          "coefficients": {
+            "absolute_error_share_percent": 6.064966057098549,
+            "signed_error_share_percent": 6.051525814220595,
+            "actual_bits": 4200603.16538636,
+            "absolute_error_bits": 254765.15617409
+          }
+        },
+        "trained": {
+          "prediction": {
+            "absolute_error_share_percent": 7.714649640620597,
+            "signed_error_share_percent": 7.419449247895578,
+            "actual_bits": 421910.647695606,
+            "absolute_error_bits": 32548.9282661891
+          },
+          "transform": {
+            "absolute_error_share_percent": 36.96750526262259,
+            "signed_error_share_percent": 36.8674657439688,
+            "actual_bits": 103930.30970492959,
+            "absolute_error_bits": 38420.4427096298
+          },
+          "coefficients": {
+            "absolute_error_share_percent": 5.2851378334985695,
+            "signed_error_share_percent": 5.282138729083016,
+            "actual_bits": 4200603.16538636,
+            "absolute_error_bits": 222007.667128973
+          }
+        },
+        "serial_prefix": {
+          "prediction": {
+            "absolute_error_share_percent": 0.5785628666730925,
+            "signed_error_share_percent": 0.5361825509559094,
+            "actual_bits": 421910.647695606,
+            "absolute_error_bits": 2441.01833810671
+          },
+          "transform": {
+            "absolute_error_share_percent": 0.6880451162022488,
+            "signed_error_share_percent": 0.47918901406444,
+            "actual_bits": 103930.30970492959,
+            "absolute_error_bits": 715.08742017864
+          },
+          "coefficients": {
+            "absolute_error_share_percent": 0.6188387804700151,
+            "signed_error_share_percent": 0.6060451093237699,
+            "actual_bits": 4200603.16538636,
+            "absolute_error_bits": 25994.961401061802
+          }
+        },
+        "ready_prefix": {
+          "prediction": {
+            "absolute_error_share_percent": 3.473759418815089,
+            "signed_error_share_percent": 3.148439379092393,
+            "actual_bits": 421910.647695606,
+            "absolute_error_bits": 14656.16086330986
+          },
+          "transform": {
+            "absolute_error_share_percent": 5.7328395073242575,
+            "signed_error_share_percent": 5.06622144058101,
+            "actual_bits": 103930.30970492959,
+            "absolute_error_bits": 5958.15785484866
+          },
+          "coefficients": {
+            "absolute_error_share_percent": 1.8902762321429125,
+            "signed_error_share_percent": 1.82225722147117,
+            "actual_bits": 4200603.16538636,
+            "absolute_error_bits": 79403.0032419412
+          }
+        },
+        "prior_waves": {
+          "prediction": {
+            "absolute_error_share_percent": 1.464429202737975,
+            "signed_error_share_percent": 0.6120392668300708,
+            "actual_bits": 421910.647695606,
+            "absolute_error_bits": 6178.58273431539
+          },
+          "transform": {
+            "absolute_error_share_percent": 2.556822717938316,
+            "signed_error_share_percent": 1.023866608879567,
+            "actual_bits": 103930.30970492959,
+            "absolute_error_bits": 2657.31376935929
+          },
+          "coefficients": {
+            "absolute_error_share_percent": 1.2829649828604728,
+            "signed_error_share_percent": 1.1794878565317803,
+            "actual_bits": 4200603.16538636,
+            "absolute_error_bits": 53892.2676808356
+          }
+        },
+        "wave_histogram": {
+          "prediction": {
+            "absolute_error_share_percent": 1.4218454633373516,
+            "signed_error_share_percent": 0.5554739699116671,
+            "actual_bits": 421910.647695606,
+            "absolute_error_bits": 5998.91740359721
+          },
+          "transform": {
+            "absolute_error_share_percent": 2.6408349950665526,
+            "signed_error_share_percent": 1.0453539496880893,
+            "actual_bits": 103930.30970492959,
+            "absolute_error_bits": 2744.62798916883
+          },
+          "coefficients": {
+            "absolute_error_share_percent": 0.7097388485105317,
+            "signed_error_share_percent": 0.3856634698656439,
+            "actual_bits": 4200603.16538636,
+            "absolute_error_bits": 29813.3125365101
+          }
+        },
+        "row_neighbors_3_to_1": {
+          "prediction": {
+            "absolute_error_share_percent": 1.6868415295130061,
+            "signed_error_share_percent": 0.7491213437560434,
+            "actual_bits": 421910.647695606,
+            "absolute_error_bits": 7116.964022766791
+          },
+          "transform": {
+            "absolute_error_share_percent": 4.781238581737705,
+            "signed_error_share_percent": 3.9555081368207934,
+            "actual_bits": 103930.30970492959,
+            "absolute_error_bits": 4969.15606573158
+          },
+          "coefficients": {
+            "absolute_error_share_percent": 0.5682646682761796,
+            "signed_error_share_percent": 0.35955730660666746,
+            "actual_bits": 4200603.16538636,
+            "absolute_error_bits": 23870.543643381498
+          }
+        }
+      }
+    },
+    "eight_photos_1to8mp": {
+      "pictures": 8,
+      "superblocks": 8026,
+      "models": {
+        "initial": {
+          "prediction": {
+            "absolute_error_share_percent": 15.621162311955667,
+            "signed_error_share_percent": 15.43708175132277,
+            "actual_bits": 2583241.566493918,
+            "absolute_error_bits": 403532.3580119211
+          },
+          "transform": {
+            "absolute_error_share_percent": 132.3072535491545,
+            "signed_error_share_percent": 131.94984064895127,
+            "actual_bits": 420366.30555813597,
+            "absolute_error_bits": 556175.1137300164
+          },
+          "coefficients": {
+            "absolute_error_share_percent": 9.596676715453594,
+            "signed_error_share_percent": 9.555053494247236,
+            "actual_bits": 28440929.62374068,
+            "absolute_error_bits": 2729384.070860065
+          }
+        },
+        "trained": {
+          "prediction": {
+            "absolute_error_share_percent": 15.621162311955667,
+            "signed_error_share_percent": 15.43708175132277,
+            "actual_bits": 2583241.566493918,
+            "absolute_error_bits": 403532.3580119211
+          },
+          "transform": {
+            "absolute_error_share_percent": 132.3072535491545,
+            "signed_error_share_percent": 131.94984064895127,
+            "actual_bits": 420366.30555813597,
+            "absolute_error_bits": 556175.1137300164
+          },
+          "coefficients": {
+            "absolute_error_share_percent": 9.3872380100868,
+            "signed_error_share_percent": 9.372022996848443,
+            "actual_bits": 28440929.62374068,
+            "absolute_error_bits": 2669817.756061822
+          }
+        },
+        "serial_prefix": {
+          "prediction": {
+            "absolute_error_share_percent": 0.6184783232671281,
+            "signed_error_share_percent": 0.5218174108033046,
+            "actual_bits": 2583241.566493918,
+            "absolute_error_bits": 15976.78912639108
+          },
+          "transform": {
+            "absolute_error_share_percent": 0.9501509235668252,
+            "signed_error_share_percent": 0.48724757181554884,
+            "actual_bits": 420366.30555813597,
+            "absolute_error_bits": 3994.114334624371
+          },
+          "coefficients": {
+            "absolute_error_share_percent": 0.6978643587291097,
+            "signed_error_share_percent": 0.678207089238199,
+            "actual_bits": 28440929.62374068,
+            "absolute_error_bits": 198479.1111353153
+          }
+        },
+        "ready_prefix": {
+          "prediction": {
+            "absolute_error_share_percent": 6.031800675806818,
+            "signed_error_share_percent": 5.250349673495923,
+            "actual_bits": 2583241.566493918,
+            "absolute_error_bits": 155815.9822655028
+          },
+          "transform": {
+            "absolute_error_share_percent": 8.746911814963154,
+            "signed_error_share_percent": 7.131787158363272,
+            "actual_bits": 420366.305558137,
+            "absolute_error_bits": 36769.070046988796
+          },
+          "coefficients": {
+            "absolute_error_share_percent": 6.35426283487738,
+            "signed_error_share_percent": 6.134517202688845,
+            "actual_bits": 28440929.62374068,
+            "absolute_error_bits": 1807211.420974985
+          }
+        },
+        "prior_waves": {
+          "prediction": {
+            "absolute_error_share_percent": 2.895656213116459,
+            "signed_error_share_percent": 1.295186516563152,
+            "actual_bits": 2583241.566493918,
+            "absolute_error_bits": 74801.79491998808
+          },
+          "transform": {
+            "absolute_error_share_percent": 4.4695181296534185,
+            "signed_error_share_percent": 1.2823618958831522,
+            "actual_bits": 420366.305558137,
+            "absolute_error_bits": 18788.34823787522
+          },
+          "coefficients": {
+            "absolute_error_share_percent": 2.960577296772563,
+            "signed_error_share_percent": 2.656795926654144,
+            "actual_bits": 28440929.62374068,
+            "absolute_error_bits": 842015.705431529
+          }
+        },
+        "wave_histogram": {
+          "prediction": {
+            "absolute_error_share_percent": 2.404422078170943,
+            "signed_error_share_percent": 0.7227764013391059,
+            "actual_bits": 2583241.566493918,
+            "absolute_error_bits": 62112.03055726869
+          },
+          "transform": {
+            "absolute_error_share_percent": 3.994021218496009,
+            "signed_error_share_percent": 0.39265064909750375,
+            "actual_bits": 420366.305558137,
+            "absolute_error_bits": 16789.51943939976
+          },
+          "coefficients": {
+            "absolute_error_share_percent": 1.3689959230178375,
+            "signed_error_share_percent": 0.8816385510994742,
+            "actual_bits": 28440929.62374068,
+            "absolute_error_bits": 389355.1670173823
+          }
+        },
+        "row_neighbors_3_to_1": {
+          "prediction": {
+            "absolute_error_share_percent": 1.8312236486618247,
+            "signed_error_share_percent": 0.14702892281998367,
+            "actual_bits": 2583241.566493918,
+            "absolute_error_bits": 47304.9304676988
+          },
+          "transform": {
+            "absolute_error_share_percent": 9.527187118185973,
+            "signed_error_share_percent": 7.552200470930831,
+            "actual_bits": 420366.30555813597,
+            "absolute_error_bits": 40049.08451232902
+          },
+          "coefficients": {
+            "absolute_error_share_percent": 0.6058851767248554,
+            "signed_error_share_percent": 0.02940724876682955,
+            "actual_bits": 28440929.62374068,
+            "absolute_error_bits": 172319.376712993
+          }
+        }
+      }
+    }
+  },
+  "sample_data": {
+    "six_original_photos": [
+      {
+        "image": "0c73e9f99274d223",
+        "width": 1024,
+        "height": 768,
+        "exact_replay": true,
+        "tiles": 1,
+        "superblocks": 192,
+        "waves": 38,
+        "average_missing_before_block_in_raster": 36.75,
+        "models": {
+          "initial": {
+            "prediction": {
+              "actual_bits": 54659.567089749,
+              "mean_signed_error_bits": 17.773482841434895,
+              "absolute_error_bits": 3473.2866689079
+            },
+            "transform": {
+              "actual_bits": 9566.4320887236,
+              "mean_signed_error_bits": 40.96516740252344,
+              "absolute_error_bits": 7878.4503455596
+            },
+            "coefficients": {
+              "actual_bits": 410774.225734,
+              "mean_signed_error_bits": 273.88625175489585,
+              "absolute_error_bits": 52631.557617188
+            }
+          },
+          "trained": {
+            "prediction": {
+              "actual_bits": 54659.567089749,
+              "mean_signed_error_bits": 17.773482841434895,
+              "absolute_error_bits": 3473.2866689079
+            },
+            "transform": {
+              "actual_bits": 9566.4320887236,
+              "mean_signed_error_bits": 40.96516740252344,
+              "absolute_error_bits": 7878.4503455596
+            },
+            "coefficients": {
+              "actual_bits": 410774.225734,
+              "mean_signed_error_bits": 184.2969778085833,
+              "absolute_error_bits": 35407.216525329
+            }
+          },
+          "serial_prefix": {
+            "prediction": {
+              "actual_bits": 54659.567089749,
+              "mean_signed_error_bits": 1.0173870390326043,
+              "absolute_error_bits": 243.43250875711
+            },
+            "transform": {
+              "actual_bits": 9566.4320887236,
+              "mean_signed_error_bits": 0.26819369370405727,
+              "absolute_error_bits": 76.932807979939
+            },
+            "coefficients": {
+              "actual_bits": 410774.225734,
+              "mean_signed_error_bits": 13.284250792195834,
+              "absolute_error_bits": 2578.6220038153
+            }
+          },
+          "ready_prefix": {
+            "prediction": {
+              "actual_bits": 54659.567089749,
+              "mean_signed_error_bits": 8.743268709378645,
+              "absolute_error_bits": 1882.0811357335
+            },
+            "transform": {
+              "actual_bits": 9566.4320887236,
+              "mean_signed_error_bits": 7.105772326764062,
+              "absolute_error_bits": 1455.2003594599
+            },
+            "coefficients": {
+              "actual_bits": 410774.225734,
+              "mean_signed_error_bits": 98.48300588477083,
+              "absolute_error_bits": 19551.883698917
+            }
+          },
+          "prior_waves": {
+            "prediction": {
+              "actual_bits": 54659.567089749,
+              "mean_signed_error_bits": 1.5212351124003123,
+              "absolute_error_bits": 942.9307998774
+            },
+            "transform": {
+              "actual_bits": 9566.4320887236,
+              "mean_signed_error_bits": 0.5317728087179167,
+              "absolute_error_bits": 457.7204419599
+            },
+            "coefficients": {
+              "actual_bits": 410774.225734,
+              "mean_signed_error_bits": 16.053890209125,
+              "absolute_error_bits": 4628.9989747123
+            }
+          },
+          "wave_histogram": {
+            "prediction": {
+              "actual_bits": 54659.567089749,
+              "mean_signed_error_bits": 1.369379086480625,
+              "absolute_error_bits": 936.14913027355
+            },
+            "transform": {
+              "actual_bits": 9566.4320887236,
+              "mean_signed_error_bits": 0.7507559919754687,
+              "absolute_error_bits": 479.83944202793
+            },
+            "coefficients": {
+              "actual_bits": 410774.225734,
+              "mean_signed_error_bits": 11.137994927252604,
+              "absolute_error_bits": 4036.137508662
+            }
+          },
+          "row_neighbors_3_to_1": {
+            "prediction": {
+              "actual_bits": 54659.567089749,
+              "mean_signed_error_bits": 2.567264967796562,
+              "absolute_error_bits": 862.78040539177
+            },
+            "transform": {
+              "actual_bits": 9566.4320887236,
+              "mean_signed_error_bits": 6.218776868825,
+              "absolute_error_bits": 1249.1189787145
+            },
+            "coefficients": {
+              "actual_bits": 410774.225734,
+              "mean_signed_error_bits": 21.39670775736302,
+              "absolute_error_bits": 5073.1134697264
+            }
+          }
+        }
+      },
+      {
+        "image": "2cd2ae64c42b5ed7",
+        "width": 1024,
+        "height": 768,
+        "exact_replay": true,
+        "tiles": 1,
+        "superblocks": 192,
+        "waves": 38,
+        "average_missing_before_block_in_raster": 36.75,
+        "models": {
+          "initial": {
+            "prediction": {
+              "actual_bits": 75066.675589673,
+              "mean_signed_error_bits": 63.65794875569792,
+              "absolute_error_bits": 12320.162783387
+            },
+            "transform": {
+              "actual_bits": 23652.689189015,
+              "mean_signed_error_bits": 35.50028324042135,
+              "absolute_error_bits": 6831.2258593166
+            },
+            "coefficients": {
+              "actual_bits": 839110.4818431,
+              "mean_signed_error_bits": 184.78251633040102,
+              "absolute_error_bits": 35478.243135437
+            }
+          },
+          "trained": {
+            "prediction": {
+              "actual_bits": 75066.675589673,
+              "mean_signed_error_bits": 63.65794875569792,
+              "absolute_error_bits": 12320.162783387
+            },
+            "transform": {
+              "actual_bits": 23652.689189015,
+              "mean_signed_error_bits": 35.50028324042135,
+              "absolute_error_bits": 6831.2258593166
+            },
+            "coefficients": {
+              "actual_bits": 839110.4818431,
+              "mean_signed_error_bits": 241.48273698180208,
+              "absolute_error_bits": 46364.685500506
+            }
+          },
+          "serial_prefix": {
+            "prediction": {
+              "actual_bits": 75066.675589673,
+              "mean_signed_error_bits": 3.6931963218430206,
+              "absolute_error_bits": 734.08839472189
+            },
+            "transform": {
+              "actual_bits": 23652.689189015,
+              "mean_signed_error_bits": 0.7784388598139583,
+              "absolute_error_bits": 182.00797454239
+            },
+            "coefficients": {
+              "actual_bits": 839110.4818431,
+              "mean_signed_error_bits": 26.75485115262552,
+              "absolute_error_bits": 5282.7243344904
+            }
+          },
+          "ready_prefix": {
+            "prediction": {
+              "actual_bits": 75066.675589673,
+              "mean_signed_error_bits": 25.93784745849896,
+              "absolute_error_bits": 5278.4750935784
+            },
+            "transform": {
+              "actual_bits": 23652.689189015,
+              "mean_signed_error_bits": 9.509133439339584,
+              "absolute_error_bits": 2001.5153700168
+            },
+            "coefficients": {
+              "actual_bits": 839110.4818431,
+              "mean_signed_error_bits": 101.63869484950521,
+              "absolute_error_bits": 19955.982800143
+            }
+          },
+          "prior_waves": {
+            "prediction": {
+              "actual_bits": 75066.675589673,
+              "mean_signed_error_bits": 1.37857767446375,
+              "absolute_error_bits": 1454.764245161
+            },
+            "transform": {
+              "actual_bits": 23652.689189015,
+              "mean_signed_error_bits": 2.426906700575104,
+              "absolute_error_bits": 733.55250582903
+            },
+            "coefficients": {
+              "actual_bits": 839110.4818431,
+              "mean_signed_error_bits": 97.73227726014584,
+              "absolute_error_bits": 19371.029428072
+            }
+          },
+          "wave_histogram": {
+            "prediction": {
+              "actual_bits": 75066.675589673,
+              "mean_signed_error_bits": 0.6224624980029166,
+              "absolute_error_bits": 1291.7189946124
+            },
+            "transform": {
+              "actual_bits": 23652.689189015,
+              "mean_signed_error_bits": 2.0728588824091143,
+              "absolute_error_bits": 705.60761268064
+            },
+            "coefficients": {
+              "actual_bits": 839110.4818431,
+              "mean_signed_error_bits": 31.244060008002606,
+              "absolute_error_bits": 7820.4845315108
+            }
+          },
+          "row_neighbors_3_to_1": {
+            "prediction": {
+              "actual_bits": 75066.675589673,
+              "mean_signed_error_bits": 0.6933342815219271,
+              "absolute_error_bits": 1456.9862892179
+            },
+            "transform": {
+              "actual_bits": 23652.689189015,
+              "mean_signed_error_bits": 3.3879671999911456,
+              "absolute_error_bits": 1058.8890201086
+            },
+            "coefficients": {
+              "actual_bits": 839110.4818431,
+              "mean_signed_error_bits": 0.0020785016037194793,
+              "absolute_error_bits": 2711.9933639435
+            }
+          }
+        }
+      },
+      {
+        "image": "63e2c41f873864a3",
+        "width": 1024,
+        "height": 683,
+        "exact_replay": true,
+        "tiles": 1,
+        "superblocks": 176,
+        "waves": 36,
+        "average_missing_before_block_in_raster": 35.63636363636363,
+        "models": {
+          "initial": {
+            "prediction": {
+              "actual_bits": 121439.08010768,
+              "mean_signed_error_bits": 31.134080604864774,
+              "absolute_error_bits": 5534.956672378
+            },
+            "transform": {
+              "actual_bits": 29218.908647637,
+              "mean_signed_error_bits": 54.28371655142671,
+              "absolute_error_bits": 9553.9341130511
+            },
+            "coefficients": {
+              "actual_bits": 1395968.5278476,
+              "mean_signed_error_bits": 484.153412909392,
+              "absolute_error_bits": 85730.174659572
+            }
+          },
+          "trained": {
+            "prediction": {
+              "actual_bits": 121439.08010768,
+              "mean_signed_error_bits": 31.134080604864774,
+              "absolute_error_bits": 5534.956672378
+            },
+            "transform": {
+              "actual_bits": 29218.908647637,
+              "mean_signed_error_bits": 54.28371655142671,
+              "absolute_error_bits": 9553.9341130511
+            },
+            "coefficients": {
+              "actual_bits": 1395968.5278476,
+              "mean_signed_error_bits": 334.06028446357385,
+              "absolute_error_bits": 58870.844808133
+            }
+          },
+          "serial_prefix": {
+            "prediction": {
+              "actual_bits": 121439.08010768,
+              "mean_signed_error_bits": 2.1189393733732955,
+              "absolute_error_bits": 418.71804236274
+            },
+            "transform": {
+              "actual_bits": 29218.908647637,
+              "mean_signed_error_bits": 0.6570520707998864,
+              "absolute_error_bits": 177.1742294877
+            },
+            "coefficients": {
+              "actual_bits": 1395968.5278476,
+              "mean_signed_error_bits": 46.9235780979125,
+              "absolute_error_bits": 8304.7307282253
+            }
+          },
+          "ready_prefix": {
+            "prediction": {
+              "actual_bits": 121439.08010768,
+              "mean_signed_error_bits": 10.161506213710227,
+              "absolute_error_bits": 2036.1413969378
+            },
+            "transform": {
+              "actual_bits": 29218.908647637,
+              "mean_signed_error_bits": 4.881687310369318,
+              "absolute_error_bits": 1027.111998201
+            },
+            "coefficients": {
+              "actual_bits": 1395968.5278476,
+              "mean_signed_error_bits": 108.63785975717046,
+              "absolute_error_bits": 19715.496803298
+            }
+          },
+          "prior_waves": {
+            "prediction": {
+              "actual_bits": 121439.08010768,
+              "mean_signed_error_bits": 3.9864883933039206,
+              "absolute_error_bits": 1250.4520876632
+            },
+            "transform": {
+              "actual_bits": 29218.908647637,
+              "mean_signed_error_bits": 1.2446564558711932,
+              "absolute_error_bits": 590.96343168136
+            },
+            "coefficients": {
+              "actual_bits": 1395968.5278476,
+              "mean_signed_error_bits": 86.54373003387501,
+              "absolute_error_bits": 15469.577279254
+            }
+          },
+          "wave_histogram": {
+            "prediction": {
+              "actual_bits": 121439.08010768,
+              "mean_signed_error_bits": 3.5609375096966476,
+              "absolute_error_bits": 1251.0776231933
+            },
+            "transform": {
+              "actual_bits": 29218.908647637,
+              "mean_signed_error_bits": 1.1018930649917615,
+              "absolute_error_bits": 611.86590785892
+            },
+            "coefficients": {
+              "actual_bits": 1395968.5278476,
+              "mean_signed_error_bits": 35.66180594400625,
+              "absolute_error_bits": 8295.3254358839
+            }
+          },
+          "row_neighbors_3_to_1": {
+            "prediction": {
+              "actual_bits": 121439.08010768,
+              "mean_signed_error_bits": 3.807195913246875,
+              "absolute_error_bits": 1068.1790836745
+            },
+            "transform": {
+              "actual_bits": 29218.908647637,
+              "mean_signed_error_bits": 5.104946525698807,
+              "absolute_error_bits": 1051.6315955998
+            },
+            "coefficients": {
+              "actual_bits": 1395968.5278476,
+              "mean_signed_error_bits": 22.96555114561932,
+              "absolute_error_bits": 5739.586741722
+            }
+          }
+        }
+      },
+      {
+        "image": "98224ef7ddddcbe3",
+        "width": 1024,
+        "height": 1011,
+        "exact_replay": true,
+        "tiles": 1,
+        "superblocks": 256,
+        "waves": 46,
+        "average_missing_before_block_in_raster": 39.8125,
+        "models": {
+          "initial": {
+            "prediction": {
+              "actual_bits": 46299.745677314,
+              "mean_signed_error_bits": 12.702624181085547,
+              "absolute_error_bits": 4022.6716454199
+            },
+            "transform": {
+              "actual_bits": 11445.733696414,
+              "mean_signed_error_bits": 8.215410496517968,
+              "absolute_error_bits": 2178.4339959472
+            },
+            "coefficients": {
+              "actual_bits": 430300.18925182,
+              "mean_signed_error_bits": 83.39626935396093,
+              "absolute_error_bits": 21349.444954614
+            }
+          },
+          "trained": {
+            "prediction": {
+              "actual_bits": 46299.745677314,
+              "mean_signed_error_bits": 12.702624181085547,
+              "absolute_error_bits": 4022.6716454199
+            },
+            "transform": {
+              "actual_bits": 11445.733696414,
+              "mean_signed_error_bits": 8.215410496517968,
+              "absolute_error_bits": 2178.4339959472
+            },
+            "coefficients": {
+              "actual_bits": 430300.18925182,
+              "mean_signed_error_bits": 93.6011895999375,
+              "absolute_error_bits": 23989.453483972
+            }
+          },
+          "serial_prefix": {
+            "prediction": {
+              "actual_bits": 46299.745677314,
+              "mean_signed_error_bits": 1.5516271586260546,
+              "absolute_error_bits": 403.17158199161
+            },
+            "transform": {
+              "actual_bits": 11445.733696414,
+              "mean_signed_error_bits": 0.19429615071114845,
+              "absolute_error_bits": 72.012152638771
+            },
+            "coefficients": {
+              "actual_bits": 430300.18925182,
+              "mean_signed_error_bits": 10.295881988133594,
+              "absolute_error_bits": 2739.7050751856
+            }
+          },
+          "ready_prefix": {
+            "prediction": {
+              "actual_bits": 46299.745677314,
+              "mean_signed_error_bits": 7.126587962039844,
+              "absolute_error_bits": 2081.1646293334
+            },
+            "transform": {
+              "actual_bits": 11445.733696414,
+              "mean_signed_error_bits": 1.1148535034046094,
+              "absolute_error_bits": 395.10950756854
+            },
+            "coefficients": {
+              "actual_bits": 430300.18925182,
+              "mean_signed_error_bits": 21.693309322022657,
+              "absolute_error_bits": 5854.8361361447
+            }
+          },
+          "prior_waves": {
+            "prediction": {
+              "actual_bits": 46299.745677314,
+              "mean_signed_error_bits": 1.9396913681009766,
+              "absolute_error_bits": 865.83118680877
+            },
+            "transform": {
+              "actual_bits": 11445.733696414,
+              "mean_signed_error_bits": 0.39735415206433594,
+              "absolute_error_bits": 240.88197099293
+            },
+            "coefficients": {
+              "actual_bits": 430300.18925182,
+              "mean_signed_error_bits": 16.11469453276797,
+              "absolute_error_bits": 5037.650595869
+            }
+          },
+          "wave_histogram": {
+            "prediction": {
+              "actual_bits": 46299.745677314,
+              "mean_signed_error_bits": 2.02402331994125,
+              "absolute_error_bits": 882.23864613861
+            },
+            "transform": {
+              "actual_bits": 11445.733696414,
+              "mean_signed_error_bits": 0.42512023654890624,
+              "absolute_error_bits": 245.95889461986
+            },
+            "coefficients": {
+              "actual_bits": 430300.18925182,
+              "mean_signed_error_bits": 1.1229512103191797,
+              "absolute_error_bits": 3070.92066887
+            }
+          },
+          "row_neighbors_3_to_1": {
+            "prediction": {
+              "actual_bits": 46299.745677314,
+              "mean_signed_error_bits": 4.241183038942578,
+              "absolute_error_bits": 1926.9669729768
+            },
+            "transform": {
+              "actual_bits": 11445.733696414,
+              "mean_signed_error_bits": 1.3441354896348827,
+              "absolute_error_bits": 405.44694128376
+            },
+            "coefficients": {
+              "actual_bits": 430300.18925182,
+              "mean_signed_error_bits": 11.721142682214062,
+              "absolute_error_bits": 4119.9747447489
+            }
+          }
+        }
+      },
+      {
+        "image": "b2dc8e2437e8803f",
+        "width": 1024,
+        "height": 768,
+        "exact_replay": true,
+        "tiles": 1,
+        "superblocks": 192,
+        "waves": 38,
+        "average_missing_before_block_in_raster": 36.75,
+        "models": {
+          "initial": {
+            "prediction": {
+              "actual_bits": 40803.061799282,
+              "mean_signed_error_bits": 5.899139438636979,
+              "absolute_error_bits": 1318.5386005104
+            },
+            "transform": {
+              "actual_bits": 11263.607898101,
+              "mean_signed_error_bits": 14.672084121157292,
+              "absolute_error_bits": 2817.412942557
+            },
+            "coefficients": {
+              "actual_bits": 464984.51892597,
+              "mean_signed_error_bits": 74.77934311033854,
+              "absolute_error_bits": 14357.633877185
+            }
+          },
+          "trained": {
+            "prediction": {
+              "actual_bits": 40803.061799282,
+              "mean_signed_error_bits": 5.899139438636979,
+              "absolute_error_bits": 1318.5386005104
+            },
+            "transform": {
+              "actual_bits": 11263.607898101,
+              "mean_signed_error_bits": 14.672084121157292,
+              "absolute_error_bits": 2817.412942557
+            },
+            "coefficients": {
+              "actual_bits": 464984.51892597,
+              "mean_signed_error_bits": 102.98583760267708,
+              "absolute_error_bits": 19773.280819714
+            }
+          },
+          "serial_prefix": {
+            "prediction": {
+              "actual_bits": 40803.061799282,
+              "mean_signed_error_bits": 0.6060700270421875,
+              "absolute_error_bits": 146.03075272015
+            },
+            "transform": {
+              "actual_bits": 11263.607898101,
+              "mean_signed_error_bits": 0.1253148671745729,
+              "absolute_error_bits": 53.09881521941
+            },
+            "coefficients": {
+              "actual_bits": 464984.51892597,
+              "mean_signed_error_bits": 12.357752696801562,
+              "absolute_error_bits": 2535.1907655705
+            }
+          },
+          "ready_prefix": {
+            "prediction": {
+              "actual_bits": 40803.061799282,
+              "mean_signed_error_bits": 1.8228582178496353,
+              "absolute_error_bits": 568.70499509596
+            },
+            "transform": {
+              "actual_bits": 11263.607898101,
+              "mean_signed_error_bits": 1.5624189599607812,
+              "absolute_error_bits": 341.89977106178
+            },
+            "coefficients": {
+              "actual_bits": 464984.51892597,
+              "mean_signed_error_bits": 25.743964692792186,
+              "absolute_error_bits": 5415.8792476827
+            }
+          },
+          "prior_waves": {
+            "prediction": {
+              "actual_bits": 40803.061799282,
+              "mean_signed_error_bits": 0.687247633488698,
+              "absolute_error_bits": 464.90463214802
+            },
+            "transform": {
+              "actual_bits": 11263.607898101,
+              "mean_signed_error_bits": 0.2645109497090313,
+              "absolute_error_bits": 216.30056681152
+            },
+            "coefficients": {
+              "actual_bits": 464984.51892597,
+              "mean_signed_error_bits": 16.910102175348957,
+              "absolute_error_bits": 3780.2595785664
+            }
+          },
+          "wave_histogram": {
+            "prediction": {
+              "actual_bits": 40803.061799282,
+              "mean_signed_error_bits": 0.572234913460573,
+              "absolute_error_bits": 451.18216166825
+            },
+            "transform": {
+              "actual_bits": 11263.607898101,
+              "mean_signed_error_bits": 0.3028087739545573,
+              "absolute_error_bits": 212.452391131
+            },
+            "coefficients": {
+              "actual_bits": 464984.51892597,
+              "mean_signed_error_bits": -6.025429516484375,
+              "absolute_error_bits": 2619.6669633531
+            }
+          },
+          "row_neighbors_3_to_1": {
+            "prediction": {
+              "actual_bits": 40803.061799282,
+              "mean_signed_error_bits": 0.6593225245430729,
+              "absolute_error_bits": 497.86590958222
+            },
+            "transform": {
+              "actual_bits": 11263.607898101,
+              "mean_signed_error_bits": 3.122667012537917,
+              "absolute_error_bits": 610.89924689793
+            },
+            "coefficients": {
+              "actual_bits": 464984.51892597,
+              "mean_signed_error_bits": 10.260819494454688,
+              "absolute_error_bits": 2807.6193640442
+            }
+          }
+        }
+      },
+      {
+        "image": "d45ddbd7bdfcf3a1",
+        "width": 768,
+        "height": 1024,
+        "exact_replay": true,
+        "tiles": 1,
+        "superblocks": 192,
+        "waves": 42,
+        "average_missing_before_block_in_raster": 21.354166666666668,
+        "models": {
+          "initial": {
+            "prediction": {
+              "actual_bits": 83642.517431908,
+              "mean_signed_error_bits": 30.231806049797395,
+              "absolute_error_bits": 5879.3118955859
+            },
+            "transform": {
+              "actual_bits": 18782.938185039,
+              "mean_signed_error_bits": 47.71346590207448,
+              "absolute_error_bits": 9160.9854531983
+            },
+            "coefficients": {
+              "actual_bits": 659465.22178387,
+              "mean_signed_error_bits": 235.51094755257293,
+              "absolute_error_bits": 45218.101930094
+            }
+          },
+          "trained": {
+            "prediction": {
+              "actual_bits": 83642.517431908,
+              "mean_signed_error_bits": 30.231806049797395,
+              "absolute_error_bits": 5879.3118955859
+            },
+            "transform": {
+              "actual_bits": 18782.938185039,
+              "mean_signed_error_bits": 47.71346590207448,
+              "absolute_error_bits": 9160.9854531983
+            },
+            "coefficients": {
+              "actual_bits": 659465.22178387,
+              "mean_signed_error_bits": 195.84471870478646,
+              "absolute_error_bits": 37602.185991319
+            }
+          },
+          "serial_prefix": {
+            "prediction": {
+              "actual_bits": 83642.517431908,
+              "mean_signed_error_bits": 2.454499691493281,
+              "absolute_error_bits": 495.57705755321
+            },
+            "transform": {
+              "actual_bits": 18782.938185039,
+              "mean_signed_error_bits": 0.5605611592362499,
+              "absolute_error_bits": 153.86144031043
+            },
+            "coefficients": {
+              "actual_bits": 659465.22178387,
+              "mean_signed_error_bits": 23.45342927363073,
+              "absolute_error_bits": 4553.9884937747
+            }
+          },
+          "ready_prefix": {
+            "prediction": {
+              "actual_bits": 83642.517431908,
+              "mean_signed_error_bits": 13.864616055611458,
+              "absolute_error_bits": 2809.5936126308
+            },
+            "transform": {
+              "actual_bits": 18782.938185039,
+              "mean_signed_error_bits": 3.284967826210625,
+              "absolute_error_bits": 737.32084854064
+            },
+            "coefficients": {
+              "actual_bits": 659465.22178387,
+              "mean_signed_error_bits": 44.30123052553438,
+              "absolute_error_bits": 8908.9245557558
+            }
+          },
+          "prior_waves": {
+            "prediction": {
+              "actual_bits": 83642.517431908,
+              "mean_signed_error_bits": 3.6216681597454166,
+              "absolute_error_bits": 1199.699782657
+            },
+            "transform": {
+              "actual_bits": 18782.938185039,
+              "mean_signed_error_bits": 0.6482967202276041,
+              "absolute_error_bits": 417.89485208455
+            },
+            "coefficients": {
+              "actual_bits": 659465.22178387,
+              "mean_signed_error_bits": 26.535740514083855,
+              "absolute_error_bits": 5604.7518243619
+            }
+          },
+          "wave_histogram": {
+            "prediction": {
+              "actual_bits": 83642.517431908,
+              "mean_signed_error_bits": 3.679302942801927,
+              "absolute_error_bits": 1186.5508477111
+            },
+            "transform": {
+              "actual_bits": 18782.938185039,
+              "mean_signed_error_bits": 0.9552202966008334,
+              "absolute_error_bits": 488.90374085048
+            },
+            "coefficients": {
+              "actual_bits": 659465.22178387,
+              "mean_signed_error_bits": 13.832117117314063,
+              "absolute_error_bits": 3970.7774282303
+            }
+          },
+          "row_neighbors_3_to_1": {
+            "prediction": {
+              "actual_bits": 83642.517431908,
+              "mean_signed_error_bits": 3.3968145530467706,
+              "absolute_error_bits": 1304.1853619236
+            },
+            "transform": {
+              "actual_bits": 18782.938185039,
+              "mean_signed_error_bits": 2.2101857057918752,
+              "absolute_error_bits": 593.17028312699
+            },
+            "coefficients": {
+              "actual_bits": 659465.22178387,
+              "mean_signed_error_bits": 10.324905050858854,
+              "absolute_error_bits": 3418.2559591965
+            }
+          }
+        }
+      }
+    ],
+    "eight_photos_1to8mp": [
+      {
+        "image": "debbfa04486456e0ffe0",
+        "mp_band": "1",
+        "aspect": "wide",
+        "width": 1500,
+        "height": 1000,
+        "exact_replay": true,
+        "tiles": 1,
+        "superblocks": 384,
+        "waves": 54,
+        "average_missing_before_block_in_raster": 88.22916666666667,
+        "models": {
+          "initial": {
+            "prediction": {
+              "actual_bits": 116149.41888033,
+              "mean_signed_error_bits": 57.03955998740364,
+              "absolute_error_bits": 21934.815487674
+            },
+            "transform": {
+              "actual_bits": 18919.741838343,
+              "mean_signed_error_bits": 74.03633505417969,
+              "absolute_error_bits": 28434.957687739
+            },
+            "coefficients": {
+              "actual_bits": 1517661.3019889,
+              "mean_signed_error_bits": 636.2909691313541,
+              "absolute_error_bits": 244381.58714269
+            }
+          },
+          "trained": {
+            "prediction": {
+              "actual_bits": 116149.41888033,
+              "mean_signed_error_bits": 57.03955998740364,
+              "absolute_error_bits": 21934.815487674
+            },
+            "transform": {
+              "actual_bits": 18919.741838343,
+              "mean_signed_error_bits": 74.03633505417969,
+              "absolute_error_bits": 28434.957687739
+            },
+            "coefficients": {
+              "actual_bits": 1517661.3019889,
+              "mean_signed_error_bits": 430.77861480192706,
+              "absolute_error_bits": 165491.69968209
+            }
+          },
+          "serial_prefix": {
+            "prediction": {
+              "actual_bits": 116149.41888033,
+              "mean_signed_error_bits": 0.8875176702635416,
+              "absolute_error_bits": 494.07873717867
+            },
+            "transform": {
+              "actual_bits": 18919.741838343,
+              "mean_signed_error_bits": 0.24559351128044013,
+              "absolute_error_bits": 198.49095812552
+            },
+            "coefficients": {
+              "actual_bits": 1517661.3019889,
+              "mean_signed_error_bits": 16.02347423255599,
+              "absolute_error_bits": 6273.4603526102
+            }
+          },
+          "ready_prefix": {
+            "prediction": {
+              "actual_bits": 116149.41888033,
+              "mean_signed_error_bits": 34.136843439125,
+              "absolute_error_bits": 13544.128835555
+            },
+            "transform": {
+              "actual_bits": 18919.741838343,
+              "mean_signed_error_bits": 12.082867204153125,
+              "absolute_error_bits": 4717.4954001791
+            },
+            "coefficients": {
+              "actual_bits": 1517661.3019889,
+              "mean_signed_error_bits": 397.8534391448698,
+              "absolute_error_bits": 153645.66153795
+            }
+          },
+          "prior_waves": {
+            "prediction": {
+              "actual_bits": 116149.41888033,
+              "mean_signed_error_bits": 5.303603959735416,
+              "absolute_error_bits": 3372.5363913174
+            },
+            "transform": {
+              "actual_bits": 18919.741838343,
+              "mean_signed_error_bits": 0.9779583223589322,
+              "absolute_error_bits": 1064.1336284863
+            },
+            "coefficients": {
+              "actual_bits": 1517661.3019889,
+              "mean_signed_error_bits": 75.33955723719792,
+              "absolute_error_bits": 30586.840744438
+            }
+          },
+          "wave_histogram": {
+            "prediction": {
+              "actual_bits": 116149.41888033,
+              "mean_signed_error_bits": 4.935974275440365,
+              "absolute_error_bits": 3226.0429813093
+            },
+            "transform": {
+              "actual_bits": 18919.741838343,
+              "mean_signed_error_bits": 0.7930775514576042,
+              "absolute_error_bits": 1052.425743024
+            },
+            "coefficients": {
+              "actual_bits": 1517661.3019889,
+              "mean_signed_error_bits": 37.379897498104164,
+              "absolute_error_bits": 17484.929969692
+            }
+          },
+          "row_neighbors_3_to_1": {
+            "prediction": {
+              "actual_bits": 116149.41888033,
+              "mean_signed_error_bits": 5.729767269101302,
+              "absolute_error_bits": 2887.7481594134
+            },
+            "transform": {
+              "actual_bits": 18919.741838343,
+              "mean_signed_error_bits": 8.157807187938802,
+              "absolute_error_bits": 3274.8934637065
+            },
+            "coefficients": {
+              "actual_bits": 1517661.3019889,
+              "mean_signed_error_bits": 18.55361529009401,
+              "absolute_error_bits": 9908.9667981152
+            }
+          }
+        }
+      },
+      {
+        "image": "18c5fb3e32a4572e339a",
+        "mp_band": "1",
+        "aspect": "tall",
+        "width": 850,
+        "height": 1352,
+        "exact_replay": true,
+        "tiles": 1,
+        "superblocks": 308,
+        "waves": 56,
+        "average_missing_before_block_in_raster": 31.636363636363637,
+        "models": {
+          "initial": {
+            "prediction": {
+              "actual_bits": 52491.952855539,
+              "mean_signed_error_bits": 54.01478463869155,
+              "absolute_error_bits": 16651.260449803
+            },
+            "transform": {
+              "actual_bits": 26975.364366625,
+              "mean_signed_error_bits": 16.02064950869156,
+              "absolute_error_bits": 4985.9292693364
+            },
+            "coefficients": {
+              "actual_bits": 1126598.9056305,
+              "mean_signed_error_bits": 105.98097415674351,
+              "absolute_error_bits": 33732.599976183
+            }
+          },
+          "trained": {
+            "prediction": {
+              "actual_bits": 52491.952855539,
+              "mean_signed_error_bits": 54.01478463869155,
+              "absolute_error_bits": 16651.260449803
+            },
+            "transform": {
+              "actual_bits": 26975.364366625,
+              "mean_signed_error_bits": 16.02064950869156,
+              "absolute_error_bits": 4985.9292693364
+            },
+            "coefficients": {
+              "actual_bits": 1126598.9056305,
+              "mean_signed_error_bits": 105.5860084151526,
+              "absolute_error_bits": 32850.476537977
+            }
+          },
+          "serial_prefix": {
+            "prediction": {
+              "actual_bits": 52491.952855539,
+              "mean_signed_error_bits": 0.29597394244324027,
+              "absolute_error_bits": 153.90337411162
+            },
+            "transform": {
+              "actual_bits": 26975.364366625,
+              "mean_signed_error_bits": 0.09345733923249351,
+              "absolute_error_bits": 81.239165319941
+            },
+            "coefficients": {
+              "actual_bits": 1126598.9056305,
+              "mean_signed_error_bits": 19.63200782234805,
+              "absolute_error_bits": 6493.9753872599
+            }
+          },
+          "ready_prefix": {
+            "prediction": {
+              "actual_bits": 52491.952855539,
+              "mean_signed_error_bits": 9.965847170533442,
+              "absolute_error_bits": 3157.0438968128
+            },
+            "transform": {
+              "actual_bits": 26975.364366625,
+              "mean_signed_error_bits": 3.619804655731494,
+              "absolute_error_bits": 1196.8892963231
+            },
+            "coefficients": {
+              "actual_bits": 1126598.9056305,
+              "mean_signed_error_bits": 60.367481796522725,
+              "absolute_error_bits": 19330.541414869
+            }
+          },
+          "prior_waves": {
+            "prediction": {
+              "actual_bits": 52491.952855539,
+              "mean_signed_error_bits": 0.6337804540160065,
+              "absolute_error_bits": 774.12204925889
+            },
+            "transform": {
+              "actual_bits": 26975.364366625,
+              "mean_signed_error_bits": 0.16604574404863962,
+              "absolute_error_bits": 380.2846669834
+            },
+            "coefficients": {
+              "actual_bits": 1126598.9056305,
+              "mean_signed_error_bits": 31.60246288291526,
+              "absolute_error_bits": 11227.018746128
+            }
+          },
+          "wave_histogram": {
+            "prediction": {
+              "actual_bits": 52491.952855539,
+              "mean_signed_error_bits": 0.7171431490407143,
+              "absolute_error_bits": 799.91113312569
+            },
+            "transform": {
+              "actual_bits": 26975.364366625,
+              "mean_signed_error_bits": 0.19713927724293506,
+              "absolute_error_bits": 390.45323744682
+            },
+            "coefficients": {
+              "actual_bits": 1126598.9056305,
+              "mean_signed_error_bits": -0.44855669725779224,
+              "absolute_error_bits": 4509.1667495149
+            }
+          },
+          "row_neighbors_3_to_1": {
+            "prediction": {
+              "actual_bits": 52491.952855539,
+              "mean_signed_error_bits": 6.701566022331169,
+              "absolute_error_bits": 2106.9897787011
+            },
+            "transform": {
+              "actual_bits": 26975.364366625,
+              "mean_signed_error_bits": 2.317106464630455,
+              "absolute_error_bits": 795.01676744942
+            },
+            "coefficients": {
+              "actual_bits": 1126598.9056305,
+              "mean_signed_error_bits": 1.410577055512922,
+              "absolute_error_bits": 4180.3545937148
+            }
+          }
+        }
+      },
+      {
+        "image": "8af66a6c8bd6bcb4d61d",
+        "mp_band": "2",
+        "aspect": "wide",
+        "width": 2208,
+        "height": 1472,
+        "exact_replay": true,
+        "tiles": 1,
+        "superblocks": 805,
+        "waves": 79,
+        "average_missing_before_block_in_raster": 199.31180124223602,
+        "models": {
+          "initial": {
+            "prediction": {
+              "actual_bits": 255378.37566196,
+              "mean_signed_error_bits": 74.92314282430559,
+              "absolute_error_bits": 61456.566253929
+            },
+            "transform": {
+              "actual_bits": 45196.657208545,
+              "mean_signed_error_bits": 77.77775445938137,
+              "absolute_error_bits": 62611.092339802
+            },
+            "coefficients": {
+              "actual_bits": 2475214.0451862,
+              "mean_signed_error_bits": 345.2029134487205,
+              "absolute_error_bits": 278056.14809497
+            }
+          },
+          "trained": {
+            "prediction": {
+              "actual_bits": 255378.37566196,
+              "mean_signed_error_bits": 74.92314282430559,
+              "absolute_error_bits": 61456.566253929
+            },
+            "transform": {
+              "actual_bits": 45196.657208545,
+              "mean_signed_error_bits": 77.77775445938137,
+              "absolute_error_bits": 62611.092339802
+            },
+            "coefficients": {
+              "actual_bits": 2475214.0451862,
+              "mean_signed_error_bits": 412.9367761275901,
+              "absolute_error_bits": 332707.35730371
+            }
+          },
+          "serial_prefix": {
+            "prediction": {
+              "actual_bits": 255378.37566196,
+              "mean_signed_error_bits": 2.2387635180896894,
+              "absolute_error_bits": 2233.8388675913
+            },
+            "transform": {
+              "actual_bits": 45196.657208545,
+              "mean_signed_error_bits": 0.20679981901508074,
+              "absolute_error_bits": 442.53404237379
+            },
+            "coefficients": {
+              "actual_bits": 2475214.0451862,
+              "mean_signed_error_bits": 28.86193197409441,
+              "absolute_error_bits": 24345.404453474
+            }
+          },
+          "ready_prefix": {
+            "prediction": {
+              "actual_bits": 255378.37566196,
+              "mean_signed_error_bits": 16.481180194234785,
+              "absolute_error_bits": 16852.552099396
+            },
+            "transform": {
+              "actual_bits": 45196.657208546,
+              "mean_signed_error_bits": 5.444380844661864,
+              "absolute_error_bits": 5110.2736806579
+            },
+            "coefficients": {
+              "actual_bits": 2475214.0451862,
+              "mean_signed_error_bits": 256.13878708175156,
+              "absolute_error_bits": 222712.64898482
+            }
+          },
+          "prior_waves": {
+            "prediction": {
+              "actual_bits": 255378.37566196,
+              "mean_signed_error_bits": 5.348597058815653,
+              "absolute_error_bits": 8236.5743335316
+            },
+            "transform": {
+              "actual_bits": 45196.657208546,
+              "mean_signed_error_bits": 0.6234285427375776,
+              "absolute_error_bits": 1718.4654664248
+            },
+            "coefficients": {
+              "actual_bits": 2475214.0451862,
+              "mean_signed_error_bits": 143.00755443073294,
+              "absolute_error_bits": 125023.41644369
+            }
+          },
+          "wave_histogram": {
+            "prediction": {
+              "actual_bits": 255378.37566196,
+              "mean_signed_error_bits": 3.0602406925147827,
+              "absolute_error_bits": 6651.6027162924
+            },
+            "transform": {
+              "actual_bits": 45196.657208546,
+              "mean_signed_error_bits": 0.25252300806852174,
+              "absolute_error_bits": 1660.6229809658
+            },
+            "coefficients": {
+              "actual_bits": 2475214.0451862,
+              "mean_signed_error_bits": 55.91772090748696,
+              "absolute_error_bits": 61615.82642388
+            }
+          },
+          "row_neighbors_3_to_1": {
+            "prediction": {
+              "actual_bits": 255378.37566196,
+              "mean_signed_error_bits": -0.9120059602345838,
+              "absolute_error_bits": 4238.2929751894
+            },
+            "transform": {
+              "actual_bits": 45196.657208545,
+              "mean_signed_error_bits": 4.626623972454906,
+              "absolute_error_bits": 4409.1286686487
+            },
+            "coefficients": {
+              "actual_bits": 2475214.0451862,
+              "mean_signed_error_bits": -10.249493275980496,
+              "absolute_error_bits": 17755.75539464
+            }
+          }
+        }
+      },
+      {
+        "image": "d3b0684a38e4443e4911",
+        "mp_band": "2",
+        "aspect": "tall",
+        "width": 1536,
+        "height": 2304,
+        "exact_replay": true,
+        "tiles": 1,
+        "superblocks": 864,
+        "waves": 94,
+        "average_missing_before_block_in_raster": 106.43518518518519,
+        "models": {
+          "initial": {
+            "prediction": {
+              "actual_bits": 87514.588536649,
+              "mean_signed_error_bits": 9.539580391576505,
+              "absolute_error_bits": 8970.2987792201
+            },
+            "transform": {
+              "actual_bits": 19977.943467777,
+              "mean_signed_error_bits": 11.79721234373264,
+              "absolute_error_bits": 10219.437901341
+            },
+            "coefficients": {
+              "actual_bits": 945244.31514168,
+              "mean_signed_error_bits": 77.356390431,
+              "absolute_error_bits": 67297.812702092
+            }
+          },
+          "trained": {
+            "prediction": {
+              "actual_bits": 87514.588536649,
+              "mean_signed_error_bits": 9.539580391576505,
+              "absolute_error_bits": 8970.2987792201
+            },
+            "transform": {
+              "actual_bits": 19977.943467777,
+              "mean_signed_error_bits": 11.79721234373264,
+              "absolute_error_bits": 10219.437901341
+            },
+            "coefficients": {
+              "actual_bits": 945244.31514168,
+              "mean_signed_error_bits": 72.31605998122801,
+              "absolute_error_bits": 62859.277594005
+            }
+          },
+          "serial_prefix": {
+            "prediction": {
+              "actual_bits": 87514.588536649,
+              "mean_signed_error_bits": 0.35137881811292826,
+              "absolute_error_bits": 352.70627816509
+            },
+            "transform": {
+              "actual_bits": 19977.943467777,
+              "mean_signed_error_bits": 0.07369378944603125,
+              "absolute_error_bits": 116.10674482359
+            },
+            "coefficients": {
+              "actual_bits": 945244.31514168,
+              "mean_signed_error_bits": 6.062249886424305,
+              "absolute_error_bits": 5449.1760216782
+            }
+          },
+          "ready_prefix": {
+            "prediction": {
+              "actual_bits": 87514.588536649,
+              "mean_signed_error_bits": 1.7853669746238425,
+              "absolute_error_bits": 3071.382281317
+            },
+            "transform": {
+              "actual_bits": 19977.943467777,
+              "mean_signed_error_bits": 0.9032686772371875,
+              "absolute_error_bits": 1014.3963166606
+            },
+            "coefficients": {
+              "actual_bits": 945244.31514168,
+              "mean_signed_error_bits": 16.64478698816088,
+              "absolute_error_bits": 16330.676052086
+            }
+          },
+          "prior_waves": {
+            "prediction": {
+              "actual_bits": 87514.588536649,
+              "mean_signed_error_bits": 0.29622125672667826,
+              "absolute_error_bits": 2674.1552358836
+            },
+            "transform": {
+              "actual_bits": 19977.943467777,
+              "mean_signed_error_bits": 0.15198813024225696,
+              "absolute_error_bits": 679.17746110702
+            },
+            "coefficients": {
+              "actual_bits": 945244.31514168,
+              "mean_signed_error_bits": 7.1419608173776625,
+              "absolute_error_bits": 10556.550798977
+            }
+          },
+          "wave_histogram": {
+            "prediction": {
+              "actual_bits": 87514.588536649,
+              "mean_signed_error_bits": 0.2611059883614699,
+              "absolute_error_bits": 2708.0673113232
+            },
+            "transform": {
+              "actual_bits": 19977.943467777,
+              "mean_signed_error_bits": 0.17933436757832177,
+              "absolute_error_bits": 689.83100272924
+            },
+            "coefficients": {
+              "actual_bits": 945244.31514168,
+              "mean_signed_error_bits": 2.9648267420480323,
+              "absolute_error_bits": 8623.5216616234
+            }
+          },
+          "row_neighbors_3_to_1": {
+            "prediction": {
+              "actual_bits": 87514.588536649,
+              "mean_signed_error_bits": 1.2824966338912036,
+              "absolute_error_bits": 3150.8659588568
+            },
+            "transform": {
+              "actual_bits": 19977.943467777,
+              "mean_signed_error_bits": 3.012655583065162,
+              "absolute_error_bits": 2748.8477006454
+            },
+            "coefficients": {
+              "actual_bits": 945244.31514168,
+              "mean_signed_error_bits": 12.628280333366899,
+              "absolute_error_bits": 13599.667352785
+            }
+          }
+        }
+      },
+      {
+        "image": "cc6aa6258b1f6180c3f4",
+        "mp_band": "4",
+        "aspect": "wide",
+        "width": 2592,
+        "height": 1728,
+        "exact_replay": true,
+        "tiles": 1,
+        "superblocks": 1107,
+        "waves": 93,
+        "average_missing_before_block_in_raster": 279.37669376693765,
+        "models": {
+          "initial": {
+            "prediction": {
+              "actual_bits": 295279.77262926,
+              "mean_signed_error_bits": 32.37048962923577,
+              "absolute_error_bits": 36128.47912274
+            },
+            "transform": {
+              "actual_bits": 46867.90103327,
+              "mean_signed_error_bits": 56.00820386372629,
+              "absolute_error_bits": 62003.525664988
+            },
+            "coefficients": {
+              "actual_bits": 3239595.1873159,
+              "mean_signed_error_bits": 267.8044401028365,
+              "absolute_error_bits": 301381.36694986
+            }
+          },
+          "trained": {
+            "prediction": {
+              "actual_bits": 295279.77262926,
+              "mean_signed_error_bits": 32.37048962923577,
+              "absolute_error_bits": 36128.47912274
+            },
+            "transform": {
+              "actual_bits": 46867.90103327,
+              "mean_signed_error_bits": 56.00820386372629,
+              "absolute_error_bits": 62003.525664988
+            },
+            "coefficients": {
+              "actual_bits": 3239595.1873159,
+              "mean_signed_error_bits": 236.36978753906052,
+              "absolute_error_bits": 263063.65481041
+            }
+          },
+          "serial_prefix": {
+            "prediction": {
+              "actual_bits": 295279.77262926,
+              "mean_signed_error_bits": 1.5549456428914183,
+              "absolute_error_bits": 1953.3886413179
+            },
+            "transform": {
+              "actual_bits": 46867.90103327,
+              "mean_signed_error_bits": 0.24440994761925022,
+              "absolute_error_bits": 461.62002542187
+            },
+            "coefficients": {
+              "actual_bits": 3239595.1873159,
+              "mean_signed_error_bits": 30.91692986588708,
+              "absolute_error_bits": 34632.863021327
+            }
+          },
+          "ready_prefix": {
+            "prediction": {
+              "actual_bits": 295279.77262926,
+              "mean_signed_error_bits": 6.995396961265673,
+              "absolute_error_bits": 11102.445594915
+            },
+            "transform": {
+              "actual_bits": 46867.90103327,
+              "mean_signed_error_bits": 2.7750699349737125,
+              "absolute_error_bits": 3722.1152280448
+            },
+            "coefficients": {
+              "actual_bits": 3239595.1873159,
+              "mean_signed_error_bits": 142.94733664678412,
+              "absolute_error_bits": 175003.27489271
+            }
+          },
+          "prior_waves": {
+            "prediction": {
+              "actual_bits": 295279.77262926,
+              "mean_signed_error_bits": 0.9327227547280037,
+              "absolute_error_bits": 7292.7564088146
+            },
+            "transform": {
+              "actual_bits": 46867.90103327,
+              "mean_signed_error_bits": 0.14856383708158988,
+              "absolute_error_bits": 1954.5410957752
+            },
+            "coefficients": {
+              "actual_bits": 3239595.1873159,
+              "mean_signed_error_bits": 44.42849168449684,
+              "absolute_error_bits": 75965.976130136
+            }
+          },
+          "wave_histogram": {
+            "prediction": {
+              "actual_bits": 295279.77262926,
+              "mean_signed_error_bits": 0.17573575643680217,
+              "absolute_error_bits": 6988.4550762341
+            },
+            "transform": {
+              "actual_bits": 46867.90103327,
+              "mean_signed_error_bits": -0.00837382859466766,
+              "absolute_error_bits": 2031.1487749705
+            },
+            "coefficients": {
+              "actual_bits": 3239595.1873159,
+              "mean_signed_error_bits": 8.864614857527913,
+              "absolute_error_bits": 44566.158831428
+            }
+          },
+          "row_neighbors_3_to_1": {
+            "prediction": {
+              "actual_bits": 295279.77262926,
+              "mean_signed_error_bits": -0.26663813690386634,
+              "absolute_error_bits": 5275.7300239072
+            },
+            "transform": {
+              "actual_bits": 46867.90103327,
+              "mean_signed_error_bits": 2.617627658051671,
+              "absolute_error_bits": 3720.6740765313
+            },
+            "coefficients": {
+              "actual_bits": 3239595.1873159,
+              "mean_signed_error_bits": -8.063632397728636,
+              "absolute_error_bits": 31673.354532667
+            }
+          }
+        }
+      },
+      {
+        "image": "71eb462d896db745e89e",
+        "mp_band": "4",
+        "aspect": "tall",
+        "width": 1861,
+        "height": 2792,
+        "exact_replay": true,
+        "tiles": 1,
+        "superblocks": 1320,
+        "waves": 116,
+        "average_missing_before_block_in_raster": 172.24242424242425,
+        "models": {
+          "initial": {
+            "prediction": {
+              "actual_bits": 472156.6726418,
+              "mean_signed_error_bits": 62.53136917883182,
+              "absolute_error_bits": 82908.896895881
+            },
+            "transform": {
+              "actual_bits": 86486.009030993,
+              "mean_signed_error_bits": 83.16752786313636,
+              "absolute_error_bits": 109847.01411781
+            },
+            "coefficients": {
+              "actual_bits": 5160018.8202589,
+              "mean_signed_error_bits": 355.24660595977275,
+              "absolute_error_bits": 469354.96307049
+            }
+          },
+          "trained": {
+            "prediction": {
+              "actual_bits": 472156.6726418,
+              "mean_signed_error_bits": 62.53136917883182,
+              "absolute_error_bits": 82908.896895881
+            },
+            "transform": {
+              "actual_bits": 86486.009030993,
+              "mean_signed_error_bits": 83.16752786313636,
+              "absolute_error_bits": 109847.01411781
+            },
+            "coefficients": {
+              "actual_bits": 5160018.8202589,
+              "mean_signed_error_bits": 361.1105478795076,
+              "absolute_error_bits": 476918.69029095
+            }
+          },
+          "serial_prefix": {
+            "prediction": {
+              "actual_bits": 472156.6726418,
+              "mean_signed_error_bits": 1.6592939250832577,
+              "absolute_error_bits": 2732.6550532326
+            },
+            "transform": {
+              "actual_bits": 86486.009030993,
+              "mean_signed_error_bits": 0.23531204009990908,
+              "absolute_error_bits": 751.72700991155
+            },
+            "coefficients": {
+              "actual_bits": 5160018.8202589,
+              "mean_signed_error_bits": 26.381450738806063,
+              "absolute_error_bits": 35709.05361736
+            }
+          },
+          "ready_prefix": {
+            "prediction": {
+              "actual_bits": 472156.6726418,
+              "mean_signed_error_bits": 22.589001886325,
+              "absolute_error_bits": 33456.351179504
+            },
+            "transform": {
+              "actual_bits": 86486.009030993,
+              "mean_signed_error_bits": 3.7865473202344693,
+              "absolute_error_bits": 6302.5600043113
+            },
+            "coefficients": {
+              "actual_bits": 5160018.8202589,
+              "mean_signed_error_bits": 357.79123019568937,
+              "absolute_error_bits": 479857.10398899
+            }
+          },
+          "prior_waves": {
+            "prediction": {
+              "actual_bits": 472156.6726418,
+              "mean_signed_error_bits": 7.032006119571591,
+              "absolute_error_bits": 14445.412474904
+            },
+            "transform": {
+              "actual_bits": 86486.009030993,
+              "mean_signed_error_bits": 0.8871141772070454,
+              "absolute_error_bits": 3015.3276119783
+            },
+            "coefficients": {
+              "actual_bits": 5160018.8202589,
+              "mean_signed_error_bits": 94.5062536603106,
+              "absolute_error_bits": 134444.3275866
+            }
+          },
+          "wave_histogram": {
+            "prediction": {
+              "actual_bits": 472156.6726418,
+              "mean_signed_error_bits": 4.5775822051425,
+              "absolute_error_bits": 11384.484616702
+            },
+            "transform": {
+              "actual_bits": 86486.009030993,
+              "mean_signed_error_bits": 0.1846661675650985,
+              "absolute_error_bits": 2667.8420712745
+            },
+            "coefficients": {
+              "actual_bits": 5160018.8202589,
+              "mean_signed_error_bits": 43.56059442575682,
+              "absolute_error_bits": 73607.082401761
+            }
+          },
+          "row_neighbors_3_to_1": {
+            "prediction": {
+              "actual_bits": 472156.6726418,
+              "mean_signed_error_bits": -1.6271648274342425,
+              "absolute_error_bits": 6779.0604275229
+            },
+            "transform": {
+              "actual_bits": 86486.009030993,
+              "mean_signed_error_bits": 2.9853902687250757,
+              "absolute_error_bits": 4793.2984759591
+            },
+            "coefficients": {
+              "actual_bits": 5160018.8202589,
+              "mean_signed_error_bits": -0.44078062805896967,
+              "absolute_error_bits": 22220.127420248
+            }
+          }
+        }
+      },
+      {
+        "image": "f20ee5fb5b45f2bb194e",
+        "mp_band": "6",
+        "aspect": "wide",
+        "width": 3000,
+        "height": 2000,
+        "exact_replay": true,
+        "tiles": 1,
+        "superblocks": 1504,
+        "waves": 109,
+        "average_missing_before_block_in_raster": 377.11436170212767,
+        "models": {
+          "initial": {
+            "prediction": {
+              "actual_bits": 625280.3331885,
+              "mean_signed_error_bits": 55.35328313734774,
+              "absolute_error_bits": 84392.743480417
+            },
+            "transform": {
+              "actual_bits": 84427.034198382,
+              "mean_signed_error_bits": 85.84243326761968,
+              "absolute_error_bits": 130409.26471176
+            },
+            "coefficients": {
+              "actual_bits": 5986102.0933337,
+              "mean_signed_error_bits": 347.382080262387,
+              "absolute_error_bits": 525714.06865409
+            }
+          },
+          "trained": {
+            "prediction": {
+              "actual_bits": 625280.3331885,
+              "mean_signed_error_bits": 55.35328313734774,
+              "absolute_error_bits": 84392.743480417
+            },
+            "transform": {
+              "actual_bits": 84427.034198382,
+              "mean_signed_error_bits": 85.84243326761968,
+              "absolute_error_bits": 130409.26471176
+            },
+            "coefficients": {
+              "actual_bits": 5986102.0933337,
+              "mean_signed_error_bits": 363.7734799480851,
+              "absolute_error_bits": 548208.21111942
+            }
+          },
+          "serial_prefix": {
+            "prediction": {
+              "actual_bits": 625280.3331885,
+              "mean_signed_error_bits": 2.6930008292555185,
+              "absolute_error_bits": 4513.0153832671
+            },
+            "transform": {
+              "actual_bits": 84427.034198382,
+              "mean_signed_error_bits": 0.45879752590052525,
+              "absolute_error_bits": 1096.8570199711
+            },
+            "coefficients": {
+              "actual_bits": 5986102.0933337,
+              "mean_signed_error_bits": 20.763747474615027,
+              "absolute_error_bits": 32211.319361951
+            }
+          },
+          "ready_prefix": {
+            "prediction": {
+              "actual_bits": 625280.3331885,
+              "mean_signed_error_bits": 25.347255855446143,
+              "absolute_error_bits": 41918.85768854
+            },
+            "transform": {
+              "actual_bits": 84427.034198382,
+              "mean_signed_error_bits": 4.186033456120545,
+              "absolute_error_bits": 8336.8954660026
+            },
+            "coefficients": {
+              "actual_bits": 5986102.0933337,
+              "mean_signed_error_bits": 160.88390963978725,
+              "absolute_error_bits": 248232.46094607
+            }
+          },
+          "prior_waves": {
+            "prediction": {
+              "actual_bits": 625280.3331885,
+              "mean_signed_error_bits": 5.676393728567886,
+              "absolute_error_bits": 18814.643808188
+            },
+            "transform": {
+              "actual_bits": 84427.034198382,
+              "mean_signed_error_bits": 1.0412516517707446,
+              "absolute_error_bits": 5766.3122818404
+            },
+            "coefficients": {
+              "actual_bits": 5986102.0933337,
+              "mean_signed_error_bits": 98.13406527543883,
+              "absolute_error_bits": 159257.42220122
+            }
+          },
+          "wave_histogram": {
+            "prediction": {
+              "actual_bits": 625280.3331885,
+              "mean_signed_error_bits": 2.7667566624905584,
+              "absolute_error_bits": 15160.438100799
+            },
+            "transform": {
+              "actual_bits": 84427.034198382,
+              "mean_signed_error_bits": 0.04714555153934441,
+              "absolute_error_bits": 4426.0954304126
+            },
+            "coefficients": {
+              "actual_bits": 5986102.0933337,
+              "mean_signed_error_bits": 26.73251060037899,
+              "absolute_error_bits": 60265.495518683
+            }
+          },
+          "row_neighbors_3_to_1": {
+            "prediction": {
+              "actual_bits": 625280.3331885,
+              "mean_signed_error_bits": -1.1334364562650932,
+              "absolute_error_bits": 10938.935446674
+            },
+            "transform": {
+              "actual_bits": 84427.034198382,
+              "mean_signed_error_bits": 4.9551665086731385,
+              "absolute_error_bits": 11495.214361652
+            },
+            "coefficients": {
+              "actual_bits": 5986102.0933337,
+              "mean_signed_error_bits": -4.316899717920212,
+              "absolute_error_bits": 27940.068435459
+            }
+          }
+        }
+      },
+      {
+        "image": "b28cb8f0667f940aca2b",
+        "mp_band": "6",
+        "aspect": "tall",
+        "width": 2137,
+        "height": 3206,
+        "exact_replay": true,
+        "tiles": 1,
+        "superblocks": 1734,
+        "waves": 134,
+        "average_missing_before_block_in_raster": 225.88235294117646,
+        "models": {
+          "initial": {
+            "prediction": {
+              "actual_bits": 678990.45209988,
+              "mean_signed_error_bits": 51.934926841900804,
+              "absolute_error_bits": 91089.297542257
+            },
+            "transform": {
+              "actual_bits": 91515.654414201,
+              "mean_signed_error_bits": 85.12989372583044,
+              "absolute_error_bits": 147663.89203724
+            },
+            "coefficients": {
+              "actual_bits": 7990494.9548849,
+              "mean_signed_error_bits": 465.9724435922376,
+              "absolute_error_bits": 809465.52426969
+            }
+          },
+          "trained": {
+            "prediction": {
+              "actual_bits": 678990.45209988,
+              "mean_signed_error_bits": 51.934926841900804,
+              "absolute_error_bits": 91089.297542257
+            },
+            "transform": {
+              "actual_bits": 91515.654414201,
+              "mean_signed_error_bits": 85.12989372583044,
+              "absolute_error_bits": 147663.89203724
+            },
+            "coefficients": {
+              "actual_bits": 7990494.9548849,
+              "mean_signed_error_bits": 453.98685912546136,
+              "absolute_error_bits": 787718.38872326
+            }
+          },
+          "serial_prefix": {
+            "prediction": {
+              "actual_bits": 678990.45209988,
+              "mean_signed_error_bits": 1.7186709985679354,
+              "absolute_error_bits": 3543.2027915268
+            },
+            "transform": {
+              "actual_bits": 91515.654414201,
+              "mean_signed_error_bits": 0.24439525689628605,
+              "absolute_error_bits": 845.53936867701
+            },
+            "coefficients": {
+              "actual_bits": 7990494.9548849,
+              "mean_signed_error_bits": 29.953781291391582,
+              "absolute_error_bits": 53363.858919655
+            }
+          },
+          "ready_prefix": {
+            "prediction": {
+              "actual_bits": 678990.45209988,
+              "mean_signed_error_bits": 16.69989589837428,
+              "absolute_error_bits": 32713.220689463
+            },
+            "transform": {
+              "actual_bits": 91515.654414201,
+              "mean_signed_error_bits": 2.7080273596913496,
+              "absolute_error_bits": 6368.4446548094
+            },
+            "coefficients": {
+              "actual_bits": 7990494.9548849,
+              "mean_signed_error_bits": 276.97547299014997,
+              "absolute_error_bits": 492099.05315749
+            }
+          },
+          "prior_waves": {
+            "prediction": {
+              "actual_bits": 678990.45209988,
+              "mean_signed_error_bits": 4.505411779622665,
+              "absolute_error_bits": 19191.59421809
+            },
+            "transform": {
+              "actual_bits": 91515.654414201,
+              "mean_signed_error_bits": 0.8242607574380623,
+              "absolute_error_bits": 4210.1060252798
+            },
+            "coefficients": {
+              "actual_bits": 7990494.9548849,
+              "mean_signed_error_bits": 158.095470839406,
+              "absolute_error_bits": 294954.15278034
+            }
+          },
+          "wave_histogram": {
+            "prediction": {
+              "actual_bits": 678990.45209988,
+              "mean_signed_error_bits": 1.9997271485345445,
+              "absolute_error_bits": 15193.028621483
+            },
+            "transform": {
+              "actual_bits": 91515.654414201,
+              "mean_signed_error_bits": 0.3585282656753403,
+              "absolute_error_bits": 3871.1001985763
+            },
+            "coefficients": {
+              "actual_bits": 7990494.9548849,
+              "mean_signed_error_bits": 46.96441165486909,
+              "absolute_error_bits": 118682.9854608
+            }
+          },
+          "row_neighbors_3_to_1": {
+            "prediction": {
+              "actual_bits": 678990.45209988,
+              "mean_signed_error_bits": 1.9074979291444636,
+              "absolute_error_bits": 11927.307697434
+            },
+            "transform": {
+              "actual_bits": 91515.654414201,
+              "mean_signed_error_bits": 4.199696213323068,
+              "absolute_error_bits": 8812.0109977366
+            },
+            "coefficients": {
+              "actual_bits": 7990494.9548849,
+              "mean_signed_error_bits": 8.157754019474625,
+              "absolute_error_bits": 45041.082185364
+            }
+          }
+        }
+      }
+    ]
+  }
+}

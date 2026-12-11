@@ -27,9 +27,11 @@
 #include "pal_dev.cuh"
 #include "rc_eval.cuh"
 #include "rc_inv.cuh"
+#include "rc_luma_pool.cuh"
 
 #define RC_NT 128
 #define RC_NW 4
+static_assert(RC_NW == rc_luma_logical_warps);
 
 struct TxR {
     int w, h, tw, th, n, lw, lh;
@@ -484,7 +486,7 @@ __device__ float rc_residual(int W, int H, RcShared<BD> &S, int plane, int c, bo
 // the tx-size search compares J; everything else uses the CTA-wide rc_final_quant below (levels only)
 template <int BD>
 __device__ void rc_final_quant_rd(int W, int H, RcShared<BD> &S, const EvalIn &e, int plane, int c, bool cfl, int alpha,
-                                  const av1g_pixel_t(BD) *src, int sp) {
+                                  const av1g_pixel_t(BD) *src, int sp, float quantLambda) {
     const int warp = threadIdx.x >> 5;
     const bool big = rc_big(W, H);
     if (warp == 0) {
@@ -493,7 +495,7 @@ __device__ void rc_final_quant_rd(int W, int H, RcShared<BD> &S, const EvalIn &e
         float *tmp = big ? BG.tmp : S.u.w[0].tmp;
         EvalIn ee = e;
         ee.resEnergy = rc_residual<BD>(W, H, S, plane, c, cfl, alpha, src, sp, res, (av1g_pixel_t(BD) *)tmp);
-        const EvalOut o = rc_eval<BD, 32>(res, tmp, S.qfin, ee, W, H, rc_warp_lanes());
+        const EvalOut o = rc_eval<BD, 32>(res, tmp, S.qfin, ee, W, H, rc_warp_lanes(), quantLambda);
         if ((threadIdx.x & 31) == 0) { S.finEob = o.eob; S.finD = o.D; S.finR = o.R; }
     }
     __syncthreads();
@@ -576,7 +578,11 @@ __device__ __forceinline__ int rc_chunks(int outs, int lanesPerChunk) { return m
 // res (and the prepared slot-0 edges) stay valid for rc_write_from_res / rc_write_pred.
 template <int BD>
 __device__ void rc_final_quant(int W, int H, RcShared<BD> &S, const EvalIn &e, int plane, int c, bool cfl, int alpha,
-                               const av1g_pixel_t(BD) *src, int sp) {
+                               const av1g_pixel_t(BD) *src, int sp, float quantLambda) {
+    if (quantLambda > 0.f) {
+        rc_final_quant_rd<BD>(W, H, S, e, plane, c, cfl, alpha, src, sp, quantLambda);
+        return;
+    }
     const TxR T(W, H);
     const int tid = threadIdx.x;
     const bool big = rc_big(W, H);
@@ -819,10 +825,14 @@ __device__ __noinline__ void rc_pal_prepare(RcShared<BD> &S, const GpBatch &B, c
     __syncthreads();
 }
 
-template <int BD>
+template <int BD, bool ReuseResiduals, bool Detached = false>
 __device__ __noinline__ void rc_luma(int W, int H, RcShared<BD> &S, const GpBatch &B, const GpParams &P, uint32_t sb, const GpImage &I, int bsize, int x,
                         int y, int availU, int availL, const TileBox &tb, const BlockQ &bq, float lambda, const float *C,
-                        int *outMode, int *outDelta, int *outEob, int *outFi, int *outTxDepth, int *outPal) {
+                        int *outMode, int *outDelta, int *outEob, int *outFi, int *outTxDepth, int *outPal
+#ifdef GP_EXPERIMENTAL_RECON_CHECKPOINT
+                        , const RcLumaBridge &bridge = {}
+#endif
+                        ) {
     const TxR T(W, H);
     const int tid = threadIdx.x;
     const int txSz = AV1G_T(Max_Tx_Size_Rect)[bsize];
@@ -861,12 +871,18 @@ __device__ __noinline__ void rc_luma(int W, int H, RcShared<BD> &S, const GpBatc
     const int spP[3] = {I.spitch[0], I.spitch[0], I.spitch[0]};
     const int nc = max(1, min((int)br.ncand, P.Krecheck));
     const int set = av1g_get_tx_set_intra(txSz, 0);
+    const bool big = rc_big(W, H);
+#ifdef GP_EXPERIMENTAL_RECON_CHECKPOINT
+    if constexpr (Detached) {
+        static_assert(BD == 8 && ReuseResiduals);
+        if (bridge.emit && (!P.txAllCL || set == AV1G_TX_SET_DCTONLY || big || I.mono || pal_cand(br.cand[0]))) return;
+    }
+#endif
     // luma palette candidate (screen-content frames; k_pal makes it candidate 0): its palette, map and bits
     if (B.oPal && I.sct && pal_cand(br.cand[0])) rc_pal_prepare<BD>(S, B, I, sb, src, x, y, W, H, bsize, br.cand[0], C);
     int bestC = br.cand[0], bestT = br.tx;
     __syncthreads();
     rc_tick(B, P, 0);  // luma setup: edges, contexts
-    const bool big = rc_big(W, H);
     const bool pass2 = P.txSearchCL && set != AV1G_TX_SET_DCTONLY;
     bool evaluated = false;
     if (tid < RC_NW) S.bestJw[tid] = GP_INF;
@@ -875,7 +891,8 @@ __device__ __noinline__ void rc_luma(int W, int H, RcShared<BD> &S, const GpBatc
     // the winner), the residual is computed once by the CTA into S.u.w[0].res and shared by all warps
     // (read-only during the evaluation); it also gives the final prediction (src - res) for free.
     int sharedResC = -1;
-    auto runTasks = [&](bool shared) {
+    const int samples = W * H;
+    auto runTasks = [&](bool shared, const int16_t *residuals = nullptr) {
         const int warp = tid >> 5;
         if (W <= 8 && H <= 8 && S.nTask > RC_NW) {
             // tx up to 8x8 with more tasks than warps (pass 2: 5-7 tx types): one task per half-warp, rounds of 8
@@ -891,9 +908,13 @@ __device__ __noinline__ void rc_luma(int W, int H, RcShared<BD> &S, const GpBatc
                     ee.txType = S.taskT[t];
                     ee.intraDir = intra_dir(c);
                     ee.qm = av1g_qm(I.usingQm, I.qm[0], 0, txSz, ee.txType);
-                    if (!shared) rc_residual_half<BD>(W, H, S, 0, c, false, 0, src, I.spitch[0], Hs, L);
-                    const EvalOut o = rc_eval<BD, 16>(shared ? S.u.w[0].res : Hs.res, Hs.tmp, Hs.q, ee, W, H, L);
-                    const float J = fmaf(lambda, __fadd_rn(o.R, mbits(c)), o.D);   // explicit rounding: rc_eval.cuh
+                    const int16_t *res = shared ? S.u.w[0].res : Hs.res;
+                    if (residuals)
+                        res = residuals + size_t(S.taskP[t]) * samples;
+                    else if (!shared)
+                        rc_residual_half<BD>(W, H, S, 0, c, false, 0, src, I.spitch[0], Hs, L);
+                    const EvalOut o = rc_eval<BD, 16>(res, Hs.tmp, Hs.q, ee, W, H, L, P.rdoq ? lambda : 0.f);
+                    const float J = rc_luma_candidate_cost(o, lambda, mbits(c));
                     if (L.l == 0) { S.taskJ[t] = J; S.taskE[t] = o.eob; }
                 }
                 __syncthreads();
@@ -925,9 +946,15 @@ __device__ __noinline__ void rc_luma(int W, int H, RcShared<BD> &S, const GpBatc
             ee.intraDir = intra_dir(c);
             ee.qm = av1g_qm(I.usingQm, I.qm[0], 0, txSz, ee.txType);
             // (shared: never big, and only 64-point sizes read the energy)
-            ee.resEnergy = shared ? 0.f : rc_residual<BD>(W, H, S, 0, c, false, 0, src, I.spitch[0], res, (Px *)tmp);
-            const EvalOut o = rc_eval<BD, 32>(res, tmp, q, ee, W, H, rc_warp_lanes());
-            const float J = fmaf(lambda, __fadd_rn(o.R, mbits(c)), o.D);
+            const int16_t *input = res;
+            if (residuals) {
+                input = residuals + size_t(S.taskP[t]) * samples;
+                ee.resEnergy = 0.f;
+            } else {
+                ee.resEnergy = shared ? 0.f : rc_residual<BD>(W, H, S, 0, c, false, 0, src, I.spitch[0], res, (Px *)tmp);
+            }
+            const EvalOut o = rc_eval<BD, 32>(input, tmp, q, ee, W, H, rc_warp_lanes(), P.rdoq ? lambda : 0.f);
+            const float J = rc_luma_candidate_cost(o, lambda, mbits(c));
             if ((tid & 31) == 0) S.taskJ[t] = J;
             if (!big) {
                 const bool better = J < S.bestJw[warp];   // identical in all lanes (warp-reduced values)
@@ -947,24 +974,127 @@ __device__ __noinline__ void rc_luma(int W, int H, RcShared<BD> &S, const GpBatc
         int types[16], nTypes = 0;
         for (int t = 0; t < 16; t++)
             if (av1g_tx_type_in_set_intra(set, t)) types[nTypes++] = t;
-        const int total = (nc + (fiOk ? 5 : 0)) * nTypes;
-        float bJ = GP_INF;
-        for (int base = 0; base < total; base += 32) {
-            if (tid == 0) {
-                int n = 0;
-                for (int i = base; i < total && n < 32; i++, n++) {
-                    const int k = i / nTypes;
-                    S.taskC[n] = k < nc ? br.cand[k] : 128 + (k - nc);
-                    S.taskT[n] = types[i % nTypes];
-                    S.taskP[n] = 0;
+        const int nPred = nc + (fiOk ? 5 : 0);
+        const int total = nPred * nTypes;
+        RcLumaPoolSlot *slot = nullptr;
+        bool from_pool = false;
+#ifdef GP_EXPERIMENTAL_RECON_CHECKPOINT
+        if constexpr (Detached) {
+            if (bridge.pool.slots) {
+                slot = bridge.pool.slots + bridge.owner;
+                from_pool = !bridge.emit && slot->count == (unsigned)total;
+            }
+        }
+#endif
+        int16_t *residuals = nullptr;
+        if (!from_pool && ReuseResiduals && !I.mono && !big && size_t(nPred) * samples * sizeof(int16_t) <= RC_CTA_BIG_BYTES) {
+            // Small transforms use shared scratch. Reuse this CTA's idle large
+            // transform workspace to build one residual per prediction mode.
+            residuals = reinterpret_cast<int16_t *>(S.bigG);
+            const int warp = tid >> 5;
+            for (int k = warp; k < nPred; k += RC_NW) {
+                const int c = k < nc ? br.cand[k] : 128 + (k - nc);
+                rc_residual<BD>(W, H, S, 0, c, false, 0, src, I.spitch[0],
+                                residuals + size_t(k) * samples, reinterpret_cast<Px *>(S.u.w[warp].tmp));
+            }
+        }
+#ifdef GP_EXPERIMENTAL_RECON_CHECKPOINT
+        if constexpr (Detached) {
+            if (bridge.emit) {
+                if (!residuals || total > (int)rc_pool_candidates) return;
+                const int halves = rc_luma_half_tasks(W, H, total);
+                __shared__ unsigned reserved[2];
+                if (tid == 0) {
+                    reserved[0] = halves ? atomicAdd(bridge.pool.half_count, (unsigned)halves) : 0;
+                    reserved[1] = total > halves ? atomicAdd(bridge.pool.half_count + 1, (unsigned)(total - halves)) : 0;
+                    slot->residuals = residuals;
+                    slot->eval = e;
+                    slot->lambda = lambda;
+                    slot->quant_lambda = P.rdoq ? lambda : 0.f;
+                    slot->using_qm = I.usingQm;
+                    slot->qm_level = I.qm[0];
+                    slot->count = (unsigned)total;
                 }
-                S.nTask = n;
+                __syncthreads();
+                // The next launch reads these descriptors and this CTA's already prepared residuals.
+                for (int t = tid; t < total; t += RC_NT) {
+                    const int k = t / nTypes;
+                    const int c = k < nc ? br.cand[k] : 128 + (k - nc);
+                    auto &candidate = slot->candidates[t];
+                    candidate.mode_bits = mbits(c);
+                    candidate.prediction = (uint8_t)k;
+                    candidate.mode = (uint8_t)c;
+                    candidate.tx_type = (uint8_t)types[t % nTypes];
+                    candidate.intra_dir = (uint8_t)intra_dir(c);
+                    const unsigned id = bridge.owner * rc_pool_candidates + t;
+                    if (t < halves) bridge.pool.ready[reserved[0] + t] = id;
+                    else bridge.pool.ready[bridge.pool.capacity - 1 - (reserved[1] + t - halves)] = id;
+                }
+                return;
+            }
+        }
+#endif
+        if (from_pool) {
+            if (tid < RC_NW) {
+                int winner = -1;
+                float best = GP_INF;
+                for (int t = tid; t < total; t += RC_NW) {
+                    const float J = slot->candidates[t].score.J;
+                    if (J < best) { best = J; winner = t; }
+                }
+                S.taskP[tid] = winner;
+                if (winner >= 0) {
+                    const auto &c = slot->candidates[winner];
+                    S.bestJw[tid] = best;
+                    S.bestCw[tid] = c.mode;
+                    S.bestTw[tid] = c.tx_type;
+                    S.bestEw[tid] = c.score.eob;
+                }
             }
             __syncthreads();
-            runTasks(false);
-            for (int t = 0; t < S.nTask; t++)
-                if (S.taskJ[t] < bJ) { bJ = S.taskJ[t]; bestC = S.taskC[t]; bestT = S.taskT[t]; }
-            __syncthreads();   // all threads read the chunk before thread 0 writes the next one
+            if (tid < 32) {
+                int warp = -1;
+                float best = GP_INF;
+                for (int w = 0; w < RC_NW; ++w)
+                    if (S.bestJw[w] < best) { best = S.bestJw[w]; warp = w; }
+                if (warp >= 0) {
+                    const int winner = S.taskP[warp];
+                    const auto &c = slot->candidates[winner];
+                    const EvalIn eval = rc_pool_eval_in(*slot, c);
+                    const int16_t *residual = slot->residuals + size_t(c.prediction) * samples;
+                    // The worker already chose the rounding variant and computed EOB.
+                    // Reproduce only the winner's levels using its original lane group.
+                    if (winner < rc_luma_half_tasks(W, H, total)) {
+                        if (tid < 16)
+                            rc_replay_pool_levels(residual, S.u.w[0].tmp, rc_bestq(S.u, warp),
+                                                  eval, W, H, c.score.trial, rc_half_lanes());
+                    } else {
+                        rc_replay_pool_levels(residual, S.u.w[0].tmp, rc_bestq(S.u, warp),
+                                              eval, W, H, c.score.trial, rc_warp_lanes());
+                    }
+                }
+            }
+            if (tid == 0) atomicAdd(&B.stats[GP_RECON_POOL_STAT], 1u);
+            __syncthreads();
+        } else {
+            float bJ = GP_INF;
+            for (int base = 0; base < total; base += rc_luma_task_chunk) {
+                if (tid == 0) {
+                    int n = 0;
+                    for (int i = base; i < total && n < rc_luma_task_chunk; i++, n++) {
+                        const int k = i / nTypes;
+                        S.taskC[n] = k < nc ? br.cand[k] : 128 + (k - nc);
+                        S.taskT[n] = types[i % nTypes];
+                        S.taskP[n] = k;
+                    }
+                    S.nTask = n;
+                }
+                __syncthreads();
+                runTasks(false, residuals);
+                for (int t = 0; t < S.nTask; t++)
+                    if (S.taskJ[t] < bJ) { bJ = S.taskJ[t]; bestC = S.taskC[t]; bestT = S.taskT[t]; }
+                __syncthreads();   // all threads read the chunk before thread 0 writes the next one
+            }
         }
         evaluated = true;
         rc_tick(B, P, 1);
@@ -1069,10 +1199,10 @@ __device__ __noinline__ void rc_luma(int W, int H, RcShared<BD> &S, const GpBatc
         __syncthreads();
         J0 = S.bestJw[bestW];
     } else if (trySplit) {
-        rc_final_quant_rd<BD>(W, H, S, e, 0, bestC, false, 0, src, I.spitch[0]);
+        rc_final_quant_rd<BD>(W, H, S, e, 0, bestC, false, 0, src, I.spitch[0], P.rdoq ? lambda : 0.f);
         J0 = fmaf(lambda, __fadd_rn(S.finR, mbits(bestC)), S.finD);
     } else {
-        rc_final_quant<BD>(W, H, S, e, 0, bestC, false, 0, src, I.spitch[0]);
+        rc_final_quant<BD>(W, H, S, e, 0, bestC, false, 0, src, I.spitch[0], P.rdoq ? lambda : 0.f);
         predRes = big ? S.bigG->res : S.u.w[0].res;
         J0 = 0.f;   // only the tx-size trial uses it
     }
@@ -1101,17 +1231,25 @@ __device__ __noinline__ void rc_luma(int W, int H, RcShared<BD> &S, const GpBatc
         }
         const bool bigS = rc_big(Ws, Hs);
         const int maxX4 = I.MiCols, maxY4 = I.MiRows;
-        const int sqUp = AV1G_T(Tx_Size_Sqr_Up)[txSz];
-        // tx_depth symbol, averaged over its 3 contexts
-        auto depthBits = [&](int d) -> float {
-            float s = 0.f;
-            for (int ctx = 0; ctx < 3; ctx++)
-                s += sqUp == AV1G_TX_8X8 ? C[CID(tx_8x8[ctx]) + d] : sqUp == AV1G_TX_16X16 ? C[CID(tx_16x16[ctx]) + d]
-                   : sqUp == AV1G_TX_32X32 ? C[CID(tx_32x32[ctx]) + d] : C[CID(tx_64x64[ctx]) + d];
-            return s * (1.f / 3.f);
+        const int maxDepth = AV1G_T(Max_Tx_Depth)[bsize];
+        auto costs = [&](int ctx) {
+            return C + (av1g_tx_depth_cdf(&g_cdf_layout, maxDepth, ctx) - (const uint16_t *)&g_cdf_layout);
         };
-        float J1 = lambda * (mbits(bestC) + depthBits(1));
-        const float limit = J0 + lambda * depthBits(0);
+        float depth0, depth1;
+        if (P.txDepthContext) {
+            const size_t mi = (size_t)mi_row * I.MiCols + mi_col;
+            const int aboveTx = availU ? I.mTx[mi - I.MiCols] : -1;
+            const int leftTx = availL ? I.mTx[mi - 1] : -1;
+            const auto *depthCost = costs(av1g_tx_depth_ctx(txSz, aboveTx, leftTx));
+            depth0 = depthCost[0];
+            depth1 = depthCost[1];
+        } else {
+            const auto *c0 = costs(0), *c1 = costs(1), *c2 = costs(2);
+            depth0 = ((0.f + c0[0]) + c1[0] + c2[0]) * (1.f / 3.f);
+            depth1 = ((0.f + c0[1]) + c1[1] + c2[1]) * (1.f / 3.f);
+        }
+        float J1 = lambda * (mbits(bestC) + depth1);
+        const float limit = J0 + lambda * depth0;
         int eobAny = 0;
         const int warp = tid >> 5;
         for (int iy = 0; iy < H / Hs && J1 < limit; iy++)
@@ -1134,7 +1272,7 @@ __device__ __noinline__ void rc_luma(int W, int H, RcShared<BD> &S, const GpBatc
                 if (bigS) {   // 32x32 sub blocks of a 64x64: DCT only, warp 0 into S.qfin
                     es.txType = AV1G_DCT_DCT;
                     es.qm = av1g_qm(I.usingQm, I.qm[0], 0, txSub, AV1G_DCT_DCT);
-                    rc_final_quant_rd<BD>(Ws, Hs, S, es, 0, bestC, false, 0, srcS, I.spitch[0]);
+                    rc_final_quant_rd<BD>(Ws, Hs, S, es, 0, bestC, false, 0, srcS, I.spitch[0], P.rdoq ? lambda : 0.f);
                     tSel = AV1G_DCT_DCT;
                     Jk = fmaf(lambda, S.finR, S.finD);
                 } else {
@@ -1147,7 +1285,7 @@ __device__ __noinline__ void rc_luma(int W, int H, RcShared<BD> &S, const GpBatc
                         ee.txType = types[ti];
                         ee.qm = av1g_qm(I.usingQm, I.qm[0], 0, txSub, ee.txType);
                         ee.resEnergy = rc_residual<BD>(Ws, Hs, S, 0, bestC, false, 0, srcS, I.spitch[0], res, (Px *)tmp);
-                        const EvalOut o = rc_eval<BD, 32>(res, tmp, q, ee, Ws, Hs, rc_warp_lanes());
+                        const EvalOut o = rc_eval<BD, 32>(res, tmp, q, ee, Ws, Hs, rc_warp_lanes(), P.rdoq ? lambda : 0.f);
                         const float J = fmaf(lambda, o.R, o.D);
                         if (J < myJ) {   // warp-uniform
                             __syncwarp();
@@ -1520,7 +1658,7 @@ __device__ __noinline__ void rc_chroma(int W, int H, RcShared<BD> &S, const GpBa
             ee.txType = S.taskT[t];
             ee.qm = av1g_qm(I.usingQm, I.qm[pl], pl, txSz, ee.txType);
             rc_residual_half<BD>(W, H, S, pl, c, cfl, cfl ? S.cflAlpha[pl - 1] : 0, pl == 1 ? srcU : srcV, I.spitch[pl], Hs, L);
-            const EvalOut o = rc_eval<BD, 16>(Hs.res, Hs.tmp, Hs.q, ee, W, H, L);
+            const EvalOut o = rc_eval<BD, 16>(Hs.res, Hs.tmp, Hs.q, ee, W, H, L, P.rdoq ? lambda : 0.f);
             int16_t *dq = rc_taskq(S.u, t);   // nTask <= 6 * 2 + 2 = RC_TASKQ_MAX: all kept
             for (int i = L.l; i < W * H; i += 16) dq[i] = Hs.q[i];
             if (L.l == 0) { S.taskE[t] = o.eob; S.taskJ[t] = fmaf(lambda, o.R, o.D); }
@@ -1544,7 +1682,7 @@ __device__ __noinline__ void rc_chroma(int W, int H, RcShared<BD> &S, const GpBa
             ee.txType = S.taskT[t];
             ee.qm = av1g_qm(I.usingQm, I.qm[pl], pl, txSz, ee.txType);
             ee.resEnergy = rc_residual<BD>(W, H, S, pl, c, cfl, cfl ? S.cflAlpha[pl - 1] : 0, pl == 1 ? srcU : srcV, I.spitch[pl], res);
-            const EvalOut o = rc_eval<BD, 32>(res, tmp, qq, ee, W, H, rc_warp_lanes());
+            const EvalOut o = rc_eval<BD, 32>(res, tmp, qq, ee, W, H, rc_warp_lanes(), P.rdoq ? lambda : 0.f);
             if (!big && t < RC_TASKQ_MAX) {   // keep the levels: the final of the winner reuses them
                 int16_t *dq = rc_taskq(S.u, t);
                 for (int i = tid & 31; i < W * H; i += 32) dq[i] = qq[i];
@@ -1648,7 +1786,7 @@ __device__ __noinline__ void rc_chroma(int W, int H, RcShared<BD> &S, const GpBa
                         __syncthreads();
                         rc_write_pred<BD>(W, H, S, pl, c, cfl, alpha, dst, I.rpitch[pl], rc_cta());
                     } else {
-                        rc_final_quant<BD>(W, H, S, ee, pl, c, cfl, alpha, s, I.spitch[pl]);
+                        rc_final_quant<BD>(W, H, S, ee, pl, c, cfl, alpha, s, I.spitch[pl], P.rdoq ? lambda : 0.f);
                         rc_write_from_res(W, H, s, I.spitch[pl], rc_big(W, H) ? S.bigG->res : S.u.w[0].res, dst, I.rpitch[pl]);
                     }
                 } else {
@@ -1665,7 +1803,7 @@ __device__ __noinline__ void rc_chroma(int W, int H, RcShared<BD> &S, const GpBa
                     EvalIn et = ee;
                     et.skipCtx = sc; et.dcCtx = dc;
                     const Px *so = s + (size_t)oy * I.spitch[pl] + ox;
-                    rc_final_quant<BD>(W, H, S, et, pl, c, cfl, alpha, so, I.spitch[pl]);
+                    rc_final_quant<BD>(W, H, S, et, pl, c, cfl, alpha, so, I.spitch[pl], P.rdoq ? lambda : 0.f);
                     rc_write_from_res(W, H, so, I.spitch[pl], rc_big(W, H) ? S.bigG->res : S.u.w[0].res, dst, I.rpitch[pl]);
                 }
                 if (S.finEob > 0) {
@@ -1689,10 +1827,24 @@ __device__ __noinline__ void rc_chroma(int W, int H, RcShared<BD> &S, const GpBa
 // SS: chroma subsampling of the frames in sbList (1: 4:2:0 and monochrome, 0: 4:4:4 - monochrome frames may be
 // in either list, they have no chroma); gp_launch_recon launches one instantiation per layout.  BD: bit depth of
 // the batch.
-template <int SS, int BD>
-__global__ void __launch_bounds__(RC_NT, 4) k_recon(GpBatch B, GpParams P, const uint32_t *sbList) {
-    __shared__ RcShared<BD> S;
-    const uint32_t sb = sbList[blockIdx.x];
+enum class RcPass { Whole, Prefix, Suffix };
+
+// State that outlives one leaf. Reconstruction, context maps and the committed
+// record prefixes already live in their frame/SB slots. No scratch is retained.
+struct RcCheckpoint {
+    uint32_t bdm[3][18];
+    int nTxb, nCoef, nPal, nMap;
+    unsigned long long cycles;
+};
+
+template <int SS, int BD, RcPass Pass = RcPass::Whole>
+__device__ __forceinline__ void rc_superblock(const GpBatch &B, const GpParams &P,
+                                             uint32_t sb, RcShared<BD> &S, RcCheckpoint *checkpoint = nullptr,
+                                             int cut = 0, RcLumaPool pool = {}) {
+    const int nLeaves = B.leafCountW[sb];
+    if constexpr (Pass == RcPass::Suffix) {
+        if (cut >= nLeaves) return;
+    }
     const GpImage &I = B.img[B.sbImg[sb]];
     const uint32_t local = sb - I.sbBase;
     const int sbc = (int)(local % I.sbCols), sbr = (int)(local / I.sbCols);
@@ -1705,31 +1857,54 @@ __global__ void __launch_bounds__(RC_NT, 4) k_recon(GpBatch B, GpParams P, const
         for (int i = tid; i < (int)(sizeof(RcShared<BD>) / 4); i += RC_NT) ((uint32_t *)&S)[i] = 0x7F7F7F7Fu;
         __syncthreads();
     }
-    // clear_block_decoded_flags (spec): one thread per (plane, row) word
     if (tid < 3 * 18) {
-        const int p = tid / 18, yy = tid % 18 - 1;
-        const int subX = p ? SS : 0, subY = p ? SS : 0;
-        const int sbW4 = (miColEnd - sbc * 16) >> subX, sbH4 = (miRowEnd - sbr * 16) >> subY;
-        uint32_t w = 0;
-        for (int xx = -1; xx <= 16; xx++) {
-            int v;
-            if (yy < 0 && xx < sbW4) v = 1;
-            else if (xx < 0 && yy < sbH4) v = 1;
-            else v = 0;
-            if (yy == (16 >> subY) && xx == -1) v = 0;
-            w |= (uint32_t)v << (xx + 1);
+        const int p = tid / 18, row = tid % 18;
+        if constexpr (Pass == RcPass::Suffix) {
+            S.bdm[p][row] = checkpoint->bdm[p][row];
+        } else {
+            // clear_block_decoded_flags (spec): one thread per (plane, row) word
+            const int yy = row - 1;
+            const int subX = p ? SS : 0, subY = p ? SS : 0;
+            const int sbW4 = (miColEnd - sbc * 16) >> subX, sbH4 = (miRowEnd - sbr * 16) >> subY;
+            uint32_t w = 0;
+            for (int xx = -1; xx <= 16; xx++) {
+                int v;
+                if (yy < 0 && xx < sbW4) v = 1;
+                else if (xx < 0 && yy < sbH4) v = 1;
+                else v = 0;
+                if (yy == (16 >> subY) && xx == -1) v = 0;
+                w |= (uint32_t)v << (xx + 1);
+            }
+            S.bdm[p][row] = w;
         }
-        S.bdm[p][yy + 1] = w;
     }
-    const int nLeaves = B.leafCountW[sb];
-    if (tid == 0) { S.nTxb = 0; S.nCoef = 0; S.nPal = 0; S.nMap = 0; S.edgeFilter = I.edgeFilter; S.bigG = (RcBigScr *)((char *)B.bigScratch + (size_t)blockIdx.x * RC_CTA_BIG_BYTES); S.bigQ = (int16_t *)(S.bigG + RC_NW); }
+    if (tid == 0) {
+        if constexpr (Pass == RcPass::Prefix) {
+            if (pool.slots) pool.slots[blockIdx.x].count = 0;
+        }
+        if constexpr (Pass == RcPass::Suffix) {
+            S.nTxb = checkpoint->nTxb;
+            S.nCoef = checkpoint->nCoef;
+            S.nPal = checkpoint->nPal;
+            S.nMap = checkpoint->nMap;
+        } else {
+            S.nTxb = S.nCoef = S.nPal = S.nMap = 0;
+        }
+        S.edgeFilter = I.edgeFilter;
+        S.bigG = (RcBigScr *)((char *)B.bigScratch + (size_t)blockIdx.x * RC_CTA_BIG_BYTES);
+        S.bigQ = (int16_t *)(S.bigG + RC_NW);
+    }
     const int qidx = sb_qindex(I, sbx, sby);
     const BlockQ bq = block_q<BD>(I, qidx);
     const float lambda = gp_lambda<BD>(qidx, P.lambdaMul);
     const float *C = g_cost[I.qctx];
     __syncthreads();
     rc_tick(B, P, -1);
-    for (int li = 0; li < nLeaves; li++) {
+    const int begin = Pass == RcPass::Suffix ? cut : 0;
+    const int end = Pass == RcPass::Prefix ? min(cut, nLeaves) : nLeaves;
+    const bool emit_leaf = Pass == RcPass::Prefix && pool.slots && end < nLeaves;
+    const bool consume_leaf = Pass == RcPass::Suffix && pool.slots && pool.slots[blockIdx.x].count;
+    for (int li = begin; li < end + int(emit_leaf); li++) {
         const GpLeaf lf = B.leaves[(size_t)sb * GP_MAX_LEAVES + li];
         const int bsize = lf.bsize;
         const int x = sbx + lf.x4 * 4, y = sby + lf.y4 * 4;
@@ -1742,7 +1917,18 @@ __global__ void __launch_bounds__(RC_NT, 4) k_recon(GpBatch B, GpParams P, const
         const float lambdaB = lambda * ssim_scale(I, x, y, bw_px(bsize), bh_px(bsize));
         int yMode = 0, yDelta = 0, eobY = 0, yFi = 0, yTxDepth = 0, yPal = 0;
         const int txSz = AV1G_T(Max_Tx_Size_Rect)[bsize];
-rc_luma<BD>(AV1G_T(Tx_Width)[txSz], AV1G_T(Tx_Height)[txSz], S, B, P, sb, I, bsize, x, y, availU, availL, tb, bq, lambdaB, C, &yMode, &yDelta, &eobY, &yFi, &yTxDepth, &yPal);
+#ifdef GP_EXPERIMENTAL_RECON_CHECKPOINT
+        const bool emit = emit_leaf && li == end;
+        const bool consume = consume_leaf && li == begin;
+        const RcLumaBridge bridge{emit || consume ? pool : RcLumaPool{}, blockIdx.x, emit};
+        rc_luma<BD, BD == 8 && SS == 0, BD == 8 && SS == 0 && Pass != RcPass::Whole>(
+            AV1G_T(Tx_Width)[txSz], AV1G_T(Tx_Height)[txSz], S, B, P, sb, I, bsize, x, y, availU, availL, tb, bq,
+            lambdaB, C, &yMode, &yDelta, &eobY, &yFi, &yTxDepth, &yPal, bridge);
+        if (emit) break;
+#else
+        rc_luma<BD, BD == 8 && SS == 0>(AV1G_T(Tx_Width)[txSz], AV1G_T(Tx_Height)[txSz], S, B, P, sb, I, bsize, x, y,
+                                         availU, availL, tb, bq, lambdaB, C, &yMode, &yDelta, &eobY, &yFi, &yTxDepth, &yPal);
+#endif
         int uv = 0, duv = 0, aU = 0, aV = 0, eobU = 0, eobV = 0;
         if (hasChroma) {
             const int uvTx = av1g_uv_tx_size(bsize, SS, SS);
@@ -1797,12 +1983,36 @@ rc_chroma<SS, BD>(AV1G_T(Tx_Width)[uvTx], AV1G_T(Tx_Height)[uvTx], S, B, P, sb, 
         __syncthreads();
         rc_tick(B, P, 8);  // maps + block record
     }
+    if constexpr (Pass == RcPass::Prefix) {
+        if (end < nLeaves) {
+            if (tid < 3 * 18) checkpoint->bdm[tid / 18][tid % 18] = S.bdm[tid / 18][tid % 18];
+            if (tid == 0) {
+                checkpoint->nTxb = S.nTxb;
+                checkpoint->nCoef = S.nCoef;
+                checkpoint->nPal = S.nPal;
+                checkpoint->nMap = S.nMap;
+                checkpoint->cycles = P.profile && B.sbCyc ? clock64() - sbT0 : 0;
+            }
+            return;
+        }
+    }
     if (tid == 0) {
         GpSbOut o;
         memset(&o, 0, sizeof o);
         o.nBlocks = (uint32_t)nLeaves; o.nTxb = (uint32_t)S.nTxb; o.nCoeffs = (uint32_t)S.nCoef;
         o.nPal = (uint32_t)S.nPal; o.nMap = (uint32_t)S.nMap;
         B.sbOut[sb] = o;
-        if (P.profile && B.sbCyc) B.sbCyc[sb] = (uint32_t)min(clock64() - sbT0, 0xffffffffLL);
+        if constexpr (Pass == RcPass::Suffix) atomicAdd(&B.stats[GP_RECON_RESUMED_STAT], 1u);
+        if (P.profile && B.sbCyc) {
+            unsigned long long cycles = clock64() - sbT0;
+            if constexpr (Pass == RcPass::Suffix) cycles += checkpoint->cycles;
+            B.sbCyc[sb] = (uint32_t)min(cycles, 0xffffffffULL);
+        }
     }
+}
+
+template <int SS, int BD>
+__global__ void __launch_bounds__(RC_NT, 4) k_recon(GpBatch B, GpParams P, const uint32_t *sbList) {
+    __shared__ RcShared<BD> shared;
+    rc_superblock<SS, BD>(B, P, sbList[blockIdx.x], shared);
 }

@@ -1,3 +1,11 @@
+# IntraStill
+
+IntraStill — программный AV1-кодировщик на CUDA для архивирования статических изображений в AVIF. Для пакетного кодирования на Linux используйте цель `avif-archive`. [Руководство по сборке и кодированию](archive/README.md) · [Измерения](archive/RESULTS.md)
+
+## Базовый проект av1gpu v0.13.0
+
+Ниже сохранено руководство upstream с измерениями его собственных пресетов.
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/charts/banner-dark.svg">

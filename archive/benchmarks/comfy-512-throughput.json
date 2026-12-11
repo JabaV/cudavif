@@ -1,0 +1,35 @@
+{
+  "images": 512,
+  "mp": 577.450496,
+  "mp_min": 1.011712,
+  "mp_max": 1.4464,
+  "distinct_dimensions": 14,
+  "aspect_classes": {
+    "portrait": 243,
+    "tall": 242,
+    "wide": 27
+  },
+  "manifest_sha256": "641be63a07ea70db91697b02aa01289cfcbd794a29a2ff861499b9280212d5eb",
+  "encoder_sha256": "b2d04deca9d2cd22c34e157dae976969d9e8a31a775dea1744ca3a690bbdaea9",
+  "input": "local SDR RGB8 PNG",
+  "options": {
+    "engine": "full",
+    "format": "444",
+    "qindex": 48,
+    "search_batch_limit": 64,
+    "output_batch_limit": 512,
+    "output_batch_mib": 128
+  },
+  "elapsed_s": 50.3,
+  "includes": "PNG decode, color conversion, encode, mux, write",
+  "aom0_baseline_running": true,
+  "images_per_s": 10.178926441351889,
+  "mp_per_s": 11.480129145129226,
+  "peak_process_rss_kib": 983264,
+  "search_batch_actual_min": 48,
+  "search_batch_actual_max": 59,
+  "output_pool_images": 512,
+  "output_pool_bytes": 61624134,
+  "max_device_workspace_bytes": 2744161524,
+  "matched_dav1d_and_libaom_planes": 512
+}

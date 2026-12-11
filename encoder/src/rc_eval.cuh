@@ -15,6 +15,10 @@
 #pragma once
 #include "dev_tx.cuh"
 
+__device__ __forceinline__ float rc_luma_candidate_cost(const EvalOut &o, float lambda, float mode_bits) {
+    return fmaf(lambda, __fadd_rn(o.R, mode_bits), o.D);
+}
+
 // a lane group: lane l of G lanes, mask m (G = 16: the half-warp's 16 lanes)
 template <int G>
 struct RcLanes {
@@ -149,6 +153,40 @@ __device__ __forceinline__ void rc_fwd(const int16_t *res, float *tmp, int W, in
 #undef RC_FWD
 }
 
+__device__ __forceinline__ int rc_quantized_level(float x, int step, int den, float weight, const EvalIn &e) {
+    const float scaled = fabsf(x) * (float)den / (float)step;
+    const float offset = e.qmRnd ? __fmul_rn(e.rnd, weight) : e.rnd;
+    const int magnitude = scaled < e.zbin ? 0 : min(16383, (int)__fadd_rn(scaled, offset));
+    return x < 0 ? -magnitude : magnitude;
+}
+
+__device__ __forceinline__ EvalIn rc_quant_trial(EvalIn quant, int trial) {
+    if (trial == 1) {
+        quant.rnd = fmaxf(0.f, quant.rnd - 0.18f);
+        quant.zbin += 0.15f;
+    } else if (trial == 2) {
+        quant.rnd = fminf(0.8f, quant.rnd + 0.18f);
+        quant.zbin = fmaxf(0.f, quant.zbin - 0.15f);
+    }
+    return quant;
+}
+
+// Restore just the winning levels. The score already includes the full
+// distortion, scan and coefficient price, so those reductions are redundant.
+template <int G>
+__device__ __forceinline__ void rc_restore_levels(const float *tmp, int16_t *q, const EvalIn &e, int W, int H,
+                                                 const RcLanes<G> &L) {
+    const int tw = min(W, 32), n = tw * min(H, 32), lt = log2i(tw);
+    const int den = av1g_dq_denom(e.txSz);
+    for (int i = L.l; i < n; i += G) {
+        const float x = tmp[(i >> lt) * (W + 1) + (i & (tw - 1))];
+        const int step = av1g_qm_step(i == 0 ? e.dcQ : e.acQ, e.qm, i);
+        const float weight = e.qm ? 32.f / (float)e.qm[i] : 1.f;
+        q[i] = (int16_t)rc_quantized_level(x, step, den, weight, e);
+    }
+    L.sync();
+}
+
 // quantization + distortion + rate of tmp (warp_quant_rate_rt): levels into q, results in every lane of the group.
 // G = 16 only for n <= 64 (no 64-point transforms there).
 template <int BD, int G>
@@ -169,14 +207,11 @@ __device__ __forceinline__ void rc_quant_rate(const float *tmp, int16_t *q, cons
                 const int i = idx >> lt, j = idx & (tw - 1);
                 const float x = tmp[i * TS + j];
                 const int step = av1g_qm_step(idx == 0 ? e.dcQ : e.acQ, e.qm, idx);
-                const float a = fabsf(x) * (float)den / (float)step;
                 const float wr = e.qm ? 32.f / (float)e.qm[idx] : 1.f;
-                int l = a < e.zbin ? 0 : (int)__fadd_rn(a, e.qmRnd ? __fmul_rn(e.rnd, wr) : e.rnd);
-                l = min(l, 16383);
-                const int qv = x < 0 ? -l : l;
+                const int qv = rc_quantized_level(x, step, den, wr, e);
                 q[idx] = (int16_t)qv;
                 float dq = 0.f;
-                if (l) {   // av1g_dequant_coef<BD>(qv, step, den): its division of a non-negative value by den = 1, 2, 4 is a shift (F6)
+                if (qv) {   // av1g_dequant_coef<BD>(qv, step, den): its division of a non-negative value by den = 1, 2, 4 is a shift (F6)
                     const int32_t dqi = qv * step;
                     int32_t a2 = ((dqi < 0 ? -dqi : dqi) & 0xFFFFFF) >> dsh;
                     if (dqi < 0) a2 = -a2;
@@ -225,14 +260,45 @@ __device__ __forceinline__ void rc_quant_rate(const float *tmp, int16_t *q, cons
     o.eob = eob;
 }
 
-// Not inlined: inlined at every call site the evaluation ran with the caller's live state around it, and ptxas spilled
-// the quantizer's inputs (EvalIn fields, pointers) and reloaded them from local memory in every loop iteration (the hot
-// local-memory traffic of the closed loop).  As its own function it has the register file to itself; the call saves the
-// caller's registers once per task.  Arguments by value: a reference to a caller's local would be read from local memory.
+struct RcQuantChoice {
+    EvalOut result;
+    int trial;
+};
+
 template <int BD, int G>
-__device__ __noinline__ EvalOut rc_eval(const int16_t *res, float *tmp, int16_t *q, const EvalIn e, int W, int H, const RcLanes<G> L) {
+__device__ __forceinline__ RcQuantChoice rc_choose_quant_trial(const float *tmp, int16_t *q, const EvalIn &e, int W, int H,
+                                                               const RcLanes<G> &L, float quantLambda) {
     EvalOut o;
+    float bestCost = GP_INF;
+    int best = 0;
+    EvalOut winner{};
+    for (int trial = 0; trial < 3; ++trial) {
+        const EvalIn quant = rc_quant_trial(e, trial);
+        rc_quant_rate<BD, G>(tmp, q, quant, o, W, H, L);
+        const float cost = fmaf(quantLambda, o.R, o.D);
+        if (cost < bestCost) {
+            bestCost = cost;
+            best = trial;
+            winner = o;
+        }
+        L.sync();
+    }
+    return {winner, best};
+}
+
+// Not inlined: it keeps the caller's live state out of the quantizer's register
+// allocation. Pass EvalIn by value to avoid repeated loads from the caller's stack.
+template <int BD, int G>
+__device__ __noinline__ EvalOut rc_eval(const int16_t *res, float *tmp, int16_t *q, const EvalIn e, int W, int H, const RcLanes<G> L,
+                                       float quantLambda = 0.f) {
     rc_fwd<G>(res, tmp, W, H, e.txSz, e.txType, L);
-    rc_quant_rate<BD, G>(tmp, q, e, o, W, H, L);
-    return o;
+    if (quantLambda <= 0.f) {
+        EvalOut o;
+        rc_quant_rate<BD, G>(tmp, q, e, o, W, H, L);
+        return o;
+    }
+    const auto choice = rc_choose_quant_trial<BD, G>(tmp, q, e, W, H, L, quantLambda);
+    if (choice.trial != 2)
+        rc_restore_levels<G>(tmp, q, rc_quant_trial(e, choice.trial), W, H, L);
+    return choice.result;
 }

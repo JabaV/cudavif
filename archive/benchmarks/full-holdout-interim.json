@@ -1,0 +1,1895 @@
+{
+  "selection": "First completed libaom curves, interim coverage",
+  "frozen": {
+    "cases": {
+      "full": {
+        "bin": "build-hq/archive/avif-archive"
+      },
+      "tree_cfl_prior": {
+        "bin": "build-refs/goal-search/tree-cfl/encoder",
+        "COEFF_COLORS": 5,
+        "PARALLEL_TREE": 0.87,
+        "CFL_RD": 2,
+        "COUNTS": "build-refs/goal-search/reference-rate/counts.txt",
+        "PRIOR": 500,
+        "SCOPE": 0
+      }
+    },
+    "sha256": {
+      "full": "6426ac78214a32ed620fe21d27ec97754ee64eb5124544b0e8c7c3829b424134",
+      "tree_cfl_prior": "620037492a0adcfb437418c3b49cd9e03acb182cf72a1046fc1b9b216be09535"
+    },
+    "counts_sha256": "39ac43870ff300195ac3bc5f27e607e7e50832e72c4d141f47200437e58fb2f8"
+  },
+  "results": {
+    "comfy": {
+      "images": 22,
+      "anchor_points": 132,
+      "all_decoded_with_two_decoders": true,
+      "snapshot_manifest_sha256": "4b64160f21d432d3f43875e051e452818b22f7234114bfd104cee4b5806fb5e9",
+      "configurations_vs_libaom": {
+        "full": {
+          "ssimulacra2": {
+            "images": 22,
+            "missing": 0,
+            "percent": 9.591355621437787,
+            "ci95": [
+              8.31102803881733,
+              10.879634359578262
+            ]
+          },
+          "neg_butteraugli": {
+            "images": 22,
+            "missing": 0,
+            "percent": 19.5442131171883,
+            "ci95": [
+              15.996770426694754,
+              23.301984267828686
+            ]
+          },
+          "ssim_y": {
+            "images": 22,
+            "missing": 0,
+            "percent": 6.564702028128562,
+            "ci95": [
+              5.7533763936204405,
+              7.385722893439994
+            ]
+          }
+        },
+        "tree_cfl_prior": {
+          "ssimulacra2": {
+            "images": 22,
+            "missing": 0,
+            "percent": 8.199557886832217,
+            "ci95": [
+              6.954701680404544,
+              9.472418254796658
+            ]
+          },
+          "neg_butteraugli": {
+            "images": 22,
+            "missing": 0,
+            "percent": 18.26056446370827,
+            "ci95": [
+              14.895952207929044,
+              21.887298786377684
+            ]
+          },
+          "ssim_y": {
+            "images": 22,
+            "missing": 0,
+            "percent": 6.058988223099533,
+            "ci95": [
+              5.2272220703586765,
+              6.883176239147856
+            ]
+          }
+        }
+      },
+      "tree_cfl_prior_vs_full": {
+        "ssimulacra2": {
+          "images": 22,
+          "missing": 0,
+          "percent": -1.2851397477251927,
+          "ci95": [
+            -1.5946435819702836,
+            -0.9653021141628698
+          ]
+        },
+        "neg_butteraugli": {
+          "images": 22,
+          "missing": 0,
+          "percent": -1.0344118674112506,
+          "ci95": [
+            -2.4402481017201563,
+            0.30609384754741736
+          ]
+        },
+        "ssim_y": {
+          "images": 22,
+          "missing": 0,
+          "percent": -0.47346097843255774,
+          "ci95": [
+            -0.604487598032312,
+            -0.34722627935211203
+          ]
+        }
+      }
+    },
+    "photo": {
+      "images": 2,
+      "anchor_points": 12,
+      "all_decoded_with_two_decoders": true,
+      "snapshot_manifest_sha256": "27224594dc4aad606811551d9cc2568af97d98a7b4dbc4a60faf6058e3a99200",
+      "configurations_vs_libaom": {
+        "full": {
+          "ssimulacra2": {
+            "images": 2,
+            "missing": 0,
+            "percent": 3.7428810813113196,
+            "ci95": [
+              2.750051818229538,
+              4.745303623697478
+            ]
+          },
+          "neg_butteraugli": {
+            "images": 2,
+            "missing": 0,
+            "percent": 25.0601183327135,
+            "ci95": [
+              6.614911527497689,
+              46.69648901184417
+            ]
+          },
+          "ssim_y": {
+            "images": 2,
+            "missing": 0,
+            "percent": 6.061014126488453,
+            "ci95": [
+              5.558582518977513,
+              6.565837178770646
+            ]
+          }
+        },
+        "tree_cfl_prior": {
+          "ssimulacra2": {
+            "images": 2,
+            "missing": 0,
+            "percent": 2.3126841645833967,
+            "ci95": [
+              1.6746708335781073,
+              2.9547010591822844
+            ]
+          },
+          "neg_butteraugli": {
+            "images": 2,
+            "missing": 0,
+            "percent": 22.414178028564628,
+            "ci95": [
+              6.495615059594365,
+              40.71218776494658
+            ]
+          },
+          "ssim_y": {
+            "images": 2,
+            "missing": 0,
+            "percent": 5.57169333037858,
+            "ci95": [
+              5.492754303715714,
+              5.6506914262161185
+            ]
+          }
+        }
+      },
+      "tree_cfl_prior_vs_full": {
+        "ssimulacra2": {
+          "images": 2,
+          "missing": 0,
+          "percent": -1.2411134803183532,
+          "ci95": [
+            -1.4941775722114163,
+            -0.9873992600062051
+          ]
+        },
+        "neg_butteraugli": {
+          "images": 2,
+          "missing": 0,
+          "percent": -1.6620645633799023,
+          "ci95": [
+            -3.364266355207236,
+            0.07012086732319733
+          ]
+        },
+        "ssim_y": {
+          "images": 2,
+          "missing": 0,
+          "percent": -0.31919638320583144,
+          "ci95": [
+            -0.6863924233738065,
+            0.04935730507507736
+          ]
+        }
+      }
+    }
+  },
+  "comfy_snapshot_composition": {
+    "full": {
+      "count": 512,
+      "aspects": {
+        "portrait": 243,
+        "tall": 242,
+        "wide": 27
+      },
+      "mp_median": 1.071616,
+      "bpp_qindex48_median": 0.6731002232340955,
+      "bpp_qindex48_mean": 0.8574642062760715
+    },
+    "interim": {
+      "count": 22,
+      "aspects": {
+        "portrait": 8,
+        "tall": 7,
+        "wide": 7
+      },
+      "mp_median": 1.071616,
+      "bpp_qindex48_median": 0.597149329280249,
+      "bpp_qindex48_mean": 0.772232961296747
+    },
+    "max_manifest_position_in_interim": 22
+  },
+  "comfy_independent_campaign_checkpoint": {
+    "images_total": 512,
+    "matched": 43,
+    "composition": {
+      "portrait": 15,
+      "tall": 14,
+      "wide": 14
+    },
+    "aomenc_sha256": "cc21b30e74b7b83e7b75bf33fd9275e9634ce4f6266a6de11398b4e725dd3135",
+    "encoder_sha256": {
+      "full": "6426ac78214a32ed620fe21d27ec97754ee64eb5124544b0e8c7c3829b424134",
+      "tree-cfl-prior": "620037492a0adcfb437418c3b49cd9e03acb182cf72a1046fc1b9b216be09535"
+    },
+    "metrics_vs_libaom": {
+      "full": {
+        "all": {
+          "ssimulacra2": {
+            "images": 43,
+            "comparable": 43,
+            "percent": 9.546252418981153,
+            "ci95": [
+              8.692732892125404,
+              10.347521046559804
+            ]
+          },
+          "negative_butteraugli": {
+            "images": 43,
+            "comparable": 43,
+            "percent": 19.35728455609434,
+            "ci95": [
+              16.638282552229665,
+              22.04682526331666
+            ]
+          }
+        },
+        "aspect:portrait": {
+          "ssimulacra2": {
+            "images": 15,
+            "comparable": 15,
+            "percent": 9.469666125643581,
+            "ci95": [
+              8.110944969277357,
+              10.816343721879925
+            ]
+          },
+          "negative_butteraugli": {
+            "images": 15,
+            "comparable": 15,
+            "percent": 22.835809699278112,
+            "ci95": [
+              18.972375956161834,
+              26.626285579173835
+            ]
+          }
+        },
+        "aspect:tall": {
+          "ssimulacra2": {
+            "images": 14,
+            "comparable": 14,
+            "percent": 9.103294230951535,
+            "ci95": [
+              7.564795382050242,
+              10.619584008760766
+            ]
+          },
+          "negative_butteraugli": {
+            "images": 14,
+            "comparable": 14,
+            "percent": 17.009171355127567,
+            "ci95": [
+              11.759839462978002,
+              22.799355160951485
+            ]
+          }
+        },
+        "aspect:wide": {
+          "ssimulacra2": {
+            "images": 14,
+            "comparable": 14,
+            "percent": 10.073458605340358,
+            "ci95": [
+              8.690991161087185,
+              11.314177739851145
+            ]
+          },
+          "negative_butteraugli": {
+            "images": 14,
+            "comparable": 14,
+            "percent": 18.06216565705357,
+            "ci95": [
+              14.199686689361979,
+              22.493926520970255
+            ]
+          }
+        },
+        "mp:1": {
+          "ssimulacra2": {
+            "images": 43,
+            "comparable": 43,
+            "percent": 9.546252418981153,
+            "ci95": [
+              8.692732892125404,
+              10.347521046559804
+            ]
+          },
+          "negative_butteraugli": {
+            "images": 43,
+            "comparable": 43,
+            "percent": 19.35728455609434,
+            "ci95": [
+              16.638282552229665,
+              22.04682526331666
+            ]
+          }
+        },
+        "mp:1/aspect:portrait": {
+          "ssimulacra2": {
+            "images": 15,
+            "comparable": 15,
+            "percent": 9.469666125643581,
+            "ci95": [
+              8.110944969277357,
+              10.816343721879925
+            ]
+          },
+          "negative_butteraugli": {
+            "images": 15,
+            "comparable": 15,
+            "percent": 22.835809699278112,
+            "ci95": [
+              18.972375956161834,
+              26.626285579173835
+            ]
+          }
+        },
+        "mp:1/aspect:tall": {
+          "ssimulacra2": {
+            "images": 14,
+            "comparable": 14,
+            "percent": 9.103294230951535,
+            "ci95": [
+              7.564795382050242,
+              10.619584008760766
+            ]
+          },
+          "negative_butteraugli": {
+            "images": 14,
+            "comparable": 14,
+            "percent": 17.009171355127567,
+            "ci95": [
+              11.759839462978002,
+              22.799355160951485
+            ]
+          }
+        },
+        "mp:1/aspect:wide": {
+          "ssimulacra2": {
+            "images": 14,
+            "comparable": 14,
+            "percent": 10.073458605340358,
+            "ci95": [
+              8.690991161087185,
+              11.314177739851145
+            ]
+          },
+          "negative_butteraugli": {
+            "images": 14,
+            "comparable": 14,
+            "percent": 18.06216565705357,
+            "ci95": [
+              14.199686689361979,
+              22.493926520970255
+            ]
+          }
+        }
+      },
+      "tree-cfl-prior": {
+        "all": {
+          "ssimulacra2": {
+            "images": 43,
+            "comparable": 43,
+            "percent": 8.02304961448696,
+            "ci95": [
+              7.17396997144268,
+              8.838351021763511
+            ]
+          },
+          "negative_butteraugli": {
+            "images": 43,
+            "comparable": 43,
+            "percent": 17.345245149938503,
+            "ci95": [
+              14.389247879438463,
+              20.205888413610786
+            ]
+          }
+        },
+        "aspect:portrait": {
+          "ssimulacra2": {
+            "images": 15,
+            "comparable": 15,
+            "percent": 7.732862547030001,
+            "ci95": [
+              6.4252719068713935,
+              9.13850349486398
+            ]
+          },
+          "negative_butteraugli": {
+            "images": 15,
+            "comparable": 15,
+            "percent": 20.50583010075574,
+            "ci95": [
+              16.13781052825428,
+              24.519758713637053
+            ]
+          }
+        },
+        "aspect:tall": {
+          "ssimulacra2": {
+            "images": 14,
+            "comparable": 14,
+            "percent": 7.661755487231928,
+            "ci95": [
+              6.062407637944344,
+              9.182072711178375
+            ]
+          },
+          "negative_butteraugli": {
+            "images": 14,
+            "comparable": 14,
+            "percent": 15.004312339524418,
+            "ci95": [
+              8.749019520095374,
+              20.879890125354706
+            ]
+          }
+        },
+        "aspect:wide": {
+          "ssimulacra2": {
+            "images": 14,
+            "comparable": 14,
+            "percent": 8.69838462279138,
+            "ci95": [
+              7.352387887205143,
+              9.929054911612493
+            ]
+          },
+          "negative_butteraugli": {
+            "images": 14,
+            "comparable": 14,
+            "percent": 16.37235869420245,
+            "ci95": [
+              12.405410051143564,
+              20.552439036868854
+            ]
+          }
+        },
+        "mp:1": {
+          "ssimulacra2": {
+            "images": 43,
+            "comparable": 43,
+            "percent": 8.02304961448696,
+            "ci95": [
+              7.17396997144268,
+              8.838351021763511
+            ]
+          },
+          "negative_butteraugli": {
+            "images": 43,
+            "comparable": 43,
+            "percent": 17.345245149938503,
+            "ci95": [
+              14.389247879438463,
+              20.205888413610786
+            ]
+          }
+        },
+        "mp:1/aspect:portrait": {
+          "ssimulacra2": {
+            "images": 15,
+            "comparable": 15,
+            "percent": 7.732862547030001,
+            "ci95": [
+              6.4252719068713935,
+              9.13850349486398
+            ]
+          },
+          "negative_butteraugli": {
+            "images": 15,
+            "comparable": 15,
+            "percent": 20.50583010075574,
+            "ci95": [
+              16.13781052825428,
+              24.519758713637053
+            ]
+          }
+        },
+        "mp:1/aspect:tall": {
+          "ssimulacra2": {
+            "images": 14,
+            "comparable": 14,
+            "percent": 7.661755487231928,
+            "ci95": [
+              6.062407637944344,
+              9.182072711178375
+            ]
+          },
+          "negative_butteraugli": {
+            "images": 14,
+            "comparable": 14,
+            "percent": 15.004312339524418,
+            "ci95": [
+              8.749019520095374,
+              20.879890125354706
+            ]
+          }
+        },
+        "mp:1/aspect:wide": {
+          "ssimulacra2": {
+            "images": 14,
+            "comparable": 14,
+            "percent": 8.69838462279138,
+            "ci95": [
+              7.352387887205143,
+              9.929054911612493
+            ]
+          },
+          "negative_butteraugli": {
+            "images": 14,
+            "comparable": 14,
+            "percent": 16.37235869420245,
+            "ci95": [
+              12.405410051143564,
+              20.552439036868854
+            ]
+          }
+        }
+      }
+    },
+    "tree_vs_full": {
+      "ssimulacra2": {
+        "images": 43,
+        "missing": 0,
+        "percent": -1.3860675467380779,
+        "ci95": [
+          -1.6719292387236455,
+          -1.1097791331091111
+        ]
+      },
+      "negative_butteraugli": {
+        "images": 43,
+        "missing": 0,
+        "percent": -1.4102152112649935,
+        "ci95": [
+          -2.542699201444584,
+          -0.29668125108772664
+        ]
+      }
+    },
+    "verified_cuda_pts": 516
+  },
+  "resumed_campaign_checkpoint": {
+    "comfy": {
+      "images_total": 512,
+      "anchors_complete": 59,
+      "cuda": {
+        "full": {
+          "points": 819,
+          "complete_curves": 108
+        },
+        "tree-cfl-prior": {
+          "points": 648,
+          "complete_curves": 108
+        }
+      },
+      "matched": 59,
+      "matched_ids": [
+        "c6474ff4d0d5038219be",
+        "b19bfc160362d406930c",
+        "5140fcb8cae7f25781f2",
+        "1d119cdff263cdff5eac",
+        "5f7e05fe87db56fc7cc3",
+        "539083845fe3697c57f2",
+        "f782b36e3ff4f49a1ccc",
+        "0c0089c0034cadaf4ee6",
+        "ed8297e051bb6f374510",
+        "1d3f04aab3dd63df1b8d",
+        "85302be45effa884d966",
+        "ff13865359ff61904d1d",
+        "2ee3c1f46762739581bd",
+        "2f9c7f86387c95ab039e",
+        "1224b1009f21642b0653",
+        "1e75ba00824b279b9033",
+        "b7f9a7c8735e754ea4f6",
+        "efcc4baca5a4dd4ae93d",
+        "52a5077267e6141d9fef",
+        "82048ddaf5308ab938e6",
+        "3c562ab19e81f16fdcb0",
+        "098cc3a86692aab404db",
+        "0758c6a6cbddfd19f46e",
+        "6e9757808813e548c13e",
+        "4e36d8c138f795898428",
+        "011e78d1b0b695bdb593",
+        "be5573affe9f938146b8",
+        "d879fca2f2718656dfc4",
+        "b62d685921eca60a81ae",
+        "ea544171c398424b632d",
+        "dc479295c3c542cfcda6",
+        "bb311166ad7c13f687d9",
+        "26a7f3258bfbdc75d7d5",
+        "5a4be8149d2d0a9b7100",
+        "4e4e08602fdab5144737",
+        "6f61b5593da24f080aa8",
+        "fb1e4e6e86afca034ac0",
+        "a88f9df817fab1c85be7",
+        "c32f8d51caddacea1b5b",
+        "b5e1d5319a2716749834",
+        "520e68ead5923763d89d",
+        "25d4b47372636d48d293",
+        "cecd606084fdda33996d",
+        "2d916b2ec450a3defc63",
+        "97289101bf7d29833682",
+        "8f494221594c3d14c73a",
+        "43c608c83675cc0dfa49",
+        "9214ed46310832cbc31c",
+        "f90327eef3f25563fd3c",
+        "d64d9237df2a7264bb8b",
+        "62dcf1b6d18131fbed8e",
+        "976eaad7311e27bd9820",
+        "438d590d230733332178",
+        "061b92a14e79b404997f",
+        "1425ad29151008c2ac1c",
+        "3174d463867a1a0e6975",
+        "29a29dd2aaf5cbfb0aa8",
+        "abcce9d88029164658ef",
+        "59b50469dc2bc73c84e8"
+      ],
+      "aspect": {
+        "portrait": 20,
+        "tall": 19,
+        "wide": 20
+      },
+      "mp": {
+        "1": 59
+      },
+      "vs_libaom": {
+        "full": {
+          "all": {
+            "ssimulacra2": {
+              "images": 59,
+              "comparable": 59,
+              "percent": 10.17448718688219,
+              "ci95": [
+                9.319874432698043,
+                11.173876826909918
+              ]
+            },
+            "negative_butteraugli": {
+              "images": 59,
+              "comparable": 59,
+              "percent": 19.252911172329977,
+              "ci95": [
+                16.836453894514953,
+                21.768689939879316
+              ]
+            }
+          },
+          "aspect:portrait": {
+            "ssimulacra2": {
+              "images": 20,
+              "comparable": 20,
+              "percent": 9.788139775336145,
+              "ci95": [
+                8.561354977153842,
+                10.98324624761936
+              ]
+            },
+            "negative_butteraugli": {
+              "images": 20,
+              "comparable": 20,
+              "percent": 21.90219906470571,
+              "ci95": [
+                18.80202681228586,
+                25.180824424149318
+              ]
+            }
+          },
+          "aspect:tall": {
+            "ssimulacra2": {
+              "images": 19,
+              "comparable": 19,
+              "percent": 10.773781877747973,
+              "ci95": [
+                8.720922310319283,
+                13.479227907681501
+              ]
+            },
+            "negative_butteraugli": {
+              "images": 19,
+              "comparable": 19,
+              "percent": 19.552325924663176,
+              "ci95": [
+                14.727707715373834,
+                24.874413147369278
+              ]
+            }
+          },
+          "aspect:wide": {
+            "ssimulacra2": {
+              "images": 20,
+              "comparable": 20,
+              "percent": 9.993874677724103,
+              "ci95": [
+                8.887494155035107,
+                10.932592508340793
+              ]
+            },
+            "negative_butteraugli": {
+              "images": 20,
+              "comparable": 20,
+              "percent": 16.383617261778955,
+              "ci95": [
+                12.832233440491992,
+                19.994269737039268
+              ]
+            }
+          },
+          "mp:1": {
+            "ssimulacra2": {
+              "images": 59,
+              "comparable": 59,
+              "percent": 10.17448718688219,
+              "ci95": [
+                9.319874432698043,
+                11.173876826909918
+              ]
+            },
+            "negative_butteraugli": {
+              "images": 59,
+              "comparable": 59,
+              "percent": 19.252911172329977,
+              "ci95": [
+                16.836453894514953,
+                21.768689939879316
+              ]
+            }
+          },
+          "mp:1/aspect:portrait": {
+            "ssimulacra2": {
+              "images": 20,
+              "comparable": 20,
+              "percent": 9.788139775336145,
+              "ci95": [
+                8.561354977153842,
+                10.98324624761936
+              ]
+            },
+            "negative_butteraugli": {
+              "images": 20,
+              "comparable": 20,
+              "percent": 21.90219906470571,
+              "ci95": [
+                18.80202681228586,
+                25.180824424149318
+              ]
+            }
+          },
+          "mp:1/aspect:tall": {
+            "ssimulacra2": {
+              "images": 19,
+              "comparable": 19,
+              "percent": 10.773781877747973,
+              "ci95": [
+                8.720922310319283,
+                13.479227907681501
+              ]
+            },
+            "negative_butteraugli": {
+              "images": 19,
+              "comparable": 19,
+              "percent": 19.552325924663176,
+              "ci95": [
+                14.727707715373834,
+                24.874413147369278
+              ]
+            }
+          },
+          "mp:1/aspect:wide": {
+            "ssimulacra2": {
+              "images": 20,
+              "comparable": 20,
+              "percent": 9.993874677724103,
+              "ci95": [
+                8.887494155035107,
+                10.932592508340793
+              ]
+            },
+            "negative_butteraugli": {
+              "images": 20,
+              "comparable": 20,
+              "percent": 16.383617261778955,
+              "ci95": [
+                12.832233440491992,
+                19.994269737039268
+              ]
+            }
+          }
+        },
+        "tree-cfl-prior": {
+          "all": {
+            "ssimulacra2": {
+              "images": 59,
+              "comparable": 59,
+              "percent": 8.491018052601726,
+              "ci95": [
+                7.635266307933812,
+                9.419489110811252
+              ]
+            },
+            "negative_butteraugli": {
+              "images": 59,
+              "comparable": 59,
+              "percent": 17.23462749302743,
+              "ci95": [
+                14.591123918126648,
+                19.828217418112125
+              ]
+            }
+          },
+          "aspect:portrait": {
+            "ssimulacra2": {
+              "images": 20,
+              "comparable": 20,
+              "percent": 7.9179447168260015,
+              "ci95": [
+                6.72989003902586,
+                9.09037553543392
+              ]
+            },
+            "negative_butteraugli": {
+              "images": 20,
+              "comparable": 20,
+              "percent": 19.972334626464995,
+              "ci95": [
+                16.09524123091145,
+                24.644722741985415
+              ]
+            }
+          },
+          "aspect:tall": {
+            "ssimulacra2": {
+              "images": 19,
+              "comparable": 19,
+              "percent": 9.029603088907114,
+              "ci95": [
+                7.010297358798414,
+                11.693268725117928
+              ]
+            },
+            "negative_butteraugli": {
+              "images": 19,
+              "comparable": 19,
+              "percent": 17.53017459459739,
+              "ci95": [
+                12.571520893239589,
+                23.001151169414083
+              ]
+            }
+          },
+          "aspect:wide": {
+            "ssimulacra2": {
+              "images": 20,
+              "comparable": 20,
+              "percent": 8.555239330976438,
+              "ci95": [
+                7.564630571886484,
+                9.466677574776233
+              ]
+            },
+            "negative_butteraugli": {
+              "images": 20,
+              "comparable": 20,
+              "percent": 14.285703413032676,
+              "ci95": [
+                10.43264577058697,
+                18.13422925097043
+              ]
+            }
+          },
+          "mp:1": {
+            "ssimulacra2": {
+              "images": 59,
+              "comparable": 59,
+              "percent": 8.491018052601726,
+              "ci95": [
+                7.635266307933812,
+                9.419489110811252
+              ]
+            },
+            "negative_butteraugli": {
+              "images": 59,
+              "comparable": 59,
+              "percent": 17.23462749302743,
+              "ci95": [
+                14.591123918126648,
+                19.828217418112125
+              ]
+            }
+          },
+          "mp:1/aspect:portrait": {
+            "ssimulacra2": {
+              "images": 20,
+              "comparable": 20,
+              "percent": 7.9179447168260015,
+              "ci95": [
+                6.72989003902586,
+                9.09037553543392
+              ]
+            },
+            "negative_butteraugli": {
+              "images": 20,
+              "comparable": 20,
+              "percent": 19.972334626464995,
+              "ci95": [
+                16.09524123091145,
+                24.644722741985415
+              ]
+            }
+          },
+          "mp:1/aspect:tall": {
+            "ssimulacra2": {
+              "images": 19,
+              "comparable": 19,
+              "percent": 9.029603088907114,
+              "ci95": [
+                7.010297358798414,
+                11.693268725117928
+              ]
+            },
+            "negative_butteraugli": {
+              "images": 19,
+              "comparable": 19,
+              "percent": 17.53017459459739,
+              "ci95": [
+                12.571520893239589,
+                23.001151169414083
+              ]
+            }
+          },
+          "mp:1/aspect:wide": {
+            "ssimulacra2": {
+              "images": 20,
+              "comparable": 20,
+              "percent": 8.555239330976438,
+              "ci95": [
+                7.564630571886484,
+                9.466677574776233
+              ]
+            },
+            "negative_butteraugli": {
+              "images": 20,
+              "comparable": 20,
+              "percent": 14.285703413032676,
+              "ci95": [
+                10.43264577058697,
+                18.13422925097043
+              ]
+            }
+          }
+        }
+      },
+      "vs_libaom_available": {
+        "full": {
+          "count": 59,
+          "ids": [
+            "c6474ff4d0d5038219be",
+            "b19bfc160362d406930c",
+            "5140fcb8cae7f25781f2",
+            "1d119cdff263cdff5eac",
+            "5f7e05fe87db56fc7cc3",
+            "539083845fe3697c57f2",
+            "f782b36e3ff4f49a1ccc",
+            "0c0089c0034cadaf4ee6",
+            "ed8297e051bb6f374510",
+            "1d3f04aab3dd63df1b8d",
+            "85302be45effa884d966",
+            "ff13865359ff61904d1d",
+            "2ee3c1f46762739581bd",
+            "2f9c7f86387c95ab039e",
+            "1224b1009f21642b0653",
+            "1e75ba00824b279b9033",
+            "b7f9a7c8735e754ea4f6",
+            "efcc4baca5a4dd4ae93d",
+            "52a5077267e6141d9fef",
+            "82048ddaf5308ab938e6",
+            "3c562ab19e81f16fdcb0",
+            "098cc3a86692aab404db",
+            "0758c6a6cbddfd19f46e",
+            "6e9757808813e548c13e",
+            "4e36d8c138f795898428",
+            "011e78d1b0b695bdb593",
+            "be5573affe9f938146b8",
+            "d879fca2f2718656dfc4",
+            "b62d685921eca60a81ae",
+            "ea544171c398424b632d",
+            "dc479295c3c542cfcda6",
+            "bb311166ad7c13f687d9",
+            "26a7f3258bfbdc75d7d5",
+            "5a4be8149d2d0a9b7100",
+            "4e4e08602fdab5144737",
+            "6f61b5593da24f080aa8",
+            "fb1e4e6e86afca034ac0",
+            "a88f9df817fab1c85be7",
+            "c32f8d51caddacea1b5b",
+            "b5e1d5319a2716749834",
+            "520e68ead5923763d89d",
+            "25d4b47372636d48d293",
+            "cecd606084fdda33996d",
+            "2d916b2ec450a3defc63",
+            "97289101bf7d29833682",
+            "8f494221594c3d14c73a",
+            "43c608c83675cc0dfa49",
+            "9214ed46310832cbc31c",
+            "f90327eef3f25563fd3c",
+            "d64d9237df2a7264bb8b",
+            "62dcf1b6d18131fbed8e",
+            "976eaad7311e27bd9820",
+            "438d590d230733332178",
+            "061b92a14e79b404997f",
+            "1425ad29151008c2ac1c",
+            "3174d463867a1a0e6975",
+            "29a29dd2aaf5cbfb0aa8",
+            "abcce9d88029164658ef",
+            "59b50469dc2bc73c84e8"
+          ],
+          "mp": {
+            "1": 59
+          },
+          "aspect": {
+            "portrait": 20,
+            "tall": 19,
+            "wide": 20
+          },
+          "summary": {
+            "all": {
+              "ssimulacra2": {
+                "images": 59,
+                "comparable": 59,
+                "percent": 10.17448718688219,
+                "ci95": [
+                  9.319874432698043,
+                  11.173876826909918
+                ]
+              },
+              "negative_butteraugli": {
+                "images": 59,
+                "comparable": 59,
+                "percent": 19.252911172329977,
+                "ci95": [
+                  16.836453894514953,
+                  21.768689939879316
+                ]
+              }
+            },
+            "aspect:portrait": {
+              "ssimulacra2": {
+                "images": 20,
+                "comparable": 20,
+                "percent": 9.788139775336145,
+                "ci95": [
+                  8.561354977153842,
+                  10.98324624761936
+                ]
+              },
+              "negative_butteraugli": {
+                "images": 20,
+                "comparable": 20,
+                "percent": 21.90219906470571,
+                "ci95": [
+                  18.80202681228586,
+                  25.180824424149318
+                ]
+              }
+            },
+            "aspect:tall": {
+              "ssimulacra2": {
+                "images": 19,
+                "comparable": 19,
+                "percent": 10.773781877747973,
+                "ci95": [
+                  8.720922310319283,
+                  13.479227907681501
+                ]
+              },
+              "negative_butteraugli": {
+                "images": 19,
+                "comparable": 19,
+                "percent": 19.552325924663176,
+                "ci95": [
+                  14.727707715373834,
+                  24.874413147369278
+                ]
+              }
+            },
+            "aspect:wide": {
+              "ssimulacra2": {
+                "images": 20,
+                "comparable": 20,
+                "percent": 9.993874677724103,
+                "ci95": [
+                  8.887494155035107,
+                  10.932592508340793
+                ]
+              },
+              "negative_butteraugli": {
+                "images": 20,
+                "comparable": 20,
+                "percent": 16.383617261778955,
+                "ci95": [
+                  12.832233440491992,
+                  19.994269737039268
+                ]
+              }
+            },
+            "mp:1": {
+              "ssimulacra2": {
+                "images": 59,
+                "comparable": 59,
+                "percent": 10.17448718688219,
+                "ci95": [
+                  9.319874432698043,
+                  11.173876826909918
+                ]
+              },
+              "negative_butteraugli": {
+                "images": 59,
+                "comparable": 59,
+                "percent": 19.252911172329977,
+                "ci95": [
+                  16.836453894514953,
+                  21.768689939879316
+                ]
+              }
+            },
+            "mp:1/aspect:portrait": {
+              "ssimulacra2": {
+                "images": 20,
+                "comparable": 20,
+                "percent": 9.788139775336145,
+                "ci95": [
+                  8.561354977153842,
+                  10.98324624761936
+                ]
+              },
+              "negative_butteraugli": {
+                "images": 20,
+                "comparable": 20,
+                "percent": 21.90219906470571,
+                "ci95": [
+                  18.80202681228586,
+                  25.180824424149318
+                ]
+              }
+            },
+            "mp:1/aspect:tall": {
+              "ssimulacra2": {
+                "images": 19,
+                "comparable": 19,
+                "percent": 10.773781877747973,
+                "ci95": [
+                  8.720922310319283,
+                  13.479227907681501
+                ]
+              },
+              "negative_butteraugli": {
+                "images": 19,
+                "comparable": 19,
+                "percent": 19.552325924663176,
+                "ci95": [
+                  14.727707715373834,
+                  24.874413147369278
+                ]
+              }
+            },
+            "mp:1/aspect:wide": {
+              "ssimulacra2": {
+                "images": 20,
+                "comparable": 20,
+                "percent": 9.993874677724103,
+                "ci95": [
+                  8.887494155035107,
+                  10.932592508340793
+                ]
+              },
+              "negative_butteraugli": {
+                "images": 20,
+                "comparable": 20,
+                "percent": 16.383617261778955,
+                "ci95": [
+                  12.832233440491992,
+                  19.994269737039268
+                ]
+              }
+            }
+          }
+        },
+        "tree-cfl-prior": {
+          "count": 59,
+          "ids": [
+            "c6474ff4d0d5038219be",
+            "b19bfc160362d406930c",
+            "5140fcb8cae7f25781f2",
+            "1d119cdff263cdff5eac",
+            "5f7e05fe87db56fc7cc3",
+            "539083845fe3697c57f2",
+            "f782b36e3ff4f49a1ccc",
+            "0c0089c0034cadaf4ee6",
+            "ed8297e051bb6f374510",
+            "1d3f04aab3dd63df1b8d",
+            "85302be45effa884d966",
+            "ff13865359ff61904d1d",
+            "2ee3c1f46762739581bd",
+            "2f9c7f86387c95ab039e",
+            "1224b1009f21642b0653",
+            "1e75ba00824b279b9033",
+            "b7f9a7c8735e754ea4f6",
+            "efcc4baca5a4dd4ae93d",
+            "52a5077267e6141d9fef",
+            "82048ddaf5308ab938e6",
+            "3c562ab19e81f16fdcb0",
+            "098cc3a86692aab404db",
+            "0758c6a6cbddfd19f46e",
+            "6e9757808813e548c13e",
+            "4e36d8c138f795898428",
+            "011e78d1b0b695bdb593",
+            "be5573affe9f938146b8",
+            "d879fca2f2718656dfc4",
+            "b62d685921eca60a81ae",
+            "ea544171c398424b632d",
+            "dc479295c3c542cfcda6",
+            "bb311166ad7c13f687d9",
+            "26a7f3258bfbdc75d7d5",
+            "5a4be8149d2d0a9b7100",
+            "4e4e08602fdab5144737",
+            "6f61b5593da24f080aa8",
+            "fb1e4e6e86afca034ac0",
+            "a88f9df817fab1c85be7",
+            "c32f8d51caddacea1b5b",
+            "b5e1d5319a2716749834",
+            "520e68ead5923763d89d",
+            "25d4b47372636d48d293",
+            "cecd606084fdda33996d",
+            "2d916b2ec450a3defc63",
+            "97289101bf7d29833682",
+            "8f494221594c3d14c73a",
+            "43c608c83675cc0dfa49",
+            "9214ed46310832cbc31c",
+            "f90327eef3f25563fd3c",
+            "d64d9237df2a7264bb8b",
+            "62dcf1b6d18131fbed8e",
+            "976eaad7311e27bd9820",
+            "438d590d230733332178",
+            "061b92a14e79b404997f",
+            "1425ad29151008c2ac1c",
+            "3174d463867a1a0e6975",
+            "29a29dd2aaf5cbfb0aa8",
+            "abcce9d88029164658ef",
+            "59b50469dc2bc73c84e8"
+          ],
+          "mp": {
+            "1": 59
+          },
+          "aspect": {
+            "portrait": 20,
+            "tall": 19,
+            "wide": 20
+          },
+          "summary": {
+            "all": {
+              "ssimulacra2": {
+                "images": 59,
+                "comparable": 59,
+                "percent": 8.491018052601726,
+                "ci95": [
+                  7.635266307933812,
+                  9.419489110811252
+                ]
+              },
+              "negative_butteraugli": {
+                "images": 59,
+                "comparable": 59,
+                "percent": 17.23462749302743,
+                "ci95": [
+                  14.591123918126648,
+                  19.828217418112125
+                ]
+              }
+            },
+            "aspect:portrait": {
+              "ssimulacra2": {
+                "images": 20,
+                "comparable": 20,
+                "percent": 7.9179447168260015,
+                "ci95": [
+                  6.72989003902586,
+                  9.09037553543392
+                ]
+              },
+              "negative_butteraugli": {
+                "images": 20,
+                "comparable": 20,
+                "percent": 19.972334626464995,
+                "ci95": [
+                  16.09524123091145,
+                  24.644722741985415
+                ]
+              }
+            },
+            "aspect:tall": {
+              "ssimulacra2": {
+                "images": 19,
+                "comparable": 19,
+                "percent": 9.029603088907114,
+                "ci95": [
+                  7.010297358798414,
+                  11.693268725117928
+                ]
+              },
+              "negative_butteraugli": {
+                "images": 19,
+                "comparable": 19,
+                "percent": 17.53017459459739,
+                "ci95": [
+                  12.571520893239589,
+                  23.001151169414083
+                ]
+              }
+            },
+            "aspect:wide": {
+              "ssimulacra2": {
+                "images": 20,
+                "comparable": 20,
+                "percent": 8.555239330976438,
+                "ci95": [
+                  7.564630571886484,
+                  9.466677574776233
+                ]
+              },
+              "negative_butteraugli": {
+                "images": 20,
+                "comparable": 20,
+                "percent": 14.285703413032676,
+                "ci95": [
+                  10.43264577058697,
+                  18.13422925097043
+                ]
+              }
+            },
+            "mp:1": {
+              "ssimulacra2": {
+                "images": 59,
+                "comparable": 59,
+                "percent": 8.491018052601726,
+                "ci95": [
+                  7.635266307933812,
+                  9.419489110811252
+                ]
+              },
+              "negative_butteraugli": {
+                "images": 59,
+                "comparable": 59,
+                "percent": 17.23462749302743,
+                "ci95": [
+                  14.591123918126648,
+                  19.828217418112125
+                ]
+              }
+            },
+            "mp:1/aspect:portrait": {
+              "ssimulacra2": {
+                "images": 20,
+                "comparable": 20,
+                "percent": 7.9179447168260015,
+                "ci95": [
+                  6.72989003902586,
+                  9.09037553543392
+                ]
+              },
+              "negative_butteraugli": {
+                "images": 20,
+                "comparable": 20,
+                "percent": 19.972334626464995,
+                "ci95": [
+                  16.09524123091145,
+                  24.644722741985415
+                ]
+              }
+            },
+            "mp:1/aspect:tall": {
+              "ssimulacra2": {
+                "images": 19,
+                "comparable": 19,
+                "percent": 9.029603088907114,
+                "ci95": [
+                  7.010297358798414,
+                  11.693268725117928
+                ]
+              },
+              "negative_butteraugli": {
+                "images": 19,
+                "comparable": 19,
+                "percent": 17.53017459459739,
+                "ci95": [
+                  12.571520893239589,
+                  23.001151169414083
+                ]
+              }
+            },
+            "mp:1/aspect:wide": {
+              "ssimulacra2": {
+                "images": 20,
+                "comparable": 20,
+                "percent": 8.555239330976438,
+                "ci95": [
+                  7.564630571886484,
+                  9.466677574776233
+                ]
+              },
+              "negative_butteraugli": {
+                "images": 20,
+                "comparable": 20,
+                "percent": 14.285703413032676,
+                "ci95": [
+                  10.43264577058697,
+                  18.13422925097043
+                ]
+              }
+            }
+          }
+        }
+      },
+      "tree_vs_full": {
+        "all": {
+          "ssimulacra2": {
+            "images": 59,
+            "comparable": 59,
+            "percent": -1.511348522457689,
+            "ci95": [
+              -1.7633146861653242,
+              -1.2821296869173646
+            ]
+          },
+          "negative_butteraugli": {
+            "images": 59,
+            "comparable": 59,
+            "percent": -1.3233499967036946,
+            "ci95": [
+              -2.3036174405926464,
+              -0.2705450550336853
+            ]
+          }
+        },
+        "aspect:portrait": {
+          "ssimulacra2": {
+            "images": 20,
+            "comparable": 20,
+            "percent": -1.6742131618536313,
+            "ci95": [
+              -2.1525025736874115,
+              -1.1804865521246977
+            ]
+          },
+          "negative_butteraugli": {
+            "images": 20,
+            "comparable": 20,
+            "percent": -1.8731811502390474,
+            "ci95": [
+              -3.484509697852197,
+              0.05604904461849477
+            ]
+          }
+        },
+        "aspect:tall": {
+          "ssimulacra2": {
+            "images": 19,
+            "comparable": 19,
+            "percent": -1.5811465441421517,
+            "ci95": [
+              -1.9512547851149147,
+              -1.2020960235425868
+            ]
+          },
+          "negative_butteraugli": {
+            "images": 19,
+            "comparable": 19,
+            "percent": -0.434196566292016,
+            "ci95": [
+              -2.2983062259170173,
+              1.5332703362827824
+            ]
+          }
+        },
+        "aspect:wide": {
+          "ssimulacra2": {
+            "images": 20,
+            "comparable": 20,
+            "percent": -1.2817502407508659,
+            "ci95": [
+              -1.6394665480632096,
+              -0.8850132445716733
+            ]
+          },
+          "negative_butteraugli": {
+            "images": 20,
+            "comparable": 20,
+            "percent": -1.6124696843287545,
+            "ci95": [
+              -3.3173612597580853,
+              0.13237808483987482
+            ]
+          }
+        },
+        "mp:1": {
+          "ssimulacra2": {
+            "images": 59,
+            "comparable": 59,
+            "percent": -1.511348522457689,
+            "ci95": [
+              -1.7633146861653242,
+              -1.2821296869173646
+            ]
+          },
+          "negative_butteraugli": {
+            "images": 59,
+            "comparable": 59,
+            "percent": -1.3233499967036946,
+            "ci95": [
+              -2.3036174405926464,
+              -0.2705450550336853
+            ]
+          }
+        }
+      },
+      "anchor_sha256": "cc21b30e74b7b83e7b75bf33fd9275e9634ce4f6266a6de11398b4e725dd3135",
+      "encoders_sha256": {
+        "full": "6426ac78214a32ed620fe21d27ec97754ee64eb5124544b0e8c7c3829b424134",
+        "tree-cfl-prior": "620037492a0adcfb437418c3b49cd9e03acb182cf72a1046fc1b9b216be09535"
+      }
+    },
+    "photo": {
+      "images_total": 256,
+      "anchors_complete": 10,
+      "cuda": {
+        "full": {
+          "points": 132,
+          "complete_curves": 22
+        },
+        "tree-cfl-prior": {
+          "points": 0,
+          "complete_curves": 0
+        }
+      },
+      "matched": 0,
+      "matched_ids": [],
+      "aspect": {},
+      "mp": {},
+      "vs_libaom": {
+        "full": {},
+        "tree-cfl-prior": {}
+      },
+      "vs_libaom_available": {
+        "full": {
+          "count": 10,
+          "ids": [
+            "262cfa7c9a262d1720fb",
+            "68b264f4fb2eb53ea610",
+            "64c95787eb87fa6a8e53",
+            "aeeb9e4f14ffb28a9d2a",
+            "e9bb124df9cbbe4c2760",
+            "c17bb1975c0ae9986bbc",
+            "18c5fb3e32a4572e339a",
+            "0f46ba7608fe3afdf949",
+            "93c96c0593d67ba9ce43",
+            "ce1c78e24415dfa8518c"
+          ],
+          "mp": {
+            "1": 8,
+            "2": 2
+          },
+          "aspect": {
+            "landscape": 3,
+            "portrait": 5,
+            "tall": 1,
+            "wide": 1
+          },
+          "summary": {
+            "all": {
+              "ssimulacra2": {
+                "images": 10,
+                "comparable": 10,
+                "percent": 7.404286512879947,
+                "ci95": [
+                  5.736354562821228,
+                  9.203564560636234
+                ]
+              },
+              "negative_butteraugli": {
+                "images": 10,
+                "comparable": 10,
+                "percent": 14.046961804466404,
+                "ci95": [
+                  9.320043608365689,
+                  21.41755761395197
+                ]
+              }
+            },
+            "aspect:landscape": {
+              "ssimulacra2": {
+                "images": 3,
+                "comparable": 3,
+                "percent": 4.197402512780577,
+                "ci95": [
+                  2.750051818229538,
+                  5.1124281892449215
+                ]
+              },
+              "negative_butteraugli": {
+                "images": 3,
+                "comparable": 3,
+                "percent": 20.7085743428024,
+                "ci95": [
+                  6.614911527497689,
+                  46.69648901184417
+                ]
+              }
+            },
+            "aspect:portrait": {
+              "ssimulacra2": {
+                "images": 5,
+                "comparable": 5,
+                "percent": 9.235994412777274,
+                "ci95": [
+                  7.361238410292689,
+                  11.392527412484915
+                ]
+              },
+              "negative_butteraugli": {
+                "images": 5,
+                "comparable": 5,
+                "percent": 11.619783929020876,
+                "ci95": [
+                  8.616726349748312,
+                  15.052730516916712
+                ]
+              }
+            },
+            "aspect:tall": {
+              "ssimulacra2": {
+                "images": 1,
+                "comparable": 1,
+                "percent": 7.96869601707645,
+                "ci95": [
+                  7.96869601707645,
+                  7.96869601707645
+                ]
+              },
+              "negative_butteraugli": {
+                "images": 1,
+                "comparable": 1,
+                "percent": 12.558743369761649,
+                "ci95": [
+                  12.558743369761649,
+                  12.558743369761649
+                ]
+              }
+            },
+            "aspect:wide": {
+              "ssimulacra2": {
+                "images": 1,
+                "comparable": 1,
+                "percent": 7.527308932133963,
+                "ci95": [
+                  7.527308932133963,
+                  7.527308932133963
+                ]
+              },
+              "negative_butteraugli": {
+                "images": 1,
+                "comparable": 1,
+                "percent": 8.526979764924837,
+                "ci95": [
+                  8.526979764924837,
+                  8.526979764924837
+                ]
+              }
+            },
+            "mp:1": {
+              "ssimulacra2": {
+                "images": 8,
+                "comparable": 8,
+                "percent": 6.355480753326935,
+                "ci95": [
+                  5.002607273733255,
+                  7.705888280738031
+                ]
+              },
+              "negative_butteraugli": {
+                "images": 8,
+                "comparable": 8,
+                "percent": 15.047436041905298,
+                "ci95": [
+                  9.061337839648049,
+                  23.947370375898565
+                ]
+              }
+            },
+            "mp:1/aspect:landscape": {
+              "ssimulacra2": {
+                "images": 3,
+                "comparable": 3,
+                "percent": 4.197402512780577,
+                "ci95": [
+                  2.750051818229538,
+                  5.1124281892449215
+                ]
+              },
+              "negative_butteraugli": {
+                "images": 3,
+                "comparable": 3,
+                "percent": 20.7085743428024,
+                "ci95": [
+                  6.614911527497689,
+                  46.69648901184417
+                ]
+              }
+            },
+            "mp:1/aspect:portrait": {
+              "ssimulacra2": {
+                "images": 3,
+                "comparable": 3,
+                "percent": 7.621051172592522,
+                "ci95": [
+                  6.064241630193166,
+                  8.929576621584168
+                ]
+              },
+              "negative_butteraugli": {
+                "images": 3,
+                "comparable": 3,
+                "percent": 12.62325631589522,
+                "ci95": [
+                  6.536576524493315,
+                  18.228832853839684
+                ]
+              }
+            },
+            "mp:1/aspect:tall": {
+              "ssimulacra2": {
+                "images": 1,
+                "comparable": 1,
+                "percent": 7.96869601707645,
+                "ci95": [
+                  7.96869601707645,
+                  7.96869601707645
+                ]
+              },
+              "negative_butteraugli": {
+                "images": 1,
+                "comparable": 1,
+                "percent": 12.558743369761649,
+                "ci95": [
+                  12.558743369761649,
+                  12.558743369761649
+                ]
+              }
+            },
+            "mp:1/aspect:wide": {
+              "ssimulacra2": {
+                "images": 1,
+                "comparable": 1,
+                "percent": 7.527308932133963,
+                "ci95": [
+                  7.527308932133963,
+                  7.527308932133963
+                ]
+              },
+              "negative_butteraugli": {
+                "images": 1,
+                "comparable": 1,
+                "percent": 8.526979764924837,
+                "ci95": [
+                  8.526979764924837,
+                  8.526979764924837
+                ]
+              }
+            },
+            "mp:2": {
+              "ssimulacra2": {
+                "images": 2,
+                "comparable": 2,
+                "percent": 11.703960632994939,
+                "ci95": [
+                  10.006398550663814,
+                  13.427718619031074
+                ]
+              },
+              "negative_butteraugli": {
+                "images": 2,
+                "comparable": 2,
+                "percent": 10.13131467277123,
+                "ci95": [
+                  9.815697723077534,
+                  10.447838724646122
+                ]
+              }
+            },
+            "mp:2/aspect:portrait": {
+              "ssimulacra2": {
+                "images": 2,
+                "comparable": 2,
+                "percent": 11.703960632994939,
+                "ci95": [
+                  10.006398550663814,
+                  13.427718619031074
+                ]
+              },
+              "negative_butteraugli": {
+                "images": 2,
+                "comparable": 2,
+                "percent": 10.13131467277123,
+                "ci95": [
+                  9.815697723077534,
+                  10.447838724646122
+                ]
+              }
+            }
+          }
+        },
+        "tree-cfl-prior": {
+          "count": 0,
+          "ids": [],
+          "mp": {},
+          "aspect": {},
+          "summary": {}
+        }
+      },
+      "tree_vs_full": {},
+      "anchor_sha256": "cc21b30e74b7b83e7b75bf33fd9275e9634ce4f6266a6de11398b4e725dd3135",
+      "encoders_sha256": {
+        "full": "6426ac78214a32ed620fe21d27ec97754ee64eb5124544b0e8c7c3829b424134",
+        "tree-cfl-prior": "620037492a0adcfb437418c3b49cd9e03acb182cf72a1046fc1b9b216be09535"
+      }
+    }
+  }
+}

@@ -13,11 +13,11 @@ static void launch_uv(const GpBatch &B, const GpParams &P, uint32_t n, cudaStrea
     if (grid > (1u << 30)) grid = 1u << 30;
     if (bd == 10) {
         if (B.any420) k_analysis_uv<W, H, BS, 4, 1, 10><<<grid, 128, 0, st>>>(B, P, n);
-        if (B.any444) k_analysis_uv<W, H, BS, 4, 0, 10><<<grid, 128, 0, st>>>(B, P, n);
+        if (B.any444 && P.uvInDp == GP_CHROMA_COST_ALL) k_analysis_uv<W, H, BS, 4, 0, 10><<<grid, 128, 0, st>>>(B, P, n);
         return;
     }
     if (B.any420) k_analysis_uv<W, H, BS, 4, 1><<<grid, 128, 0, st>>>(B, P, n);   // 4:2:0 images
-    if (B.any444) k_analysis_uv<W, H, BS, 4, 0><<<grid, 128, 0, st>>>(B, P, n);   // 4:4:4 images
+    if (B.any444 && P.uvInDp == GP_CHROMA_COST_ALL) k_analysis_uv<W, H, BS, 4, 0><<<grid, 128, 0, st>>>(B, P, n);   // 4:4:4 images
 }
 
 void gp_launch_an_uv(const GpBatch &B, const GpParams &P, const uint32_t *shTotal, cudaStream_t st, int bd) {

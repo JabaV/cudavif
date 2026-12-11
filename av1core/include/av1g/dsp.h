@@ -39,7 +39,7 @@ template <int BD> struct av1g_pixel_of { typedef uint16_t type; };
 template <> struct av1g_pixel_of<8> { typedef uint8_t type; };
 #define av1g_pixel_t(BD) typename av1g_pixel_of<BD>::type
 #define AV1G_PIX_CHECK(BD, P) \
-    static_assert(((BD) == 8 || (BD) == 10) && sizeof(P) == ((BD) > 8 ? 2 : 1), "av1g: sample type does not match the bit depth")
+    static_assert(((BD) == 8 || (BD) == 10 || (BD) == 12) && sizeof(P) == ((BD) > 8 ? 2 : 1), "av1g: sample type does not match the bit depth")
 
 AV1G_HD int av1g_clip3(int lo, int hi, int x) { return x < lo ? lo : (x > hi ? hi : x); }
 /* Clip1 (spec 4.7): 0 .. 2^BitDepth - 1 */
@@ -152,7 +152,7 @@ AV1G_HD int av1g_dq_denom(int txSz) {
 /* Dequantize one coefficient (spec 7.12.3 step 1 c..f, no quantizer matrix); the result is
  * clamped to +-2^(7 + BitDepth). */
 template <int BD = 8> AV1G_HD int32_t av1g_dequant_coef(int32_t quant, int q, int dqDenom) {
-    int32_t dq = quant * q;
+    int64_t dq = (int64_t)quant * q;
     int32_t a = (dq < 0 ? -dq : dq) & 0xFFFFFF;
     int32_t dq2 = a / dqDenom;
     if (dq < 0) dq2 = -dq2;
@@ -188,8 +188,8 @@ AV1G_HD int av1g_qm_level_allintra(int qindex) {
 
 /* Dequantize a whole tx block: quant/out are th x tw row-major (tw,th <= 32).
  * qm: av1g_qm(...) of the tx block, or NULL. */
-template <int BD = 8>
-AV1G_HD void av1g_dequant(const int16_t *quant, int32_t *out, int txSz, int dcQ, int acQ, const uint8_t *qm) {
+template <int BD = 8, typename Level>
+AV1G_HD void av1g_dequant(const Level *quant, int32_t *out, int txSz, int dcQ, int acQ, const uint8_t *qm) {
     int tw = av1g_tx_w(txSz); if (tw > 32) tw = 32;
     int th = av1g_tx_h(txSz); if (th > 32) th = 32;
     int den = av1g_dq_denom(txSz);
@@ -493,12 +493,12 @@ AV1G_HD void av1g_fwht4(int32_t *x, int s) {
 /* Forward 4x4 WHT of a residual (res: 4x4 row-major, any values) into the quantized levels of a lossless tx block
  * (q: Quant[] row-major): columns first, then rows (the inverse runs rows first, so each forward pass is undone
  * exactly).  At qindex 0 (dc_q = ac_q = 4) the decoder's Dequant is q * 4 and av1g_inv_wht4x4 returns res. */
-AV1G_HD void av1g_fwht4x4(const int32_t *res, int16_t *q) {
+template <typename Level> AV1G_HD void av1g_fwht4x4(const int32_t *res, Level *q) {
     int32_t t[16];
     for (int i = 0; i < 16; i++) t[i] = res[i];
     for (int j = 0; j < 4; j++) av1g_fwht4(t + j, 4);
     for (int i = 0; i < 4; i++) av1g_fwht4(t + 4 * i, 1);
-    for (int i = 0; i < 16; i++) q[i] = (int16_t)t[i];
+    for (int i = 0; i < 16; i++) q[i] = (Level)t[i];
 }
 
 /* Reconstruction add (spec 7.12.3 step 3). */

@@ -4,6 +4,18 @@
 #include "pinned.h"
 #include "kernels.h"
 #include "pack.h"
+#ifdef GP_EXPERIMENTAL_READY_QUEUE
+struct GpHostTables;
+const GpHostTables *gp_host_tables();
+int gp_upload_tables_recon_queue(const GpHostTables *);
+cudaError_t gp_launch_recon_queue(GpBatch, const GpParams &, cudaStream_t, size_t &);
+#endif
+#ifdef GP_EXPERIMENTAL_RECON_CHECKPOINT
+size_t gp_recon_checkpoint_bytes();
+size_t gp_recon_luma_pool_bytes(size_t);
+cudaError_t gp_launch_recon_checkpoint(const GpBatch &, const GpParams &, const uint32_t *, uint32_t,
+                                       void *, int, void *, cudaStream_t);
+#endif
 size_t gp_recon_scratch_bytes();   // k_recon.cu (W5/W3)
 void gp_recon_order(const GpBatch &B, uint32_t *dSteps, const uint32_t *dSeg, int nSeg, uint32_t maxSeg, cudaStream_t st);   // k_recon_order.cu
 #include "an_stage.h"
@@ -24,6 +36,7 @@ int gp_staged_prepare();
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <cstdlib>
 #include <cstdio>
 #include <cstring>
 #include <set>
@@ -220,6 +233,8 @@ int gp_check_partitions(const GpParams &P, std::string &err) {
 
 int GpEncoder::init(const GpConfig &cfg, std::string &err) {
     cfg_ = cfg;
+    if (const char *v = getenv("GP_TX_DEPTH_CONTEXT"))
+        cfg_.P.txDepthContext = atoi(v) != 0;
     // candidate counts clamped as av1gpu's parser does (K <= 0 from a library caller left every record without a
     // candidate, but with a finite J where the tx search ran)
     cfg_.P.K = std::max(1, std::min(cfg_.P.K, GP_MAXK));
@@ -302,6 +317,7 @@ struct Alloc {
     std::vector<void *> ptrs;
     cudaStream_t st;
     size_t bytes = 0;
+    ~Alloc() { release(); }
     template <class T>
     cudaError_t get(T *&p, size_t n) {
         void *v = nullptr;
@@ -706,7 +722,30 @@ int GpEncoder::encode(const std::vector<GpFrameIn> &in, std::vector<GpFrameOut> 
     // relative to the tile origin, so every tile of every image starts at step 0.  k_recon is instantiated
     // per chroma layout: each step lists the SBs of 4:2:0 frames first, then those of 4:4:4 frames
     // (monochrome frames join the 4:4:4 group when the batch has 4:4:4 frames: one launch per step)
-    for (int i = 0; i < n && !ll; i++) {   // (lossless: no wavefront)
+    bool queued_recon = false;
+#ifdef GP_EXPERIMENTAL_RECON_CHECKPOINT
+    int leaf_cut = 0;
+    uint8_t *recon_checkpoints = nullptr;
+    uint8_t *recon_luma_pool = nullptr;
+    if (const char *setting = getenv("GP_RECON_LEAF_CUT")) {
+        char *end;
+        const long cut = std::strtol(setting, &end, 10);
+        if (end == setting || *end || cut < 0 || cut > GP_MAX_LEAVES) {
+            err = "GP_RECON_LEAF_CUT must be in 0..256";
+            return -1;
+        }
+        if (!ll && bd == 8 && any444 && !any420) leaf_cut = static_cast<int>(cut);
+    }
+#endif
+#ifdef GP_EXPERIMENTAL_READY_QUEUE
+    const char *schedule = getenv("GP_READY_QUEUE");
+    queued_recon = !ll && bd == 8 && any444 && !any420 && schedule && atoi(schedule) != 0;
+    if (queued_recon && gp_upload_tables_recon_queue(gp_host_tables())) {
+        err = "ready queue table upload failed";
+        return -1;
+    }
+#endif
+    for (int i = 0; i < n && !ll && !queued_recon; i++) {
         const GpImage &I = imgs[i];
         const av1g_tiles &T = tiles[i];
         const bool k444 = I.mono ? any444 : I.ssx == 0;
@@ -740,7 +779,7 @@ int GpEncoder::encode(const std::vector<GpFrameIn> &in, std::vector<GpFrameOut> 
     }
     stepSeg.push_back(stepOff.back());
     uint32_t *dSteps = nullptr, *dStepSeg = nullptr;
-    if (!ll) {
+    if (!ll && !queued_recon) {
         GPCK(A.get(dSteps, stepFlat.size()));
         GPCK(A.get(dStepSeg, stepSeg.size()));
         size_t maxStep = 1;
@@ -748,6 +787,14 @@ int GpEncoder::encode(const std::vector<GpFrameIn> &in, std::vector<GpFrameOut> 
         uint8_t *bs;
         GPCK(A.get(bs, maxStep * gp_recon_scratch_bytes()));
         B.bigScratch = bs;
+#ifdef GP_EXPERIMENTAL_RECON_CHECKPOINT
+        if (leaf_cut) {
+            GPCK(A.get(recon_checkpoints, maxStep * gp_recon_checkpoint_bytes()));
+            if (const char *setting = getenv("GP_RECON_LUMA_POOL")) {
+                if (atoi(setting)) GPCK(A.get(recon_luma_pool, gp_recon_luma_pool_bytes(maxStep)));
+            }
+        }
+#endif
         GPCK(cudaMemcpyAsync(dSteps, stepFlat.data(), stepFlat.size() * 4, cudaMemcpyHostToDevice, st));
         GPCK(cudaMemcpyAsync(dStepSeg, stepSeg.data(), stepSeg.size() * 4, cudaMemcpyHostToDevice, st));
     }
@@ -808,31 +855,61 @@ int GpEncoder::encode(const std::vector<GpFrameIn> &in, std::vector<GpFrameOut> 
     gp_launch_dp(B, P, st, bd);
     // longest superblocks first in each step; debug: GP_RC_ORDER=0 keeps the list order (the CTA order changes no output)
     static const bool rcOrder = !getenv("GP_RC_ORDER") || atoi(getenv("GP_RC_ORDER")) != 0;
-    if (!ll && rcOrder) gp_recon_order(B, dSteps, dStepSeg, (int)stepSeg.size() - 1, maxSeg, st);
+    if (!ll && !queued_recon && rcOrder) gp_recon_order(B, dSteps, dStepSeg, (int)stepSeg.size() - 1, maxSeg, st);
     if (B.uvShort || B.txShort) GPCK((cudaError_t)gp_launch_leafprep(B, P, st, bd));   // shortlists of every leaf (in t.dp)
     GPCK(cudaGetLastError());
     cudaEventRecord(ev_[3], st);
     // ---- closed loop, SB wavefront ----
     // wavefront on a high-priority stream: when several encoders share the GPU, the latency-bound recon
     // CTAs (critical path) are scheduled before other encoders' analysis CTAs
+    size_t queue_bytes = 0;
     if (ll) {   // lossless: decisions + levels of every SB at once (the reconstruction is the source)
         gp_launch_ll_recon(B, L, cfg_.edgeFilter, P.filterIntra, st, bd);
     } else {
         GPCK(cudaEventRecord(evx_[0], st));
         GPCK(cudaStreamWaitEvent(hiSt_, evx_[0], 0));
-        for (size_t s = 0; s + 1 < stepOff.size(); s++)
-            gp_launch_recon(B, P, dSteps + stepOff[s], step420[s], stepOff[s + 1] - stepOff[s] - step420[s], hiSt_, bd);
+#ifdef GP_EXPERIMENTAL_RECON_CHECKPOINT
+        cudaError_t checkpoint_status = cudaSuccess;
+        if (leaf_cut) {
+            for (size_t s = 0; s + 1 < stepOff.size() && checkpoint_status == cudaSuccess; ++s) {
+                checkpoint_status = gp_launch_recon_checkpoint(B, P, dSteps + stepOff[s], stepOff[s + 1] - stepOff[s],
+                                                               recon_checkpoints, leaf_cut, recon_luma_pool, hiSt_);
+            }
+        } else
+#endif
+#ifdef GP_EXPERIMENTAL_READY_QUEUE
+        if (queued_recon) {
+            GPCK(gp_launch_recon_queue(B, P, hiSt_, queue_bytes));
+        } else
+#endif
+        {
+            for (size_t s = 0; s + 1 < stepOff.size(); ++s)
+                gp_launch_recon(B, P, dSteps + stepOff[s], step420[s], stepOff[s + 1] - stepOff[s] - step420[s], hiSt_, bd);
+        }
         GPCK(cudaEventRecord(evx_[1], hiSt_));
         GPCK(cudaStreamWaitEvent(st, evx_[1], 0));
+#ifdef GP_EXPERIMENTAL_RECON_CHECKPOINT
+        GPCK(checkpoint_status);
+#endif
     }
     GPCK(cudaGetLastError());
     cudaEventRecord(ev_[4], st);
     t.steps = (uint32_t)steps.size();
     t.sbs = nSb;
     // ---- pack ----
-    std::vector<GpSbOut> so(nSb);
+    const bool devicePack = dev && !B.sbCyc;
+    std::vector<GpSbOut> so(devicePack ? 0 : nSb);
+    GpPackOff *dPo;
+    GPCK(A.get(dPo, nSb));
+    std::vector<GpPackTotals> hostBases(devicePack ? n + 1 : 0);
     GpPinnedStage &PS = gp_pinned();
-    if (PS.stage(so.data(), B.sbOut, nSb * sizeof(GpSbOut), st)) GPCK(cudaErrorMemoryAllocation);
+    if (devicePack) {
+        GpPackTotals *deviceBases;
+        GPCK(A.get(deviceBases, n + 1));
+        GPCK(gp_device_pack_offsets(B, nSb, dPo, deviceBases, st));
+        if (PS.stage(hostBases.data(), deviceBases, hostBases.size() * sizeof(GpPackTotals), st))
+            GPCK(cudaErrorMemoryAllocation);
+    } else if (PS.stage(so.data(), B.sbOut, nSb * sizeof(GpSbOut), st)) GPCK(cudaErrorMemoryAllocation);
     uint32_t stats[16];
     if (PS.stage(stats, B.stats, sizeof stats, st)) GPCK(cudaErrorMemoryAllocation);
     if (PS.stage(t.prof, B.prof, sizeof t.prof, st)) GPCK(cudaErrorMemoryAllocation);
@@ -842,6 +919,14 @@ int GpEncoder::encode(const std::vector<GpFrameIn> &in, std::vector<GpFrameOut> 
         if (PS.stage(sbCyc.data(), B.sbCyc, nSb * 4, st)) GPCK(cudaErrorMemoryAllocation);
     }
     if (PS.flush(st)) GPCK(cudaGetLastError() != cudaSuccess ? cudaGetLastError() : cudaErrorUnknown);
+#ifdef GP_EXPERIMENTAL_RECON_CHECKPOINT
+    if (leaf_cut) fprintf(stderr, "[av1gpu] recon resumed %u SBs after %d leaves\n", stats[GP_RECON_RESUMED_STAT], leaf_cut);
+    if (recon_luma_pool) fprintf(stderr, "[av1gpu] recon consumed %u pooled luma leaves\n", stats[GP_RECON_POOL_STAT]);
+#endif
+    if (ll && stats[6]) {
+        err = "GPU lossless reconstruction differs from source";
+        return -1;
+    }
     // k_dp's safety net (dp_net8, k_dp.cuh) coded blocks without an analysis record (stats[5]; 0 unless dp_complete
     // missed a case): the frames it acted in are those with a superblock of non-finite DP cost.  Only then is it copied.
     if (stats[5]) {
@@ -875,33 +960,44 @@ int GpEncoder::encode(const std::vector<GpFrameIn> &in, std::vector<GpFrameOut> 
         }
         dumpBatch++;
     }
-    std::vector<GpPackOff> po(nSb);
+    std::vector<GpPackOff> po(devicePack ? 0 : nSb);
     std::vector<uint32_t> imgBlk0(n + 1), imgTxb0(n + 1), imgPal0(n + 1);
     std::vector<uint64_t> imgCoef0(n + 1), imgMap0(n + 1);
     uint32_t gBlk = 0, gTxb = 0, gPal = 0, tileCounter = 0;
     uint64_t gCoef = 0, gMap = 0;
-    for (int i = 0; i < n; i++) {
-        const GpImage &I = imgs[i];
-        imgBlk0[i] = gBlk; imgTxb0[i] = gTxb; imgCoef0[i] = gCoef; imgPal0[i] = gPal; imgMap0[i] = gMap;
-        uint32_t rTxb = 0, rCoef = 0;
-        const av1g_tiles &T = tiles[i];
-        for (uint32_t tr = 0; tr < T.rows; tr++)
-            for (uint32_t tc = 0; tc < T.cols; tc++) {
-                const uint32_t tileIdx = tileCounter++;
-                for (uint32_t r = T.mi_row_starts[tr]; r < T.mi_row_starts[tr + 1]; r += 16)
-                    for (uint32_t c = T.mi_col_starts[tc]; c < T.mi_col_starts[tc + 1]; c += 16) {
-                        const uint32_t sb = I.sbBase + (r >> 4) * I.sbCols + (c >> 4);
-                        GpPackOff &o = po[sb];
-                        o.gBlk = gBlk; o.gTxb = gTxb; o.gCoef = gCoef; o.rTxb = rTxb; o.rCoef = rCoef;
-                        o.img = (uint32_t)i; o.tile = tileIdx;
-                        o.gPal = gPal; o.gMap = gMap; o.rBlk = gBlk - imgBlk0[i]; o.rMap = gMap - imgMap0[i];
-                        gBlk += so[sb].nBlocks; gTxb += so[sb].nTxb; gCoef += so[sb].nCoeffs;
-                        rTxb += so[sb].nTxb; rCoef += so[sb].nCoeffs;
-                        gPal += so[sb].nPal; gMap += so[sb].nMap;
-                    }
-            }
+    if (devicePack) {
+        for (int i = 0; i <= n; i++) {
+            const auto b = hostBases[i];
+            imgBlk0[i] = b.blocks; imgTxb0[i] = b.txbs; imgCoef0[i] = b.coeffs;
+            imgPal0[i] = b.palettes; imgMap0[i] = b.maps;
+        }
+        gBlk = imgBlk0[n]; gTxb = imgTxb0[n]; gCoef = imgCoef0[n];
+        gPal = imgPal0[n]; gMap = imgMap0[n];
+    } else {
+        for (int i = 0; i < n; i++) {
+            const GpImage &I = imgs[i];
+            imgBlk0[i] = gBlk; imgTxb0[i] = gTxb; imgCoef0[i] = gCoef; imgPal0[i] = gPal; imgMap0[i] = gMap;
+            uint32_t rTxb = 0, rCoef = 0;
+            const av1g_tiles &T = tiles[i];
+            for (uint32_t tr = 0; tr < T.rows; tr++)
+                for (uint32_t tc = 0; tc < T.cols; tc++) {
+                    const uint32_t tileIdx = tileCounter++;
+                    for (uint32_t r = T.mi_row_starts[tr]; r < T.mi_row_starts[tr + 1]; r += 16)
+                        for (uint32_t c = T.mi_col_starts[tc]; c < T.mi_col_starts[tc + 1]; c += 16) {
+                            const uint32_t sb = I.sbBase + (r >> 4) * I.sbCols + (c >> 4);
+                            GpPackOff &o = po[sb];
+                            o.gBlk = gBlk; o.gTxb = gTxb; o.gCoef = gCoef; o.rTxb = rTxb; o.rCoef = rCoef;
+                            o.img = (uint32_t)i; o.tile = tileIdx;
+                            o.gPal = gPal; o.gMap = gMap; o.rBlk = gBlk - imgBlk0[i]; o.rMap = gMap - imgMap0[i];
+                            gBlk += so[sb].nBlocks; gTxb += so[sb].nTxb; gCoef += so[sb].nCoeffs;
+                            rTxb += so[sb].nTxb; rCoef += so[sb].nCoeffs;
+                            gPal += so[sb].nPal; gMap += so[sb].nMap;
+                        }
+                }
+        }
+        imgBlk0[n] = gBlk; imgTxb0[n] = gTxb; imgCoef0[n] = gCoef; imgPal0[n] = gPal; imgMap0[n] = gMap;
+        GPCK(cudaMemcpyAsync(dPo, po.data(), nSb * sizeof(GpPackOff), cudaMemcpyHostToDevice, st));
     }
-    imgBlk0[n] = gBlk; imgTxb0[n] = gTxb; imgCoef0[n] = gCoef; imgPal0[n] = gPal; imgMap0[n] = gMap;
     // record arrays: one allocation; handed to the caller (dev) or freed at the end
     auto al = [](size_t x) { return (x + 255) & ~(size_t)255; };
     // (k_pack's other auxiliary arrays - block tile, global first tx block, tx block -> block, -> coefficient - had no
@@ -914,6 +1010,11 @@ int GpEncoder::encode(const std::vector<GpFrameIn> &in, std::vector<GpFrameOut> 
     const size_t szCnt = keepMaps ? al(((size_t)gBlk + gTxb + 1) * 4) : 0;
     const size_t poolBytes = szB + szBT + szAux + szT + szC + szP + szM + szCnt;
     uint8_t *pool = nullptr;
+    struct PoolGuard {
+        uint8_t *&ptr;
+        cudaStream_t stream;
+        ~PoolGuard() { if (ptr) cudaFreeAsync(ptr, stream); }
+    } poolGuard{pool, st};
     GPCK(cudaMallocAsync((void **)&pool, poolBytes, st));
     size_t pp = 0;
     auto take = [&](size_t s) { uint8_t *q = pool + pp; pp += s; return q; };
@@ -927,9 +1028,6 @@ int GpEncoder::encode(const std::vector<GpFrameIn> &in, std::vector<GpFrameOut> 
     av1g_palette *dPal = gPal ? (av1g_palette *)take(szP) : nullptr;
     uint8_t *dMap = gMap ? take(szM) : nullptr;
     uint32_t *dCnt = keepMaps ? (uint32_t *)take(szCnt) : nullptr;
-    GpPackOff *dPo;
-    GPCK(A.get(dPo, nSb));
-    GPCK(cudaMemcpyAsync(dPo, po.data(), nSb * sizeof(GpPackOff), cudaMemcpyHostToDevice, st));
     cudaEventRecord(ev_[5], st);
     gp_launch_pack_counts(B, dPo, dB, dBT, dT, dC, aux, st, dPal, dMap, dCnt, 0 /* fp.reduced_tx_set below */);
     GPCK(cudaGetLastError());
@@ -1038,13 +1136,12 @@ int GpEncoder::encode(const std::vector<GpFrameIn> &in, std::vector<GpFrameOut> 
                                                       in[i].spitch, &lo, dRes + i, dSbc + I.sbBase, scr, pscr[i], st));
         }
         std::vector<av1f_lf_result> hr(n);
-        std::vector<int8_t> hsbc(nSb);
         std::vector<int> cdefOn(n, 0), sbCols(n);
         std::vector<uint32_t> sbBase(n);
         for (int i = 0; i < n; i++) { sbCols[i] = imgs[i].sbCols; sbBase[i] = imgs[i].sbBase; }
         {
             GpPinnedStage &PS2 = gp_pinned();
-            if (PS2.stage(hr.data(), dRes, n * sizeof(av1f_lf_result), st) || PS2.stage(hsbc.data(), dSbc, nSb, st) || PS2.flush(st))
+            if (PS2.stage(hr.data(), dRes, n * sizeof(av1f_lf_result), st) || PS2.flush(st))
                 GPCK(cudaErrorUnknown);
         }
         for (int i = 0; i < n; i++) {
@@ -1143,7 +1240,7 @@ int GpEncoder::encode(const std::vector<GpFrameIn> &in, std::vector<GpFrameOut> 
     cudaEventRecord(ev_[7], st);
     if (gp_pinned().flush(st)) GPCK(cudaErrorUnknown);
     GPCK(cudaStreamSynchronize(st));
-    t.deviceBytes = A.bytes + poolBytes + (keepMaps ? mapsAt + ctxTotal * 2 : 0);
+    t.deviceBytes = A.bytes + queue_bytes + poolBytes + (keepMaps ? mapsAt + ctxTotal * 2 : 0);
     A.release();
     if (dev) {
         dev->fp.clear();
@@ -1153,6 +1250,7 @@ int GpEncoder::encode(const std::vector<GpFrameIn> &in, std::vector<GpFrameOut> 
         dev->pal0 = imgPal0; dev->map0 = imgMap0;
         dev->palettes = dPal; dev->colorMap = dMap;
         dev->pool = pool;
+        pool = nullptr;
         dev->maps = mapsMem;
         mapsMem = nullptr;   // (now dev's)
         dev->ctx0.clear();
@@ -1166,8 +1264,6 @@ int GpEncoder::encode(const std::vector<GpFrameIn> &in, std::vector<GpFrameOut> 
             dev->yMode = dev->skip = dev->miSize = dev->txSize = dev->ctxLvl = dev->ctxDc = nullptr;
             dev->itemCount = nullptr;
         }
-    } else {
-        cudaFreeAsync(pool, st);
     }
     float ms[7], msPack = 0, msPf = 0;
     for (int k = 0; k < 7; k++) cudaEventElapsedTime(&ms[k], ev_[k], ev_[k + 1]);

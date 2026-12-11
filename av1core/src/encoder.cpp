@@ -18,8 +18,10 @@
 #include "av1g/symstream.h"
 #include "av1g/postfilter.h"
 #include "internal.h"
+#include "restoration.h"
 
 #include <algorithm>
+#include <type_traits>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -225,6 +227,7 @@ public:
     void run(av1g_output *out);
     void parse(const uint8_t *obus, size_t n);
     std::vector<std::vector<uint32_t>> *tileSyms = nullptr;  // if set, record per-tile symbol streams
+    const RestorationFrame *restoration = nullptr;
 
 private:
     av1g_decision_record *R;
@@ -307,13 +310,15 @@ private:
 
     void setup_frame();
     template <class S> void encode_tile(S &sk, int tileRow, int tileCol);
+    template <class S> void write_restoration_units(S &sk, int r, int c, uint16_t *wiener_prob,
+                                                     uint16_t *sgr_prob, WienerTaps *wiener_ref, SgrUnit *sgr_ref);
     template <class S> void encode_partition(S &sk, int r, int c, int bSize);
     template <class S> void encode_block(S &sk, int r, int c, int bsize);
     template <class S> void code_txb(S &sk, av1g_txb &t, int xi, int yi);
     template <int BD> void predict_txb(const av1g_txb &t, int xi, int yi);
-    template <int BD> uint32_t dequant_inverse(const int16_t *q, int plane, int txSz, int txType, int32_t *dq, int32_t *res);
+    template <int BD, class Level> uint32_t dequant_inverse(const Level *q, int plane, int txSz, int txType, int32_t *dq, int32_t *res);
     template <int BD> void postfilter_bd();
-    template <class S> int code_coeffs(S &sk, int plane, int txSz, int &txType, int x4, int y4, int16_t *q, int eob);
+    template <class S, class Level> int code_coeffs(S &sk, int plane, int txSz, int &txType, int x4, int y4, Level *q, int eob);
     int derive_partition(int r, int c, int bSize, int hasRows, int hasCols);
     void clear_block_decoded(int r, int c);
     void check_block_fields(const av1g_block &b);
@@ -655,13 +660,10 @@ void Encoder::encode_block(S &sk, int r, int c, int bsize) {
     if (fp->tx_mode_select && bsize > AV1G_BLOCK_4X4) {
         const int maxRect = AV1G_T(Max_Tx_Size_Rect)[bsize];
         const int maxTxDepth = AV1G_T(Max_Tx_Depth)[bsize];
-        const int aboveW = availU ? AV1G_T(Tx_Width)[mapAt(mapTxSize, r - 1, c)] : 0;
-        const int leftH = availL ? AV1G_T(Tx_Height)[mapAt(mapTxSize, r, c - 1)] : 0;
-        const int ctx = (aboveW >= AV1G_T(Tx_Width)[maxRect]) + (leftH >= AV1G_T(Tx_Height)[maxRect]);
-        if (maxTxDepth == 4) b.tx_depth = (uint8_t)sk.sym(cdf.tx_64x64[ctx], b.tx_depth, 3);
-        else if (maxTxDepth == 3) b.tx_depth = (uint8_t)sk.sym(cdf.tx_32x32[ctx], b.tx_depth, 3);
-        else if (maxTxDepth == 2) b.tx_depth = (uint8_t)sk.sym(cdf.tx_16x16[ctx], b.tx_depth, 3);
-        else b.tx_depth = (uint8_t)sk.sym(cdf.tx_8x8[ctx], b.tx_depth, 2);
+        const int aboveTx = availU ? mapAt(mapTxSize, r - 1, c) : -1;
+        const int leftTx = availL ? mapAt(mapTxSize, r, c - 1) : -1;
+        const int ctx = av1g_tx_depth_ctx(maxRect, aboveTx, leftTx);
+        b.tx_depth = (uint8_t)sk.sym(av1g_tx_depth_cdf(&cdf, maxTxDepth, ctx), b.tx_depth, maxTxDepth == 1 ? 2 : 3);
     }
     txSize = lossless ? (int)AV1G_TX_4X4 : av1g_luma_tx_size(bsize, b.tx_depth);   // read_tx_size: Lossless -> TX_4X4
     if (!S::kWrite) check_block_fields(b);
@@ -699,12 +701,13 @@ void Encoder::encode_block(S &sk, int r, int c, int bsize) {
                           [&](int plane, int txSz, int x4, int y4, int xi, int yi) {
                               av1g_txb t;
                               memset(&t, 0, sizeof t);
-                              t.coeff_off = (uint32_t)PS->coeffs.size();
+                              t.coeff_off = (uint32_t)(bd == 12 ? PS->coeffs12.size() : PS->coeffs.size());
                               t.x4 = (uint16_t)x4;
                               t.y4 = (uint16_t)y4;
                               t.plane = (uint8_t)plane;
                               t.tx_size = (uint8_t)txSz;
-                              PS->coeffs.resize(PS->coeffs.size() + av1g_tx_coeffs(txSz), 0);
+                              if (bd == 12) PS->coeffs12.resize(PS->coeffs12.size() + av1g_tx_coeffs(txSz), 0);
+                              else PS->coeffs.resize(PS->coeffs.size() + av1g_tx_coeffs(txSz), 0);
                               PS->txb.push_back(t);
                               code_txb(sk, PS->txb.back(), xi, yi);
                           });
@@ -877,6 +880,7 @@ void Encoder::code_palette_tokens(S &sk) {
 }
 
 template <> uint8_t *Encoder::pix<8>(int p) { return plane[p].data(); }
+template <> uint16_t *Encoder::pix<12>(int p) { return plane16[p].data(); }
 template <> uint16_t *Encoder::pix<10>(int p) { return plane16[p].data(); }
 
 // Exact intra prediction of tx block t into the reconstruction (spec 7.11.2 / 7.11.5).
@@ -938,8 +942,8 @@ void Encoder::predict_txb(const av1g_txb &t, int xi, int yi) {
 }
 
 // Dequantize + inverse transform (spec 7.12.3 steps 1-2); returns the conformance flags.
-template <int BD>
-uint32_t Encoder::dequant_inverse(const int16_t *q, int plane, int txSz, int txType, int32_t *dq, int32_t *res) {
+template <int BD, class Level>
+uint32_t Encoder::dequant_inverse(const Level *q, int plane, int txSz, int txType, int32_t *dq, int32_t *res) {
     av1g_dequant<BD>(q, dq, txSz, dcQ[plane], acQ[plane], av1g_qm(fp->using_qmatrix, qmLevel[plane], plane, txSz, txType));
     uint32_t err = 0;
     if (lossless) av1g_inv_wht4x4<BD>(dq, res, &err);   // 7.13.3 with Lossless = 1 (txSz is TX_4X4)
@@ -958,6 +962,7 @@ void Encoder::code_txb(S &sk, av1g_txb &t, int xi, int yi) {
 
     if (doRecon) {
         if (bd == 8) predict_txb<8>(t, xi, yi);
+        else if (bd == 12) predict_txb<12>(t, xi, yi);
         else predict_txb<10>(t, xi, yi);
     }
     if (plane == 0) {
@@ -973,56 +978,71 @@ void Encoder::code_txb(S &sk, av1g_txb &t, int xi, int yi) {
         t.tx_type = (uint8_t)txType;
     }
     if (!b.skip) {
-        int16_t *q = coeff_ptr(t);
-        const int n = av1g_tx_coeffs(txSz);
-        int eob = 0;
-        static thread_local int32_t dq[1024], res[4096];
-        if (S::kWrite) {
-            if (hook && doRecon) {   // 10-bit: the recon pointer addresses uint16_t samples
-                const size_t o = (size_t)startY * pstride[plane] + startX;
-                const uint8_t *rp = bd == 8 ? pix<8>(plane) + o : (const uint8_t *)(pix<10>(plane) + o);
-                hook->on_txb(b, bIdx, t, q, rp, pstride[plane], dcQ[plane], acQ[plane], txType,
-                             fp->using_qmatrix ? qmLevel[plane] : 15);
-                if (plane == 0) txType = t.tx_type;
-            }
-            int nz = 0;
-            for (int i = 0; i < n; i++) nz |= q[i];
-            if (nz && plane == 0) {
-                const int set = av1g_get_tx_set_intra(txSz, fp->reduced_tx_set);
-                if (txType >= AV1G_TX_TYPES || !av1g_tx_type_in_set_intra(set, txType))
-                    throw Error(AV1G_ERR_INVALID, "block %u: luma tx_type %d not in tx set %d of tx size %d", bIdx,
-                                txType, set, txSz);
-                if (lossless && txType != AV1G_DCT_DCT)   // no tx type is coded: TxType = DCT_DCT (the WHT)
-                    throw Error(AV1G_ERR_INVALID, "block %u: lossless luma tx_type must be DCT_DCT (got %d)", bIdx, txType);
-            }
-            if (nz && doRecon) {
-                for (;;) {
-                    const uint32_t err = bd == 8 ? dequant_inverse<8>(q, plane, txSz, txType, dq, res)
-                                                 : dequant_inverse<10>(q, plane, txSz, txType, dq, res);
-                    if (!err) break;
-                    if (!fixRange)
-                        throw Error(AV1G_ERR_RANGE, "block %u plane %d tx (%d,%d): coefficients overflow inverse transform range (flags %u)",
-                                    bIdx, plane, t.x4, t.y4, err);
-                    nz = 0;
-                    for (int i = 0; i < n; i++) { q[i] = (int16_t)(q[i] / 2); nz |= q[i]; }
-                    nFixed++;
-                    if (!nz) break;
+        auto process = [&](auto *q) {
+            using Level = std::remove_pointer_t<decltype(q)>;
+            const int n = av1g_tx_coeffs(txSz);
+            int eob = 0;
+            static thread_local int32_t dq[1024], res[4096];
+            if (S::kWrite) {
+                if (hook && doRecon) {
+                    const size_t o = (size_t)startY * pstride[plane] + startX;
+                    const int qm = fp->using_qmatrix ? qmLevel[plane] : 15;
+                    if constexpr (std::is_same_v<Level, int16_t>) {
+                        const uint8_t *rp = bd == 8 ? pix<8>(plane) + o : (const uint8_t *)(pix<10>(plane) + o);
+                        hook->on_txb(b, bIdx, t, q, rp, pstride[plane], dcQ[plane], acQ[plane], txType, qm);
+                    } else {
+                        hook->on_txb12(t, q, pix<12>(plane) + o, pstride[plane], dcQ[plane], acQ[plane], txType, qm);
+                    }
+                    if (plane == 0) txType = t.tx_type;
+                }
+                int nz = 0;
+                for (int i = 0; i < n; i++) {
+                    if constexpr (sizeof(Level) > 2) {
+                        if (q[i] < -131071 || q[i] > 131071) throw Error(AV1G_ERR_RANGE, "12-bit quantized level exceeds record range");
+                    }
+                    nz |= q[i];
+                }
+                if (nz && plane == 0) {
+                    const int set = av1g_get_tx_set_intra(txSz, fp->reduced_tx_set);
+                    if (txType >= AV1G_TX_TYPES || !av1g_tx_type_in_set_intra(set, txType))
+                        throw Error(AV1G_ERR_INVALID, "block %u: luma tx_type %d not in tx set %d of tx size %d", bIdx,
+                                    txType, set, txSz);
+                    if (lossless && txType != AV1G_DCT_DCT)   // no tx type is coded: TxType = DCT_DCT (the WHT)
+                        throw Error(AV1G_ERR_INVALID, "block %u: lossless luma tx_type must be DCT_DCT (got %d)", bIdx, txType);
+                }
+                if (nz && doRecon) {
+                    for (;;) {
+                        const uint32_t err = bd == 8 ? dequant_inverse<8>(q, plane, txSz, txType, dq, res)
+                                                     : bd == 12 ? dequant_inverse<12>(q, plane, txSz, txType, dq, res)
+                                                     : dequant_inverse<10>(q, plane, txSz, txType, dq, res);
+                        if (!err) break;
+                        if (!fixRange)
+                            throw Error(AV1G_ERR_RANGE, "block %u plane %d tx (%d,%d): coefficients overflow inverse transform range (flags %u)",
+                                        bIdx, plane, t.x4, t.y4, err);
+                        nz = 0;
+                        for (int i = 0; i < n; i++) { q[i] /= 2; nz |= q[i]; }
+                        nFixed++;
+                        if (!nz) break;
+                    }
+                }
+                if (nz) {
+                    const uint16_t *scan = av1g_get_scan(txSz, txType);
+                    for (int c = n - 1; c >= 0; c--)
+                        if (q[scan[c]]) { eob = c + 1; break; }
                 }
             }
-            if (nz) {
-                const uint16_t *scan = av1g_get_scan(txSz, txType);
-                for (int c = n - 1; c >= 0; c--)
-                    if (q[scan[c]]) { eob = c + 1; break; }
+            eob = code_coeffs(sk, plane, txSz, txType, t.x4, t.y4, q, eob);
+            if (plane == 0) t.tx_type = (uint8_t)txType;
+            t.eob = (uint16_t)eob;
+            if (eob > 0 && doRecon) {
+                const size_t o = (size_t)startY * pstride[plane] + startX;
+                if (bd == 8) av1g_add_residual<8>(pix<8>(plane) + o, pstride[plane], res, txSz, txType);
+                else if (bd == 12) av1g_add_residual<12>(pix<12>(plane) + o, pstride[plane], res, txSz, txType);
+                else av1g_add_residual<10>(pix<10>(plane) + o, pstride[plane], res, txSz, txType);
             }
-        }
-        eob = code_coeffs(sk, plane, txSz, txType, t.x4, t.y4, q, eob);
-        if (plane == 0) t.tx_type = (uint8_t)txType;
-        t.eob = (uint16_t)eob;
-        if (eob > 0 && doRecon) {
-            const size_t o = (size_t)startY * pstride[plane] + startX;
-            if (bd == 8) av1g_add_residual<8>(pix<8>(plane) + o, pstride[plane], res, txSz, txType);
-            else av1g_add_residual<10>(pix<10>(plane) + o, pstride[plane], res, txSz, txType);
-        }
+        };
+        if (bd == 12) process((PS ? PS->coeffs12.data() : R->coeffs12) + t.coeff_off);
+        else process(coeff_ptr(t));
     }
     for (int i = 0; i < stepY; i++)
         for (int j = 0; j < stepX; j++) blockDecoded[plane][(sbr >> sy) + i + 1][(sbc >> sx) + j + 1] = 1;
@@ -1037,6 +1057,7 @@ void Encoder::code_txb(S &sk, av1g_txb &t, int xi, int yi) {
 // The maps come from this walk (independent of av1g_pf_mark_block, which the GPU path uses).
 void Encoder::postfilter() {
     if (bd == 8) postfilter_bd<8>();
+    else if (bd == 12) postfilter_bd<12>();
     else postfilter_bd<10>();
 }
 template <int BD>
@@ -1069,8 +1090,8 @@ void Encoder::postfilter_bd() {
 // coeffs() (spec 5.11.39).  Write: q holds the levels, eob was computed by the
 // caller.  Parse: q is zero on entry and receives the decoded levels.  Returns eob;
 // txType (luma) is coded / decoded here.
-template <class S>
-int Encoder::code_coeffs(S &sk, int plane, int txSz, int &txType, int x4, int y4, int16_t *q, int eob) {
+template <class S, class Level>
+int Encoder::code_coeffs(S &sk, int plane, int txSz, int &txType, int x4, int y4, Level *q, int eob) {
     const int ptype = plane > 0;
     const int txSzCtx = (AV1G_T(Tx_Size_Sqr)[txSz] + AV1G_T(Tx_Size_Sqr_Up)[txSz] + 1) >> 1;
     const int w = AV1G_T(Tx_Width)[txSz], h = AV1G_T(Tx_Height)[txSz];
@@ -1273,8 +1294,8 @@ int Encoder::code_coeffs(S &sk, int plane, int txSz, int &txType, int x4, int y4
             }
             a &= 0xFFFFF;
             if (!S::kWrite) {
-                if (a > 32767) throw Error(AV1G_ERR_INVALID, "coefficient %d does not fit the int16 record", a);
-                q[pos] = (int16_t)(sign ? -a : a);
+                if (a > (sizeof(Level) == 2 ? 32767 : 131071)) throw Error(AV1G_ERR_INVALID, "coefficient %d exceeds the record range", a);
+                q[pos] = (Level)(sign ? -a : a);
             }
             if (pos == 0) dcCategory = sign ? 1 : 2;
             culLevel += a;
@@ -1287,12 +1308,46 @@ int Encoder::code_coeffs(S &sk, int plane, int txSz, int &txType, int x4, int y4
 }
 
 template <class S>
+void Encoder::write_restoration_units(S &sk, int r, int c, uint16_t *wiener_prob, uint16_t *sgr_prob,
+                                      WienerTaps *wiener_ref, SgrUnit *sgr_ref) {
+    for (int p = 0; p < (mono ? 1 : 3); ++p) {
+        const unsigned type = restoration->type(p);
+        if (!type)
+            continue;
+        const int size = restoration->unit_size >> (p ? restoration->chroma_shift : 0);
+        const int x = (c * 4) >> subX(p), y = (r * 4) >> subY(p);
+        if (x % size || y % size)
+            continue;
+        const int cols = restoration_unit_count((W + subX(p)) >> subX(p), size);
+        const int rows = restoration_unit_count((H + subY(p)) >> subY(p), size);
+        if (x / size >= cols || y / size >= rows)
+            continue;
+        const size_t index = size_t(y / size) * cols + x / size;
+        if (type == 3) {
+            const auto &u = restoration->sgr[p][index];
+            if (sk.sym(sgr_prob, u.enabled, 2))
+                sgr_write_unit(sk, sgr_ref[p], u);
+        } else {
+            const auto &u = restoration->wiener[p][index];
+            if (sk.sym(wiener_prob, u.enabled, 2)) {
+                wiener_write_taps(sk, wiener_ref[p], u.taps, p != 0);
+                wiener_ref[p] = u.taps;
+            }
+        }
+    }
+}
+
+template <class S>
 void Encoder::encode_tile(S &sk, int tileRow, int tileCol) {
     miRowStart = tiles.miRowStarts[tileRow];
     miRowEnd = tiles.miRowStarts[tileRow + 1];
     miColStart = tiles.miColStarts[tileCol];
     miColEnd = tiles.miColStarts[tileCol + 1];
     av1g_cdfs_init(&cdf, fp->base_q_idx);
+    uint16_t wiener_prob[3] = {11570, 32768, 0};
+    uint16_t sgr_prob[3] = {16855, 32768, 0};
+    WienerTaps wiener_ref[3];
+    SgrUnit sgr_ref[3];
     CurrentQIndex = fp->base_q_idx;
     for (int p = 0; p < 3; p++) {
         std::fill(aboveLevel[p].begin(), aboveLevel[p].end(), 0);
@@ -1308,20 +1363,25 @@ void Encoder::encode_tile(S &sk, int tileRow, int tileCol) {
             sbIndex = (r >> 4) * sbCols + (c >> 4);
             sbCdef[sbIndex] = -1;  // clear_cdef
             clear_block_decoded(r, c);
+            if constexpr (S::kWrite)
+                if (restoration)
+                    write_restoration_units(sk, r, c, wiener_prob, sgr_prob, wiener_ref, sgr_ref);
             encode_partition(sk, r, c, AV1G_BLOCK_64X64);
         }
     }
 }
 
 // Sequence header + uncompressed frame header of a record (shared with the GPU entropy path's OBU assembly).
-void write_headers(const av1g_frame_params *fp, const TileInfo &tiles, int level, BitWriter &seq, BitWriter &fh) {
+static void write_headers_impl(const av1g_frame_params *fp, const TileInfo &tiles, int level,
+                               BitWriter &seq, BitWriter &fh, const RestorationFrame *restoration) {
     const int W = (int)fp->width, H = (int)fp->height, mono = fp->monochrome;
     const int ssx = av1g_ssx(fp), ssy = av1g_ssy(fp), bd = av1g_bit_depth(fp), lossless = av1g_lossless(fp);
     // ---- sequence_header_obu (reduced still picture) ----
     const int diff_uv = (fp->delta_q_v_dc != fp->delta_q_u_dc || fp->delta_q_v_ac != fp->delta_q_u_ac);
     const int separate_uv = !mono && (diff_uv || (fp->using_qmatrix && fp->qm_v != fp->qm_u));
     const int high = !mono && ssx == 0 && ssy == 0;   // 4:4:4 needs the High profile
-    seq.put(high ? 1 : 0, 3);  // seq_profile = Main (4:2:0, monochrome) / High (4:4:4)
+    const int profile = bd == 12 ? 2 : high ? 1 : 0;
+    seq.put(profile, 3);  // seq_profile = Main (4:2:0, monochrome) / High (4:4:4)
     seq.put(1, 1);          // still_picture
     seq.put(1, 1);          // reduced_still_picture_header
     seq.put(level, 5);      // seq_level_idx[0]
@@ -1337,10 +1397,11 @@ void write_headers(const av1g_frame_params *fp, const TileInfo &tiles, int level
     seq.put(fp->enable_intra_edge_filter, 1);  // enable_intra_edge_filter
     seq.put(0, 1);          // enable_superres
     seq.put(fp->enable_cdef, 1);  // enable_cdef
-    seq.put(0, 1);          // enable_restoration
+    seq.put(restoration != nullptr, 1);  // enable_restoration
     // color_config
-    seq.put(bd == 10, 1);   // high_bitdepth (BitDepth 10; twelve_bit is only coded in the Professional profile)
-    if (!high) seq.put(mono, 1);  // mono_chrome (High profile: not coded, 0)
+    seq.put(bd > 8, 1);   // high_bitdepth (BitDepth 10; twelve_bit is only coded in the Professional profile)
+    if (profile == 2) seq.put(1, 1); // twelve_bit
+    if (profile != 1) seq.put(mono, 1);  // mono_chrome (High profile: not coded, 0)
     // colour description: default BT.709 primaries, sRGB transfer, BT.601 matrix (YCbCr also in 4:4:4)
     const int cp = fp->color_description ? fp->color_primaries : 1;
     const int tc = fp->color_description ? fp->transfer_characteristics : 13;
@@ -1354,9 +1415,13 @@ void write_headers(const av1g_frame_params *fp, const TileInfo &tiles, int level
         seq.put(mc, 8);     // matrix_coefficients
     }
     if (mono || !(cp == 1 && tc == 13 && mc == 0))
-        seq.put(1, 1);      // color_range = full (BT.709 / sRGB / identity: not coded, implied 1, 4:4:4)
+        seq.put(!fp->limited_range, 1);      // color_range (BT.709 / sRGB / identity: not coded, implied 1, 4:4:4)
     if (!mono) {            // subsampling_x/y follow from seq_profile (Main 1/1, High 0/0)
-        if (ssx && ssy) seq.put(0, 2);  // chroma_sample_position = CSP_UNKNOWN (4:2:0 only)
+        if (profile == 2 && !(cp == 1 && tc == 13 && mc == 0)) {
+            seq.put(ssx, 1);
+            if (ssx) seq.put(ssy, 1);
+        }
+        if (ssx && ssy) seq.put(fp->chroma_sample_position, 2);  // chroma_sample_position = CSP_UNKNOWN (4:2:0 only)
         seq.put(separate_uv, 1);  // separate_uv_delta_q
     }
     seq.put(0, 1);          // film_grain_params_present
@@ -1434,10 +1499,23 @@ void write_headers(const av1g_frame_params *fp, const TileInfo &tiles, int level
             }
         }
     }
-    // lr_params: disabled in sequence header
+    if (restoration) {
+        for (int p = 0; p < (mono ? 1 : 3); ++p)
+            fh.put(restoration->type(p), 2);
+        const int size = restoration->unit_size;
+        fh.put(size > 64, 1);
+        if (size > 64)
+            fh.put(size > 128, 1);
+        if (ssx && ssy && (restoration->type(1) || restoration->type(2)))
+            fh.put(restoration->chroma_shift, 1);
+    }
     if (!lossless) fh.put(fp->tx_mode_select ? 1 : 0, 1);  // tx_mode_select
     fh.put(fp->reduced_tx_set ? 1 : 0, 1);  // reduced_tx_set
     fh.byte_align();
+}
+
+void write_headers(const av1g_frame_params *fp, const TileInfo &tiles, int level, BitWriter &seq, BitWriter &fh) {
+    write_headers_impl(fp, tiles, level, seq, fh, nullptr);
 }
 
 void Encoder::setup_frame() {
@@ -1478,11 +1556,17 @@ void Encoder::run(av1g_output *out) {
     fp = &R->fp;
     if (fp->version < 1 || fp->version > AV1G_DECISIONS_VERSION)
         throw Error(AV1G_ERR_INVALID, "record version %u (supported: 1 .. %d)", fp->version, AV1G_DECISIONS_VERSION);
-    if ((fp->bit_depth != 0 && fp->bit_depth != 8 && fp->bit_depth != 10) || (fp->bit_depth && fp->version < 3))
-        throw Error(AV1G_ERR_INVALID, "bit_depth %d: must be 8 or 10 (0 = 8; 0 for version 1 / 2 records)", fp->bit_depth);
+    if ((fp->bit_depth != 0 && fp->bit_depth != 8 && fp->bit_depth != 10 && !(fp->version >= 6 && fp->bit_depth == 12)) || (fp->bit_depth && fp->version < 3))
+        throw Error(AV1G_ERR_INVALID, "bit_depth %d: unsupported depth for this record version", fp->bit_depth);
     if (fp->chroma_format > AV1G_CHROMA_444 || (fp->chroma_format && (fp->monochrome || fp->version < 2)))
         throw Error(AV1G_ERR_INVALID, "chroma_format %d: must be 0 (4:2:0) or 1 (4:4:4), 0 for monochrome / version 1 records",
                     fp->chroma_format);
+    if (fp->limited_range > 1 || fp->chroma_sample_position > 2 ||
+        (fp->version < 6 && (fp->limited_range || fp->chroma_sample_position)) ||
+        (fp->chroma_sample_position && (fp->monochrome || fp->chroma_format != AV1G_CHROMA_420)) ||
+        (fp->limited_range && fp->color_description && fp->color_primaries == 1 &&
+         fp->transfer_characteristics == 13 && fp->matrix_coefficients == 0))
+        throw Error(AV1G_ERR_INVALID, "invalid range or chroma sample position");
     if (fp->width < 1 || fp->height < 1 || fp->width > 65536 || fp->height > 65536)   // (16 bits: frame_width_minus_1)
         throw Error(AV1G_ERR_INVALID, "bad size %ux%u", fp->width, fp->height);
     if (fp->base_q_idx == 0) {   // lossless (v4): CodedLossless, so nothing of the lossy-only syntax may be set
@@ -1530,7 +1614,7 @@ void Encoder::run(av1g_output *out) {
     }
     doRecon = !(opts.flags & AV1G_ENC_SKIP_RECON);
     fixRange = (opts.flags & AV1G_ENC_FIX_RANGE) != 0;
-    if (!R->blocks || !R->block_txb || !R->txb || (!R->coeffs && R->n_coeffs))
+    if (!R->blocks || !R->block_txb || !R->txb || ((fp->bit_depth == 12 ? !R->coeffs12 : !R->coeffs) && R->n_coeffs))
         throw Error(AV1G_ERR_INVALID, "record arrays missing");
     if (R->block_txb[R->n_blocks] != R->n_txb) throw Error(AV1G_ERR_INVALID, "layout stale (call av1g_layout)");
     blockPal.assign(R->n_blocks, -1);
@@ -1602,7 +1686,7 @@ void Encoder::run(av1g_output *out) {
 
     int level = opts.seq_level_idx >= 0 ? opts.seq_level_idx : choose_level(W, H, ntiles, tiles.cols);
     BitWriter seq, fh;
-    write_headers(fp, tiles, level, seq, fh);
+    write_headers_impl(fp, tiles, level, seq, fh, restoration);
     // tile group
     std::vector<uint8_t> frame = fh.buf;
     if (ntiles > 1) frame.push_back(0);  // tile_start_and_end_present_flag = 0 + byte_alignment
@@ -1686,7 +1770,7 @@ void Encoder::parse(const uint8_t *obus, size_t n) {
         int reduced = 0, level = 0, wbits = 0, hbits = 0, maxW = 0, maxH = 0, filterIntra = 0, edgeFilter = 0;
         int superres = 0, cdef = 0, restoration = 0, mono = 0, separateUv = 0, forceSct = 2, forceIntMv = 2, profile = 0, hbd = 0;
         int orderHintBits = 0, frameIds = 0, filmGrain = 0, decoderModel = 0;
-        int cp = 2, tc = 2, mc = 2, colorDesc = 0;
+        int cp = 2, tc = 2, mc = 2, colorDesc = 0, twelve = 0, ssx = 1, ssy = 1, limited = 0, csp = 0;
     } sq;
     av1g_frame_params &F = R->fp;
     memset(&F, 0, sizeof F);
@@ -1714,7 +1798,7 @@ void Encoder::parse(const uint8_t *obus, size_t n) {
             int profile = br.f(3);
             br.f(1);  // still_picture
             sq.reduced = br.f(1);
-            NEED(profile == 0 || profile == 1, "only Main and High profile (got %d)", profile);
+            NEED(profile <= 2, "unsupported profile %d", profile);
             sq.profile = profile;
             if (sq.reduced) {
                 sq.level = br.f(5);
@@ -1764,21 +1848,27 @@ void Encoder::parse(const uint8_t *obus, size_t n) {
             sq.cdef = br.f(1);
             sq.restoration = br.f(1);
             sq.hbd = br.f(1);  // high_bitdepth: BitDepth 10 (Main / High profile; no twelve_bit)
+            sq.twelve = sq.profile == 2 && sq.hbd && br.f(1);
+            NEED(sq.profile != 2 || sq.twelve, "4:2:2 is not supported");
             sq.mono = sq.profile == 1 ? 0 : br.f(1);  // High profile: no mono_chrome flag
             int cp = 2, tc = 2, mc = 2;
             sq.colorDesc = br.f(1);
             if (sq.colorDesc) { cp = br.f(8); tc = br.f(8); mc = br.f(8); }
             sq.cp = cp; sq.tc = tc; sq.mc = mc;
             if (sq.mono) {
-                br.f(1);
+                sq.limited = !br.f(1);
             } else {
                 if (cp == 1 && tc == 13 && mc == 0) {  // color_range implied 1, 4:4:4
-                    NEED(sq.profile == 1, "BT.709 / sRGB / identity colour description needs the High profile (4:4:4)");
+                    NEED(sq.profile != 0, "identity requires 4:4:4");
+                    sq.ssx = sq.ssy = 0;
                 } else {
-                    br.f(1);  // color_range
-                    if (sq.profile == 0) br.f(2);  // chroma_sample_position (4:2:0 only; High = 4:4:4)
+                    sq.limited = !br.f(1);
+                    sq.ssx = sq.profile == 2 ? br.f(1) : sq.profile == 0;
+                    sq.ssy = sq.profile == 2 ? (sq.ssx && br.f(1)) : sq.ssx;
+                    NEED(sq.ssx == sq.ssy, "4:2:2 is not supported");
+                    if (sq.ssx && sq.ssy) sq.csp = br.f(2);  // chroma_sample_position (4:2:0 only; High = 4:4:4)
                 }
-                NEED(!(mc == 0 && sq.profile == 0), "identity matrix with 4:2:0 subsampling");
+                NEED(!(mc == 0 && sq.ssx), "identity matrix with 4:2:0 subsampling");
                 sq.separateUv = br.f(1);
             }
             sq.filmGrain = br.f(1);
@@ -1813,8 +1903,10 @@ void Encoder::parse(const uint8_t *obus, size_t n) {
             F.width = fw;
             F.height = fh;
             F.monochrome = (uint8_t)sq.mono;
-            F.chroma_format = (uint8_t)(sq.profile == 1 ? AV1G_CHROMA_444 : AV1G_CHROMA_420);
-            F.bit_depth = (uint8_t)(sq.hbd ? 10 : 8);
+            F.chroma_format = (uint8_t)(!sq.mono && !sq.ssx ? AV1G_CHROMA_444 : AV1G_CHROMA_420);
+            F.bit_depth = (uint8_t)(sq.twelve ? 12 : sq.hbd ? 10 : 8);
+            F.limited_range = (uint8_t)sq.limited;
+            F.chroma_sample_position = (uint8_t)sq.csp;
             // colour description: kept unless it is the default 1/13/6 (re-encodes identically; an absent one is 2/2/2)
             if (!(sq.cp == 1 && sq.tc == 13 && sq.mc == 6)) {
                 NEED(!(sq.mc == 0 && sq.mono), "identity matrix in a monochrome stream not supported");
@@ -1949,7 +2041,8 @@ void Encoder::parse(const uint8_t *obus, size_t n) {
     PS->block_txb.push_back((uint32_t)PS->txb.size());
     R->n_blocks = (uint32_t)PS->blocks.size();
     R->n_txb = (uint32_t)PS->txb.size();
-    R->n_coeffs = PS->coeffs.size();
+    R->n_coeffs = bd == 12 ? PS->coeffs12.size() : PS->coeffs.size();
+    R->coeffs12 = PS->coeffs12.data();
     R->blocks = PS->blocks.data();
     R->block_txb = PS->block_txb.data();
     R->txb = PS->txb.data();
@@ -2035,9 +2128,11 @@ extern "C" int av1g_postfilter(const av1g_decision_record *rec, uint8_t *const p
 }
 
 extern "C" int av1g_postfilter16(const av1g_decision_record *rec, uint16_t *const planes[3], const int stride[3]) {
-    if (!rec || !planes || !stride || av1g_bit_depth(&rec->fp) != 10) return AV1G_ERR_INVALID;
+    if (!rec || !planes || !stride) return AV1G_ERR_INVALID;
+    const int bd = av1g_bit_depth(&rec->fp);
+    if (bd != 10 && bd != 12) return AV1G_ERR_INVALID;
     uint8_t *const pl[3] = {(uint8_t *)planes[0], (uint8_t *)planes[1], (uint8_t *)planes[2]};
-    return postfilter_planes<10>(rec, pl, stride);
+    return bd == 12 ? postfilter_planes<12>(rec, pl, stride) : postfilter_planes<10>(rec, pl, stride);
 }
 
 int av1g_apply_sb_qindex(av1g_decision_record *rec, const uint8_t *sb_map) {
@@ -2066,6 +2161,7 @@ extern "C" int av1g_layout(av1g_decision_record *rec, uint32_t txb_cap, uint64_t
     }
     rec->n_txb = n;
     rec->n_coeffs = nc;
+    if (nc > UINT32_MAX) return AV1G_ERR_RANGE;  // coeff_off is uint32_t
     if (!fill || txb_cap < n || coeff_cap < nc) return AV1G_ERR_CAPACITY;
     n = 0;
     nc = 0;
@@ -2100,6 +2196,63 @@ int av1g::encode_with_hook(av1g_decision_record *rec, const av1g_encode_opts *op
     try {
         Encoder enc(rec, o, hook);
         enc.tileSyms = tileSyms;
+        enc.run(out);
+        return AV1G_OK;
+    } catch (const Error &e) {
+        av1g_output_free(out);
+        snprintf(out->error, sizeof out->error, "%s", e.msg);
+        return e.code;
+    } catch (const std::exception &e) {
+        av1g_output_free(out);
+        snprintf(out->error, sizeof out->error, "internal: %s", e.what());
+        return AV1G_ERR_INTERNAL;
+    }
+}
+
+int av1g::encode_with_restoration(av1g_decision_record *rec, const RestorationFrame &restoration, av1g_output *out) {
+    memset(out, 0, sizeof *out);
+    const auto &fp = rec->fp;
+    const av1g_encode_opts opts = {AV1G_ENC_BITSTREAM_ONLY | AV1G_ENC_NO_RECON, -1};
+    try {
+        const int size = restoration.unit_size;
+        if ((size != 64 && size != 128 && size != 256) ||
+            (restoration.chroma_shift && (restoration.chroma_shift != 1 || fp.monochrome ||
+                                         fp.chroma_format != AV1G_CHROMA_420)))
+            throw Error(AV1G_ERR_INVALID, "invalid restoration unit size");
+        bool active = false;
+        for (int p = 0; p < 3; ++p) {
+            const auto &wiener_units = restoration.wiener[p];
+            const auto &sgr_units = restoration.sgr[p];
+            if (wiener_units.empty() && sgr_units.empty())
+                continue;
+            if (av1g_lossless(&fp) || (p && fp.monochrome) || (!wiener_units.empty() && !sgr_units.empty()))
+                throw Error(AV1G_ERR_INVALID, "invalid restoration maps for plane %d", p);
+            const int sx = p ? av1g_ssx(&fp) : 0;
+            const int sy = p ? av1g_ssy(&fp) : 0;
+            const int unit_size = size >> (p ? restoration.chroma_shift : 0);
+            const int cols = restoration_unit_count((fp.width + sx) >> sx, unit_size);
+            const int rows = restoration_unit_count((fp.height + sy) >> sy, unit_size);
+            if (wiener_units.size() + sgr_units.size() != (size_t)cols * rows)
+                throw Error(AV1G_ERR_INVALID, "invalid restoration map size on plane %d", p);
+            active = true;
+            constexpr int low[3] = {-5, -23, -17};
+            for (const auto &u : wiener_units) {
+                if (!u.enabled)
+                    continue;
+                if (p && (u.taps.x[0] || u.taps.y[0]))
+                    throw Error(AV1G_ERR_INVALID, "nonzero outer Wiener tap on plane %d", p);
+                for (int t = 0; t < 3; ++t)
+                    for (int v : {u.taps.x[t], u.taps.y[t]})
+                        if (v < low[t] || v >= low[t] + (1 << (4 + t)))
+                            throw Error(AV1G_ERR_INVALID, "Wiener tap %d outside its legal range", t);
+            }
+            for (const auto &u : sgr_units)
+                if (u.enabled && (u.set >= 16 || u.weight[0] < -96 || u.weight[0] > 31 ||
+                                  u.weight[1] < -32 || u.weight[1] > 95))
+                    throw Error(AV1G_ERR_INVALID, "invalid SGR parameters on plane %d", p);
+        }
+        Encoder enc(rec, opts);
+        enc.restoration = active ? &restoration : nullptr;
         enc.run(out);
         return AV1G_OK;
     } catch (const Error &e) {

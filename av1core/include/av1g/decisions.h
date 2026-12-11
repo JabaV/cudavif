@@ -194,9 +194,10 @@
  *   residual is coded as usual (tx type set of DC_PRED).  Records of version 1 .. 4 have no palettes.
  *
  * Frame-level decisions are in av1g_frame_params.  Loop restoration, segmentation, delta-lf,
- * intra block copy, 4:2:2, limited range and bit depths other than 8 and 10 are not
+ * intra block copy, 4:2:2 and bit depths other than 8, 10 and 12 are not
  * supported.
  *
+ * Version 6 adds Professional 12-bit records (coeffs12), limited range and chroma position.
  * Versions.  2 added fp.chroma_format (formerly reserved[0]), 3 fp.bit_depth (formerly
  * reserved[1] of v2), 4 lossless frames (base_q_idx 0, formerly invalid) and the colour description
  * (fp.color_description .. matrix_coefficients, formerly reserved[0..3] of v3), 5 palettes (the
@@ -216,7 +217,7 @@
 extern "C" {
 #endif
 
-#define AV1G_DECISIONS_VERSION 5
+#define AV1G_DECISIONS_VERSION 6
 
 /* av1g_frame_params.chroma_format */
 #define AV1G_CHROMA_420 0   /* Main profile, ssx = ssy = 1 */
@@ -286,13 +287,15 @@ typedef struct av1g_frame_params {
     /* ---- v2 ---- */
     uint8_t  chroma_format;  /* AV1G_CHROMA_420 / AV1G_CHROMA_444 (see "Chroma format"); 0 if monochrome */
     /* ---- v3 ---- */
-    uint8_t  bit_depth;      /* 8 or 10 (see "Bit depth"); 0 = 8 (version 1 / 2 records) */
+    uint8_t  bit_depth;      /* 8, 10 or 12 (12 requires v6); 0 = 8 (version 1 / 2 records) */
     /* ---- v4 ---- */
     uint8_t  color_description;          /* 0: default 1/13/6 (see "Colour description"); 1: the CICP values below */
     uint8_t  color_primaries;            /* CICP ColourPrimaries (color_description = 1) */
     uint8_t  transfer_characteristics;   /* CICP TransferCharacteristics */
     uint8_t  matrix_coefficients;        /* CICP MatrixCoefficients: 0 identity (GBR), 6 BT.601, 16 YCgCo-Re, ... */
-    uint8_t  reserved[9];    /* must be 0 (future fields are taken from here) */
+    uint8_t  limited_range;          /* v6: full by default, limited when set */
+    uint8_t  chroma_sample_position; /* v6: 0..2 for subsampled 4:2:0 colour */
+    uint8_t  reserved[7];    /* must be 0 (future fields are taken from here) */
 } av1g_frame_params;
 
 /* v5: one per palette block (see "Palette"), 64 bytes */
@@ -319,6 +322,7 @@ typedef struct av1g_decision_record {
     av1g_palette *palettes;  /* [n_palettes] increasing block order */
     uint8_t      *color_map; /* [n_color_map] */
     uint64_t      n_color_map;
+    int32_t      *coeffs12; /* v6: replaces coeffs for Professional 12-bit records */
 } av1g_decision_record;
 
 #ifdef __cplusplus

@@ -1,0 +1,112 @@
+{
+  "width": 720,
+  "height": 719,
+  "count": 64,
+  "qindex": 48,
+  "batch": 64,
+  "results": [
+    {
+      "mode": "control",
+      "wall_s": 2.6223005320644006,
+      "pictures_s": 24.40605080059841,
+      "recon_s": 1.5664105224609375,
+      "peak_device_bytes": 1590538320
+    },
+    {
+      "mode": "full_alpha5",
+      "wall_s": 2.9876739570172504,
+      "pictures_s": 21.42134681385867,
+      "recon_s": 1.95869189453125,
+      "peak_device_bytes": 1590545904
+    },
+    {
+      "mode": "full_alpha33",
+      "wall_s": 3.3927917080000043,
+      "pictures_s": 18.863521697807663,
+      "recon_s": 2.372809814453125,
+      "peak_device_bytes": 1590546928
+    },
+    {
+      "mode": "low75_alpha5",
+      "wall_s": 4.521753192995675,
+      "pictures_s": 14.153802135671144,
+      "recon_s": 3.488863037109375,
+      "peak_device_bytes": 2187891184
+    },
+    {
+      "mode": "low75_alpha33",
+      "wall_s": 5.190650412929244,
+      "pictures_s": 12.329861367774685,
+      "recon_s": 4.12770751953125,
+      "peak_device_bytes": 2191145648
+    },
+    {
+      "mode": "low75_alpha33",
+      "wall_s": 5.1490962859243155,
+      "pictures_s": 12.429365551961386,
+      "recon_s": 4.11901025390625,
+      "peak_device_bytes": 2191145648
+    },
+    {
+      "mode": "low75_alpha5",
+      "wall_s": 4.533952098921873,
+      "pictures_s": 14.115720370142098,
+      "recon_s": 3.489423095703125,
+      "peak_device_bytes": 2187891184
+    },
+    {
+      "mode": "full_alpha33",
+      "wall_s": 3.393493255949579,
+      "pictures_s": 18.859621980327553,
+      "recon_s": 2.36619384765625,
+      "peak_device_bytes": 1590546928
+    },
+    {
+      "mode": "full_alpha5",
+      "wall_s": 2.9834904519375414,
+      "pictures_s": 21.451384219593212,
+      "recon_s": 1.96213037109375,
+      "peak_device_bytes": 1590545904
+    },
+    {
+      "mode": "control",
+      "wall_s": 2.5986783480038866,
+      "pictures_s": 24.62790366078206,
+      "recon_s": 1.5595958251953126,
+      "peak_device_bytes": 1590538320
+    }
+  ],
+  "quality": {
+    "control": {
+      "ssimulacra2": 88.55161588,
+      "butteraugli": 1.1724705696,
+      "sha256": "ef76364bd21bedd5b92ab0abec37882047eb6e29cd90740e115b1f36d602478f",
+      "bytes": 179599
+    },
+    "full_alpha5": {
+      "ssimulacra2": 88.53783549,
+      "butteraugli": 1.1457484961,
+      "sha256": "3719f6defaba4dd42f60c583c681d359421bd1d9de6421c1f228b203f0813ac5",
+      "bytes": 179750
+    },
+    "full_alpha33": {
+      "ssimulacra2": 88.54020605,
+      "butteraugli": 1.1460493803,
+      "sha256": "4fce34c685321439f99902bcc24042bb720effc2c26a90216d76239b569626a8",
+      "bytes": 179766
+    },
+    "low75_alpha5": {
+      "ssimulacra2": 88.36363278,
+      "butteraugli": 1.2136850357,
+      "sha256": "c85e3e30cf6c76099efcdfd45e85c01f7f2f0d94f2211a8e1c79d631399244e3",
+      "bytes": 175947
+    },
+    "low75_alpha33": {
+      "ssimulacra2": 88.39458221,
+      "butteraugli": 1.2105072737,
+      "sha256": "f412adc9a56bd6cf445e1f951d918ffe30a9930b6a133f6cd5bd6dda76be1209",
+      "bytes": 176122
+    }
+  },
+  "environment_note": "The host was compiling the next prototype on CPU during this series. GPU benchmarks used an exclusive lock and the ordinary GPU range coder."
+}

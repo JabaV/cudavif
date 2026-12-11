@@ -1,0 +1,14 @@
+{
+  "input": "211x149, fixed8 CUDA, one wavefront kernel sampled by Nsight Compute",
+  "capability": "SM120",
+  "registers_per_thread": "64",
+  "achieved_active_warps_pct": "7.874498",
+  "duration": {
+    "value": "7.584000",
+    "unit": "us"
+  },
+  "nsys_kernel_count": 45,
+  "nsys_kernel_total_ns": 235939,
+  "nsys_h2d_total_ns": 17696,
+  "nsys_d2h_total_ns": 39616
+}

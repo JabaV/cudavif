@@ -43,8 +43,7 @@ typedef struct av1g_encode_opts {
 } av1g_encode_opts;
 
 typedef struct av1g_output {
-    uint8_t *obu;            /* [TD] + OBU_SEQUENCE_HEADER (seq_profile 0, or 1 for 4:4:4; high_bitdepth for
-                                10-bit) + OBU_FRAME */
+    uint8_t *obu;            /* [TD] + OBU_SEQUENCE_HEADER (seq_profile 0, or 1 for 4:4:4; Professional profile for 12-bit) + OBU_FRAME */
     size_t   obu_size;
     uint8_t *avif;           /* AVIF file (AV1G_ENC_AVIF) */
     size_t   avif_size;
@@ -95,7 +94,7 @@ int av1g_apply_sb_qindex(av1g_decision_record *rec, const uint8_t *sb_map);
  * loop_filter_* / cdef_* fields and the blocks' skip / tx_depth / cdef_idx.  planes: Y, U, V
  * (U/V ignored for monochrome), each at least MiCols*4 x MiRows*4 (>> ssx / ssy for chroma, i.e.
  * halved for 4:2:0, full size for 4:4:4) with the given strides.  Building blocks for GPU kernels are in av1g/postfilter.h (host + device).
- * av1g_postfilter takes 8-bit records, av1g_postfilter16 10-bit ones (uint16_t samples, strides in samples);
+ * av1g_postfilter takes 8-bit records, av1g_postfilter16 10-/12-bit ones (uint16_t samples, strides in samples);
  * either returns AV1G_ERR_INVALID for the other bit depth. */
 int av1g_postfilter(const av1g_decision_record *rec, uint8_t *const planes[3], const int stride[3]);
 int av1g_postfilter16(const av1g_decision_record *rec, uint16_t *const planes[3], const int stride[3]);

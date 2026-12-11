@@ -1,0 +1,2046 @@
+{
+  "method": "Frozen full-size photographic campaign, same YUV sources and AVIF writer settings. Complete six-point curves use the archive BD-rate code. For diagnostic windows only, interpolate log AVIF bytes on the monotone size/quality frontier. Probe 20%, 50%, 80% of the common quality interval per image. For Butteraugli comparison_quality is -Butteraugli. Keep partial anchors separate; last high-CQ points may be missing and their common range covers only part of the complete curve. No new encoding or extrapolation.",
+  "manifest_sha256": "161753ee0864c05cc1a99feca93a325d8f90395f287e0a38961302bdd834e013",
+  "summary_complete_only": {
+    "ssimulacra2": {
+      "bd_rate": 7.404286512879947,
+      "median_ratio_at_window_positions": [
+        5.808305187925923,
+        7.443093797332869,
+        6.810032603339993
+      ],
+      "first_four_median_ratio_at_window_positions": [
+        6.958182618462812,
+        6.860746655467176,
+        9.66800979026021
+      ]
+    },
+    "butteraugli": {
+      "bd_rate": 14.046961804466404,
+      "median_ratio_at_window_positions": [
+        10.261652573290487,
+        10.362487244534211,
+        18.80691230283147
+      ],
+      "first_four_median_ratio_at_window_positions": [
+        8.348568877293234,
+        15.174951907661724,
+        19.647927532186092
+      ]
+    }
+  },
+  "incomplete": [
+    {
+      "image": "66285c91c95ad77ae911",
+      "mp": 4.7526,
+      "aspect": "wide",
+      "dimensions": [
+        2670,
+        1780
+      ],
+      "cq_anchor": [
+        4,
+        8,
+        12
+      ],
+      "complete": false,
+      "metrics": {
+        "ssimulacra2": {
+          "bd_rate": null,
+          "window": {
+            "min_quality": 90.56775103,
+            "max_quality": 93.75415961,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": 91.205032746,
+                "aom_bytes": 1157419.3608833824,
+                "cuda_bytes": 1222874.853788509,
+                "percent": 5.655296180216715
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": 92.16095532,
+                "aom_bytes": 1261129.4351049564,
+                "cuda_bytes": 1360461.5842713125,
+                "percent": 7.876443638641202
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": 93.116877894,
+                "aom_bytes": 1428485.8044920892,
+                "cuda_bytes": 1544771.755735138,
+                "percent": 8.14050450325583
+              }
+            ]
+          },
+          "first_four_window": {
+            "min_quality": 90.56775103,
+            "max_quality": 93.75415961,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": 91.205032746,
+                "aom_bytes": 1157419.3608833824,
+                "cuda_bytes": 1222874.853788509,
+                "percent": 5.655296180216715
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": 92.16095532,
+                "aom_bytes": 1261129.4351049564,
+                "cuda_bytes": 1360461.5842713125,
+                "percent": 7.876443638641202
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": 93.116877894,
+                "aom_bytes": 1428485.8044920892,
+                "cuda_bytes": 1544771.755735138,
+                "percent": 8.14050450325583
+              }
+            ]
+          }
+        },
+        "butteraugli": {
+          "bd_rate": null,
+          "window": {
+            "min_quality": -1.1639953852,
+            "max_quality": -0.7111918926,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": -1.07343468668,
+                "aom_bytes": 1160475.357468015,
+                "cuda_bytes": 1213979.1583388154,
+                "percent": 4.610507282768818
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": -0.9375936389,
+                "aom_bytes": 1269470.4968914734,
+                "cuda_bytes": 1360960.862503899,
+                "percent": 7.206970609908322
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": -0.8017525911200001,
+                "aom_bytes": 1399368.3926256392,
+                "cuda_bytes": 1569728.7778501976,
+                "percent": 12.174091263052649
+              }
+            ]
+          },
+          "first_four_window": {
+            "min_quality": -1.1639953852,
+            "max_quality": -0.7111918926,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": -1.07343468668,
+                "aom_bytes": 1160475.357468015,
+                "cuda_bytes": 1213979.1583388154,
+                "percent": 4.610507282768818
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": -0.9375936389,
+                "aom_bytes": 1269470.4968914734,
+                "cuda_bytes": 1360960.862503899,
+                "percent": 7.206970609908322
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": -0.8017525911200001,
+                "aom_bytes": 1399368.3926256392,
+                "cuda_bytes": 1569728.7778501976,
+                "percent": 12.174091263052649
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "image": "ebaa207fe52fd91763b1",
+      "mp": 4.367853,
+      "aspect": "portrait",
+      "dimensions": [
+        1869,
+        2337
+      ],
+      "cq_anchor": [
+        4,
+        8,
+        12,
+        16
+      ],
+      "complete": false,
+      "metrics": {
+        "ssimulacra2": {
+          "bd_rate": {
+            "percent": 13.04833743399152,
+            "low": 85.33463664,
+            "high": 91.62462909
+          },
+          "window": {
+            "min_quality": 85.33463664,
+            "max_quality": 91.62462909,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": 86.59263513,
+                "aom_bytes": 496622.2006245507,
+                "cuda_bytes": 553878.3939705964,
+                "percent": 11.52912481037706
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": 88.479632865,
+                "aom_bytes": 613150.4142202213,
+                "cuda_bytes": 687971.2488637278,
+                "percent": 12.202688428199208
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": 90.3666306,
+                "aom_bytes": 788950.0085710229,
+                "cuda_bytes": 911702.8310591431,
+                "percent": 15.559011490532187
+              }
+            ]
+          },
+          "first_four_window": {
+            "min_quality": 85.33463664,
+            "max_quality": 91.62462909,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": 86.59263513,
+                "aom_bytes": 496622.2006245507,
+                "cuda_bytes": 553878.3939705964,
+                "percent": 11.52912481037706
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": 88.479632865,
+                "aom_bytes": 613150.4142202213,
+                "cuda_bytes": 687971.2488637278,
+                "percent": 12.202688428199208
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": 90.3666306,
+                "aom_bytes": 788950.0085710229,
+                "cuda_bytes": 911702.8310591431,
+                "percent": 15.559011490532187
+              }
+            ]
+          }
+        },
+        "butteraugli": {
+          "bd_rate": null,
+          "window": {
+            "min_quality": -1.7988054752,
+            "max_quality": -1.2338469028,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": -1.68581376072,
+                "aom_bytes": 488666.77033000684,
+                "cuda_bytes": 722017.9220731955,
+                "percent": 47.75261300980252
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": -1.516326189,
+                "aom_bytes": 571617.8731777441,
+                "cuda_bytes": 845489.5194852052,
+                "percent": 47.911666019984814
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": -1.34683861728,
+                "aom_bytes": 668649.9119135683,
+                "cuda_bytes": 990075.8772118873,
+                "percent": 48.07089024785029
+              }
+            ]
+          },
+          "first_four_window": {
+            "min_quality": -1.7988054752,
+            "max_quality": -1.2338469028,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": -1.68581376072,
+                "aom_bytes": 488666.77033000684,
+                "cuda_bytes": 722017.9220731955,
+                "percent": 47.75261300980252
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": -1.516326189,
+                "aom_bytes": 571617.8731777441,
+                "cuda_bytes": 845489.5194852052,
+                "percent": 47.911666019984814
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": -1.34683861728,
+                "aom_bytes": 668649.9119135683,
+                "cuda_bytes": 990075.8772118873,
+                "percent": 48.07089024785029
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "complete": [
+    {
+      "image": "0f46ba7608fe3afdf949",
+      "mp": 1.08,
+      "aspect": "wide",
+      "dimensions": [
+        1440,
+        750
+      ],
+      "cq_anchor": [
+        4,
+        8,
+        12,
+        16,
+        20,
+        24
+      ],
+      "complete": true,
+      "metrics": {
+        "ssimulacra2": {
+          "bd_rate": {
+            "percent": 7.527308932133963,
+            "low": 81.11233223,
+            "high": 91.74302128
+          },
+          "window": {
+            "min_quality": 81.11233223,
+            "max_quality": 91.74302128,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": 83.23847004000001,
+                "aom_bytes": 72851.20032853802,
+                "cuda_bytes": 78871.63886182461,
+                "percent": 8.264021054061082
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": 86.427676755,
+                "aom_bytes": 97417.38426452913,
+                "cuda_bytes": 103978.28418810267,
+                "percent": 6.734834827588812
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": 89.61688346999999,
+                "aom_bytes": 133146.07403726684,
+                "cuda_bytes": 141884.5758356589,
+                "percent": 6.563093851303659
+              }
+            ]
+          },
+          "first_four_window": {
+            "min_quality": 86.48859762,
+            "max_quality": 91.74302128,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": 87.539482352,
+                "aom_bytes": 109120.93522534368,
+                "cuda_bytes": 115509.00642562778,
+                "percent": 5.854120647969351
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": 89.11580945,
+                "aom_bytes": 127097.84799623312,
+                "cuda_bytes": 135017.83892922912,
+                "percent": 6.23141229993975
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": 90.692136548,
+                "aom_bytes": 149312.8771802023,
+                "cuda_bytes": 163832.00161589475,
+                "percent": 9.723959989177382
+              }
+            ]
+          }
+        },
+        "butteraugli": {
+          "bd_rate": {
+            "percent": 8.526979764924837,
+            "low": -2.1092140675,
+            "high": -0.8956435919
+          },
+          "window": {
+            "min_quality": -2.1092140675,
+            "max_quality": -0.8956435919,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": -1.86649997238,
+                "aom_bytes": 81632.6448771391,
+                "cuda_bytes": 76795.79721325047,
+                "percent": -5.92513898228866
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": -1.5024288297,
+                "aom_bytes": 109358.16139596827,
+                "cuda_bytes": 120500.00015669233,
+                "percent": 10.188392542904275
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": -1.1383576870199998,
+                "aom_bytes": 138596.13557968932,
+                "cuda_bytes": 165624.19343600326,
+                "percent": 19.50130697603287
+              }
+            ]
+          },
+          "first_four_window": {
+            "min_quality": -1.695763588,
+            "max_quality": -0.8956435919,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": -1.5357395887799998,
+                "aom_bytes": 107303.40844673547,
+                "cuda_bytes": 114664.20781883647,
+                "percent": 6.85980014861767
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": -1.29570358995,
+                "aom_bytes": 124415.87582662916,
+                "cuda_bytes": 151546.42456868448,
+                "percent": 21.80633987567726
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": -1.05566759112,
+                "aom_bytes": 145934.39556831733,
+                "cuda_bytes": 173539.2599374881,
+                "percent": 18.915941140310466
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "image": "18c5fb3e32a4572e339a",
+      "mp": 1.1492,
+      "aspect": "tall",
+      "dimensions": [
+        850,
+        1352
+      ],
+      "cq_anchor": [
+        4,
+        8,
+        12,
+        16,
+        20,
+        24
+      ],
+      "complete": true,
+      "metrics": {
+        "ssimulacra2": {
+          "bd_rate": {
+            "percent": 7.96869601707645,
+            "low": 85.64158847,
+            "high": 94.02379219
+          },
+          "window": {
+            "min_quality": 85.64158847,
+            "max_quality": 94.02379219,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": 87.318029214,
+                "aom_bytes": 155478.89317768416,
+                "cuda_bytes": 169642.2033029877,
+                "percent": 9.109474498971014
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": 89.83269032999999,
+                "aom_bytes": 190181.44328434797,
+                "cuda_bytes": 206625.52545223545,
+                "percent": 8.646522964546685
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": 92.34735144599999,
+                "aom_bytes": 249743.8111840801,
+                "cuda_bytes": 261820.27480123402,
+                "percent": 4.835540692639074
+              }
+            ]
+          },
+          "first_four_window": {
+            "min_quality": 88.98932271,
+            "max_quality": 94.02379219,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": 89.99621660599999,
+                "aom_bytes": 192925.90840752507,
+                "cuda_bytes": 209831.276641421,
+                "percent": 8.762622072607288
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": 91.50655745,
+                "aom_bytes": 225635.05132183785,
+                "cuda_bytes": 241893.9147343471,
+                "percent": 7.205823438007506
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": 93.016898294,
+                "aom_bytes": 274378.2783611039,
+                "cuda_bytes": 292436.53159915993,
+                "percent": 6.581517074135826
+              }
+            ]
+          }
+        },
+        "butteraugli": {
+          "bd_rate": {
+            "percent": 12.558743369761649,
+            "low": -2.1263194084,
+            "high": -0.9026144147
+          },
+          "window": {
+            "min_quality": -2.1263194084,
+            "max_quality": -0.9026144147,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": -1.8815784096600001,
+                "aom_bytes": 145452.79010725554,
+                "cuda_bytes": 157764.20038250185,
+                "percent": 8.464196710264535
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": -1.51446691155,
+                "aom_bytes": 169725.73504978462,
+                "cuda_bytes": 186438.31347205667,
+                "percent": 9.846814578454971
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": -1.14735541344,
+                "aom_bytes": 257740.93115007877,
+                "cuda_bytes": 289736.18223106273,
+                "percent": 12.41372526211353
+              }
+            ]
+          },
+          "first_four_window": {
+            "min_quality": -1.4634099007,
+            "max_quality": -0.9026144147,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": -1.3512508035000002,
+                "aom_bytes": 191523.55871605696,
+                "cuda_bytes": 242422.79539761474,
+                "percent": 26.575966436076087
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": -1.1830121577000001,
+                "aom_bytes": 238050.0550514681,
+                "cuda_bytes": 283109.7472167275,
+                "percent": 18.92866277872409
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": -1.0147735119,
+                "aom_bytes": 307798.59258847876,
+                "cuda_bytes": 315764.80409814185,
+                "percent": 2.588124735292005
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "image": "262cfa7c9a262d1720fb",
+      "mp": 1.31072,
+      "aspect": "landscape",
+      "dimensions": [
+        1280,
+        1024
+      ],
+      "cq_anchor": [
+        4,
+        8,
+        12,
+        16,
+        20,
+        24
+      ],
+      "complete": true,
+      "metrics": {
+        "ssimulacra2": {
+          "bd_rate": {
+            "percent": 2.750051818229538,
+            "low": 82.9316088,
+            "high": 92.66129311
+          },
+          "window": {
+            "min_quality": 82.9316088,
+            "max_quality": 92.66129311,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": 84.877545662,
+                "aom_bytes": 91101.39153428932,
+                "cuda_bytes": 96166.32346930167,
+                "percent": 5.559664731472268
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": 87.79645095500001,
+                "aom_bytes": 129848.96678730429,
+                "cuda_bytes": 134109.32148696366,
+                "percent": 3.2810077777807334
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": 90.715356248,
+                "aom_bytes": 209983.8934152044,
+                "cuda_bytes": 213629.58759508343,
+                "percent": 1.7361780089820218
+              }
+            ]
+          },
+          "first_four_window": {
+            "min_quality": 86.29651312,
+            "max_quality": 92.66129311,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": 87.569469118,
+                "aom_bytes": 125861.87534628237,
+                "cuda_bytes": 129815.42192557162,
+                "percent": 3.141178826719294
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": 89.47890311500001,
+                "aom_bytes": 170683.28228467947,
+                "cuda_bytes": 170692.43313447433,
+                "percent": 0.005361304090452717
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": 91.388337112,
+                "aom_bytes": 241683.98329258553,
+                "cuda_bytes": 244263.21103333987,
+                "percent": 1.0671901818300813
+              }
+            ]
+          }
+        },
+        "butteraugli": {
+          "bd_rate": {
+            "percent": 46.69648901184417,
+            "low": -1.8904269934,
+            "high": -1.0393300056
+          },
+          "window": {
+            "min_quality": -1.8904269934,
+            "max_quality": -1.0393300056,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": -1.72020759584,
+                "aom_bytes": 97227.74105518962,
+                "cuda_bytes": 114827.43155648359,
+                "percent": 18.101511266526092
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": -1.4648784995000002,
+                "aom_bytes": 121683.5921054613,
+                "cuda_bytes": 186199.3949721193,
+                "percent": 53.019311601800155
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": -1.20954940316,
+                "aom_bytes": 159761.2572438464,
+                "cuda_bytes": 255125.68937784442,
+                "percent": 59.691838796962905
+              }
+            ]
+          },
+          "first_four_window": {
+            "min_quality": -1.6165122986,
+            "max_quality": -1.0393300056,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": -1.50107584,
+                "aom_bytes": 117652.05989562924,
+                "cuda_bytes": 174769.84484966155,
+                "percent": 48.54805347624366
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": -1.3279211521,
+                "aom_bytes": 139077.6551488856,
+                "cuda_bytes": 220467.3287115898,
+                "percent": 58.521028036872515
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": -1.1547664642000002,
+                "aom_bytes": 170348.69488388873,
+                "cuda_bytes": 272960.98775223707,
+                "percent": 60.236618154480034
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "image": "64c95787eb87fa6a8e53",
+      "mp": 1.92,
+      "aspect": "landscape",
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "cq_anchor": [
+        4,
+        8,
+        12,
+        16,
+        20,
+        24
+      ],
+      "complete": true,
+      "metrics": {
+        "ssimulacra2": {
+          "bd_rate": {
+            "percent": 5.1124281892449215,
+            "low": 86.33479545,
+            "high": 93.78059317
+          },
+          "window": {
+            "min_quality": 86.33479545,
+            "max_quality": 93.78059317,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": 87.823954994,
+                "aom_bytes": 231629.71696963802,
+                "cuda_bytes": 242936.99602080075,
+                "percent": 4.881618472402183
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": 90.05769431,
+                "aom_bytes": 293560.24431709683,
+                "cuda_bytes": 302593.8434624993,
+                "percent": 3.077255629902202
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": 92.291433626,
+                "aom_bytes": 375212.04974107887,
+                "cuda_bytes": 393649.77710358263,
+                "percent": 4.913948625910865
+              }
+            ]
+          },
+          "first_four_window": {
+            "min_quality": 89.66992456,
+            "max_quality": 93.78059317,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": 90.492058282,
+                "aom_bytes": 308231.21810668614,
+                "cuda_bytes": 317700.71074608323,
+                "percent": 3.0722042684591133
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": 91.725258865,
+                "aom_bytes": 353431.8376182256,
+                "cuda_bytes": 367975.2422624178,
+                "percent": 4.114910739847347
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": 92.958459448,
+                "aom_bytes": 402600.252798972,
+                "cuda_bytes": 449545.51841492136,
+                "percent": 11.660515682634266
+              }
+            ]
+          }
+        },
+        "butteraugli": {
+          "bd_rate": {
+            "percent": 12.454461771689578,
+            "low": -1.8846524954,
+            "high": -0.6515459418
+          },
+          "window": {
+            "min_quality": -1.8846524954,
+            "max_quality": -0.6515459418,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": -1.63803118468,
+                "aom_bytes": 224700.51746429963,
+                "cuda_bytes": 258520.24178153893,
+                "percent": 15.051021999810295
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": -1.2680992186,
+                "aom_bytes": 306662.24302909686,
+                "cuda_bytes": 338973.9615638027,
+                "percent": 10.536581946164148
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": -0.89816725252,
+                "aom_bytes": 384024.47984736675,
+                "cuda_bytes": 423232.9649404742,
+                "percent": 10.209892116432563
+              }
+            ]
+          },
+          "first_four_window": {
+            "min_quality": -1.4009711742,
+            "max_quality": -0.6515459418,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": -1.25108612772,
+                "aom_bytes": 310105.3784947624,
+                "cuda_bytes": 342001.4732553635,
+                "percent": 10.285566446935979
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": -1.0262585579999999,
+                "aom_bytes": 357267.757327821,
+                "cuda_bytes": 384644.4101151651,
+                "percent": 7.662782948035216
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": -0.80143098828,
+                "aom_bytes": 405934.15128466033,
+                "cuda_bytes": 463356.3227871365,
+                "percent": 14.145686269744019
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "image": "68b264f4fb2eb53ea610",
+      "mp": 1.92,
+      "aspect": "landscape",
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "cq_anchor": [
+        4,
+        8,
+        12,
+        16,
+        20,
+        24
+      ],
+      "complete": true,
+      "metrics": {
+        "ssimulacra2": {
+          "bd_rate": {
+            "percent": 4.745303623697478,
+            "low": 80.62149219,
+            "high": 93.06531508
+          },
+          "window": {
+            "min_quality": 80.62149219,
+            "max_quality": 93.06531508,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": 83.110256768,
+                "aom_bytes": 467092.8596697854,
+                "cuda_bytes": 484168.4695011118,
+                "percent": 3.65572058699379
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": 86.843403635,
+                "aom_bytes": 560462.6281453292,
+                "cuda_bytes": 580558.72413455,
+                "percent": 3.5856264057645313
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": 90.576550502,
+                "aom_bytes": 672163.5363617439,
+                "cuda_bytes": 711318.2734731868,
+                "percent": 5.8251801820993965
+              }
+            ]
+          },
+          "first_four_window": {
+            "min_quality": 85.8879955,
+            "max_quality": 93.06531508,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": 87.323459416,
+                "aom_bytes": 572671.7884712128,
+                "cuda_bytes": 594320.7162632049,
+                "percent": 3.780337748046804
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": 89.47665529,
+                "aom_bytes": 634446.1204261625,
+                "cuda_bytes": 668301.5112596904,
+                "percent": 5.336212129532289
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": 91.629851164,
+                "aom_bytes": 711526.8980369944,
+                "cuda_bytes": 775265.1736433008,
+                "percent": 8.957957286246186
+              }
+            ]
+          }
+        },
+        "butteraugli": {
+          "bd_rate": {
+            "percent": 6.614911527497689,
+            "low": -1.9691110849,
+            "high": -0.5757969618
+          },
+          "window": {
+            "min_quality": -1.9691110849,
+            "max_quality": -0.5757969618,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": -1.69044826028,
+                "aom_bytes": 456534.28448244225,
+                "cuda_bytes": 511588.24889714137,
+                "percent": 12.059108436316437
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": -1.27245402335,
+                "aom_bytes": 594190.245446,
+                "cuda_bytes": 603691.2578183373,
+                "percent": 1.5989849118451651
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": -0.8544597864199999,
+                "aom_bytes": 692762.7624587305,
+                "cuda_bytes": 723845.960384566,
+                "percent": 4.4868459464414565
+              }
+            ]
+          },
+          "first_four_window": {
+            "min_quality": -1.3598344326,
+            "max_quality": -0.5757969618,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": -1.20302693844,
+                "aom_bytes": 619028.2659079215,
+                "cuda_bytes": 620507.6021833542,
+                "percent": 0.2389771771185612
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": -0.9678156972,
+                "aom_bytes": 667867.6841974545,
+                "cuda_bytes": 688478.2503303768,
+                "percent": 3.0860253640942488
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": -0.7326044559599999,
+                "aom_bytes": 740123.2398207948,
+                "cuda_bytes": 793239.1075004117,
+                "percent": 7.17662475947624
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "image": "93c96c0593d67ba9ce43",
+      "mp": 2.982096,
+      "aspect": "portrait",
+      "dimensions": [
+        1534,
+        1944
+      ],
+      "cq_anchor": [
+        4,
+        8,
+        12,
+        16,
+        20,
+        24
+      ],
+      "complete": true,
+      "metrics": {
+        "ssimulacra2": {
+          "bd_rate": {
+            "percent": 10.006398550663814,
+            "low": 85.72343045,
+            "high": 92.59503796
+          },
+          "window": {
+            "min_quality": 85.72343045,
+            "max_quality": 92.59503796,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": 87.097751952,
+                "aom_bytes": 316709.03785398946,
+                "cuda_bytes": 329474.117448398,
+                "percent": 4.0305384654963765
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": 89.15923420499999,
+                "aom_bytes": 350293.03439642646,
+                "cuda_bytes": 382167.14233197994,
+                "percent": 9.0992696987179
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": 91.220716458,
+                "aom_bytes": 418352.3032174119,
+                "cuda_bytes": 489493.9790943958,
+                "percent": 17.005207173441224
+              }
+            ]
+          },
+          "first_four_window": {
+            "min_quality": 89.32630787,
+            "max_quality": 92.59503796,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": 89.980053888,
+                "aom_bytes": 369296.78590213053,
+                "cuda_bytes": 417361.3671821976,
+                "percent": 13.015163715181888
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": 90.960672915,
+                "aom_bytes": 403374.32204223133,
+                "cuda_bytes": 471554.31033957645,
+                "percent": 16.90241162406143
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": 91.94129194199999,
+                "aom_bytes": 483299.014608206,
+                "cuda_bytes": 579882.0125863339,
+                "percent": 19.984108193645792
+              }
+            ]
+          }
+        },
+        "butteraugli": {
+          "bd_rate": {
+            "percent": 9.815697723077534,
+            "low": -1.9927264452,
+            "high": -1.0603169203
+          },
+          "window": {
+            "min_quality": -1.9927264452,
+            "max_quality": -1.0603169203,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": -1.80624454022,
+                "aom_bytes": 350529.04359624826,
+                "cuda_bytes": 330672.71262202447,
+                "percent": -5.664674964022383
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": -1.5265216827499999,
+                "aom_bytes": 371888.76475505636,
+                "cuda_bytes": 411580.96532080095,
+                "percent": 10.673137864728922
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": -1.24679882528,
+                "aom_bytes": 399010.58415500954,
+                "cuda_bytes": 476714.5567407201,
+                "percent": 19.47416326067275
+              }
+            ]
+          },
+          "first_four_window": {
+            "min_quality": -1.7941499949,
+            "max_quality": -1.0603169203,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": -1.64738337998,
+                "aom_bytes": 363284.3869261005,
+                "cuda_bytes": 368564.77266272827,
+                "percent": 1.4535129850493549
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": -1.4272334575999999,
+                "aom_bytes": 379109.5478902325,
+                "cuda_bytes": 433613.04509395745,
+                "percent": 14.376714463415693
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": -1.20708353522,
+                "aom_bytes": 405683.11637544294,
+                "cuda_bytes": 494215.3768290921,
+                "percent": 21.823008372800064
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "image": "aeeb9e4f14ffb28a9d2a",
+      "mp": 1.596,
+      "aspect": "portrait",
+      "dimensions": [
+        1200,
+        1330
+      ],
+      "cq_anchor": [
+        4,
+        8,
+        12,
+        16,
+        20,
+        24
+      ],
+      "complete": true,
+      "metrics": {
+        "ssimulacra2": {
+          "bd_rate": {
+            "percent": 6.064241630193166,
+            "low": 79.83093595,
+            "high": 92.47973597
+          },
+          "window": {
+            "min_quality": 79.83093595,
+            "max_quality": 92.47973597,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": 82.360695954,
+                "aom_bytes": 229409.88407124561,
+                "cuda_bytes": 240183.08824778805,
+                "percent": 4.6960505734777795
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": 86.15533596,
+                "aom_bytes": 298508.1610264004,
+                "cuda_bytes": 312448.7471323352,
+                "percent": 4.670085420110802
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": 89.949975966,
+                "aom_bytes": 388429.75175718724,
+                "cuda_bytes": 422872.44336481893,
+                "percent": 8.867161037953213
+              }
+            ]
+          },
+          "first_four_window": {
+            "min_quality": 85.21953324,
+            "max_quality": 92.47973597,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": 86.671573786,
+                "aom_bytes": 309660.4160261516,
+                "cuda_bytes": 324990.62821559695,
+                "percent": 4.950652842935755
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": 88.849634605,
+                "aom_bytes": 360222.18947730184,
+                "cuda_bytes": 383693.07815267186,
+                "percent": 6.515669872926845
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": 91.027695424,
+                "aom_bytes": 428410.430117594,
+                "cuda_bytes": 469589.4959560262,
+                "percent": 9.612059591343039
+              }
+            ]
+          }
+        },
+        "butteraugli": {
+          "bd_rate": {
+            "percent": 18.228832853839684,
+            "low": -2.1381087303,
+            "high": -0.9541885257
+          },
+          "window": {
+            "min_quality": -2.1381087303,
+            "max_quality": -0.9541885257,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": -1.90132468938,
+                "aom_bytes": 217183.77649096734,
+                "cuda_bytes": 266591.7469024099,
+                "percent": 22.749383591042495
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": -1.546148628,
+                "aom_bytes": 297874.2370702623,
+                "cuda_bytes": 337066.92615400295,
+                "percent": 13.157461843367097
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": -1.19097256662,
+                "aom_bytes": 369095.85409982596,
+                "cuda_bytes": 436048.59207193344,
+                "percent": 18.13966134499019
+              }
+            ]
+          },
+          "first_four_window": {
+            "min_quality": -1.6746451855,
+            "max_quality": -0.9541885257,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": -1.53055385354,
+                "aom_bytes": 300210.15174521145,
+                "cuda_bytes": 340483.31847549195,
+                "percent": 13.414991630416415
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": -1.3144168556,
+                "aom_bytes": 337628.4330739408,
+                "cuda_bytes": 391558.4619947205,
+                "percent": 15.973189351907754
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": -1.0982798576600001,
+                "aom_bytes": 394637.7337111751,
+                "cuda_bytes": 475064.56415338046,
+                "percent": 20.379913924061718
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "image": "c17bb1975c0ae9986bbc",
+      "mp": 1.92,
+      "aspect": "portrait",
+      "dimensions": [
+        1200,
+        1600
+      ],
+      "cq_anchor": [
+        4,
+        8,
+        12,
+        16,
+        20,
+        24
+      ],
+      "complete": true,
+      "metrics": {
+        "ssimulacra2": {
+          "bd_rate": {
+            "percent": 7.888929065525079,
+            "low": 85.24745361,
+            "high": 93.1721628
+          },
+          "window": {
+            "min_quality": 85.24745361,
+            "max_quality": 93.1721628,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": 86.832395448,
+                "aom_bytes": 488189.8228334229,
+                "cuda_bytes": 534443.2597711238,
+                "percent": 9.474477912966078
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": 89.209808205,
+                "aom_bytes": 577123.2414728156,
+                "cuda_bytes": 624166.5927860541,
+                "percent": 8.151352767076926
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": 91.58722096199999,
+                "aom_bytes": 766492.9949711356,
+                "cuda_bytes": 820584.1860672147,
+                "percent": 7.056971355376327
+              }
+            ]
+          },
+          "first_four_window": {
+            "min_quality": 88.46289969,
+            "max_quality": 93.1721628,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": 89.404752312,
+                "aom_bytes": 587110.914815672,
+                "cuda_bytes": 634445.2327765701,
+                "percent": 8.062244588956274
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": 90.817531245,
+                "aom_bytes": 688247.4593910783,
+                "cuda_bytes": 740394.4405324839,
+                "percent": 7.576777862361037
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": 92.230310178,
+                "aom_bytes": 862374.4560306572,
+                "cuda_bytes": 907041.9753709038,
+                "percent": 5.179596754969136
+              }
+            ]
+          }
+        },
+        "butteraugli": {
+          "bd_rate": {
+            "percent": 6.536576524493315,
+            "low": -1.7847137451,
+            "high": -0.6168959737
+          },
+          "window": {
+            "min_quality": -1.7847137451,
+            "max_quality": -0.6168959737,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": -1.55115019082,
+                "aom_bytes": 499222.55407238123,
+                "cuda_bytes": 560671.543357205,
+                "percent": 12.308936922732554
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": -1.2008048594,
+                "aom_bytes": 627862.8544577629,
+                "cuda_bytes": 620512.8949902793,
+                "percent": -1.1706313592689206
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": -0.85045952798,
+                "aom_bytes": 747327.5009315992,
+                "cuda_bytes": 814256.2832881864,
+                "percent": 8.955749958773824
+              }
+            ]
+          },
+          "first_four_window": {
+            "min_quality": -1.2943968773,
+            "max_quality": -0.6168959737,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": -1.15889669658,
+                "aom_bytes": 640309.4025294353,
+                "cuda_bytes": 628086.0277633513,
+                "percent": -1.9089794274139456
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": -0.9556464255000001,
+                "aom_bytes": 704264.31395368,
+                "cuda_bytes": 736693.8912397174,
+                "percent": 4.60474521333908
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": -0.7523961544200001,
+                "aom_bytes": 837290.8564660248,
+                "cuda_bytes": 907865.1230393997,
+                "percent": 8.42888298950852
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "image": "ce1c78e24415dfa8518c",
+      "mp": 3.096768,
+      "aspect": "portrait",
+      "dimensions": [
+        1524,
+        2032
+      ],
+      "cq_anchor": [
+        4,
+        8,
+        12,
+        16,
+        20,
+        24
+      ],
+      "complete": true,
+      "metrics": {
+        "ssimulacra2": {
+          "bd_rate": {
+            "percent": 13.427718619031074,
+            "low": 81.5681935,
+            "high": 90.86862639
+          },
+          "window": {
+            "min_quality": 81.5681935,
+            "max_quality": 90.86862639,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": 83.428280078,
+                "aom_bytes": 247139.51136707314,
+                "cuda_bytes": 264805.2862889466,
+                "percent": 7.148098183149151
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": 86.218409945,
+                "aom_bytes": 291030.33455272694,
+                "cuda_bytes": 316851.7360576117,
+                "percent": 8.872408968834351
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": 89.00853981200001,
+                "aom_bytes": 348831.14159389056,
+                "cuda_bytes": 441184.07776957686,
+                "percent": 26.47496887855376
+              }
+            ]
+          },
+          "first_four_window": {
+            "min_quality": 87.96568912,
+            "max_quality": 90.86862639,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": 88.54627657399999,
+                "aom_bytes": 332478.0547401604,
+                "cuda_bytes": 412624.4827938383,
+                "percent": 24.105779888634828
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": 89.417157755,
+                "aom_bytes": 372212.9874225433,
+                "cuda_bytes": 470247.26359135134,
+                "percent": 26.3382201807799
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": 90.288038936,
+                "aom_bytes": 424185.9987582622,
+                "cuda_bytes": 544128.9121979886,
+                "percent": 28.27601896121994
+              }
+            ]
+          }
+        },
+        "butteraugli": {
+          "bd_rate": {
+            "percent": 10.447838724646122,
+            "low": -1.9249209166,
+            "high": -0.67922616
+          },
+          "window": {
+            "min_quality": -1.9249209166,
+            "max_quality": -0.67922616,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": -1.6757819652800001,
+                "aom_bytes": 321329.6790113998,
+                "cuda_bytes": 296635.81929886213,
+                "percent": -7.68489850937847
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": -1.3020735383000002,
+                "aom_bytes": 334072.1530843084,
+                "cuda_bytes": 357661.6864017915,
+                "percent": 7.061209112969663
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": -0.92836511132,
+                "aom_bytes": 373373.9328131836,
+                "cuda_bytes": 495120.9934550786,
+                "percent": 32.607273819195825
+              }
+            ]
+          },
+          "first_four_window": {
+            "min_quality": -1.8359884024,
+            "max_quality": -0.67922616,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": -1.60463595392,
+                "aom_bytes": 323717.5344091949,
+                "cuda_bytes": 308246.5241700091,
+                "percent": -4.7791696756313655
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": -1.2576072811999999,
+                "aom_bytes": 335621.59031739394,
+                "cuda_bytes": 372481.63023879396,
+                "percent": 10.982618813808097
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": -0.9105786084799999,
+                "aom_bytes": 378079.1817649671,
+                "cuda_bytes": 501942.60554957646,
+                "percent": 32.761238851180394
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "image": "e9bb124df9cbbe4c2760",
+      "mp": 1.563151,
+      "aspect": "portrait",
+      "dimensions": [
+        1021,
+        1531
+      ],
+      "cq_anchor": [
+        4,
+        8,
+        12,
+        16,
+        20,
+        24
+      ],
+      "complete": true,
+      "metrics": {
+        "ssimulacra2": {
+          "bd_rate": {
+            "percent": 8.929576621584168,
+            "low": 82.63705263,
+            "high": 93.07163832
+          },
+          "window": {
+            "min_quality": 82.63705263,
+            "max_quality": 93.07163832,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": 84.723969768,
+                "aom_bytes": 93591.27866233223,
+                "cuda_bytes": 99260.05153878951,
+                "percent": 6.056945644379576
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": 87.854345475,
+                "aom_bytes": 129029.09818993986,
+                "cuda_bytes": 140794.8607956554,
+                "percent": 9.118689327267502
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": 90.984721182,
+                "aom_bytes": 190832.27752868607,
+                "cuda_bytes": 214214.2282294044,
+                "percent": 12.252618374375125
+              }
+            ]
+          },
+          "first_four_window": {
+            "min_quality": 86.58874419,
+            "max_quality": 93.07163832,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": 87.885323016,
+                "aom_bytes": 129490.2078668347,
+                "cuda_bytes": 141333.27145679668,
+                "percent": 9.145914417050871
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": 89.830191255,
+                "aom_bytes": 164477.72011517952,
+                "cuda_bytes": 179603.3194515072,
+                "percent": 9.196138738873342
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": 91.775059494,
+                "aom_bytes": 215287.36124333832,
+                "cuda_bytes": 243018.1727200538,
+                "percent": 12.880835789227524
+              }
+            ]
+          }
+        },
+        "butteraugli": {
+          "bd_rate": {
+            "percent": 13.412807412310393,
+            "low": -2.1158516407,
+            "high": -0.751612246
+          },
+          "window": {
+            "min_quality": -2.1158516407,
+            "max_quality": -0.751612246,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": -1.84300376176,
+                "aom_bytes": 85709.46512358775,
+                "cuda_bytes": 88897.30541161685,
+                "percent": 3.7193561801283415
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": -1.43373194335,
+                "aom_bytes": 115529.37749240868,
+                "cuda_bytes": 128191.23696671656,
+                "percent": 10.959861248399674
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": -1.02446012494,
+                "aom_bytes": 183493.67667833783,
+                "cuda_bytes": 227911.7377186539,
+                "percent": 24.206861971696384
+              }
+            ]
+          },
+          "first_four_window": {
+            "min_quality": -1.4477247,
+            "max_quality": -0.751612246,
+            "probes": [
+              {
+                "fraction": 0.2,
+                "target_quality": -1.3085022092,
+                "aom_bytes": 147137.67192814598,
+                "cuda_bytes": 161612.1014612805,
+                "percent": 9.837337605968798
+              },
+              {
+                "fraction": 0.5,
+                "target_quality": -1.099668473,
+                "aom_bytes": 173073.08800267585,
+                "cuda_bytes": 211498.69872934805,
+                "percent": 22.20195593094064
+              },
+              {
+                "fraction": 0.8,
+                "target_quality": -0.8908347367999999,
+                "aom_bytes": 207151.2248881962,
+                "cuda_bytes": 260278.17750980548,
+                "percent": 25.64645835441379
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "near_equal_butteraugli_pair": {
+    "image": "ebaa207fe52fd91763b1",
+    "dimensions": [
+      1869,
+      2337
+    ],
+    "method": "Inspect one frozen pair at nearly the same Butteraugli score. Source YUV and both encoded samples recovered from archived files and compared to the campaign hashes. Local metric maps are computed from identical RGB conversion. Both codecs retain their original loop filtering and mode decisions. This is not a population estimate.",
+    "distance_percentiles": [
+      50,
+      90,
+      95,
+      99,
+      99.9
+    ],
+    "metrics": {
+      "cuda_full": {
+        "cq": 4,
+        "bytes": 1099956,
+        "ssimulacra2": 91.62462909,
+        "butteraugli": 1.2338469028,
+        "mse_yuv": [
+          0.4367475279044418,
+          0.5840693356667452,
+          0.40452941067384823
+        ],
+        "psnr_yuv": [
+          51.72849905416715,
+          50.466159550053874,
+          52.06130259075284
+        ],
+        "distmap_mean": 0.33084315061569214,
+        "distmap_quantiles": [
+          0.3234376907348633,
+          0.5002092123031616,
+          0.5533929705619812,
+          0.6675554847717279,
+          0.8155948181152346
+        ],
+        "both_decoders_match": true,
+        "recon_sha256": "4c1d98868f07d4483c49102debfb649cf2b1e5c734b099b9bfc1952b16d37313",
+        "visible_area_weighted_qindex": 10.054203976186928,
+        "visible_area_fraction_of_y_tx_at_most_64_pixels": 0.2534206164905275
+      },
+      "libaom_speed_0": {
+        "cq": 8,
+        "bytes": 734716,
+        "ssimulacra2": 89.97542659,
+        "butteraugli": 1.2449845076,
+        "mse_yuv": [
+          0.807750169247912,
+          1.1185543561104276,
+          0.658667084263138
+        ],
+        "psnr_yuv": [
+          49.058033031804854,
+          47.64423267397062,
+          49.94414399992159
+        ],
+        "distmap_mean": 0.3900502622127533,
+        "distmap_quantiles": [
+          0.3780742287635803,
+          0.5412562012672425,
+          0.5951822638511657,
+          0.7093784332275386,
+          0.8594277851581574
+        ],
+        "both_decoders_match": true,
+        "recon_sha256": "dfb808b6bf136aeeadb0b189e1dfce93287630839f7c570e4fe10380e1f775ee",
+        "visible_area_weighted_qindex": 20.52379189501112,
+        "visible_area_fraction_of_y_tx_at_most_64_pixels": 0.5917866283503589
+      }
+    },
+    "comparisons": {
+      "avif_percent_delta": 49.711725346936774,
+      "mse_percent_delta": [
+        -45.93036999161597,
+        -47.78355361309917,
+        -38.58363043503197
+      ],
+      "pixels_with_lower_perceptual_distance": 0.7413200490034807,
+      "top_1pct_overlap_fraction": 0.10771766752901853,
+      "aom_peak_xy": [
+        54,
+        488
+      ],
+      "cuda_peak_xy": [
+        476,
+        442
+      ]
+    },
+    "accounting": {
+      "method": "Pinned libaom decoder bit accounting on the two unchanged OBU streams. The per-plane trace is checked against the exact total of coefficient symbol groups. Fractional byte counts come from entropy counter units.",
+      "cases": {
+        "cuda_full": {
+          "payload_bytes": 1099685,
+          "bytes_by_syntax": {
+            "partition": 5700.1875,
+            "filter_and_skip": 796.140625,
+            "delta_q": 232.40625,
+            "luma_prediction": 13376.5625,
+            "angle": 4742.6875,
+            "chroma_prediction": 15498.171875,
+            "tx_depth_and_type": 10135.890625,
+            "coefficients": 1049166.203125,
+            "remaining_payload": 36.75,
+            "avif_container": 271
+          },
+          "coefficients_by_plane": {
+            "Y": {
+              "coeff_bytes": 711465.0625,
+              "txb": 36794,
+              "nonempty_txb": 36206,
+              "eob_positions": 2179285
+            },
+            "U": {
+              "coeff_bytes": 213183.3125,
+              "txb": 31247,
+              "nonempty_txb": 25351,
+              "eob_positions": 977705
+            },
+            "V": {
+              "coeff_bytes": 124517.828125,
+              "txb": 31247,
+              "nonempty_txb": 23416,
+              "eob_positions": 669249
+            }
+          },
+          "visible_pixels_by_block_property": {
+            "block": {
+              "16x16": 644304,
+              "16x32": 440672,
+              "16x4": 26784,
+              "16x64": 28672,
+              "16x8": 305821,
+              "32x16": 384000,
+              "32x32": 997376,
+              "32x64": 49152,
+              "32x8": 12288,
+              "4x16": 60320,
+              "4x4": 66752,
+              "4x8": 96280,
+              "64x16": 53248,
+              "64x32": 94208,
+              "64x64": 69632,
+              "8x16": 299552,
+              "8x32": 13312,
+              "8x4": 79856,
+              "8x8": 645624
+            },
+            "luma_mode": {
+              "0": 2939896,
+              "1": 199765,
+              "10": 84848,
+              "11": 69836,
+              "12": 12956,
+              "2": 157292,
+              "3": 137416,
+              "4": 78388,
+              "5": 98292,
+              "6": 71376,
+              "7": 170172,
+              "8": 151560,
+              "9": 196056
+            },
+            "qindex": {
+              "10": 307584,
+              "11": 405888,
+              "12": 584128,
+              "13": 165952,
+              "14": 90112,
+              "15": 40960,
+              "16": 53248,
+              "9": 2719981
+            },
+            "transform": {
+              "16x16": 765440,
+              "16x32": 412512,
+              "16x4": 22212,
+              "16x64": 14336,
+              "16x8": 265701,
+              "32x16": 363520,
+              "32x32": 1028096,
+              "32x64": 24576,
+              "32x8": 7680,
+              "4x16": 49872,
+              "4x4": 159468,
+              "4x8": 92020,
+              "64x16": 33792,
+              "64x32": 53248,
+              "64x64": 16384,
+              "8x16": 264144,
+              "8x32": 11520,
+              "8x4": 70052,
+              "8x8": 713280
+            }
+          }
+        },
+        "libaom_speed_0": {
+          "payload_bytes": 734445,
+          "bytes_by_syntax": {
+            "filter_and_skip": 3076.234375,
+            "partition": 9033.765625,
+            "delta_q": 330.640625,
+            "luma_prediction": 19178.28125,
+            "chroma_prediction": 21666.46875,
+            "other_accounted": 9982.328125,
+            "tx_depth_and_type": 16931.203125,
+            "coefficients": 649619.796875,
+            "angle": 4598.25,
+            "remaining_payload": 28.03125,
+            "avif_container": 271
+          },
+          "coefficients_by_plane": {
+            "Y": {
+              "coeff_bytes": 526616.09375,
+              "txb": 80820,
+              "nonempty_txb": 63730,
+              "eob_positions": 1457233
+            },
+            "U": {
+              "coeff_bytes": 79867.9375,
+              "txb": 52812,
+              "nonempty_txb": 28216,
+              "eob_positions": 311008
+            },
+            "V": {
+              "coeff_bytes": 43135.765625,
+              "txb": 52812,
+              "nonempty_txb": 24526,
+              "eob_positions": 163362
+            }
+          },
+          "visible_pixels_by_block_property": {
+            "block": {
+              "16x16": 929440,
+              "16x32": 65952,
+              "16x4": 186096,
+              "16x8": 739656,
+              "32x16": 27392,
+              "32x32": 53248,
+              "32x8": 6144,
+              "4x16": 259856,
+              "4x4": 92480,
+              "4x8": 185469,
+              "64x64": 28672,
+              "8x16": 663312,
+              "8x32": 27648,
+              "8x4": 118376,
+              "8x8": 984112
+            },
+            "luma_mode": {
+              "0": 2643156,
+              "1": 218833,
+              "10": 179540,
+              "11": 173400,
+              "12": 53092,
+              "2": 128428,
+              "3": 109040,
+              "4": 79152,
+              "5": 83984,
+              "6": 53264,
+              "7": 138628,
+              "8": 130288,
+              "9": 377048
+            },
+            "qindex": {
+              "18": 2617325,
+              "19": 26688,
+              "20": 45184,
+              "21": 112832,
+              "22": 233728,
+              "23": 369024,
+              "24": 225536,
+              "25": 258176,
+              "26": 165952,
+              "27": 137280,
+              "28": 65536,
+              "29": 24576,
+              "30": 24576,
+              "31": 16384,
+              "32": 45056
+            },
+            "transform": {
+              "16x16": 798960,
+              "16x32": 30208,
+              "16x4": 135656,
+              "16x8": 433352,
+              "32x16": 4608,
+              "32x32": 16384,
+              "32x8": 2560,
+              "4x16": 176512,
+              "4x4": 524465,
+              "4x8": 211964,
+              "64x64": 28672,
+              "8x16": 450864,
+              "8x32": 17408,
+              "8x4": 131824,
+              "8x8": 1404416
+            }
+          }
+        }
+      },
+      "extra_bytes_by_syntax": {
+        "chroma_prediction": -6168.296875,
+        "luma_prediction": -5801.71875,
+        "partition": -3333.578125,
+        "other_accounted": -9982.328125,
+        "angle": 144.4375,
+        "filter_and_skip": -2280.09375,
+        "remaining_payload": 8.71875,
+        "avif_container": 0,
+        "coefficients": 399546.40625,
+        "delta_q": -98.234375,
+        "tx_depth_and_type": -6795.3125
+      },
+      "extra_coeff_bytes_by_plane": {
+        "Y": 184848.96875,
+        "U": 133315.375,
+        "V": 81382.0625
+      }
+    },
+    "source_planes_sha256": "765bee91d253ac785e277c8c84ae011ec046dac3ee7d628709d989f33e1016d2"
+  }
+}

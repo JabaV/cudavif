@@ -1,0 +1,1642 @@
+{
+  "cuda": "two trees, refined coefficient levels and CfL with a trained rate model",
+  "aom": "libaom 3.15.3 speed 0",
+  "summary": [
+    {
+      "key": "cfl_area",
+      "cuda": 0.17200540751662982,
+      "aom": 0.07683217728819972
+    },
+    {
+      "key": "eligible_area",
+      "cuda": 0.9644601055815266,
+      "aom": 0.941735842273747
+    },
+    {
+      "key": "cfl_share_eligible_area",
+      "cuda": 0.17947444551240307,
+      "aom": 0.08921267213573651
+    },
+    {
+      "key": "alpha_bits_per_cfl_block",
+      "cuda": 4.427703236578953,
+      "aom": 4.450846049975412
+    },
+    {
+      "key": "u_zero_area_share",
+      "cuda": 0.25053030532751014,
+      "aom": 0.33119802238705276
+    },
+    {
+      "key": "u_abs_ge8_area_share",
+      "cuda": 0.0018116797311295476,
+      "aom": 0.0014473173217916108
+    },
+    {
+      "key": "u_abs_ge8_nonzero_block_share",
+      "cuda": 0.003458978127693754,
+      "aom": 0.0028519761623055444
+    },
+    {
+      "key": "v_zero_area_share",
+      "cuda": 0.4971048758408413,
+      "aom": 0.3355915260666947
+    },
+    {
+      "key": "v_abs_ge8_area_share",
+      "cuda": 0.004119586415889779,
+      "aom": 0.004838010422620172
+    },
+    {
+      "key": "v_abs_ge8_nonzero_block_share",
+      "cuda": 0.013764348200800724,
+      "aom": 0.017603030248283087
+    }
+  ],
+  "frames": [
+    {
+      "image": "0c73e9f99274d223",
+      "width": 1024,
+      "height": 768,
+      "scores": [
+        89.92968067,
+        88.28619822,
+        90.50016654
+      ],
+      "interpolation_weight": 0.7423242849292437,
+      "aom_at_cuda_quality": {
+        "cfl_area": 0.023671646204334953,
+        "eligible_area": 0.9888323474600162,
+        "cfl_share_eligible_area": 0.023936449546759393,
+        "alpha_bits_per_cfl_block": 4.294424930205387,
+        "u_zero_area_share": 0.3870517782370854,
+        "u_abs_ge8_area_share": 0.0,
+        "u_abs_ge8_nonzero_block_share": 0.0,
+        "v_zero_area_share": 0.2553839814004748,
+        "v_abs_ge8_area_share": 0.0,
+        "v_abs_ge8_nonzero_block_share": 0.0
+      },
+      "cuda": {
+        "sha256": "beea3650990f6083dc58d2410fd2ab296904afecd07259eff0e7d2dc8f058452",
+        "counters": {
+          "blocks": 6630,
+          "area": 786432,
+          "eligible": 6597,
+          "eligible_area": 679936,
+          "cfl": 963,
+          "cfl_area": 125984,
+          "mode_bits_eighths": 160947,
+          "alpha_bits_eighths": 32539,
+          "cfl_mode_bits_eighths": 20427,
+          "cfl_total_bits_eighths": 52966
+        },
+        "ratios": {
+          "cfl_area": 0.16019694010416666,
+          "eligible_area": 0.8645833333333334,
+          "cfl_share_eligible_area": 0.18528802710843373,
+          "alpha_bits_per_cfl_block": 4.22365005192108,
+          "u_zero_area_share": 0.3195326390652781,
+          "u_abs_ge8_area_share": 0.001016002032004064,
+          "u_abs_ge8_nonzero_block_share": 0.0013812154696132596,
+          "v_zero_area_share": 0.47294894589789177,
+          "v_abs_ge8_area_share": 0.004064008128016256,
+          "v_abs_ge8_nonzero_block_share": 0.007352941176470588
+        },
+        "histogram": {
+          "u_count": {
+            "0": 239,
+            "-1": 381,
+            "-2": 113,
+            "1": 156,
+            "-4": 10,
+            "2": 22,
+            "4": 4,
+            "-3": 31,
+            "7": 1,
+            "9": 1,
+            "-5": 2,
+            "3": 3
+          },
+          "v_count": {
+            "1": 181,
+            "0": 419,
+            "-1": 151,
+            "-2": 49,
+            "-3": 16,
+            "2": 91,
+            "3": 24,
+            "4": 14,
+            "-4": 8,
+            "7": 1,
+            "8": 3,
+            "5": 4,
+            "12": 1,
+            "-5": 1
+          },
+          "u_area": {
+            "0": 40256,
+            "-1": 47904,
+            "-2": 11136,
+            "1": 20224,
+            "-4": 704,
+            "2": 2048,
+            "4": 512,
+            "-3": 2496,
+            "7": 128,
+            "9": 128,
+            "-5": 256,
+            "3": 192
+          },
+          "v_area": {
+            "1": 20352,
+            "0": 59584,
+            "-1": 18880,
+            "-2": 5024,
+            "-3": 1472,
+            "2": 11360,
+            "3": 5856,
+            "4": 1408,
+            "-4": 768,
+            "7": 64,
+            "8": 384,
+            "5": 576,
+            "12": 128,
+            "-5": 128
+          }
+        }
+      },
+      "aom_lo": {
+        "sha256": "8f9bfa784261486c9c7c8d9161d43c8c556ffe7b3580755dd526d2ed9f1d3c47",
+        "counters": {
+          "blocks": 3231,
+          "area": 786432,
+          "eligible": 3223,
+          "eligible_area": 770048,
+          "cfl": 79,
+          "cfl_area": 17856,
+          "mode_bits_eighths": 31296,
+          "alpha_bits_eighths": 2553,
+          "cfl_mode_bits_eighths": 2574,
+          "cfl_total_bits_eighths": 5127
+        },
+        "ratios": {
+          "cfl_area": 0.022705078125,
+          "eligible_area": 0.9791666666666666,
+          "cfl_share_eligible_area": 0.02318816489361702,
+          "alpha_bits_per_cfl_block": 4.0395569620253164,
+          "u_zero_area_share": 0.4767025089605735,
+          "u_abs_ge8_area_share": 0.0,
+          "u_abs_ge8_nonzero_block_share": 0.0,
+          "v_zero_area_share": 0.22939068100358423,
+          "v_abs_ge8_area_share": 0.0,
+          "v_abs_ge8_nonzero_block_share": 0.0
+        },
+        "histogram": {
+          "u_count": {
+            "-1": 28,
+            "0": 37,
+            "1": 7,
+            "-2": 7
+          },
+          "v_count": {
+            "0": 17,
+            "1": 20,
+            "-1": 29,
+            "-2": 4,
+            "2": 9
+          },
+          "u_area": {
+            "-1": 6144,
+            "0": 8512,
+            "1": 1792,
+            "-2": 1408
+          },
+          "v_area": {
+            "0": 4096,
+            "1": 4032,
+            "-1": 7104,
+            "-2": 1024,
+            "2": 1600
+          }
+        }
+      },
+      "aom_hi": {
+        "sha256": "8c9a153845a8e0a23ca54e92027b9768a6ba49cc0ae9636f3cabfc8c15ebb41c",
+        "counters": {
+          "blocks": 3479,
+          "area": 786432,
+          "eligible": 3477,
+          "eligible_area": 780288,
+          "cfl": 95,
+          "cfl_area": 18880,
+          "mode_bits_eighths": 30602,
+          "alpha_bits_eighths": 3331,
+          "cfl_mode_bits_eighths": 3488,
+          "cfl_total_bits_eighths": 6819
+        },
+        "ratios": {
+          "cfl_area": 0.024007161458333332,
+          "eligible_area": 0.9921875,
+          "cfl_share_eligible_area": 0.024196194225721786,
+          "alpha_bits_per_cfl_block": 4.382894736842105,
+          "u_zero_area_share": 0.3559322033898305,
+          "u_abs_ge8_area_share": 0.0,
+          "u_abs_ge8_nonzero_block_share": 0.0,
+          "v_zero_area_share": 0.26440677966101694,
+          "v_abs_ge8_area_share": 0.0,
+          "v_abs_ge8_nonzero_block_share": 0.0
+        },
+        "histogram": {
+          "u_count": {
+            "-1": 44,
+            "-2": 2,
+            "0": 30,
+            "1": 16,
+            "2": 3
+          },
+          "v_count": {
+            "1": 34,
+            "0": 21,
+            "-1": 22,
+            "-2": 7,
+            "-3": 3,
+            "2": 7,
+            "3": 1
+          },
+          "u_area": {
+            "-1": 8448,
+            "-2": 384,
+            "0": 6720,
+            "1": 3008,
+            "2": 320
+          },
+          "v_area": {
+            "1": 6272,
+            "0": 4992,
+            "-1": 4544,
+            "-2": 1216,
+            "-3": 384,
+            "2": 1216,
+            "3": 256
+          }
+        }
+      }
+    },
+    {
+      "image": "2cd2ae64c42b5ed7",
+      "width": 1024,
+      "height": 768,
+      "scores": [
+        88.77118238,
+        87.84870625,
+        89.80876199
+      ],
+      "interpolation_weight": 0.47063770237472874,
+      "aom_at_cuda_quality": {
+        "cfl_area": 0.005235795588183432,
+        "eligible_area": 1.0,
+        "cfl_share_eligible_area": 0.005235795588183432,
+        "alpha_bits_per_cfl_block": 3.742783313359735,
+        "u_zero_area_share": 0.06620758454074731,
+        "u_abs_ge8_area_share": 0.007377871743906219,
+        "u_abs_ge8_nonzero_block_share": 0.012310751107564447,
+        "v_zero_area_share": 0.8364371539536409,
+        "v_abs_ge8_area_share": 0.0,
+        "v_abs_ge8_nonzero_block_share": 0.0
+      },
+      "cuda": {
+        "sha256": "0a5e294739fec00b04883eda0c24d9ae3a4775684737ee43494b17c930debfe6",
+        "counters": {
+          "blocks": 9980,
+          "area": 786432,
+          "eligible": 9980,
+          "eligible_area": 786432,
+          "cfl": 381,
+          "cfl_area": 38272,
+          "mode_bits_eighths": 212585,
+          "alpha_bits_eighths": 9927,
+          "cfl_mode_bits_eighths": 12760,
+          "cfl_total_bits_eighths": 22687
+        },
+        "ratios": {
+          "cfl_area": 0.048665364583333336,
+          "eligible_area": 1.0,
+          "cfl_share_eligible_area": 0.048665364583333336,
+          "alpha_bits_per_cfl_block": 3.2568897637795278,
+          "u_zero_area_share": 0.15384615384615385,
+          "u_abs_ge8_area_share": 0.0,
+          "u_abs_ge8_nonzero_block_share": 0.0,
+          "v_zero_area_share": 0.7123745819397993,
+          "v_abs_ge8_area_share": 0.0,
+          "v_abs_ge8_nonzero_block_share": 0.0
+        },
+        "histogram": {
+          "u_count": {
+            "0": 46,
+            "-1": 218,
+            "-2": 40,
+            "1": 56,
+            "2": 3,
+            "-3": 13,
+            "-4": 1,
+            "4": 2,
+            "3": 1,
+            "5": 1
+          },
+          "v_count": {
+            "-1": 41,
+            "0": 270,
+            "1": 55,
+            "-3": 2,
+            "2": 6,
+            "-2": 5,
+            "6": 1,
+            "4": 1
+          },
+          "u_area": {
+            "0": 5888,
+            "-1": 22864,
+            "-2": 2992,
+            "1": 4928,
+            "2": 192,
+            "-3": 1152,
+            "-4": 32,
+            "4": 96,
+            "3": 64,
+            "5": 64
+          },
+          "v_area": {
+            "-1": 4000,
+            "0": 27264,
+            "1": 5536,
+            "-3": 192,
+            "2": 576,
+            "-2": 512,
+            "6": 128,
+            "4": 64
+          }
+        }
+      },
+      "aom_lo": {
+        "sha256": "15167e7cc10c1760932b449aff889cb9d781443e3cec42a33d8ee733e5608d73",
+        "counters": {
+          "blocks": 7335,
+          "area": 786432,
+          "eligible": 7335,
+          "eligible_area": 786432,
+          "cfl": 44,
+          "cfl_area": 4592,
+          "mode_bits_eighths": 129089,
+          "alpha_bits_eighths": 1257,
+          "cfl_mode_bits_eighths": 1834,
+          "cfl_total_bits_eighths": 3091
+        },
+        "ratios": {
+          "cfl_area": 0.005839029947916667,
+          "eligible_area": 1.0,
+          "cfl_share_eligible_area": 0.005839029947916667,
+          "alpha_bits_per_cfl_block": 3.571022727272727,
+          "u_zero_area_share": 0.013937282229965157,
+          "u_abs_ge8_area_share": 0.013937282229965157,
+          "u_abs_ge8_nonzero_block_share": 0.023255813953488372,
+          "v_zero_area_share": 0.8815331010452961,
+          "v_abs_ge8_area_share": 0.0,
+          "v_abs_ge8_nonzero_block_share": 0.0
+        },
+        "histogram": {
+          "u_count": {
+            "0": 1,
+            "-2": 9,
+            "-1": 24,
+            "1": 7,
+            "2": 1,
+            "4": 1,
+            "8": 1
+          },
+          "v_count": {
+            "1": 6,
+            "0": 37,
+            "-2": 1
+          },
+          "u_area": {
+            "0": 64,
+            "-2": 768,
+            "-1": 2784,
+            "1": 656,
+            "2": 128,
+            "4": 128,
+            "8": 64
+          },
+          "v_area": {
+            "1": 416,
+            "0": 4048,
+            "-2": 128
+          }
+        }
+      },
+      "aom_hi": {
+        "sha256": "57dbd93001d2b87f6302558d80c7b85e76bbbc6007f5e454c575c093c017d265",
+        "counters": {
+          "blocks": 5986,
+          "area": 786432,
+          "eligible": 5986,
+          "eligible_area": 786432,
+          "cfl": 41,
+          "cfl_area": 3584,
+          "mode_bits_eighths": 99078,
+          "alpha_bits_eighths": 1291,
+          "cfl_mode_bits_eighths": 1787,
+          "cfl_total_bits_eighths": 3078
+        },
+        "ratios": {
+          "cfl_area": 0.004557291666666667,
+          "eligible_area": 1.0,
+          "cfl_share_eligible_area": 0.004557291666666667,
+          "alpha_bits_per_cfl_block": 3.9359756097560976,
+          "u_zero_area_share": 0.125,
+          "u_abs_ge8_area_share": 0.0,
+          "u_abs_ge8_nonzero_block_share": 0.0,
+          "v_zero_area_share": 0.7857142857142857,
+          "v_abs_ge8_area_share": 0.0,
+          "v_abs_ge8_nonzero_block_share": 0.0
+        },
+        "histogram": {
+          "u_count": {
+            "0": 4,
+            "1": 9,
+            "-1": 18,
+            "-2": 6,
+            "-3": 1,
+            "2": 2,
+            "7": 1
+          },
+          "v_count": {
+            "1": 7,
+            "0": 32,
+            "2": 2
+          },
+          "u_area": {
+            "0": 448,
+            "1": 704,
+            "-1": 1792,
+            "-2": 320,
+            "-3": 64,
+            "2": 192,
+            "7": 64
+          },
+          "v_area": {
+            "1": 672,
+            "0": 2816,
+            "2": 96
+          }
+        }
+      }
+    },
+    {
+      "image": "63e2c41f873864a3",
+      "width": 1024,
+      "height": 683,
+      "scores": [
+        88.25205065,
+        87.37341301,
+        89.12018787
+      ],
+      "interpolation_weight": 0.5030056592410581,
+      "aom_at_cuda_quality": {
+        "cfl_area": 0.08026623947575143,
+        "eligible_area": 1.0,
+        "cfl_share_eligible_area": 0.08026623947575143,
+        "alpha_bits_per_cfl_block": 3.7575264876739265,
+        "u_zero_area_share": 0.6275558279000337,
+        "u_abs_ge8_area_share": 0.0,
+        "u_abs_ge8_nonzero_block_share": 0.0,
+        "v_zero_area_share": 0.17430229119586685,
+        "v_abs_ge8_area_share": 0.004580452784540945,
+        "v_abs_ge8_nonzero_block_share": 0.007093468626887764
+      },
+      "cuda": {
+        "sha256": "1ccf349d11769b0437c9ebfa9f80c63ee911ef53738027da948999658b4a6cfd",
+        "counters": {
+          "blocks": 13977,
+          "area": 699392,
+          "eligible": 13976,
+          "eligible_area": 695296,
+          "cfl": 1375,
+          "cfl_area": 89664,
+          "mode_bits_eighths": 370724,
+          "alpha_bits_eighths": 45055,
+          "cfl_mode_bits_eighths": 36149,
+          "cfl_total_bits_eighths": 81204
+        },
+        "ratios": {
+          "cfl_area": 0.12820278184480235,
+          "eligible_area": 0.9941434846266471,
+          "cfl_share_eligible_area": 0.12895802650957292,
+          "alpha_bits_per_cfl_block": 4.095909090909091,
+          "u_zero_area_share": 0.23099571734475374,
+          "u_abs_ge8_area_share": 0.0,
+          "u_abs_ge8_nonzero_block_share": 0.0,
+          "v_zero_area_share": 0.5059778729478943,
+          "v_abs_ge8_area_share": 0.0032119914346895075,
+          "v_abs_ge8_nonzero_block_share": 0.006305170239596469
+        },
+        "histogram": {
+          "u_count": {
+            "-2": 157,
+            "-1": 603,
+            "1": 188,
+            "0": 349,
+            "2": 19,
+            "-3": 42,
+            "4": 1,
+            "6": 2,
+            "5": 3,
+            "3": 5,
+            "-4": 5
+          },
+          "v_count": {
+            "1": 185,
+            "-1": 230,
+            "0": 582,
+            "2": 79,
+            "-2": 125,
+            "-3": 52,
+            "4": 26,
+            "-4": 14,
+            "3": 44,
+            "-5": 2,
+            "5": 17,
+            "6": 7,
+            "8": 1,
+            "7": 6,
+            "9": 1,
+            "15": 1,
+            "16": 1,
+            "10": 1
+          },
+          "u_area": {
+            "-2": 11936,
+            "-1": 43120,
+            "1": 8760,
+            "0": 20712,
+            "2": 784,
+            "-3": 3024,
+            "4": 64,
+            "6": 192,
+            "5": 208,
+            "3": 544,
+            "-4": 320
+          },
+          "v_area": {
+            "1": 11560,
+            "-1": 12352,
+            "0": 45368,
+            "2": 4920,
+            "-2": 5552,
+            "-3": 1840,
+            "4": 2224,
+            "-4": 736,
+            "3": 2584,
+            "-5": 160,
+            "5": 1392,
+            "6": 336,
+            "8": 64,
+            "7": 352,
+            "9": 64,
+            "15": 64,
+            "16": 32,
+            "10": 64
+          }
+        }
+      },
+      "aom_lo": {
+        "sha256": "26160b90ba012a049e815f5fe51969767d8120945affcc7cd4d8064fd95456ba",
+        "counters": {
+          "blocks": 4913,
+          "area": 699392,
+          "eligible": 4913,
+          "eligible_area": 699392,
+          "cfl": 458,
+          "cfl_area": 59892,
+          "mode_bits_eighths": 94843,
+          "alpha_bits_eighths": 13839,
+          "cfl_mode_bits_eighths": 11692,
+          "cfl_total_bits_eighths": 25531
+        },
+        "ratios": {
+          "cfl_area": 0.08563437957540264,
+          "eligible_area": 1.0,
+          "cfl_share_eligible_area": 0.08563437957540264,
+          "alpha_bits_per_cfl_block": 3.777019650655022,
+          "u_zero_area_share": 0.6434916182461764,
+          "u_abs_ge8_area_share": 0.0,
+          "u_abs_ge8_nonzero_block_share": 0.0,
+          "v_zero_area_share": 0.17311160088158686,
+          "v_abs_ge8_area_share": 0.0042743605155947375,
+          "v_abs_ge8_nonzero_block_share": 0.007614213197969543
+        },
+        "histogram": {
+          "u_count": {
+            "1": 62,
+            "0": 273,
+            "-1": 94,
+            "-2": 16,
+            "2": 5,
+            "3": 6,
+            "-3": 2
+          },
+          "v_count": {
+            "0": 64,
+            "-2": 78,
+            "-1": 157,
+            "1": 93,
+            "4": 5,
+            "-3": 16,
+            "-4": 5,
+            "-5": 2,
+            "2": 27,
+            "3": 6,
+            "8": 3,
+            "6": 1,
+            "5": 1
+          },
+          "u_area": {
+            "1": 4272,
+            "0": 38540,
+            "-1": 14904,
+            "-2": 1328,
+            "2": 480,
+            "3": 320,
+            "-3": 48
+          },
+          "v_area": {
+            "0": 10368,
+            "-2": 4860,
+            "-1": 21280,
+            "1": 16968,
+            "4": 336,
+            "-3": 720,
+            "-4": 192,
+            "-5": 48,
+            "2": 3904,
+            "3": 768,
+            "8": 256,
+            "6": 64,
+            "5": 128
+          }
+        }
+      },
+      "aom_hi": {
+        "sha256": "0658b137d4b32c77495542b9a055403c9bade057f1a412b6b0b61795e3f32fb4",
+        "counters": {
+          "blocks": 5472,
+          "area": 699392,
+          "eligible": 5472,
+          "eligible_area": 699392,
+          "cfl": 522,
+          "cfl_area": 52428,
+          "mode_bits_eighths": 114270,
+          "alpha_bits_eighths": 15611,
+          "cfl_mode_bits_eighths": 13274,
+          "cfl_total_bits_eighths": 28885
+        },
+        "ratios": {
+          "cfl_area": 0.07496225292825769,
+          "eligible_area": 1.0,
+          "cfl_share_eligible_area": 0.07496225292825769,
+          "alpha_bits_per_cfl_block": 3.7382662835249043,
+          "u_zero_area_share": 0.6118104829480431,
+          "u_abs_ge8_area_share": 0.0,
+          "u_abs_ge8_nonzero_block_share": 0.0,
+          "v_zero_area_share": 0.17547875181200884,
+          "v_abs_ge8_area_share": 0.004882887006942855,
+          "v_abs_ge8_nonzero_block_share": 0.006578947368421052
+        },
+        "histogram": {
+          "u_count": {
+            "2": 3,
+            "-2": 19,
+            "1": 81,
+            "0": 304,
+            "-1": 111,
+            "3": 3,
+            "-4": 1
+          },
+          "v_count": {
+            "-1": 198,
+            "2": 28,
+            "-3": 28,
+            "-2": 82,
+            "3": 14,
+            "0": 66,
+            "-4": 5,
+            "1": 92,
+            "-5": 1,
+            "-6": 1,
+            "4": 2,
+            "8": 3,
+            "6": 1,
+            "5": 1
+          },
+          "u_area": {
+            "2": 224,
+            "-2": 1168,
+            "1": 2880,
+            "0": 32076,
+            "-1": 15920,
+            "3": 96,
+            "-4": 64
+          },
+          "v_area": {
+            "-1": 17836,
+            "2": 3952,
+            "-3": 1088,
+            "-2": 3344,
+            "3": 1536,
+            "0": 9200,
+            "-4": 96,
+            "1": 14960,
+            "-5": 16,
+            "-6": 16,
+            "4": 48,
+            "8": 256,
+            "6": 16,
+            "5": 64
+          }
+        }
+      }
+    },
+    {
+      "image": "98224ef7ddddcbe3",
+      "width": 1024,
+      "height": 1011,
+      "scores": [
+        87.22528068,
+        86.33522308,
+        88.0971354
+      ],
+      "interpolation_weight": 0.505165660002874,
+      "aom_at_cuda_quality": {
+        "cfl_area": 0.1715224463565735,
+        "eligible_area": 0.7239814746984947,
+        "cfl_share_eligible_area": 0.23722635031513228,
+        "alpha_bits_per_cfl_block": 5.907323563049841,
+        "u_zero_area_share": 0.20387664744871148,
+        "u_abs_ge8_area_share": 0.001306032186843446,
+        "u_abs_ge8_nonzero_block_share": 0.0048011058662688205,
+        "v_zero_area_share": 0.318817932050638,
+        "v_abs_ge8_area_share": 0.018605281436904424,
+        "v_abs_ge8_nonzero_block_share": 0.09019137952947742
+      },
+      "cuda": {
+        "sha256": "9d1d0cb82b18c26ea6557b2e1b1ccd9d1e35076e843562b84d8826f8a332d100",
+        "counters": {
+          "blocks": 4730,
+          "area": 1035264,
+          "eligible": 4717,
+          "eligible_area": 1006592,
+          "cfl": 975,
+          "cfl_area": 317876,
+          "mode_bits_eighths": 105091,
+          "alpha_bits_eighths": 47724,
+          "cfl_mode_bits_eighths": 17865,
+          "cfl_total_bits_eighths": 65589
+        },
+        "ratios": {
+          "cfl_area": 0.30704825049455986,
+          "eligible_area": 0.9723046488625123,
+          "cfl_share_eligible_area": 0.31579428407934895,
+          "alpha_bits_per_cfl_block": 6.118461538461538,
+          "u_zero_area_share": 0.22157067535768665,
+          "u_abs_ge8_area_share": 0.006140759289785954,
+          "u_abs_ge8_nonzero_block_share": 0.012987012987012988,
+          "v_zero_area_share": 0.38758509607519914,
+          "v_abs_ge8_area_share": 0.01625791189017101,
+          "v_abs_ge8_nonzero_block_share": 0.06690777576853527
+        },
+        "histogram": {
+          "u_count": {
+            "-1": 167,
+            "-2": 197,
+            "0": 128,
+            "-4": 216,
+            "-3": 126,
+            "4": 10,
+            "-6": 6,
+            "3": 15,
+            "1": 29,
+            "2": 17,
+            "-5": 34,
+            "-8": 1,
+            "-7": 3,
+            "9": 1,
+            "14": 2,
+            "8": 5,
+            "6": 8,
+            "5": 6,
+            "10": 2
+          },
+          "v_count": {
+            "-2": 32,
+            "0": 422,
+            "-3": 47,
+            "-1": 47,
+            "2": 28,
+            "7": 19,
+            "-6": 86,
+            "-5": 119,
+            "1": 79,
+            "4": 4,
+            "-4": 28,
+            "-7": 3,
+            "5": 7,
+            "3": 8,
+            "12": 6,
+            "16": 6,
+            "14": 1,
+            "10": 4,
+            "11": 6,
+            "9": 2,
+            "6": 7,
+            "8": 8,
+            "13": 4
+          },
+          "u_area": {
+            "-1": 42192,
+            "-2": 51436,
+            "0": 70432,
+            "-4": 76784,
+            "-3": 39800,
+            "4": 1344,
+            "-6": 3648,
+            "3": 2944,
+            "1": 9400,
+            "2": 5432,
+            "-5": 9728,
+            "-8": 256,
+            "-7": 832,
+            "9": 128,
+            "14": 512,
+            "8": 544,
+            "6": 1088,
+            "5": 864,
+            "10": 512
+          },
+          "v_area": {
+            "-2": 5408,
+            "0": 123204,
+            "-3": 24512,
+            "-1": 12520,
+            "2": 3224,
+            "7": 2368,
+            "-6": 51072,
+            "-5": 62784,
+            "1": 12968,
+            "4": 288,
+            "-4": 10392,
+            "-7": 640,
+            "5": 1216,
+            "3": 832,
+            "12": 592,
+            "16": 736,
+            "14": 256,
+            "10": 512,
+            "11": 704,
+            "9": 128,
+            "6": 1280,
+            "8": 1408,
+            "13": 832
+          }
+        }
+      },
+      "aom_lo": {
+        "sha256": "7b01038751c2844c2a606dc91efb897bd178a8848ec661abaccc8926ce186420",
+        "counters": {
+          "blocks": 4519,
+          "area": 1035264,
+          "eligible": 4431,
+          "eligible_area": 717440,
+          "cfl": 625,
+          "cfl_area": 175516,
+          "mode_bits_eighths": 97063,
+          "alpha_bits_eighths": 29497,
+          "cfl_mode_bits_eighths": 13396,
+          "cfl_total_bits_eighths": 42893
+        },
+        "ratios": {
+          "cfl_area": 0.16953743199802176,
+          "eligible_area": 0.6930019782393669,
+          "cfl_share_eligible_area": 0.2446420606601249,
+          "alpha_bits_per_cfl_block": 5.8994,
+          "u_zero_area_share": 0.15478930695777024,
+          "u_abs_ge8_area_share": 0.0007292782424394357,
+          "u_abs_ge8_nonzero_block_share": 0.0034965034965034965,
+          "v_zero_area_share": 0.3396841313612434,
+          "v_abs_ge8_area_share": 0.01540600287153308,
+          "v_abs_ge8_nonzero_block_share": 0.08493150684931507
+        },
+        "histogram": {
+          "u_count": {
+            "-1": 112,
+            "-2": 155,
+            "1": 6,
+            "0": 53,
+            "-3": 56,
+            "3": 7,
+            "-4": 160,
+            "-5": 33,
+            "-6": 3,
+            "2": 5,
+            "5": 15,
+            "12": 1,
+            "6": 6,
+            "4": 12,
+            "8": 1
+          },
+          "v_count": {
+            "-1": 19,
+            "0": 260,
+            "-2": 35,
+            "2": 29,
+            "1": 39,
+            "-6": 38,
+            "-5": 68,
+            "-3": 10,
+            "-4": 50,
+            "12": 15,
+            "6": 12,
+            "8": 7,
+            "9": 5,
+            "4": 5,
+            "5": 5,
+            "3": 2,
+            "7": 22,
+            "10": 3,
+            "11": 1
+          },
+          "u_area": {
+            "-1": 38152,
+            "-2": 35228,
+            "1": 3136,
+            "0": 27168,
+            "-3": 15872,
+            "3": 1024,
+            "-4": 44352,
+            "-5": 5432,
+            "-6": 448,
+            "2": 1056,
+            "5": 1600,
+            "12": 64,
+            "6": 640,
+            "4": 1280,
+            "8": 64
+          },
+          "v_area": {
+            "-1": 4416,
+            "0": 59620,
+            "-2": 10528,
+            "2": 4632,
+            "1": 10320,
+            "-6": 14592,
+            "-5": 33472,
+            "-3": 1984,
+            "-4": 27584,
+            "12": 976,
+            "6": 2176,
+            "8": 704,
+            "9": 704,
+            "4": 448,
+            "5": 640,
+            "3": 320,
+            "7": 2080,
+            "10": 256,
+            "11": 64
+          }
+        }
+      },
+      "aom_hi": {
+        "sha256": "d4824f1f95eb56ba31ddcd302dd3773a5e4c7bdbfcfbbfe7741b4411aeed02c5",
+        "counters": {
+          "blocks": 5910,
+          "area": 1035264,
+          "eligible": 5844,
+          "eligible_area": 780928,
+          "cfl": 764,
+          "cfl_area": 179584,
+          "mode_bits_eighths": 138264,
+          "alpha_bits_eighths": 36153,
+          "cfl_mode_bits_eighths": 16647,
+          "cfl_total_bits_eighths": 52800
+        },
+        "ratios": {
+          "cfl_area": 0.17346686449060336,
+          "eligible_area": 0.7543273986152325,
+          "cfl_share_eligible_area": 0.2299623012620882,
+          "alpha_bits_per_cfl_block": 5.915085078534031,
+          "u_zero_area_share": 0.25196008553100496,
+          "u_abs_ge8_area_share": 0.0018709907341411263,
+          "u_abs_ge8_nonzero_block_share": 0.0060790273556231,
+          "v_zero_area_share": 0.2983784746970777,
+          "v_abs_ge8_area_share": 0.021739130434782608,
+          "v_abs_ge8_nonzero_block_share": 0.09534368070953436
+        },
+        "histogram": {
+          "u_count": {
+            "1": 17,
+            "-1": 160,
+            "-2": 159,
+            "-3": 73,
+            "2": 14,
+            "0": 106,
+            "4": 17,
+            "-5": 21,
+            "-4": 155,
+            "3": 9,
+            "10": 2,
+            "6": 14,
+            "9": 1,
+            "8": 1,
+            "5": 11,
+            "7": 3
+          },
+          "v_count": {
+            "-1": 48,
+            "0": 313,
+            "-2": 40,
+            "1": 32,
+            "-4": 92,
+            "-5": 64,
+            "-6": 28,
+            "-3": 41,
+            "2": 14,
+            "12": 6,
+            "7": 12,
+            "8": 19,
+            "9": 3,
+            "3": 6,
+            "16": 1,
+            "4": 4,
+            "10": 11,
+            "6": 20,
+            "15": 2,
+            "5": 6,
+            "14": 1
+          },
+          "u_area": {
+            "1": 2784,
+            "-1": 30528,
+            "-2": 34688,
+            "-3": 21280,
+            "2": 2928,
+            "0": 45248,
+            "4": 1728,
+            "-5": 2720,
+            "-4": 34096,
+            "3": 832,
+            "10": 272,
+            "6": 1184,
+            "9": 32,
+            "8": 32,
+            "5": 976,
+            "7": 256
+          },
+          "v_area": {
+            "-1": 10560,
+            "0": 53584,
+            "-2": 7776,
+            "1": 5632,
+            "-4": 46208,
+            "-5": 22816,
+            "-6": 8864,
+            "-3": 13184,
+            "2": 2848,
+            "12": 512,
+            "7": 1184,
+            "8": 1440,
+            "9": 256,
+            "3": 544,
+            "16": 256,
+            "4": 240,
+            "10": 1184,
+            "6": 1600,
+            "15": 128,
+            "5": 640,
+            "14": 128
+          }
+        }
+      }
+    },
+    {
+      "image": "b2dc8e2437e8803f",
+      "width": 1024,
+      "height": 768,
+      "scores": [
+        85.98886221,
+        84.91130997,
+        87.5986615
+      ],
+      "interpolation_weight": 0.40097182224611616,
+      "aom_at_cuda_quality": {
+        "cfl_area": 0.1524197962186943,
+        "eligible_area": 0.9376012314839705,
+        "cfl_share_eligible_area": 0.1607340580029318,
+        "alpha_bits_per_cfl_block": 4.132115152505655,
+        "u_zero_area_share": 0.4150331692212077,
+        "u_abs_ge8_area_share": 0.0,
+        "u_abs_ge8_nonzero_block_share": 0.0,
+        "v_zero_area_share": 0.26409828541192626,
+        "v_abs_ge8_area_share": 0.0,
+        "v_abs_ge8_nonzero_block_share": 0.0
+      },
+      "cuda": {
+        "sha256": "4e3f82715c67234a89e793c7f3418cbfa414063ec82cb6e7a01e54e2a9d8608e",
+        "counters": {
+          "blocks": 4651,
+          "area": 786432,
+          "eligible": 4637,
+          "eligible_area": 759808,
+          "cfl": 855,
+          "cfl_area": 196928,
+          "mode_bits_eighths": 107747,
+          "alpha_bits_eighths": 31685,
+          "cfl_mode_bits_eighths": 15770,
+          "cfl_total_bits_eighths": 47455
+        },
+        "ratios": {
+          "cfl_area": 0.2504069010416667,
+          "eligible_area": 0.9661458333333334,
+          "cfl_share_eligible_area": 0.25918126684636117,
+          "alpha_bits_per_cfl_block": 4.632309941520468,
+          "u_zero_area_share": 0.3372603184920377,
+          "u_abs_ge8_area_share": 0.00016249593760155997,
+          "u_abs_ge8_nonzero_block_share": 0.001483679525222552,
+          "v_zero_area_share": 0.3560285992850179,
+          "v_abs_ge8_area_share": 0.0,
+          "v_abs_ge8_nonzero_block_share": 0.0
+        },
+        "histogram": {
+          "u_count": {
+            "-1": 242,
+            "0": 181,
+            "1": 259,
+            "-2": 80,
+            "-3": 34,
+            "2": 41,
+            "3": 9,
+            "-4": 5,
+            "-6": 1,
+            "5": 1,
+            "4": 1,
+            "8": 1
+          },
+          "v_count": {
+            "0": 342,
+            "-2": 44,
+            "-1": 174,
+            "3": 30,
+            "2": 90,
+            "4": 18,
+            "-4": 1,
+            "1": 146,
+            "-3": 9,
+            "5": 1
+          },
+          "u_area": {
+            "-1": 53552,
+            "0": 66416,
+            "1": 53296,
+            "-2": 12496,
+            "-3": 4288,
+            "2": 4928,
+            "3": 1088,
+            "-4": 640,
+            "-6": 64,
+            "5": 64,
+            "4": 64,
+            "8": 32
+          },
+          "v_area": {
+            "0": 70112,
+            "-2": 5152,
+            "-1": 33600,
+            "3": 8704,
+            "2": 24928,
+            "4": 3008,
+            "-4": 64,
+            "1": 50016,
+            "-3": 1280,
+            "5": 64
+          }
+        }
+      },
+      "aom_lo": {
+        "sha256": "3645c3dc47b9195048ccc303b761066dd109e76d4a84e8ea1df0b1f87e386043",
+        "counters": {
+          "blocks": 7340,
+          "area": 786432,
+          "eligible": 7320,
+          "eligible_area": 704512,
+          "cfl": 749,
+          "cfl_area": 93872,
+          "mode_bits_eighths": 178428,
+          "alpha_bits_eighths": 25363,
+          "cfl_mode_bits_eighths": 17493,
+          "cfl_total_bits_eighths": 42856
+        },
+        "ratios": {
+          "cfl_area": 0.11936442057291667,
+          "eligible_area": 0.8958333333333334,
+          "cfl_share_eligible_area": 0.13324400436046513,
+          "alpha_bits_per_cfl_block": 4.23281041388518,
+          "u_zero_area_share": 0.37668314300323846,
+          "u_abs_ge8_area_share": 0.0,
+          "u_abs_ge8_nonzero_block_share": 0.0,
+          "v_zero_area_share": 0.22600988580194306,
+          "v_abs_ge8_area_share": 0.0,
+          "v_abs_ge8_nonzero_block_share": 0.0
+        },
+        "histogram": {
+          "u_count": {
+            "0": 242,
+            "-1": 186,
+            "-2": 78,
+            "1": 171,
+            "-3": 8,
+            "2": 61,
+            "3": 1,
+            "4": 2
+          },
+          "v_count": {
+            "3": 42,
+            "2": 204,
+            "1": 193,
+            "0": 196,
+            "4": 8,
+            "-1": 64,
+            "-3": 4,
+            "-2": 36,
+            "5": 1,
+            "6": 1
+          },
+          "u_area": {
+            "0": 35360,
+            "-1": 22912,
+            "-2": 9264,
+            "1": 19744,
+            "-3": 832,
+            "2": 5344,
+            "3": 256,
+            "4": 160
+          },
+          "v_area": {
+            "3": 5792,
+            "2": 25520,
+            "1": 28992,
+            "0": 21216,
+            "4": 1056,
+            "-1": 7360,
+            "-3": 448,
+            "-2": 3360,
+            "5": 64,
+            "6": 64
+          }
+        }
+      },
+      "aom_hi": {
+        "sha256": "3e81c5ec7427fe33d9ade8d3e8a849948f89968e8a9d53b2a1085d32f7577c8e",
+        "counters": {
+          "blocks": 9243,
+          "area": 786432,
+          "eligible": 9243,
+          "eligible_area": 786432,
+          "cfl": 1590,
+          "cfl_area": 158704,
+          "mode_bits_eighths": 225710,
+          "alpha_bits_eighths": 50647,
+          "cfl_mode_bits_eighths": 30801,
+          "cfl_total_bits_eighths": 81448
+        },
+        "ratios": {
+          "cfl_area": 0.20180257161458334,
+          "eligible_area": 1.0,
+          "cfl_share_eligible_area": 0.20180257161458334,
+          "alpha_bits_per_cfl_block": 3.9816823899371068,
+          "u_zero_area_share": 0.47232583929831634,
+          "u_abs_ge8_area_share": 0.0,
+          "u_abs_ge8_nonzero_block_share": 0.0,
+          "v_zero_area_share": 0.32100010081661456,
+          "v_abs_ge8_area_share": 0.0,
+          "v_abs_ge8_nonzero_block_share": 0.0
+        },
+        "histogram": {
+          "u_count": {
+            "-1": 253,
+            "0": 720,
+            "1": 311,
+            "-2": 161,
+            "2": 130,
+            "-3": 10,
+            "3": 5
+          },
+          "v_count": {
+            "-1": 203,
+            "3": 28,
+            "0": 530,
+            "2": 342,
+            "1": 354,
+            "-2": 123,
+            "-3": 6,
+            "4": 3,
+            "5": 1
+          },
+          "u_area": {
+            "-1": 25408,
+            "0": 74960,
+            "1": 32192,
+            "-2": 14528,
+            "2": 10176,
+            "-3": 1056,
+            "3": 384
+          },
+          "v_area": {
+            "-1": 21536,
+            "3": 2720,
+            "0": 50944,
+            "2": 31696,
+            "1": 40000,
+            "-2": 10880,
+            "-3": 576,
+            "4": 320,
+            "5": 32
+          }
+        }
+      }
+    },
+    {
+      "image": "d45ddbd7bdfcf3a1",
+      "width": 768,
+      "height": 1024,
+      "scores": [
+        88.65935383,
+        87.95032363,
+        89.95161574
+      ],
+      "interpolation_weight": 0.35428621162155227,
+      "aom_at_cuda_quality": {
+        "cfl_area": 0.027877139885660703,
+        "eligible_area": 1.0,
+        "cfl_share_eligible_area": 0.027877139885660703,
+        "alpha_bits_per_cfl_block": 4.870902853057926,
+        "u_zero_area_share": 0.28746312697453097,
+        "u_abs_ge8_area_share": 0.0,
+        "u_abs_ge8_nonzero_block_share": 0.0,
+        "v_zero_area_share": 0.16450951238762135,
+        "v_abs_ge8_area_share": 0.005842328314275661,
+        "v_abs_ge8_nonzero_block_share": 0.008333333333333333
+      },
+      "cuda": {
+        "sha256": "74f24d96806ef92c3ee2f8cc78aace8f32f2f23a8886cee264ad0e181e3a906e",
+        "counters": {
+          "blocks": 10056,
+          "area": 786432,
+          "eligible": 10048,
+          "eligible_area": 778240,
+          "cfl": 1034,
+          "cfl_area": 108144,
+          "mode_bits_eighths": 235652,
+          "alpha_bits_eighths": 35065,
+          "cfl_mode_bits_eighths": 26110,
+          "cfl_total_bits_eighths": 61175
+        },
+        "ratios": {
+          "cfl_area": 0.13751220703125,
+          "eligible_area": 0.9895833333333334,
+          "cfl_share_eligible_area": 0.13895970394736842,
+          "alpha_bits_per_cfl_block": 4.2389990328820115,
+          "u_zero_area_share": 0.23997632785915077,
+          "u_abs_ge8_area_share": 0.003550821127385708,
+          "u_abs_ge8_nonzero_block_share": 0.004901960784313725,
+          "v_zero_area_share": 0.5477141588992455,
+          "v_abs_ge8_area_share": 0.0011836070424619026,
+          "v_abs_ge8_nonzero_block_share": 0.00202020202020202
+        },
+        "histogram": {
+          "u_count": {
+            "0": 218,
+            "-1": 443,
+            "-2": 116,
+            "-3": 41,
+            "1": 133,
+            "2": 42,
+            "-4": 8,
+            "3": 14,
+            "4": 8,
+            "-5": 2,
+            "7": 1,
+            "16": 1,
+            "5": 2,
+            "8": 2,
+            "-7": 1,
+            "6": 1,
+            "-8": 1
+          },
+          "v_count": {
+            "-1": 128,
+            "0": 539,
+            "1": 166,
+            "-2": 84,
+            "3": 10,
+            "4": 7,
+            "2": 44,
+            "-3": 35,
+            "-4": 13,
+            "-5": 4,
+            "-6": 1,
+            "-12": 1,
+            "7": 2
+          },
+          "u_area": {
+            "0": 25952,
+            "-1": 41456,
+            "-2": 11392,
+            "-3": 3744,
+            "1": 15264,
+            "2": 5888,
+            "-4": 704,
+            "3": 1664,
+            "4": 960,
+            "-5": 256,
+            "7": 32,
+            "16": 64,
+            "5": 256,
+            "8": 192,
+            "-7": 128,
+            "6": 64,
+            "-8": 128
+          },
+          "v_area": {
+            "-1": 12240,
+            "0": 59232,
+            "1": 15776,
+            "-2": 8000,
+            "3": 736,
+            "4": 512,
+            "2": 4256,
+            "-3": 4736,
+            "-4": 1632,
+            "-5": 576,
+            "-6": 128,
+            "-12": 128,
+            "7": 192
+          }
+        }
+      },
+      "aom_lo": {
+        "sha256": "05eb4f683a9850f0e0d3ccff5ee653165d52af87879a836ec9415dff253d93e3",
+        "counters": {
+          "blocks": 4495,
+          "area": 786432,
+          "eligible": 4495,
+          "eligible_area": 786432,
+          "cfl": 135,
+          "cfl_area": 21504,
+          "mode_bits_eighths": 58476,
+          "alpha_bits_eighths": 5283,
+          "cfl_mode_bits_eighths": 4577,
+          "cfl_total_bits_eighths": 9860
+        },
+        "ratios": {
+          "cfl_area": 0.02734375,
+          "eligible_area": 1.0,
+          "cfl_share_eligible_area": 0.02734375,
+          "alpha_bits_per_cfl_block": 4.891666666666667,
+          "u_zero_area_share": 0.34226190476190477,
+          "u_abs_ge8_area_share": 0.0,
+          "u_abs_ge8_nonzero_block_share": 0.0,
+          "v_zero_area_share": 0.13095238095238096,
+          "v_abs_ge8_area_share": 0.005952380952380952,
+          "v_abs_ge8_nonzero_block_share": 0.008333333333333333
+        },
+        "histogram": {
+          "u_count": {
+            "-1": 28,
+            "0": 45,
+            "-2": 4,
+            "1": 40,
+            "2": 15,
+            "4": 1,
+            "3": 1,
+            "7": 1
+          },
+          "v_count": {
+            "0": 15,
+            "1": 37,
+            "-2": 29,
+            "-1": 38,
+            "3": 1,
+            "2": 4,
+            "-3": 7,
+            "-5": 1,
+            "-9": 1,
+            "-7": 1,
+            "-4": 1
+          },
+          "u_area": {
+            "-1": 4608,
+            "0": 7360,
+            "-2": 512,
+            "1": 6624,
+            "2": 2080,
+            "4": 64,
+            "3": 128,
+            "7": 128
+          },
+          "v_area": {
+            "0": 2816,
+            "1": 6080,
+            "-2": 4352,
+            "-1": 6560,
+            "3": 64,
+            "2": 448,
+            "-3": 832,
+            "-5": 64,
+            "-9": 128,
+            "-7": 32,
+            "-4": 128
+          }
+        }
+      },
+      "aom_hi": {
+        "sha256": "415d314f738995f7abe7dd4cc7f2b5aa67eb9f84af4de89849c4e97165e13d27",
+        "counters": {
+          "blocks": 4121,
+          "area": 786432,
+          "eligible": 4121,
+          "eligible_area": 786432,
+          "cfl": 152,
+          "cfl_area": 22688,
+          "mode_bits_eighths": 47644,
+          "alpha_bits_eighths": 5877,
+          "cfl_mode_bits_eighths": 5052,
+          "cfl_total_bits_eighths": 10929
+        },
+        "ratios": {
+          "cfl_area": 0.028849283854166668,
+          "eligible_area": 1.0,
+          "cfl_share_eligible_area": 0.028849283854166668,
+          "alpha_bits_per_cfl_block": 4.833059210526316,
+          "u_zero_area_share": 0.18758815232722145,
+          "u_abs_ge8_area_share": 0.0,
+          "u_abs_ge8_nonzero_block_share": 0.0,
+          "v_zero_area_share": 0.22566995768688294,
+          "v_abs_ge8_area_share": 0.005641748942172073,
+          "v_abs_ge8_nonzero_block_share": 0.008333333333333333
+        },
+        "histogram": {
+          "u_count": {
+            "-1": 28,
+            "-2": 12,
+            "1": 54,
+            "0": 32,
+            "2": 22,
+            "4": 1,
+            "3": 2,
+            "7": 1
+          },
+          "v_count": {
+            "-1": 44,
+            "0": 32,
+            "-2": 35,
+            "1": 21,
+            "-3": 5,
+            "2": 12,
+            "-4": 1,
+            "-8": 1,
+            "-5": 1
+          },
+          "u_area": {
+            "-1": 4800,
+            "-2": 1248,
+            "1": 8960,
+            "0": 4256,
+            "2": 3104,
+            "4": 64,
+            "3": 128,
+            "7": 128
+          },
+          "v_area": {
+            "-1": 7296,
+            "0": 5120,
+            "-2": 4736,
+            "1": 3136,
+            "-3": 576,
+            "2": 1568,
+            "-4": 64,
+            "-8": 128,
+            "-5": 64
+          }
+        }
+      }
+    }
+  ]
+}

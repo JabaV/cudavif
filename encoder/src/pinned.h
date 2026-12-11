@@ -85,7 +85,11 @@ struct GpPinnedStage {
     }
     int flush(cudaStream_t st) {
         if (items.empty()) { used = 0; return 0; }
-        if (cudaStreamSynchronize(st) != cudaSuccess) return 1;
+        if (cudaStreamSynchronize(st) != cudaSuccess) {
+            items.clear();
+            used = 0;
+            return 1;
+        }
         for (const Item &it : items) memcpy(it.dst, p + it.off, it.n);
         items.clear();
         used = 0;
@@ -93,7 +97,12 @@ struct GpPinnedStage {
     }
 };
 
+inline GpPinnedStage *&gp_pinned_override() {
+    static thread_local GpPinnedStage *active = nullptr;
+    return active;
+}
 inline GpPinnedStage &gp_pinned() {
+    if (auto *active = gp_pinned_override()) return *active;
     static thread_local GpPinnedStage s;
     return s;
 }

@@ -1,0 +1,53 @@
+{
+  "search_batch": 64,
+  "output_batch": 512,
+  "geometry": [
+    720,
+    719
+  ],
+  "qindex": 48,
+  "bytes_per_file": 179599,
+  "expected_sha256": "ef76364bd21bedd5b92ab0abec37882047eb6e29cd90740e115b1f36d602478f",
+  "encoder_sha256": "820bcf1500d9b49903b177e9136a3d27de8b551082d51fbaf5e89ceb5f3a99a1",
+  "runs": [
+    {
+      "threshold_mib": 64,
+      "output_groups": [
+        384,
+        128
+      ],
+      "profile": false,
+      "wall_s": 17.126229836954735,
+      "images_s": 29.895663253053726,
+      "peak_tracked_device_bytes": 1656515696
+    },
+    {
+      "threshold_mib": 128,
+      "output_groups": [
+        512
+      ],
+      "profile": false,
+      "wall_s": 17.18394272797741,
+      "images_s": 29.795257590471707,
+      "peak_tracked_device_bytes": 1695242768
+    },
+    {
+      "threshold_mib": 128,
+      "output_groups": [
+        512
+      ],
+      "profile": true,
+      "wall_s": 21.135988962021656,
+      "images_s": 24.22408532290543,
+      "peak_tracked_device_bytes": 1695242768,
+      "ready_avif_d2h_count": 1,
+      "ready_avif_d2h_ms": 6.414794,
+      "control_d2h_count": 72,
+      "control_d2h_bytes": 2615200,
+      "control_d2h_ms": 0.215723,
+      "gpu_kernel_ms": 15117.850325,
+      "recon_kernel_ms": 12331.206169,
+      "recon_kernel_share": 81.56719311215961
+    }
+  ]
+}

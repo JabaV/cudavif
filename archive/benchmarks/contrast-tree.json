@@ -1,0 +1,1412 @@
+{
+  "encoder_sha256": "b1336bd1d5665f0597415dd3ac9384b3192ce419f480a9fdf579c98c832e5583",
+  "method": "The same two candidate SB trees and frozen rate estimates; only the reconstructed-branch distortion changes.",
+  "cases": {
+    "control": {
+      "bin": "/home/mamalbu/ai/AVIFCUDA/avif-archive-cuda/build-refs/goal-search/contrast-tree/encoder",
+      "COEFF_COLORS": 5,
+      "PARALLEL_TREE": 0.87,
+      "CFL_RD": 2,
+      "COUNTS": "/home/mamalbu/ai/AVIFCUDA/avif-archive-cuda/build-refs/goal-search/reference-rate/counts.txt",
+      "PRIOR": 500,
+      "SCOPE": 0
+    },
+    "mask": {
+      "bin": "/home/mamalbu/ai/AVIFCUDA/avif-archive-cuda/build-refs/goal-search/contrast-tree/encoder",
+      "COEFF_COLORS": 5,
+      "PARALLEL_TREE": 0.87,
+      "CFL_RD": 2,
+      "COUNTS": "/home/mamalbu/ai/AVIFCUDA/avif-archive-cuda/build-refs/goal-search/reference-rate/counts.txt",
+      "PRIOR": 500,
+      "SCOPE": 0,
+      "BRANCH_CONTRAST": 1
+    },
+    "mask-contrast": {
+      "bin": "/home/mamalbu/ai/AVIFCUDA/avif-archive-cuda/build-refs/goal-search/contrast-tree/encoder",
+      "COEFF_COLORS": 5,
+      "PARALLEL_TREE": 0.87,
+      "CFL_RD": 2,
+      "COUNTS": "/home/mamalbu/ai/AVIFCUDA/avif-archive-cuda/build-refs/goal-search/reference-rate/counts.txt",
+      "PRIOR": 500,
+      "SCOPE": 0,
+      "BRANCH_CONTRAST": 2
+    },
+    "contrast-only": {
+      "bin": "/home/mamalbu/ai/AVIFCUDA/avif-archive-cuda/build-refs/goal-search/contrast-tree/encoder",
+      "COEFF_COLORS": 5,
+      "PARALLEL_TREE": 0.87,
+      "CFL_RD": 2,
+      "COUNTS": "/home/mamalbu/ai/AVIFCUDA/avif-archive-cuda/build-refs/goal-search/reference-rate/counts.txt",
+      "PRIOR": 500,
+      "SCOPE": 0,
+      "BRANCH_CONTRAST": 3
+    }
+  },
+  "matching_baseline_control_points": 78,
+  "independent_decoder_pairs": 312,
+  "qindex": [
+    16,
+    32,
+    48,
+    64,
+    80,
+    96
+  ],
+  "comparisons": {
+    "dev-photos": {
+      "contrast-only": {
+        "ssimulacra2": {
+          "all": {
+            "images": 4,
+            "missing": 0,
+            "percent": -0.12812628174513657,
+            "ci95": [
+              -0.623642115960933,
+              0.39409722246680734
+            ]
+          },
+          "images": [
+            {
+              "image": "06abed7823b7f37f",
+              "tag": "photo",
+              "bd": {
+                "percent": 0.05042095440602161,
+                "low": 81.45082589,
+                "high": 93.97192779
+              }
+            },
+            {
+              "image": "07e1062253462b85",
+              "tag": "photo",
+              "bd": {
+                "percent": 0.6903195877195352,
+                "low": 81.38269395,
+                "high": 92.01953735
+              }
+            },
+            {
+              "image": "080b4e5acb5fa056",
+              "tag": "photo",
+              "bd": {
+                "percent": -0.7577516503768161,
+                "low": 80.15623829,
+                "high": 91.69335001
+              }
+            },
+            {
+              "image": "0981622cc4d4ac2b",
+              "tag": "photo",
+              "bd": {
+                "percent": -0.48935135462284346,
+                "low": 80.92750215,
+                "high": 92.72600263
+              }
+            }
+          ]
+        },
+        "neg_butteraugli": {
+          "all": {
+            "images": 4,
+            "missing": 0,
+            "percent": 0.6656511838689687,
+            "ci95": [
+              -3.0841924868107293,
+              3.907707432262933
+            ]
+          },
+          "images": [
+            {
+              "image": "06abed7823b7f37f",
+              "tag": "photo",
+              "bd": {
+                "percent": -4.794473752482887,
+                "low": -1.8010035753,
+                "high": -0.6179192662
+              }
+            },
+            {
+              "image": "07e1062253462b85",
+              "tag": "photo",
+              "bd": {
+                "percent": 2.2332108627312897,
+                "low": -2.0051736832,
+                "high": -0.7216110229
+              }
+            },
+            {
+              "image": "080b4e5acb5fa056",
+              "tag": "photo",
+              "bd": {
+                "percent": 5.113861490530183,
+                "low": -2.0553364754,
+                "high": -0.9634417295
+              }
+            },
+            {
+              "image": "0981622cc4d4ac2b",
+              "tag": "photo",
+              "bd": {
+                "percent": 0.37165363783976,
+                "low": -1.9440469742,
+                "high": -0.7388183475
+              }
+            }
+          ]
+        },
+        "ssim_y": {
+          "all": {
+            "images": 4,
+            "missing": 0,
+            "percent": -0.03654053471668027,
+            "ci95": [
+              -0.17010692361792493,
+              0.07346679753546981
+            ]
+          },
+          "images": [
+            {
+              "image": "06abed7823b7f37f",
+              "tag": "photo",
+              "bd": {
+                "percent": -0.015194705995185012,
+                "low": 0.972719239017382,
+                "high": 0.9983354036853973
+              }
+            },
+            {
+              "image": "07e1062253462b85",
+              "tag": "photo",
+              "bd": {
+                "percent": -0.010462974792664989,
+                "low": 0.9735499717772921,
+                "high": 0.9951521301694496
+              }
+            },
+            {
+              "image": "080b4e5acb5fa056",
+              "tag": "photo",
+              "bd": {
+                "percent": -0.22326491121124675,
+                "low": 0.9777340443468489,
+                "high": 0.995562061238794
+              }
+            },
+            {
+              "image": "0981622cc4d4ac2b",
+              "tag": "photo",
+              "bd": {
+                "percent": 0.1030380998415443,
+                "low": 0.9790292669423041,
+                "high": 0.9957754938744462
+              }
+            }
+          ]
+        }
+      },
+      "mask": {
+        "ssimulacra2": {
+          "all": {
+            "images": 4,
+            "missing": 0,
+            "percent": -0.2589410225487868,
+            "ci95": [
+              -0.8077805885071626,
+              0.17137472198654685
+            ]
+          },
+          "images": [
+            {
+              "image": "06abed7823b7f37f",
+              "tag": "photo",
+              "bd": {
+                "percent": 0.1656345828057403,
+                "low": 81.46187251,
+                "high": 93.98557516
+              }
+            },
+            {
+              "image": "07e1062253462b85",
+              "tag": "photo",
+              "bd": {
+                "percent": -0.2426882695038266,
+                "low": 81.38269395,
+                "high": 92.17696439
+              }
+            },
+            {
+              "image": "080b4e5acb5fa056",
+              "tag": "photo",
+              "bd": {
+                "percent": -1.1301455979582387,
+                "low": 80.15623829,
+                "high": 91.69335001
+              }
+            },
+            {
+              "image": "0981622cc4d4ac2b",
+              "tag": "photo",
+              "bd": {
+                "percent": 0.17711519011448135,
+                "low": 80.96772371,
+                "high": 92.75994426
+              }
+            }
+          ]
+        },
+        "neg_butteraugli": {
+          "all": {
+            "images": 4,
+            "missing": 0,
+            "percent": 2.56369500161854,
+            "ci95": [
+              -0.3367729870256248,
+              5.548574410656048
+            ]
+          },
+          "images": [
+            {
+              "image": "06abed7823b7f37f",
+              "tag": "photo",
+              "bd": {
+                "percent": -0.047948488765483306,
+                "low": -1.8241102695,
+                "high": -0.562693119
+              }
+            },
+            {
+              "image": "07e1062253462b85",
+              "tag": "photo",
+              "bd": {
+                "percent": -0.6247628892016044,
+                "low": -2.0051734447,
+                "high": -0.720274806
+              }
+            },
+            {
+              "image": "080b4e5acb5fa056",
+              "tag": "photo",
+              "bd": {
+                "percent": 5.103820051821268,
+                "low": -2.066996336,
+                "high": -0.9634417295
+              }
+            },
+            {
+              "image": "0981622cc4d4ac2b",
+              "tag": "photo",
+              "bd": {
+                "percent": 5.995210779484425,
+                "low": -1.8644047976,
+                "high": -0.7334721684
+              }
+            }
+          ]
+        },
+        "ssim_y": {
+          "all": {
+            "images": 4,
+            "missing": 0,
+            "percent": -0.1264220246748805,
+            "ci95": [
+              -0.19899891343829962,
+              -0.0671453596854502
+            ]
+          },
+          "images": [
+            {
+              "image": "06abed7823b7f37f",
+              "tag": "photo",
+              "bd": {
+                "percent": -0.04722114472557043,
+                "low": 0.972719239017382,
+                "high": 0.9983302474110556
+              }
+            },
+            {
+              "image": "07e1062253462b85",
+              "tag": "photo",
+              "bd": {
+                "percent": -0.09925779510840595,
+                "low": 0.9735499717772921,
+                "high": 0.9952042997136434
+              }
+            },
+            {
+              "image": "080b4e5acb5fa056",
+              "tag": "photo",
+              "bd": {
+                "percent": -0.23222381869212622,
+                "low": 0.9777340443468489,
+                "high": 0.9955458656932974
+              }
+            },
+            {
+              "image": "0981622cc4d4ac2b",
+              "tag": "photo",
+              "bd": {
+                "percent": -0.12689417801851316,
+                "low": 0.9789935867611916,
+                "high": 0.9957879079187999
+              }
+            }
+          ]
+        }
+      },
+      "mask-contrast": {
+        "ssimulacra2": {
+          "all": {
+            "images": 4,
+            "missing": 0,
+            "percent": 0.05165075953412115,
+            "ci95": [
+              -0.5517800036281295,
+              0.7298744603146264
+            ]
+          },
+          "images": [
+            {
+              "image": "06abed7823b7f37f",
+              "tag": "photo",
+              "bd": {
+                "percent": 0.025408167796713964,
+                "low": 81.45082589,
+                "high": 93.9663919
+              }
+            },
+            {
+              "image": "07e1062253462b85",
+              "tag": "photo",
+              "bd": {
+                "percent": -0.06339195667808432,
+                "low": 81.44641067,
+                "high": 92.17696439
+              }
+            },
+            {
+              "image": "080b4e5acb5fa056",
+              "tag": "photo",
+              "bd": {
+                "percent": -0.743434972591691,
+                "low": 80.15623829,
+                "high": 91.69335001
+              }
+            },
+            {
+              "image": "0981622cc4d4ac2b",
+              "tag": "photo",
+              "bd": {
+                "percent": 0.9956934076016605,
+                "low": 81.00836901,
+                "high": 92.78328704
+              }
+            }
+          ]
+        },
+        "neg_butteraugli": {
+          "all": {
+            "images": 4,
+            "missing": 0,
+            "percent": 1.120606763023589,
+            "ci95": [
+              -1.938183938133869,
+              5.78312536992237
+            ]
+          },
+          "images": [
+            {
+              "image": "06abed7823b7f37f",
+              "tag": "photo",
+              "bd": {
+                "percent": -1.9776011008295105,
+                "low": -1.8241102695,
+                "high": -0.5962257981
+              }
+            },
+            {
+              "image": "07e1062253462b85",
+              "tag": "photo",
+              "bd": {
+                "percent": 0.23709163715453455,
+                "low": -2.0051736832,
+                "high": -0.720274806
+              }
+            },
+            {
+              "image": "080b4e5acb5fa056",
+              "tag": "photo",
+              "bd": {
+                "percent": 8.475171765394808,
+                "low": -2.0159492493,
+                "high": -0.9634417295
+              }
+            },
+            {
+              "image": "0981622cc4d4ac2b",
+              "tag": "photo",
+              "bd": {
+                "percent": -1.898750924849664,
+                "low": -1.9274230003,
+                "high": -0.7651460171
+              }
+            }
+          ]
+        },
+        "ssim_y": {
+          "all": {
+            "images": 4,
+            "missing": 0,
+            "percent": -0.1117072341449581,
+            "ci95": [
+              -0.2689844853423043,
+              0.07197939648535176
+            ]
+          },
+          "images": [
+            {
+              "image": "06abed7823b7f37f",
+              "tag": "photo",
+              "bd": {
+                "percent": -0.09093657631273692,
+                "low": 0.972719239017382,
+                "high": 0.998336324439525
+              }
+            },
+            {
+              "image": "07e1062253462b85",
+              "tag": "photo",
+              "bd": {
+                "percent": -0.18468255208250026,
+                "low": 0.9736933071669515,
+                "high": 0.9951933507366466
+              }
+            },
+            {
+              "image": "080b4e5acb5fa056",
+              "tag": "photo",
+              "bd": {
+                "percent": -0.3282632494919538,
+                "low": 0.9777340443468489,
+                "high": 0.9955544485701274
+              }
+            },
+            {
+              "image": "0981622cc4d4ac2b",
+              "tag": "photo",
+              "bd": {
+                "percent": 0.15767995616298064,
+                "low": 0.9790800695891719,
+                "high": 0.9957772273724357
+              }
+            }
+          ]
+        }
+      }
+    },
+    "dev-crops": {
+      "contrast-only": {
+        "ssimulacra2": {
+          "all": {
+            "images": 9,
+            "missing": 0,
+            "percent": -0.4800616754119083,
+            "ci95": [
+              -1.1136149329053222,
+              0.008362145465304727
+            ]
+          },
+          "images": [
+            {
+              "image": "06abed7823b7f37f",
+              "tag": "photo",
+              "bd": {
+                "percent": 0.4875552522075823,
+                "low": 81.96649264,
+                "high": 93.97442668
+              }
+            },
+            {
+              "image": "07e1062253462b85",
+              "tag": "photo",
+              "bd": {
+                "percent": -2.647844275749104,
+                "low": 83.54459189,
+                "high": 92.84251778
+              }
+            },
+            {
+              "image": "080b4e5acb5fa056",
+              "tag": "photo",
+              "bd": {
+                "percent": -1.0335436658050805,
+                "low": 83.16706086,
+                "high": 93.8371511
+              }
+            },
+            {
+              "image": "0981622cc4d4ac2b",
+              "tag": "photo",
+              "bd": {
+                "percent": -0.7470978035681978,
+                "low": 83.75508435,
+                "high": 93.90341579
+              }
+            },
+            {
+              "image": "gradient-00",
+              "tag": "gradient",
+              "bd": {
+                "percent": 0.0,
+                "low": 91.09711542,
+                "high": 95.13341466
+              }
+            },
+            {
+              "image": "illustration-00",
+              "tag": "illustration",
+              "bd": {
+                "percent": -0.11184757824711389,
+                "low": 86.13158008,
+                "high": 94.61585519
+              }
+            },
+            {
+              "image": "lines-00",
+              "tag": "lines",
+              "bd": {
+                "percent": -0.10557748464459377,
+                "low": 84.73973643,
+                "high": 94.78140112
+              }
+            },
+            {
+              "image": "noise-00",
+              "tag": "noise",
+              "bd": {
+                "percent": -0.24939844051934187,
+                "low": 77.62280563,
+                "high": 93.03129081
+              }
+            },
+            {
+              "image": "texture-00",
+              "tag": "texture",
+              "bd": {
+                "percent": 0.12235398529218314,
+                "low": 84.90162501,
+                "high": 94.48193613
+              }
+            }
+          ]
+        },
+        "neg_butteraugli": {
+          "all": {
+            "images": 9,
+            "missing": 0,
+            "percent": -0.29238536887803473,
+            "ci95": [
+              -1.770599282801128,
+              1.5035245472232737
+            ]
+          },
+          "images": [
+            {
+              "image": "06abed7823b7f37f",
+              "tag": "photo",
+              "bd": {
+                "percent": -2.0395025323715203,
+                "low": -1.6933552027,
+                "high": -0.4754575193
+              }
+            },
+            {
+              "image": "07e1062253462b85",
+              "tag": "photo",
+              "bd": {
+                "percent": -3.1194760881538075,
+                "low": -1.6970450878,
+                "high": -0.5849611163
+              }
+            },
+            {
+              "image": "080b4e5acb5fa056",
+              "tag": "photo",
+              "bd": {
+                "percent": 0.7789628806696581,
+                "low": -1.9544117451,
+                "high": -0.7311041355
+              }
+            },
+            {
+              "image": "0981622cc4d4ac2b",
+              "tag": "photo",
+              "bd": {
+                "percent": -3.0643950003389477,
+                "low": -1.765689373,
+                "high": -0.6314149499
+              }
+            },
+            {
+              "image": "gradient-00",
+              "tag": "gradient",
+              "bd": {
+                "percent": 0.0,
+                "low": -1.429438591,
+                "high": -0.8344885111
+              }
+            },
+            {
+              "image": "illustration-00",
+              "tag": "illustration",
+              "bd": {
+                "percent": -0.08489513411996524,
+                "low": -1.745265007,
+                "high": -0.5003989935
+              }
+            },
+            {
+              "image": "lines-00",
+              "tag": "lines",
+              "bd": {
+                "percent": -1.8824150196519844,
+                "low": -1.330893755,
+                "high": -0.370734632
+              }
+            },
+            {
+              "image": "noise-00",
+              "tag": "noise",
+              "bd": {
+                "percent": 5.567087331384702,
+                "low": -1.2194378376,
+                "high": -0.3694950044
+              }
+            },
+            {
+              "image": "texture-00",
+              "tag": "texture",
+              "bd": {
+                "percent": 1.5097433742313937,
+                "low": -1.3659136295,
+                "high": -0.3698558807
+              }
+            }
+          ]
+        },
+        "ssim_y": {
+          "all": {
+            "images": 9,
+            "missing": 0,
+            "percent": 0.009404752183922263,
+            "ci95": [
+              -0.061888098349893846,
+              0.08713083110189693
+            ]
+          },
+          "images": [
+            {
+              "image": "06abed7823b7f37f",
+              "tag": "photo",
+              "bd": {
+                "percent": -0.14697210082929602,
+                "low": 0.9742761666663561,
+                "high": 0.9976552117698271
+              }
+            },
+            {
+              "image": "07e1062253462b85",
+              "tag": "photo",
+              "bd": {
+                "percent": -0.12032806613819001,
+                "low": 0.9739770082615449,
+                "high": 0.9957280796458249
+              }
+            },
+            {
+              "image": "080b4e5acb5fa056",
+              "tag": "photo",
+              "bd": {
+                "percent": 0.07390518570683179,
+                "low": 0.981225748057556,
+                "high": 0.9973480482705397
+              }
+            },
+            {
+              "image": "0981622cc4d4ac2b",
+              "tag": "photo",
+              "bd": {
+                "percent": -0.10197483806944077,
+                "low": 0.9742731326624402,
+                "high": 0.9974711618197374
+              }
+            },
+            {
+              "image": "gradient-00",
+              "tag": "gradient",
+              "bd": {
+                "percent": 0.0,
+                "low": 0.9970097101381802,
+                "high": 0.9985782083791997
+              }
+            },
+            {
+              "image": "illustration-00",
+              "tag": "illustration",
+              "bd": {
+                "percent": 0.028518478085590642,
+                "low": 0.9958866779965226,
+                "high": 0.9996619377821276
+              }
+            },
+            {
+              "image": "lines-00",
+              "tag": "lines",
+              "bd": {
+                "percent": 0.24471273204336932,
+                "low": 0.9976376511023299,
+                "high": 0.9998892138963785
+              }
+            },
+            {
+              "image": "noise-00",
+              "tag": "noise",
+              "bd": {
+                "percent": 0.08488448503716885,
+                "low": 0.9897749025494166,
+                "high": 0.9994844659980852
+              }
+            },
+            {
+              "image": "texture-00",
+              "tag": "texture",
+              "bd": {
+                "percent": 0.02249433813593855,
+                "low": 0.9976486133699146,
+                "high": 0.9998281978292917
+              }
+            }
+          ]
+        }
+      },
+      "mask": {
+        "ssimulacra2": {
+          "all": {
+            "images": 9,
+            "missing": 0,
+            "percent": -0.16448417853443972,
+            "ci95": [
+              -0.5949994318661126,
+              0.1836273627832348
+            ]
+          },
+          "images": [
+            {
+              "image": "06abed7823b7f37f",
+              "tag": "photo",
+              "bd": {
+                "percent": 0.11017699533413297,
+                "low": 81.90455823,
+                "high": 93.97442668
+              }
+            },
+            {
+              "image": "07e1062253462b85",
+              "tag": "photo",
+              "bd": {
+                "percent": -1.5818925989527686,
+                "low": 83.54459189,
+                "high": 92.84251778
+              }
+            },
+            {
+              "image": "080b4e5acb5fa056",
+              "tag": "photo",
+              "bd": {
+                "percent": 0.39689445953561664,
+                "low": 83.16706086,
+                "high": 92.70657824
+              }
+            },
+            {
+              "image": "0981622cc4d4ac2b",
+              "tag": "photo",
+              "bd": {
+                "percent": -0.012499604276003239,
+                "low": 83.75508435,
+                "high": 93.90341579
+              }
+            },
+            {
+              "image": "gradient-00",
+              "tag": "gradient",
+              "bd": {
+                "percent": 0.427230043631451,
+                "low": 91.09711542,
+                "high": 95.13341466
+              }
+            },
+            {
+              "image": "illustration-00",
+              "tag": "illustration",
+              "bd": {
+                "percent": 0.33442472819757463,
+                "low": 85.82151086,
+                "high": 94.61585519
+              }
+            },
+            {
+              "image": "lines-00",
+              "tag": "lines",
+              "bd": {
+                "percent": -0.13454199349778007,
+                "low": 85.02114292,
+                "high": 94.70861681
+              }
+            },
+            {
+              "image": "noise-00",
+              "tag": "noise",
+              "bd": {
+                "percent": -0.533895832083263,
+                "low": 77.62280563,
+                "high": 93.03129081
+              }
+            },
+            {
+              "image": "texture-00",
+              "tag": "texture",
+              "bd": {
+                "percent": -0.4698838589606994,
+                "low": 85.03186394,
+                "high": 94.49868382
+              }
+            }
+          ]
+        },
+        "neg_butteraugli": {
+          "all": {
+            "images": 9,
+            "missing": 0,
+            "percent": 0.31757661851834496,
+            "ci95": [
+              -0.9528053487019739,
+              1.8730125755422562
+            ]
+          },
+          "images": [
+            {
+              "image": "06abed7823b7f37f",
+              "tag": "photo",
+              "bd": {
+                "percent": -0.002108173211978831,
+                "low": -1.6933552027,
+                "high": -0.4754575193
+              }
+            },
+            {
+              "image": "07e1062253462b85",
+              "tag": "photo",
+              "bd": {
+                "percent": -1.5266668594594637,
+                "low": -1.6970450878,
+                "high": -0.5849611163
+              }
+            },
+            {
+              "image": "080b4e5acb5fa056",
+              "tag": "photo",
+              "bd": {
+                "percent": 5.942968543648034,
+                "low": -1.9504064322,
+                "high": -0.7311041355
+              }
+            },
+            {
+              "image": "0981622cc4d4ac2b",
+              "tag": "photo",
+              "bd": {
+                "percent": -1.6958215017907643,
+                "low": -1.765689373,
+                "high": -0.6314149499
+              }
+            },
+            {
+              "image": "gradient-00",
+              "tag": "gradient",
+              "bd": {
+                "percent": 1.4998669217488723,
+                "low": -1.429438591,
+                "high": -0.8344885111
+              }
+            },
+            {
+              "image": "illustration-00",
+              "tag": "illustration",
+              "bd": {
+                "percent": -0.0030195878290491863,
+                "low": -1.7860126495,
+                "high": -0.5003989935
+              }
+            },
+            {
+              "image": "lines-00",
+              "tag": "lines",
+              "bd": {
+                "percent": -1.863111620897701,
+                "low": -1.2853313684,
+                "high": -0.398116678
+              }
+            },
+            {
+              "image": "noise-00",
+              "tag": "noise",
+              "bd": {
+                "percent": -0.5774908034183457,
+                "low": -1.2194378376,
+                "high": -0.3693076074
+              }
+            },
+            {
+              "image": "texture-00",
+              "tag": "texture",
+              "bd": {
+                "percent": 1.3142025388421528,
+                "low": -1.3659110069,
+                "high": -0.3698542416
+              }
+            }
+          ]
+        },
+        "ssim_y": {
+          "all": {
+            "images": 9,
+            "missing": 0,
+            "percent": 0.015510271688448757,
+            "ci95": [
+              -0.06960898929586476,
+              0.10079861276095545
+            ]
+          },
+          "images": [
+            {
+              "image": "06abed7823b7f37f",
+              "tag": "photo",
+              "bd": {
+                "percent": -0.0006035861020444438,
+                "low": 0.9741854482125392,
+                "high": 0.9976552117698271
+              }
+            },
+            {
+              "image": "07e1062253462b85",
+              "tag": "photo",
+              "bd": {
+                "percent": -0.17981308125026563,
+                "low": 0.974041674171137,
+                "high": 0.9957280796458249
+              }
+            },
+            {
+              "image": "080b4e5acb5fa056",
+              "tag": "photo",
+              "bd": {
+                "percent": 0.10537829384220318,
+                "low": 0.981225748057556,
+                "high": 0.997356848977112
+              }
+            },
+            {
+              "image": "0981622cc4d4ac2b",
+              "tag": "photo",
+              "bd": {
+                "percent": -0.02178146460592728,
+                "low": 0.9742731326624402,
+                "high": 0.9974859862183133
+              }
+            },
+            {
+              "image": "gradient-00",
+              "tag": "gradient",
+              "bd": {
+                "percent": 0.11949997633197208,
+                "low": 0.9970097101381802,
+                "high": 0.9985782083791997
+              }
+            },
+            {
+              "image": "illustration-00",
+              "tag": "illustration",
+              "bd": {
+                "percent": 0.1159852037488155,
+                "low": 0.9958866779965226,
+                "high": 0.9996619377821276
+              }
+            },
+            {
+              "image": "lines-00",
+              "tag": "lines",
+              "bd": {
+                "percent": 0.228458496986709,
+                "low": 0.9976376511023299,
+                "high": 0.9998892138963785
+              }
+            },
+            {
+              "image": "noise-00",
+              "tag": "noise",
+              "bd": {
+                "percent": -0.15605644839167812,
+                "low": 0.9897749025494166,
+                "high": 0.9994854003391554
+              }
+            },
+            {
+              "image": "texture-00",
+              "tag": "texture",
+              "bd": {
+                "percent": -0.07072001556736013,
+                "low": 0.9976486133699146,
+                "high": 0.9998281978292917
+              }
+            }
+          ]
+        }
+      },
+      "mask-contrast": {
+        "ssimulacra2": {
+          "all": {
+            "images": 9,
+            "missing": 0,
+            "percent": -0.7341471583697203,
+            "ci95": [
+              -1.8815647523770573,
+              0.061633394262805945
+            ]
+          },
+          "images": [
+            {
+              "image": "06abed7823b7f37f",
+              "tag": "photo",
+              "bd": {
+                "percent": 0.11004906865270578,
+                "low": 81.96649264,
+                "high": 94.2332044
+              }
+            },
+            {
+              "image": "07e1062253462b85",
+              "tag": "photo",
+              "bd": {
+                "percent": -1.189874081066722,
+                "low": 83.54459189,
+                "high": 92.84251778
+              }
+            },
+            {
+              "image": "080b4e5acb5fa056",
+              "tag": "photo",
+              "bd": {
+                "percent": -4.7459258208492745,
+                "low": 83.16706086,
+                "high": 93.8371511
+              }
+            },
+            {
+              "image": "0981622cc4d4ac2b",
+              "tag": "photo",
+              "bd": {
+                "percent": -1.0641235075189814,
+                "low": 83.75508435,
+                "high": 93.90341579
+              }
+            },
+            {
+              "image": "gradient-00",
+              "tag": "gradient",
+              "bd": {
+                "percent": 0.6103164432075491,
+                "low": 91.09711542,
+                "high": 95.13341466
+              }
+            },
+            {
+              "image": "illustration-00",
+              "tag": "illustration",
+              "bd": {
+                "percent": 0.08370066856613563,
+                "low": 86.13158008,
+                "high": 94.61585519
+              }
+            },
+            {
+              "image": "lines-00",
+              "tag": "lines",
+              "bd": {
+                "percent": -0.26127426002539905,
+                "low": 85.00788235,
+                "high": 94.70861681
+              }
+            },
+            {
+              "image": "noise-00",
+              "tag": "noise",
+              "bd": {
+                "percent": -0.30703258871140043,
+                "low": 77.62280563,
+                "high": 93.03129081
+              }
+            },
+            {
+              "image": "texture-00",
+              "tag": "texture",
+              "bd": {
+                "percent": 0.2647330436912306,
+                "low": 85.03186394,
+                "high": 94.49868382
+              }
+            }
+          ]
+        },
+        "neg_butteraugli": {
+          "all": {
+            "images": 9,
+            "missing": 0,
+            "percent": 0.4378074843569643,
+            "ci95": [
+              -0.8177468282997387,
+              1.9052825908666442
+            ]
+          },
+          "images": [
+            {
+              "image": "06abed7823b7f37f",
+              "tag": "photo",
+              "bd": {
+                "percent": -0.05704437750503026,
+                "low": -1.6933552027,
+                "high": -0.4754575193
+              }
+            },
+            {
+              "image": "07e1062253462b85",
+              "tag": "photo",
+              "bd": {
+                "percent": 0.6845703458013566,
+                "low": -1.6970450878,
+                "high": -0.5849611163
+              }
+            },
+            {
+              "image": "080b4e5acb5fa056",
+              "tag": "photo",
+              "bd": {
+                "percent": -0.4428949656341575,
+                "low": -1.9544117451,
+                "high": -0.7311041355
+              }
+            },
+            {
+              "image": "0981622cc4d4ac2b",
+              "tag": "photo",
+              "bd": {
+                "percent": -2.5801381492759305,
+                "low": -1.765689373,
+                "high": -0.6314150095
+              }
+            },
+            {
+              "image": "gradient-00",
+              "tag": "gradient",
+              "bd": {
+                "percent": 1.6968913879304368,
+                "low": -1.429438591,
+                "high": -0.8344885111
+              }
+            },
+            {
+              "image": "illustration-00",
+              "tag": "illustration",
+              "bd": {
+                "percent": -0.08158870989393238,
+                "low": -1.745265007,
+                "high": -0.5003989935
+              }
+            },
+            {
+              "image": "lines-00",
+              "tag": "lines",
+              "bd": {
+                "percent": -1.7413378473080947,
+                "low": -1.330893755,
+                "high": -0.398116678
+              }
+            },
+            {
+              "image": "noise-00",
+              "tag": "noise",
+              "bd": {
+                "percent": 5.3097317049951975,
+                "low": -1.2194378376,
+                "high": -0.3693076074
+              }
+            },
+            {
+              "image": "texture-00",
+              "tag": "texture",
+              "bd": {
+                "percent": 1.3555613684415726,
+                "low": -1.3659110069,
+                "high": -0.3698542416
+              }
+            }
+          ]
+        },
+        "ssim_y": {
+          "all": {
+            "images": 9,
+            "missing": 0,
+            "percent": -0.061088212649817744,
+            "ci95": [
+              -0.20057408288469042,
+              0.06701745343090085
+            ]
+          },
+          "images": [
+            {
+              "image": "06abed7823b7f37f",
+              "tag": "photo",
+              "bd": {
+                "percent": -0.11132487226643366,
+                "low": 0.9742761666663561,
+                "high": 0.9976552117698271
+              }
+            },
+            {
+              "image": "07e1062253462b85",
+              "tag": "photo",
+              "bd": {
+                "percent": -0.23120862637298906,
+                "low": 0.974041674171137,
+                "high": 0.9957280796458249
+              }
+            },
+            {
+              "image": "080b4e5acb5fa056",
+              "tag": "photo",
+              "bd": {
+                "percent": -0.46548821110159194,
+                "low": 0.981225748057556,
+                "high": 0.9973480482705397
+              }
+            },
+            {
+              "image": "0981622cc4d4ac2b",
+              "tag": "photo",
+              "bd": {
+                "percent": -0.21493744967255551,
+                "low": 0.9742731326624402,
+                "high": 0.9974844145111178
+              }
+            },
+            {
+              "image": "gradient-00",
+              "tag": "gradient",
+              "bd": {
+                "percent": 0.1830821376003621,
+                "low": 0.9970097101381802,
+                "high": 0.9985782083791997
+              }
+            },
+            {
+              "image": "illustration-00",
+              "tag": "illustration",
+              "bd": {
+                "percent": 0.0329081643449991,
+                "low": 0.9958866779965226,
+                "high": 0.9996619377821276
+              }
+            },
+            {
+              "image": "lines-00",
+              "tag": "lines",
+              "bd": {
+                "percent": 0.19450432134914994,
+                "low": 0.9976376511023299,
+                "high": 0.9998892138963785
+              }
+            },
+            {
+              "image": "noise-00",
+              "tag": "noise",
+              "bd": {
+                "percent": 0.09836458693984577,
+                "low": 0.9897749025494166,
+                "high": 0.9994854003391554
+              }
+            },
+            {
+              "image": "texture-00",
+              "tag": "texture",
+              "bd": {
+                "percent": -0.03379837989489089,
+                "low": 0.9976486133699146,
+                "high": 0.9998281978292917
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "performance": {
+    "width": 720,
+    "height": 719,
+    "count": 64,
+    "qindex": 48,
+    "batch": 64,
+    "results": [
+      {
+        "mode": "control",
+        "wall_s": 5.228233029999956,
+        "pictures_s": 12.241229423547814,
+        "recon_s": 3.54265576171875,
+        "peak_device_bytes": 2250901936
+      },
+      {
+        "mode": "contrast-only",
+        "wall_s": 5.862084887000037,
+        "pictures_s": 10.91761740638192,
+        "recon_s": 3.921830078125,
+        "peak_device_bytes": 2235000368
+      },
+      {
+        "mode": "contrast-only",
+        "wall_s": 5.072433369000009,
+        "pictures_s": 12.617218471736594,
+        "recon_s": 3.521880859375,
+        "peak_device_bytes": 2235000368
+      },
+      {
+        "mode": "control",
+        "wall_s": 6.266248846000053,
+        "pictures_s": 10.213446923808851,
+        "recon_s": 3.62300244140625,
+        "peak_device_bytes": 2250901936
+      }
+    ],
+    "quality": {
+      "control": {
+        "ssimulacra2": 88.5523216,
+        "butteraugli": 1.2356379032,
+        "sha256": "01a4da7c678f0f9f313e7047fd1d78ecd5ae263853d9d6d5be791386767d766f",
+        "bytes": 178442
+      },
+      "contrast-only": {
+        "ssimulacra2": 88.5260937,
+        "butteraugli": 1.2348393202,
+        "sha256": "a47c96dd7fdc1cdc20d7f246e7c5b2b6eecd6fedc2659b2ccb58aaa8c4b7e457",
+        "bytes": 177852
+      }
+    },
+    "concurrent_load": "Six libaom anchors, background CUDA compilation, interleaved independent test campaigns"
+  }
+}

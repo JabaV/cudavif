@@ -95,6 +95,7 @@ bool parse_seq(const uint8_t *obus, size_t n, Cfg &c) {
                 c.fullRange = br.get(1);  // color_range
                 if (c.profile == 0) { c.ssx = c.ssy = 1; }
                 else if (c.profile == 1) { c.ssx = c.ssy = 0; }
+                else if (c.twelve) { c.ssx = br.get(1); c.ssy = c.ssx && br.get(1); }
                 else { c.ssx = 1; c.ssy = 0; }
                 c.csp = (c.ssx && c.ssy) ? br.get(2) : 0;
             }

@@ -1,0 +1,1725 @@
+{
+  "methods": {
+    "controls": "Only the rate model changes; same original decoded prefix, transform geometry, type, local spatial context, distortion (reconstructed visible pixels and existing QM correction), and candidates.",
+    "data": "Saved CUDA YUV444 8-bit photos at base_q_idx 48. The fullsize subset uses two opposite orientations per resolution band. PNGs converted with the same local libavif PNG loader and format/range/matrix as the CLI.",
+    "sampling": "Fixed deterministic hash bucket (1/16) of the transform coordinates, plane and size. Original levels plus up to three alternate rounding/dead-zone vectors; only transforms with a valid distinct alternative count.",
+    "rate": "Control is incremental arithmetic cost with adaptive CDF at the actual prefix. All search models use a sum of -log2 probabilities. Frozen learned coefficients use the CUDA experiment formula with pseudocount 500, fixed float price table and default fallback.",
+    "compact": "For the 128/256/512 variants adapt that many most frequent coefficient contexts and keep all selected syntax CDFs. Outside the coefficient budget use learned frozen price.",
+    "output": "Audit keeps decisions fixed. Every OBU matches the input after optional temporal delimiter. No measured end-to-end rate or GPU performance effect."
+  },
+  "training_sha256": "39ac43870ff300195ac3bc5f27e607e7e50832e72c4d141f47200437e58fb2f8",
+  "retained_full_model_regret_reduction_fraction": 0.9884287604591988,
+  "groups": {
+    "older": {
+      "summary": {
+        "YUV": {
+          "tx_blocks": 6478,
+          "models": {
+            "default": {
+              "disagreements": 424,
+              "percent_disagreements": 6.545230009262118,
+              "regret_rd_bit_equivalent": 425.17025
+            },
+            "learned_500": {
+              "disagreements": 376,
+              "percent_disagreements": 5.8042605742513125,
+              "regret_rd_bit_equivalent": 346.14407
+            },
+            "neighbors_full": {
+              "disagreements": 201,
+              "percent_disagreements": 3.1028095091077494,
+              "regret_rd_bit_equivalent": 121.832272
+            },
+            "neighbors_128": {
+              "disagreements": 255,
+              "percent_disagreements": 3.9364001234949058,
+              "regret_rd_bit_equivalent": 175.06414
+            },
+            "neighbors_256": {
+              "disagreements": 213,
+              "percent_disagreements": 3.288051867860451,
+              "regret_rd_bit_equivalent": 144.490711
+            },
+            "neighbors_512": {
+              "disagreements": 201,
+              "percent_disagreements": 3.1028095091077494,
+              "regret_rd_bit_equivalent": 121.832272
+            }
+          }
+        },
+        "Y": {
+          "tx_blocks": 3256,
+          "models": {
+            "default": {
+              "disagreements": 251,
+              "percent_disagreements": 7.708845208845209,
+              "regret_rd_bit_equivalent": 283.48651
+            },
+            "learned_500": {
+              "disagreements": 247,
+              "percent_disagreements": 7.585995085995086,
+              "regret_rd_bit_equivalent": 250.36991
+            },
+            "neighbors_full": {
+              "disagreements": 131,
+              "percent_disagreements": 4.023341523341523,
+              "regret_rd_bit_equivalent": 87.52091
+            },
+            "neighbors_128": {
+              "disagreements": 158,
+              "percent_disagreements": 4.8525798525798525,
+              "regret_rd_bit_equivalent": 113.66407
+            },
+            "neighbors_256": {
+              "disagreements": 135,
+              "percent_disagreements": 4.146191646191646,
+              "regret_rd_bit_equivalent": 96.40024
+            },
+            "neighbors_512": {
+              "disagreements": 131,
+              "percent_disagreements": 4.023341523341523,
+              "regret_rd_bit_equivalent": 87.52091
+            }
+          }
+        },
+        "UV": {
+          "tx_blocks": 3222,
+          "models": {
+            "default": {
+              "disagreements": 173,
+              "percent_disagreements": 5.369335816263191,
+              "regret_rd_bit_equivalent": 141.68374
+            },
+            "learned_500": {
+              "disagreements": 129,
+              "percent_disagreements": 4.003724394785848,
+              "regret_rd_bit_equivalent": 95.77416
+            },
+            "neighbors_full": {
+              "disagreements": 70,
+              "percent_disagreements": 2.1725636250775917,
+              "regret_rd_bit_equivalent": 34.311362
+            },
+            "neighbors_128": {
+              "disagreements": 97,
+              "percent_disagreements": 3.010552451893234,
+              "regret_rd_bit_equivalent": 61.40007
+            },
+            "neighbors_256": {
+              "disagreements": 78,
+              "percent_disagreements": 2.4208566108007448,
+              "regret_rd_bit_equivalent": 48.090471
+            },
+            "neighbors_512": {
+              "disagreements": 70,
+              "percent_disagreements": 2.1725636250775917,
+              "regret_rd_bit_equivalent": 34.311362
+            }
+          }
+        }
+      },
+      "images": [
+        {
+          "image": "0c73e9f99274d223",
+          "width": 1024,
+          "height": 768,
+          "obu_matches": true,
+          "trials": 2472,
+          "planes": {
+            "Y": {
+              "tx_blocks": 365,
+              "models": {
+                "default": {
+                  "disagreements": 36,
+                  "regret_rd_bit_equivalent": 57.2768
+                },
+                "learned_500": {
+                  "disagreements": 37,
+                  "regret_rd_bit_equivalent": 46.1812
+                },
+                "neighbors_full": {
+                  "disagreements": 15,
+                  "regret_rd_bit_equivalent": 7.96114
+                },
+                "neighbors_128": {
+                  "disagreements": 22,
+                  "regret_rd_bit_equivalent": 10.3709
+                },
+                "neighbors_256": {
+                  "disagreements": 18,
+                  "regret_rd_bit_equivalent": 10.123
+                },
+                "neighbors_512": {
+                  "disagreements": 15,
+                  "regret_rd_bit_equivalent": 7.96114
+                }
+              }
+            },
+            "U": {
+              "tx_blocks": 166,
+              "models": {
+                "default": {
+                  "disagreements": 15,
+                  "regret_rd_bit_equivalent": 12.4235
+                },
+                "learned_500": {
+                  "disagreements": 12,
+                  "regret_rd_bit_equivalent": 8.10943
+                },
+                "neighbors_full": {
+                  "disagreements": 7,
+                  "regret_rd_bit_equivalent": 2.87323
+                },
+                "neighbors_128": {
+                  "disagreements": 11,
+                  "regret_rd_bit_equivalent": 6.42869
+                },
+                "neighbors_256": {
+                  "disagreements": 8,
+                  "regret_rd_bit_equivalent": 3.27397
+                },
+                "neighbors_512": {
+                  "disagreements": 7,
+                  "regret_rd_bit_equivalent": 2.87323
+                }
+              }
+            },
+            "V": {
+              "tx_blocks": 190,
+              "models": {
+                "default": {
+                  "disagreements": 15,
+                  "regret_rd_bit_equivalent": 8.86508
+                },
+                "learned_500": {
+                  "disagreements": 13,
+                  "regret_rd_bit_equivalent": 8.2952
+                },
+                "neighbors_full": {
+                  "disagreements": 4,
+                  "regret_rd_bit_equivalent": 1.24497
+                },
+                "neighbors_128": {
+                  "disagreements": 10,
+                  "regret_rd_bit_equivalent": 6.83528
+                },
+                "neighbors_256": {
+                  "disagreements": 6,
+                  "regret_rd_bit_equivalent": 2.42383
+                },
+                "neighbors_512": {
+                  "disagreements": 4,
+                  "regret_rd_bit_equivalent": 1.24497
+                }
+              }
+            }
+          }
+        },
+        {
+          "image": "2cd2ae64c42b5ed7",
+          "width": 1024,
+          "height": 768,
+          "obu_matches": true,
+          "trials": 4362,
+          "planes": {
+            "Y": {
+              "tx_blocks": 687,
+              "models": {
+                "default": {
+                  "disagreements": 44,
+                  "regret_rd_bit_equivalent": 48.8642
+                },
+                "learned_500": {
+                  "disagreements": 47,
+                  "regret_rd_bit_equivalent": 41.0104
+                },
+                "neighbors_full": {
+                  "disagreements": 36,
+                  "regret_rd_bit_equivalent": 26.5369
+                },
+                "neighbors_128": {
+                  "disagreements": 43,
+                  "regret_rd_bit_equivalent": 37.3867
+                },
+                "neighbors_256": {
+                  "disagreements": 32,
+                  "regret_rd_bit_equivalent": 25.7936
+                },
+                "neighbors_512": {
+                  "disagreements": 36,
+                  "regret_rd_bit_equivalent": 26.5369
+                }
+              }
+            },
+            "U": {
+              "tx_blocks": 301,
+              "models": {
+                "default": {
+                  "disagreements": 15,
+                  "regret_rd_bit_equivalent": 7.64774
+                },
+                "learned_500": {
+                  "disagreements": 14,
+                  "regret_rd_bit_equivalent": 6.37091
+                },
+                "neighbors_full": {
+                  "disagreements": 16,
+                  "regret_rd_bit_equivalent": 4.68176
+                },
+                "neighbors_128": {
+                  "disagreements": 14,
+                  "regret_rd_bit_equivalent": 4.80704
+                },
+                "neighbors_256": {
+                  "disagreements": 16,
+                  "regret_rd_bit_equivalent": 4.89805
+                },
+                "neighbors_512": {
+                  "disagreements": 16,
+                  "regret_rd_bit_equivalent": 4.68176
+                }
+              }
+            },
+            "V": {
+              "tx_blocks": 257,
+              "models": {
+                "default": {
+                  "disagreements": 19,
+                  "regret_rd_bit_equivalent": 14.1417
+                },
+                "learned_500": {
+                  "disagreements": 13,
+                  "regret_rd_bit_equivalent": 5.51633
+                },
+                "neighbors_full": {
+                  "disagreements": 8,
+                  "regret_rd_bit_equivalent": 2.19423
+                },
+                "neighbors_128": {
+                  "disagreements": 9,
+                  "regret_rd_bit_equivalent": 1.43719
+                },
+                "neighbors_256": {
+                  "disagreements": 9,
+                  "regret_rd_bit_equivalent": 2.73102
+                },
+                "neighbors_512": {
+                  "disagreements": 8,
+                  "regret_rd_bit_equivalent": 2.19423
+                }
+              }
+            }
+          }
+        },
+        {
+          "image": "63e2c41f873864a3",
+          "width": 1024,
+          "height": 683,
+          "obu_matches": true,
+          "trials": 6521,
+          "planes": {
+            "Y": {
+              "tx_blocks": 933,
+              "models": {
+                "default": {
+                  "disagreements": 83,
+                  "regret_rd_bit_equivalent": 92.9719
+                },
+                "learned_500": {
+                  "disagreements": 73,
+                  "regret_rd_bit_equivalent": 82.8202
+                },
+                "neighbors_full": {
+                  "disagreements": 28,
+                  "regret_rd_bit_equivalent": 14.6543
+                },
+                "neighbors_128": {
+                  "disagreements": 29,
+                  "regret_rd_bit_equivalent": 15.8299
+                },
+                "neighbors_256": {
+                  "disagreements": 28,
+                  "regret_rd_bit_equivalent": 14.6543
+                },
+                "neighbors_512": {
+                  "disagreements": 28,
+                  "regret_rd_bit_equivalent": 14.6543
+                }
+              }
+            },
+            "U": {
+              "tx_blocks": 437,
+              "models": {
+                "default": {
+                  "disagreements": 28,
+                  "regret_rd_bit_equivalent": 22.6805
+                },
+                "learned_500": {
+                  "disagreements": 20,
+                  "regret_rd_bit_equivalent": 7.64419
+                },
+                "neighbors_full": {
+                  "disagreements": 8,
+                  "regret_rd_bit_equivalent": 7.90843
+                },
+                "neighbors_128": {
+                  "disagreements": 11,
+                  "regret_rd_bit_equivalent": 8.39828
+                },
+                "neighbors_256": {
+                  "disagreements": 8,
+                  "regret_rd_bit_equivalent": 7.90843
+                },
+                "neighbors_512": {
+                  "disagreements": 8,
+                  "regret_rd_bit_equivalent": 7.90843
+                }
+              }
+            },
+            "V": {
+              "tx_blocks": 558,
+              "models": {
+                "default": {
+                  "disagreements": 25,
+                  "regret_rd_bit_equivalent": 19.2132
+                },
+                "learned_500": {
+                  "disagreements": 11,
+                  "regret_rd_bit_equivalent": 7.39916
+                },
+                "neighbors_full": {
+                  "disagreements": 7,
+                  "regret_rd_bit_equivalent": 3.64215
+                },
+                "neighbors_128": {
+                  "disagreements": 9,
+                  "regret_rd_bit_equivalent": 4.17965
+                },
+                "neighbors_256": {
+                  "disagreements": 7,
+                  "regret_rd_bit_equivalent": 3.64215
+                },
+                "neighbors_512": {
+                  "disagreements": 7,
+                  "regret_rd_bit_equivalent": 3.64215
+                }
+              }
+            }
+          }
+        },
+        {
+          "image": "98224ef7ddddcbe3",
+          "width": 1024,
+          "height": 1011,
+          "obu_matches": true,
+          "trials": 2141,
+          "planes": {
+            "Y": {
+              "tx_blocks": 300,
+              "models": {
+                "default": {
+                  "disagreements": 12,
+                  "regret_rd_bit_equivalent": 10.5987
+                },
+                "learned_500": {
+                  "disagreements": 19,
+                  "regret_rd_bit_equivalent": 19.3069
+                },
+                "neighbors_full": {
+                  "disagreements": 11,
+                  "regret_rd_bit_equivalent": 13.5705
+                },
+                "neighbors_128": {
+                  "disagreements": 14,
+                  "regret_rd_bit_equivalent": 16.9237
+                },
+                "neighbors_256": {
+                  "disagreements": 13,
+                  "regret_rd_bit_equivalent": 16.9103
+                },
+                "neighbors_512": {
+                  "disagreements": 11,
+                  "regret_rd_bit_equivalent": 13.5705
+                }
+              }
+            },
+            "U": {
+              "tx_blocks": 171,
+              "models": {
+                "default": {
+                  "disagreements": 6,
+                  "regret_rd_bit_equivalent": 4.91399
+                },
+                "learned_500": {
+                  "disagreements": 4,
+                  "regret_rd_bit_equivalent": 3.72569
+                },
+                "neighbors_full": {
+                  "disagreements": 0,
+                  "regret_rd_bit_equivalent": 0.0
+                },
+                "neighbors_128": {
+                  "disagreements": 4,
+                  "regret_rd_bit_equivalent": 3.72569
+                },
+                "neighbors_256": {
+                  "disagreements": 1,
+                  "regret_rd_bit_equivalent": 0.739679
+                },
+                "neighbors_512": {
+                  "disagreements": 0,
+                  "regret_rd_bit_equivalent": 0.0
+                }
+              }
+            },
+            "V": {
+              "tx_blocks": 173,
+              "models": {
+                "default": {
+                  "disagreements": 7,
+                  "regret_rd_bit_equivalent": 13.6396
+                },
+                "learned_500": {
+                  "disagreements": 6,
+                  "regret_rd_bit_equivalent": 12.8195
+                },
+                "neighbors_full": {
+                  "disagreements": 2,
+                  "regret_rd_bit_equivalent": 0.686479
+                },
+                "neighbors_128": {
+                  "disagreements": 3,
+                  "regret_rd_bit_equivalent": 1.03232
+                },
+                "neighbors_256": {
+                  "disagreements": 2,
+                  "regret_rd_bit_equivalent": 0.686479
+                },
+                "neighbors_512": {
+                  "disagreements": 2,
+                  "regret_rd_bit_equivalent": 0.686479
+                }
+              }
+            }
+          }
+        },
+        {
+          "image": "b2dc8e2437e8803f",
+          "width": 1024,
+          "height": 768,
+          "obu_matches": true,
+          "trials": 2280,
+          "planes": {
+            "Y": {
+              "tx_blocks": 321,
+              "models": {
+                "default": {
+                  "disagreements": 13,
+                  "regret_rd_bit_equivalent": 7.38561
+                },
+                "learned_500": {
+                  "disagreements": 14,
+                  "regret_rd_bit_equivalent": 9.34871
+                },
+                "neighbors_full": {
+                  "disagreements": 9,
+                  "regret_rd_bit_equivalent": 3.00817
+                },
+                "neighbors_128": {
+                  "disagreements": 10,
+                  "regret_rd_bit_equivalent": 4.30657
+                },
+                "neighbors_256": {
+                  "disagreements": 9,
+                  "regret_rd_bit_equivalent": 3.94474
+                },
+                "neighbors_512": {
+                  "disagreements": 9,
+                  "regret_rd_bit_equivalent": 3.00817
+                }
+              }
+            },
+            "U": {
+              "tx_blocks": 174,
+              "models": {
+                "default": {
+                  "disagreements": 8,
+                  "regret_rd_bit_equivalent": 7.30061
+                },
+                "learned_500": {
+                  "disagreements": 6,
+                  "regret_rd_bit_equivalent": 3.53369
+                },
+                "neighbors_full": {
+                  "disagreements": 3,
+                  "regret_rd_bit_equivalent": 1.44924
+                },
+                "neighbors_128": {
+                  "disagreements": 4,
+                  "regret_rd_bit_equivalent": 1.71457
+                },
+                "neighbors_256": {
+                  "disagreements": 3,
+                  "regret_rd_bit_equivalent": 1.44924
+                },
+                "neighbors_512": {
+                  "disagreements": 3,
+                  "regret_rd_bit_equivalent": 1.44924
+                }
+              }
+            },
+            "V": {
+              "tx_blocks": 185,
+              "models": {
+                "default": {
+                  "disagreements": 7,
+                  "regret_rd_bit_equivalent": 11.2875
+                },
+                "learned_500": {
+                  "disagreements": 11,
+                  "regret_rd_bit_equivalent": 22.3679
+                },
+                "neighbors_full": {
+                  "disagreements": 5,
+                  "regret_rd_bit_equivalent": 7.42989
+                },
+                "neighbors_128": {
+                  "disagreements": 8,
+                  "regret_rd_bit_equivalent": 18.7834
+                },
+                "neighbors_256": {
+                  "disagreements": 6,
+                  "regret_rd_bit_equivalent": 17.432
+                },
+                "neighbors_512": {
+                  "disagreements": 5,
+                  "regret_rd_bit_equivalent": 7.42989
+                }
+              }
+            }
+          }
+        },
+        {
+          "image": "d45ddbd7bdfcf3a1",
+          "width": 768,
+          "height": 1024,
+          "obu_matches": true,
+          "trials": 4301,
+          "planes": {
+            "Y": {
+              "tx_blocks": 650,
+              "models": {
+                "default": {
+                  "disagreements": 63,
+                  "regret_rd_bit_equivalent": 66.3893
+                },
+                "learned_500": {
+                  "disagreements": 57,
+                  "regret_rd_bit_equivalent": 51.7025
+                },
+                "neighbors_full": {
+                  "disagreements": 32,
+                  "regret_rd_bit_equivalent": 21.7899
+                },
+                "neighbors_128": {
+                  "disagreements": 40,
+                  "regret_rd_bit_equivalent": 28.8463
+                },
+                "neighbors_256": {
+                  "disagreements": 35,
+                  "regret_rd_bit_equivalent": 24.9743
+                },
+                "neighbors_512": {
+                  "disagreements": 32,
+                  "regret_rd_bit_equivalent": 21.7899
+                }
+              }
+            },
+            "U": {
+              "tx_blocks": 303,
+              "models": {
+                "default": {
+                  "disagreements": 15,
+                  "regret_rd_bit_equivalent": 8.30252
+                },
+                "learned_500": {
+                  "disagreements": 10,
+                  "regret_rd_bit_equivalent": 2.71491
+                },
+                "neighbors_full": {
+                  "disagreements": 6,
+                  "regret_rd_bit_equivalent": 0.416423
+                },
+                "neighbors_128": {
+                  "disagreements": 7,
+                  "regret_rd_bit_equivalent": 0.94936
+                },
+                "neighbors_256": {
+                  "disagreements": 6,
+                  "regret_rd_bit_equivalent": 0.416423
+                },
+                "neighbors_512": {
+                  "disagreements": 6,
+                  "regret_rd_bit_equivalent": 0.416423
+                }
+              }
+            },
+            "V": {
+              "tx_blocks": 307,
+              "models": {
+                "default": {
+                  "disagreements": 13,
+                  "regret_rd_bit_equivalent": 11.2678
+                },
+                "learned_500": {
+                  "disagreements": 9,
+                  "regret_rd_bit_equivalent": 7.27725
+                },
+                "neighbors_full": {
+                  "disagreements": 4,
+                  "regret_rd_bit_equivalent": 1.78456
+                },
+                "neighbors_128": {
+                  "disagreements": 7,
+                  "regret_rd_bit_equivalent": 3.1086
+                },
+                "neighbors_256": {
+                  "disagreements": 6,
+                  "regret_rd_bit_equivalent": 2.4892
+                },
+                "neighbors_512": {
+                  "disagreements": 4,
+                  "regret_rd_bit_equivalent": 1.78456
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "fullsize": {
+      "summary": {
+        "YUV": {
+          "tx_blocks": 39606,
+          "models": {
+            "default": {
+              "disagreements": 3558,
+              "percent_disagreements": 8.983487350401454,
+              "regret_rd_bit_equivalent": 5886.68634
+            },
+            "learned_500": {
+              "disagreements": 3262,
+              "percent_disagreements": 8.236125839519264,
+              "regret_rd_bit_equivalent": 4918.13482
+            },
+            "neighbors_full": {
+              "disagreements": 1229,
+              "percent_disagreements": 3.1030651921426045,
+              "regret_rd_bit_equivalent": 704.38833
+            },
+            "neighbors_128": {
+              "disagreements": 1611,
+              "percent_disagreements": 4.067565520375701,
+              "regret_rd_bit_equivalent": 1217.51529
+            },
+            "neighbors_256": {
+              "disagreements": 1275,
+              "percent_disagreements": 3.219209210725648,
+              "regret_rd_bit_equivalent": 753.1466
+            },
+            "neighbors_512": {
+              "disagreements": 1229,
+              "percent_disagreements": 3.1030651921426045,
+              "regret_rd_bit_equivalent": 704.38833
+            }
+          }
+        },
+        "Y": {
+          "tx_blocks": 24265,
+          "models": {
+            "default": {
+              "disagreements": 2775,
+              "percent_disagreements": 11.436225015454358,
+              "regret_rd_bit_equivalent": 5271.1462
+            },
+            "learned_500": {
+              "disagreements": 2591,
+              "percent_disagreements": 10.677931176591798,
+              "regret_rd_bit_equivalent": 4426.6842
+            },
+            "neighbors_full": {
+              "disagreements": 879,
+              "percent_disagreements": 3.6225015454358127,
+              "regret_rd_bit_equivalent": 537.3269
+            },
+            "neighbors_128": {
+              "disagreements": 1156,
+              "percent_disagreements": 4.764063465897383,
+              "regret_rd_bit_equivalent": 900.0984
+            },
+            "neighbors_256": {
+              "disagreements": 918,
+              "percent_disagreements": 3.7832268699773337,
+              "regret_rd_bit_equivalent": 565.9898000000001
+            },
+            "neighbors_512": {
+              "disagreements": 879,
+              "percent_disagreements": 3.6225015454358127,
+              "regret_rd_bit_equivalent": 537.3269
+            }
+          }
+        },
+        "UV": {
+          "tx_blocks": 15341,
+          "models": {
+            "default": {
+              "disagreements": 783,
+              "percent_disagreements": 5.103969754253308,
+              "regret_rd_bit_equivalent": 615.54014
+            },
+            "learned_500": {
+              "disagreements": 671,
+              "percent_disagreements": 4.37390000651848,
+              "regret_rd_bit_equivalent": 491.45062
+            },
+            "neighbors_full": {
+              "disagreements": 350,
+              "percent_disagreements": 2.2814679616713383,
+              "regret_rd_bit_equivalent": 167.06143
+            },
+            "neighbors_128": {
+              "disagreements": 455,
+              "percent_disagreements": 2.96590835017274,
+              "regret_rd_bit_equivalent": 317.41689
+            },
+            "neighbors_256": {
+              "disagreements": 357,
+              "percent_disagreements": 2.327097320904765,
+              "regret_rd_bit_equivalent": 187.1568
+            },
+            "neighbors_512": {
+              "disagreements": 350,
+              "percent_disagreements": 2.2814679616713383,
+              "regret_rd_bit_equivalent": 167.06143
+            }
+          }
+        }
+      },
+      "images": [
+        {
+          "image": "debbfa04486456e0ffe0",
+          "width": 1500,
+          "height": 1000,
+          "obu_matches": true,
+          "trials": 6343,
+          "planes": {
+            "Y": {
+              "tx_blocks": 1115,
+              "models": {
+                "default": {
+                  "disagreements": 139,
+                  "regret_rd_bit_equivalent": 285.78
+                },
+                "learned_500": {
+                  "disagreements": 113,
+                  "regret_rd_bit_equivalent": 206.221
+                },
+                "neighbors_full": {
+                  "disagreements": 35,
+                  "regret_rd_bit_equivalent": 15.8475
+                },
+                "neighbors_128": {
+                  "disagreements": 62,
+                  "regret_rd_bit_equivalent": 64.2525
+                },
+                "neighbors_256": {
+                  "disagreements": 35,
+                  "regret_rd_bit_equivalent": 19.2028
+                },
+                "neighbors_512": {
+                  "disagreements": 35,
+                  "regret_rd_bit_equivalent": 15.8475
+                }
+              }
+            },
+            "U": {
+              "tx_blocks": 320,
+              "models": {
+                "default": {
+                  "disagreements": 18,
+                  "regret_rd_bit_equivalent": 12.9033
+                },
+                "learned_500": {
+                  "disagreements": 19,
+                  "regret_rd_bit_equivalent": 9.54001
+                },
+                "neighbors_full": {
+                  "disagreements": 10,
+                  "regret_rd_bit_equivalent": 2.98262
+                },
+                "neighbors_128": {
+                  "disagreements": 14,
+                  "regret_rd_bit_equivalent": 5.66492
+                },
+                "neighbors_256": {
+                  "disagreements": 12,
+                  "regret_rd_bit_equivalent": 3.72498
+                },
+                "neighbors_512": {
+                  "disagreements": 10,
+                  "regret_rd_bit_equivalent": 2.98262
+                }
+              }
+            },
+            "V": {
+              "tx_blocks": 314,
+              "models": {
+                "default": {
+                  "disagreements": 20,
+                  "regret_rd_bit_equivalent": 18.8001
+                },
+                "learned_500": {
+                  "disagreements": 20,
+                  "regret_rd_bit_equivalent": 15.0928
+                },
+                "neighbors_full": {
+                  "disagreements": 13,
+                  "regret_rd_bit_equivalent": 6.5154
+                },
+                "neighbors_128": {
+                  "disagreements": 14,
+                  "regret_rd_bit_equivalent": 13.2276
+                },
+                "neighbors_256": {
+                  "disagreements": 12,
+                  "regret_rd_bit_equivalent": 6.20954
+                },
+                "neighbors_512": {
+                  "disagreements": 13,
+                  "regret_rd_bit_equivalent": 6.5154
+                }
+              }
+            }
+          },
+          "mp_band": "1",
+          "aspect": "wide"
+        },
+        {
+          "image": "18c5fb3e32a4572e339a",
+          "width": 850,
+          "height": 1352,
+          "obu_matches": true,
+          "trials": 3464,
+          "planes": {
+            "Y": {
+              "tx_blocks": 721,
+              "models": {
+                "default": {
+                  "disagreements": 35,
+                  "regret_rd_bit_equivalent": 23.8632
+                },
+                "learned_500": {
+                  "disagreements": 46,
+                  "regret_rd_bit_equivalent": 35.3807
+                },
+                "neighbors_full": {
+                  "disagreements": 20,
+                  "regret_rd_bit_equivalent": 15.8471
+                },
+                "neighbors_128": {
+                  "disagreements": 20,
+                  "regret_rd_bit_equivalent": 12.1913
+                },
+                "neighbors_256": {
+                  "disagreements": 21,
+                  "regret_rd_bit_equivalent": 17.6458
+                },
+                "neighbors_512": {
+                  "disagreements": 20,
+                  "regret_rd_bit_equivalent": 15.8471
+                }
+              }
+            },
+            "U": {
+              "tx_blocks": 0,
+              "models": {
+                "default": {
+                  "disagreements": 0,
+                  "regret_rd_bit_equivalent": 0.0
+                },
+                "learned_500": {
+                  "disagreements": 0,
+                  "regret_rd_bit_equivalent": 0.0
+                },
+                "neighbors_full": {
+                  "disagreements": 0,
+                  "regret_rd_bit_equivalent": 0.0
+                },
+                "neighbors_128": {
+                  "disagreements": 0,
+                  "regret_rd_bit_equivalent": 0.0
+                },
+                "neighbors_256": {
+                  "disagreements": 0,
+                  "regret_rd_bit_equivalent": 0.0
+                },
+                "neighbors_512": {
+                  "disagreements": 0,
+                  "regret_rd_bit_equivalent": 0.0
+                }
+              }
+            },
+            "V": {
+              "tx_blocks": 0,
+              "models": {
+                "default": {
+                  "disagreements": 0,
+                  "regret_rd_bit_equivalent": 0.0
+                },
+                "learned_500": {
+                  "disagreements": 0,
+                  "regret_rd_bit_equivalent": 0.0
+                },
+                "neighbors_full": {
+                  "disagreements": 0,
+                  "regret_rd_bit_equivalent": 0.0
+                },
+                "neighbors_128": {
+                  "disagreements": 0,
+                  "regret_rd_bit_equivalent": 0.0
+                },
+                "neighbors_256": {
+                  "disagreements": 0,
+                  "regret_rd_bit_equivalent": 0.0
+                },
+                "neighbors_512": {
+                  "disagreements": 0,
+                  "regret_rd_bit_equivalent": 0.0
+                }
+              }
+            }
+          },
+          "mp_band": "1",
+          "aspect": "tall"
+        },
+        {
+          "image": "8af66a6c8bd6bcb4d61d",
+          "width": 2208,
+          "height": 1472,
+          "obu_matches": true,
+          "trials": 15737,
+          "planes": {
+            "Y": {
+              "tx_blocks": 2799,
+              "models": {
+                "default": {
+                  "disagreements": 320,
+                  "regret_rd_bit_equivalent": 592.131
+                },
+                "learned_500": {
+                  "disagreements": 316,
+                  "regret_rd_bit_equivalent": 514.997
+                },
+                "neighbors_full": {
+                  "disagreements": 94,
+                  "regret_rd_bit_equivalent": 68.238
+                },
+                "neighbors_128": {
+                  "disagreements": 144,
+                  "regret_rd_bit_equivalent": 113.776
+                },
+                "neighbors_256": {
+                  "disagreements": 102,
+                  "regret_rd_bit_equivalent": 73.9693
+                },
+                "neighbors_512": {
+                  "disagreements": 94,
+                  "regret_rd_bit_equivalent": 68.238
+                }
+              }
+            },
+            "U": {
+              "tx_blocks": 948,
+              "models": {
+                "default": {
+                  "disagreements": 52,
+                  "regret_rd_bit_equivalent": 50.2519
+                },
+                "learned_500": {
+                  "disagreements": 40,
+                  "regret_rd_bit_equivalent": 32.3283
+                },
+                "neighbors_full": {
+                  "disagreements": 17,
+                  "regret_rd_bit_equivalent": 13.1995
+                },
+                "neighbors_128": {
+                  "disagreements": 23,
+                  "regret_rd_bit_equivalent": 19.3653
+                },
+                "neighbors_256": {
+                  "disagreements": 18,
+                  "regret_rd_bit_equivalent": 13.3411
+                },
+                "neighbors_512": {
+                  "disagreements": 17,
+                  "regret_rd_bit_equivalent": 13.1995
+                }
+              }
+            },
+            "V": {
+              "tx_blocks": 1147,
+              "models": {
+                "default": {
+                  "disagreements": 54,
+                  "regret_rd_bit_equivalent": 44.7515
+                },
+                "learned_500": {
+                  "disagreements": 48,
+                  "regret_rd_bit_equivalent": 31.2104
+                },
+                "neighbors_full": {
+                  "disagreements": 21,
+                  "regret_rd_bit_equivalent": 10.9161
+                },
+                "neighbors_128": {
+                  "disagreements": 29,
+                  "regret_rd_bit_equivalent": 23.3097
+                },
+                "neighbors_256": {
+                  "disagreements": 21,
+                  "regret_rd_bit_equivalent": 9.33123
+                },
+                "neighbors_512": {
+                  "disagreements": 21,
+                  "regret_rd_bit_equivalent": 10.9161
+                }
+              }
+            }
+          },
+          "mp_band": "2",
+          "aspect": "wide"
+        },
+        {
+          "image": "d3b0684a38e4443e4911",
+          "width": 1536,
+          "height": 2304,
+          "obu_matches": true,
+          "trials": 4646,
+          "planes": {
+            "Y": {
+              "tx_blocks": 704,
+              "models": {
+                "default": {
+                  "disagreements": 55,
+                  "regret_rd_bit_equivalent": 72.387
+                },
+                "learned_500": {
+                  "disagreements": 48,
+                  "regret_rd_bit_equivalent": 69.7285
+                },
+                "neighbors_full": {
+                  "disagreements": 24,
+                  "regret_rd_bit_equivalent": 24.5782
+                },
+                "neighbors_128": {
+                  "disagreements": 29,
+                  "regret_rd_bit_equivalent": 32.7696
+                },
+                "neighbors_256": {
+                  "disagreements": 25,
+                  "regret_rd_bit_equivalent": 25.6603
+                },
+                "neighbors_512": {
+                  "disagreements": 24,
+                  "regret_rd_bit_equivalent": 24.5782
+                }
+              }
+            },
+            "U": {
+              "tx_blocks": 365,
+              "models": {
+                "default": {
+                  "disagreements": 13,
+                  "regret_rd_bit_equivalent": 8.43267
+                },
+                "learned_500": {
+                  "disagreements": 10,
+                  "regret_rd_bit_equivalent": 16.3037
+                },
+                "neighbors_full": {
+                  "disagreements": 6,
+                  "regret_rd_bit_equivalent": 4.74945
+                },
+                "neighbors_128": {
+                  "disagreements": 8,
+                  "regret_rd_bit_equivalent": 5.70707
+                },
+                "neighbors_256": {
+                  "disagreements": 7,
+                  "regret_rd_bit_equivalent": 5.30908
+                },
+                "neighbors_512": {
+                  "disagreements": 6,
+                  "regret_rd_bit_equivalent": 4.74945
+                }
+              }
+            },
+            "V": {
+              "tx_blocks": 347,
+              "models": {
+                "default": {
+                  "disagreements": 10,
+                  "regret_rd_bit_equivalent": 9.62327
+                },
+                "learned_500": {
+                  "disagreements": 9,
+                  "regret_rd_bit_equivalent": 8.52061
+                },
+                "neighbors_full": {
+                  "disagreements": 8,
+                  "regret_rd_bit_equivalent": 6.84962
+                },
+                "neighbors_128": {
+                  "disagreements": 10,
+                  "regret_rd_bit_equivalent": 11.7671
+                },
+                "neighbors_256": {
+                  "disagreements": 8,
+                  "regret_rd_bit_equivalent": 6.84962
+                },
+                "neighbors_512": {
+                  "disagreements": 8,
+                  "regret_rd_bit_equivalent": 6.84962
+                }
+              }
+            }
+          },
+          "mp_band": "2",
+          "aspect": "tall"
+        },
+        {
+          "image": "cc6aa6258b1f6180c3f4",
+          "width": 2592,
+          "height": 1728,
+          "obu_matches": true,
+          "trials": 16318,
+          "planes": {
+            "Y": {
+              "tx_blocks": 2676,
+              "models": {
+                "default": {
+                  "disagreements": 281,
+                  "regret_rd_bit_equivalent": 471.345
+                },
+                "learned_500": {
+                  "disagreements": 270,
+                  "regret_rd_bit_equivalent": 435.206
+                },
+                "neighbors_full": {
+                  "disagreements": 132,
+                  "regret_rd_bit_equivalent": 77.6808
+                },
+                "neighbors_128": {
+                  "disagreements": 152,
+                  "regret_rd_bit_equivalent": 102.643
+                },
+                "neighbors_256": {
+                  "disagreements": 138,
+                  "regret_rd_bit_equivalent": 83.1996
+                },
+                "neighbors_512": {
+                  "disagreements": 132,
+                  "regret_rd_bit_equivalent": 77.6808
+                }
+              }
+            },
+            "U": {
+              "tx_blocks": 1244,
+              "models": {
+                "default": {
+                  "disagreements": 74,
+                  "regret_rd_bit_equivalent": 76.4724
+                },
+                "learned_500": {
+                  "disagreements": 54,
+                  "regret_rd_bit_equivalent": 47.9105
+                },
+                "neighbors_full": {
+                  "disagreements": 21,
+                  "regret_rd_bit_equivalent": 14.738
+                },
+                "neighbors_128": {
+                  "disagreements": 38,
+                  "regret_rd_bit_equivalent": 35.7814
+                },
+                "neighbors_256": {
+                  "disagreements": 20,
+                  "regret_rd_bit_equivalent": 14.4757
+                },
+                "neighbors_512": {
+                  "disagreements": 21,
+                  "regret_rd_bit_equivalent": 14.738
+                }
+              }
+            },
+            "V": {
+              "tx_blocks": 1281,
+              "models": {
+                "default": {
+                  "disagreements": 57,
+                  "regret_rd_bit_equivalent": 46.9349
+                },
+                "learned_500": {
+                  "disagreements": 40,
+                  "regret_rd_bit_equivalent": 25.883
+                },
+                "neighbors_full": {
+                  "disagreements": 21,
+                  "regret_rd_bit_equivalent": 8.8208
+                },
+                "neighbors_128": {
+                  "disagreements": 33,
+                  "regret_rd_bit_equivalent": 21.85
+                },
+                "neighbors_256": {
+                  "disagreements": 23,
+                  "regret_rd_bit_equivalent": 12.2513
+                },
+                "neighbors_512": {
+                  "disagreements": 21,
+                  "regret_rd_bit_equivalent": 8.8208
+                }
+              }
+            }
+          },
+          "mp_band": "4",
+          "aspect": "wide"
+        },
+        {
+          "image": "71eb462d896db745e89e",
+          "width": 1861,
+          "height": 2792,
+          "obu_matches": true,
+          "trials": 25506,
+          "planes": {
+            "Y": {
+              "tx_blocks": 4871,
+              "models": {
+                "default": {
+                  "disagreements": 562,
+                  "regret_rd_bit_equivalent": 1161.46
+                },
+                "learned_500": {
+                  "disagreements": 517,
+                  "regret_rd_bit_equivalent": 964.873
+                },
+                "neighbors_full": {
+                  "disagreements": 164,
+                  "regret_rd_bit_equivalent": 98.0593
+                },
+                "neighbors_128": {
+                  "disagreements": 207,
+                  "regret_rd_bit_equivalent": 171.416
+                },
+                "neighbors_256": {
+                  "disagreements": 174,
+                  "regret_rd_bit_equivalent": 100.507
+                },
+                "neighbors_512": {
+                  "disagreements": 164,
+                  "regret_rd_bit_equivalent": 98.0593
+                }
+              }
+            },
+            "U": {
+              "tx_blocks": 709,
+              "models": {
+                "default": {
+                  "disagreements": 37,
+                  "regret_rd_bit_equivalent": 31.4367
+                },
+                "learned_500": {
+                  "disagreements": 43,
+                  "regret_rd_bit_equivalent": 32.8182
+                },
+                "neighbors_full": {
+                  "disagreements": 11,
+                  "regret_rd_bit_equivalent": 4.08204
+                },
+                "neighbors_128": {
+                  "disagreements": 18,
+                  "regret_rd_bit_equivalent": 15.3168
+                },
+                "neighbors_256": {
+                  "disagreements": 12,
+                  "regret_rd_bit_equivalent": 5.67765
+                },
+                "neighbors_512": {
+                  "disagreements": 11,
+                  "regret_rd_bit_equivalent": 4.08204
+                }
+              }
+            },
+            "V": {
+              "tx_blocks": 1041,
+              "models": {
+                "default": {
+                  "disagreements": 58,
+                  "regret_rd_bit_equivalent": 44.4005
+                },
+                "learned_500": {
+                  "disagreements": 60,
+                  "regret_rd_bit_equivalent": 49.2294
+                },
+                "neighbors_full": {
+                  "disagreements": 36,
+                  "regret_rd_bit_equivalent": 19.1917
+                },
+                "neighbors_128": {
+                  "disagreements": 45,
+                  "regret_rd_bit_equivalent": 34.6987
+                },
+                "neighbors_256": {
+                  "disagreements": 38,
+                  "regret_rd_bit_equivalent": 20.7659
+                },
+                "neighbors_512": {
+                  "disagreements": 36,
+                  "regret_rd_bit_equivalent": 19.1917
+                }
+              }
+            }
+          },
+          "mp_band": "4",
+          "aspect": "tall"
+        },
+        {
+          "image": "f20ee5fb5b45f2bb194e",
+          "width": 3000,
+          "height": 2000,
+          "obu_matches": true,
+          "trials": 31099,
+          "planes": {
+            "Y": {
+              "tx_blocks": 5393,
+              "models": {
+                "default": {
+                  "disagreements": 652,
+                  "regret_rd_bit_equivalent": 1169.96
+                },
+                "learned_500": {
+                  "disagreements": 611,
+                  "regret_rd_bit_equivalent": 956.038
+                },
+                "neighbors_full": {
+                  "disagreements": 203,
+                  "regret_rd_bit_equivalent": 130.504
+                },
+                "neighbors_128": {
+                  "disagreements": 255,
+                  "regret_rd_bit_equivalent": 176.998
+                },
+                "neighbors_256": {
+                  "disagreements": 213,
+                  "regret_rd_bit_equivalent": 132.1
+                },
+                "neighbors_512": {
+                  "disagreements": 203,
+                  "regret_rd_bit_equivalent": 130.504
+                }
+              }
+            },
+            "U": {
+              "tx_blocks": 1711,
+              "models": {
+                "default": {
+                  "disagreements": 76,
+                  "regret_rd_bit_equivalent": 49.9899
+                },
+                "learned_500": {
+                  "disagreements": 63,
+                  "regret_rd_bit_equivalent": 38.8539
+                },
+                "neighbors_full": {
+                  "disagreements": 30,
+                  "regret_rd_bit_equivalent": 13.0149
+                },
+                "neighbors_128": {
+                  "disagreements": 34,
+                  "regret_rd_bit_equivalent": 21.8293
+                },
+                "neighbors_256": {
+                  "disagreements": 30,
+                  "regret_rd_bit_equivalent": 15.8582
+                },
+                "neighbors_512": {
+                  "disagreements": 30,
+                  "regret_rd_bit_equivalent": 13.0149
+                }
+              }
+            },
+            "V": {
+              "tx_blocks": 1948,
+              "models": {
+                "default": {
+                  "disagreements": 87,
+                  "regret_rd_bit_equivalent": 61.9538
+                },
+                "learned_500": {
+                  "disagreements": 79,
+                  "regret_rd_bit_equivalent": 61.5157
+                },
+                "neighbors_full": {
+                  "disagreements": 50,
+                  "regret_rd_bit_equivalent": 21.4723
+                },
+                "neighbors_128": {
+                  "disagreements": 63,
+                  "regret_rd_bit_equivalent": 42.2435
+                },
+                "neighbors_256": {
+                  "disagreements": 52,
+                  "regret_rd_bit_equivalent": 26.9192
+                },
+                "neighbors_512": {
+                  "disagreements": 50,
+                  "regret_rd_bit_equivalent": 21.4723
+                }
+              }
+            }
+          },
+          "mp_band": "6",
+          "aspect": "wide"
+        },
+        {
+          "image": "b28cb8f0667f940aca2b",
+          "width": 2137,
+          "height": 3206,
+          "obu_matches": true,
+          "trials": 34326,
+          "planes": {
+            "Y": {
+              "tx_blocks": 5986,
+              "models": {
+                "default": {
+                  "disagreements": 731,
+                  "regret_rd_bit_equivalent": 1494.22
+                },
+                "learned_500": {
+                  "disagreements": 670,
+                  "regret_rd_bit_equivalent": 1244.24
+                },
+                "neighbors_full": {
+                  "disagreements": 207,
+                  "regret_rd_bit_equivalent": 106.572
+                },
+                "neighbors_128": {
+                  "disagreements": 287,
+                  "regret_rd_bit_equivalent": 226.052
+                },
+                "neighbors_256": {
+                  "disagreements": 210,
+                  "regret_rd_bit_equivalent": 113.705
+                },
+                "neighbors_512": {
+                  "disagreements": 207,
+                  "regret_rd_bit_equivalent": 106.572
+                }
+              }
+            },
+            "U": {
+              "tx_blocks": 1862,
+              "models": {
+                "default": {
+                  "disagreements": 118,
+                  "regret_rd_bit_equivalent": 84.8233
+                },
+                "learned_500": {
+                  "disagreements": 98,
+                  "regret_rd_bit_equivalent": 62.0563
+                },
+                "neighbors_full": {
+                  "disagreements": 53,
+                  "regret_rd_bit_equivalent": 20.8429
+                },
+                "neighbors_128": {
+                  "disagreements": 63,
+                  "regret_rd_bit_equivalent": 36.4035
+                },
+                "neighbors_256": {
+                  "disagreements": 50,
+                  "regret_rd_bit_equivalent": 24.2397
+                },
+                "neighbors_512": {
+                  "disagreements": 53,
+                  "regret_rd_bit_equivalent": 20.8429
+                }
+              }
+            },
+            "V": {
+              "tx_blocks": 2104,
+              "models": {
+                "default": {
+                  "disagreements": 109,
+                  "regret_rd_bit_equivalent": 74.7659
+                },
+                "learned_500": {
+                  "disagreements": 88,
+                  "regret_rd_bit_equivalent": 60.1878
+                },
+                "neighbors_full": {
+                  "disagreements": 53,
+                  "regret_rd_bit_equivalent": 19.6861
+                },
+                "neighbors_128": {
+                  "disagreements": 63,
+                  "regret_rd_bit_equivalent": 30.252
+                },
+                "neighbors_256": {
+                  "disagreements": 54,
+                  "regret_rd_bit_equivalent": 22.2036
+                },
+                "neighbors_512": {
+                  "disagreements": 53,
+                  "regret_rd_bit_equivalent": 19.6861
+                }
+              }
+            }
+          },
+          "mp_band": "6",
+          "aspect": "tall"
+        }
+      ]
+    }
+  },
+  "ring_check": {
+    "state_bytes": 4512,
+    "superblocks": 9226,
+    "method": "Compare all retained words before and after all updates between a raster reference and a ring of three wavefront slots; visit slots in reverse order within each wave and verify generation on reads.",
+    "photos": [
+      {
+        "image": "0c73e9f99274d223",
+        "width": 1024,
+        "height": 768,
+        "superblocks": 192,
+        "max_tile_wave": 8,
+        "checked": true
+      },
+      {
+        "image": "2cd2ae64c42b5ed7",
+        "width": 1024,
+        "height": 768,
+        "superblocks": 192,
+        "max_tile_wave": 8,
+        "checked": true
+      },
+      {
+        "image": "63e2c41f873864a3",
+        "width": 1024,
+        "height": 683,
+        "superblocks": 176,
+        "max_tile_wave": 8,
+        "checked": true
+      },
+      {
+        "image": "98224ef7ddddcbe3",
+        "width": 1024,
+        "height": 1011,
+        "superblocks": 256,
+        "max_tile_wave": 8,
+        "checked": true
+      },
+      {
+        "image": "b2dc8e2437e8803f",
+        "width": 1024,
+        "height": 768,
+        "superblocks": 192,
+        "max_tile_wave": 8,
+        "checked": true
+      },
+      {
+        "image": "d45ddbd7bdfcf3a1",
+        "width": 768,
+        "height": 1024,
+        "superblocks": 192,
+        "max_tile_wave": 6,
+        "checked": true
+      },
+      {
+        "image": "debbfa04486456e0ffe0",
+        "width": 1500,
+        "height": 1000,
+        "superblocks": 384,
+        "max_tile_wave": 12,
+        "checked": true
+      },
+      {
+        "image": "18c5fb3e32a4572e339a",
+        "width": 850,
+        "height": 1352,
+        "superblocks": 308,
+        "max_tile_wave": 7,
+        "checked": true
+      },
+      {
+        "image": "8af66a6c8bd6bcb4d61d",
+        "width": 2208,
+        "height": 1472,
+        "superblocks": 805,
+        "max_tile_wave": 18,
+        "checked": true
+      },
+      {
+        "image": "d3b0684a38e4443e4911",
+        "width": 1536,
+        "height": 2304,
+        "superblocks": 864,
+        "max_tile_wave": 12,
+        "checked": true
+      },
+      {
+        "image": "cc6aa6258b1f6180c3f4",
+        "width": 2592,
+        "height": 1728,
+        "superblocks": 1107,
+        "max_tile_wave": 21,
+        "checked": true
+      },
+      {
+        "image": "71eb462d896db745e89e",
+        "width": 1861,
+        "height": 2792,
+        "superblocks": 1320,
+        "max_tile_wave": 15,
+        "checked": true
+      },
+      {
+        "image": "f20ee5fb5b45f2bb194e",
+        "width": 3000,
+        "height": 2000,
+        "superblocks": 1504,
+        "max_tile_wave": 24,
+        "checked": true
+      },
+      {
+        "image": "b28cb8f0667f940aca2b",
+        "width": 2137,
+        "height": 3206,
+        "superblocks": 1734,
+        "max_tile_wave": 17,
+        "checked": true
+      }
+    ],
+    "example_memory": {
+      "images": 64,
+      "width": 2137,
+      "height": 3206,
+      "cdf_state_bytes": 4512,
+      "slots_per_wave": 1088,
+      "all_SB_bytes": 500723712,
+      "three_waves_bytes": 14727168,
+      "scope": "Model for 64 same-size photos with one tile each. Only CDF states, excluding address map, price tables, and other workspace."
+    }
+  }
+}

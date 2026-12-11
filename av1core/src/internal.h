@@ -7,6 +7,7 @@
 #include <stdexcept>
 #include <string>
 #include <vector>
+#include <stdexcept>
 #include "av1g/av1g.h"
 
 #define AV1G_ENC_SKIP_RECON AV1G_ENC_BITSTREAM_ONLY  /* symbol coding only (validation) */
@@ -72,7 +73,12 @@ struct TxbHook {
     // (the prediction): uint8_t samples in 8-bit records, uint16_t samples (cast) in 10-bit ones;
     // reconStride is in samples.  Lossless records: dcQ = acQ = 4, the levels are av1g_fwht4x4 outputs.
     virtual void on_txb(const av1g_block &b, uint32_t blockIdx, av1g_txb &t, int16_t *coeffs,
-                        const uint8_t *recon, int reconStride, int dcQ, int acQ, int derivedTxType, int qmLevel) = 0;
+                        const uint8_t *recon, int reconStride, int dcQ, int acQ, int derivedTxType, int qmLevel) {
+        throw std::logic_error("8/10-bit transform hook unavailable");
+    }
+    virtual void on_txb12(av1g_txb &, int32_t *, const uint16_t *, int, int, int, int, int) {
+        throw std::logic_error("12-bit transform hook unavailable");
+    }
 };
 
 // parse mode storage (record + the vectors it points into)
@@ -82,6 +88,7 @@ struct ParseStore {
     std::vector<uint32_t> block_txb;
     std::vector<av1g_txb> txb;
     std::vector<int16_t> coeffs;
+    std::vector<int32_t> coeffs12;
     std::vector<av1g_palette> palettes;  // v5
     std::vector<uint8_t> color_map;
     std::vector<uint32_t> tile_bytes;

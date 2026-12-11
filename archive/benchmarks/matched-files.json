@@ -1,0 +1,29 @@
+{
+  "cuda": {
+    "file_bytes": 179861,
+    "color_obu_bytes": 179590,
+    "ssimulacra2": 88.5594203,
+    "file_sha256": "49769b73774505e70e3a06fd295d40d97f79f79a8f64c7695044c04f42b44f19"
+  },
+  "aom2": {
+    "file_bytes": 172750,
+    "color_obu_bytes": 172479,
+    "ssimulacra2": 88.49691879,
+    "file_sha256": "0d672bbb81b8170b337f0eb8f4917dc6d471bf68f202c0297cf12bc6abf63cf5"
+  },
+  "percent": 4.116353111432702,
+  "source": {
+    "image_id": "06abed7823b7f37f",
+    "sha256": "398bc8395c80dd2420afb35f3602d5a539e4030c7a53249d5e837948f4211610",
+    "width": "1024",
+    "height": "1022",
+    "bytes": "287833",
+    "subsampling": "444",
+    "icc": "0",
+    "author": "Brian Snelson",
+    "title": "Secured manhole cover",
+    "landing_url": "https://www.flickr.com/photos/exfordy/409219323",
+    "license": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "conversion": "Pillow thumbnail 720x719 and YUV444 full-range CICP 1/13/6; AVIF samples encoded by the two measured codecs."
+}

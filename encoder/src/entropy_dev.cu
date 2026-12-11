@@ -11,6 +11,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <limits>
 
 // (the error is also cleared from the thread's last-error state: left there, a failed allocation made the next batch's
 // cub size query in this thread fail, so its scratch came out too small: "scratch too small: N < M")
@@ -34,8 +35,131 @@ static void note_trusted_check(const av1g_gpu::DevBatch &b, const av1g_gpu::DevS
     if (st.reserved) fprintf(stderr, "[av1gpu] GP_CHECK_TRUSTED: %d differences between the trusted and the derived records\n", st.reserved);
 }
 
+GpTilePool::~GpTilePool() {
+    if (data_)
+        cudaFreeAsync(data_, stream_);
+}
+
+cudaError_t GpTilePool::append(const uint8_t *device_bytes, const uint64_t *tile_offsets,
+                               const std::vector<uint32_t> &frame_tiles) {
+    if (frame_tiles.empty())
+        return cudaErrorInvalidValue;
+    const size_t tiles = frame_tiles.back();
+    if (tile_offsets[tiles] > std::numeric_limits<size_t>::max() - size_)
+        return cudaErrorMemoryAllocation;
+    const size_t bytes = static_cast<size_t>(tile_offsets[tiles]);
+    const size_t required = size_ + bytes;
+    tile_offsets_.reserve(tile_offsets_.size() + tiles);
+    frame_ends_.reserve(frame_ends_.size() + frame_tiles.size() - 1);
+    if (required > capacity_) {
+        const size_t next_capacity = std::max(required, capacity_ + capacity_ / 2);
+        uint8_t *next = nullptr;
+        auto status = cudaMallocAsync(&next, next_capacity, stream_);
+        if (status != cudaSuccess)
+            return status;
+        if (size_) {
+            status = cudaMemcpyAsync(next, data_, size_, cudaMemcpyDeviceToDevice, stream_);
+            if (status != cudaSuccess) {
+                cudaFreeAsync(next, stream_);
+                return status;
+            }
+        }
+        if (data_)
+            cudaFreeAsync(data_, stream_);
+        data_ = next;
+        capacity_ = next_capacity;
+    }
+    if (bytes) {
+        const auto status = cudaMemcpyAsync(data_ + size_, device_bytes, bytes, cudaMemcpyDeviceToDevice, stream_);
+        if (status != cudaSuccess)
+            return status;
+    }
+    const size_t previous_tiles = tile_offsets_.size() - 1;
+    for (size_t f = 1; f < frame_tiles.size(); ++f)
+        frame_ends_.push_back(previous_tiles + frame_tiles[f]);
+    for (size_t t = 1; t <= tiles; ++t)
+        tile_offsets_.push_back(size_ + tile_offsets[t]);
+    size_ = required;
+    return cudaSuccess;
+}
+
+__global__ void pack_output(const uint8_t *tiles, const uint8_t *prefixes, const GpPoolSlice *slices,
+                            uint8_t *packed) {
+    const auto slice = slices[blockIdx.x];
+    const auto *source = (slice.from_tiles ? tiles : prefixes) + slice.source;
+    auto *dest = packed + slice.destination;
+    for (size_t i = threadIdx.x; i < slice.size; i += blockDim.x)
+        dest[i] = source[i];
+}
+
+cudaError_t GpTilePool::pack_and_download(const std::vector<uint8_t> &prefixes,
+                                         const std::vector<GpPoolSlice> &slices, uint8_t *bytes,
+                                         size_t packed_size, const GpPoolTransfer *transfer) {
+    if (!packed_size)
+        return cudaSuccess;
+    struct Scratch {
+        cudaStream_t stream;
+        void *packed = nullptr, *prefixes = nullptr, *slices = nullptr;
+        ~Scratch() {
+            if (slices) cudaFreeAsync(slices, stream);
+            if (prefixes) cudaFreeAsync(prefixes, stream);
+            if (packed) cudaFreeAsync(packed, stream);
+        }
+    } scratch{stream_};
+    auto status = cudaMallocAsync(&scratch.packed, packed_size, stream_);
+    if (status != cudaSuccess)
+        return status;
+    status = cudaMallocAsync(&scratch.prefixes, prefixes.size(), stream_);
+    if (status != cudaSuccess)
+        return status;
+    const size_t slice_bytes = slices.size() * sizeof(GpPoolSlice);
+    status = cudaMallocAsync(&scratch.slices, slice_bytes, stream_);
+    if (status != cudaSuccess)
+        return status;
+    status = cudaMemcpyAsync(scratch.prefixes, prefixes.data(), prefixes.size(), cudaMemcpyHostToDevice, stream_);
+    if (status == cudaSuccess)
+        status = cudaMemcpyAsync(scratch.slices, slices.data(), slice_bytes, cudaMemcpyHostToDevice, stream_);
+    if (status == cudaSuccess) {
+        pack_output<<<slices.size(), 256, 0, stream_>>>(data_, static_cast<const uint8_t *>(scratch.prefixes),
+                                                       static_cast<const GpPoolSlice *>(scratch.slices),
+                                                       static_cast<uint8_t *>(scratch.packed));
+        status = cudaGetLastError();
+    }
+    if (status != cudaSuccess) {
+        cudaStreamSynchronize(stream_);
+        return status;
+    }
+    if (!transfer) {
+        status = cudaMemcpyAsync(bytes, scratch.packed, packed_size, cudaMemcpyDeviceToHost, stream_);
+        const auto complete = cudaStreamSynchronize(stream_);
+        return status == cudaSuccess ? complete : status;
+    }
+    status = cudaEventRecord(transfer->packed, stream_);
+    if (status == cudaSuccess)
+        status = cudaStreamWaitEvent(transfer->stream, transfer->packed, 0);
+    if (status == cudaSuccess)
+        status = cudaMemcpyAsync(bytes, scratch.packed, packed_size, cudaMemcpyDeviceToHost, transfer->stream);
+    if (status == cudaSuccess)
+        status = cudaEventRecord(transfer->downloaded, transfer->stream);
+    if (status == cudaSuccess)
+        status = cudaFreeAsync(scratch.packed, transfer->stream);
+    if (status == cudaSuccess)
+        scratch.packed = nullptr;
+    else {
+        cudaStreamSynchronize(stream_);
+        cudaStreamSynchronize(transfer->stream);
+    }
+    return status;
+}
+
+void GpTilePool::clear() {
+    size_ = 0;
+    tile_offsets_.resize(1);
+    frame_ends_.clear();
+}
+
 int gp_entropy_dev(const GpDevRecords &R, cudaStream_t st, GpEntScratch &scr,
-                   std::vector<std::vector<std::vector<uint8_t>>> &tileBytes, double *gpuMs, std::string &err) {
+                   std::vector<std::vector<std::vector<uint8_t>>> &tileBytes, double *gpuMs, std::string &err, GpTilePool *pool) {
     const uint32_t nF = (uint32_t)R.fp.size();
     std::vector<av1g_gpu::DevFrame> frames(nF);
     for (uint32_t f = 0; f < nF; f++) {
@@ -111,6 +235,15 @@ int gp_entropy_dev(const GpDevRecords &R, cudaStream_t st, GpEntScratch &scr,
     cudaEventDestroy(e1);
     if (gpuMs) *gpuMs = ms;
     const uint64_t *off = (const uint64_t *)(res.data() + sizeof(av1g_gpu::DevStatus));
+    if (pool) {
+        tileBytes.clear();
+        if (pool->stream() != st) {
+            err = "entropy output pool belongs to a different CUDA stream";
+            return -1;
+        }
+        ECK(pool->append(r.bytes, off, r.frameTile0));
+        return 0;
+    }
     std::vector<uint8_t> bytes(off[r.nTiles]);
     {
         GpPinnedStage &PS = gp_pinned();

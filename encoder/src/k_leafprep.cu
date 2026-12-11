@@ -33,10 +33,8 @@
 #include "rc_eval.cuh"
 
 #include <algorithm>
-#include <mutex>
 
 GP_DEFINE_TABLE_UPLOAD(gp_upload_tables_leafprep)
-const GpHostTables *gp_host_tables();   // k_misc.cu
 
 #ifndef LP_TX_L1
 #define LP_TX_L1 1     // rank the tx types by transform-domain L1 (0: by rc_eval's D + lambda R, about 3x the time)
@@ -393,15 +391,4 @@ int gp_launch_leafprep(const GpBatch &B, const GpParams &P, cudaStream_t st, int
     }
     const cudaError_t f = cudaFreeAsync(mem, st);
     return (int)(e != cudaSuccess ? e : f);
-}
-
-// tables of this module on first use (as gp_recon_prepare): a process without shortlists never loads it lazily
-int gp_leafprep_prepare() {
-    static std::once_flag once;
-    static int rc = 0;
-    std::call_once(once, []() {
-        rc = gp_upload_tables_leafprep(gp_host_tables());
-        if (!rc && cudaStreamSynchronize(cudaStreamPerThread) != cudaSuccess) rc = -1;
-    });
-    return rc;
 }

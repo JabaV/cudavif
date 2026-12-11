@@ -1,0 +1,576 @@
+{
+  "reference": "same 6 held-out photos and pre-existing SSIMULACRA2 brackets as the spatial RD audit",
+  "method": "swap decoded full-frame Y, U, V, UV or all planes after encode, score each real reference bracket separately",
+  "equal_ssimulacra2_deltas": {
+    "y": {
+      "ssimulacra2": -0.3295036370806746,
+      "butteraugli": 0.0053347075955996566
+    },
+    "u": {
+      "ssimulacra2": 0.14675031749301345,
+      "butteraugli": 0.014716749483837685
+    },
+    "v": {
+      "ssimulacra2": 0.1839913805504736,
+      "butteraugli": -0.04940178675489041
+    },
+    "uv": {
+      "ssimulacra2": 0.34446244351362293,
+      "butteraugli": -0.023656093155374574
+    },
+    "all": {
+      "ssimulacra2": 0.0,
+      "butteraugli": -0.006887021530841531
+    },
+    "interaction_y_uv": {
+      "ssimulacra2": -0.014958806432948299,
+      "butteraugli": 0.011434364028933386
+    },
+    "interaction_u_v": {
+      "ssimulacra2": 0.013720745470135872,
+      "butteraugli": 0.011028944115678155
+    }
+  },
+  "frames": [
+    {
+      "image": "0c73e9f99274d223",
+      "width": 1024,
+      "height": 768,
+      "cuda": {
+        "ssimulacra2": 89.92968067,
+        "butteraugli": 1.4343498945
+      },
+      "interpolation": 0.7423242849292437,
+      "aom_cq": [
+        20,
+        16
+      ],
+      "brackets": {
+        "aom_lo": {
+          "y": {
+            "ssimulacra2": 88.33726807,
+            "butteraugli": 1.614988327
+          },
+          "u": {
+            "ssimulacra2": 89.83869926,
+            "butteraugli": 1.4194123745
+          },
+          "v": {
+            "ssimulacra2": 89.95228199,
+            "butteraugli": 1.4149183035
+          },
+          "uv": {
+            "ssimulacra2": 90.01066423,
+            "butteraugli": 1.4071003199
+          },
+          "all": {
+            "ssimulacra2": 88.28619822,
+            "butteraugli": 1.6589573622
+          }
+        },
+        "aom_hi": {
+          "y": {
+            "ssimulacra2": 89.98202118,
+            "butteraugli": 1.3837208748
+          },
+          "u": {
+            "ssimulacra2": 90.12905426,
+            "butteraugli": 1.441580534
+          },
+          "v": {
+            "ssimulacra2": 90.1264834,
+            "butteraugli": 1.3952059746
+          },
+          "uv": {
+            "ssimulacra2": 90.35533813,
+            "butteraugli": 1.4672250748
+          },
+          "all": {
+            "ssimulacra2": 90.50016654,
+            "butteraugli": 1.3979737759
+          }
+        }
+      },
+      "delta": {
+        "y": {
+          "ssimulacra2": -0.3714724237340903,
+          "butteraugli": 0.008962986418227015
+        },
+        "u": {
+          "ssimulacra2": 0.12455615775063222,
+          "butteraugli": 0.0015184431490349315
+        },
+        "v": {
+          "ssimulacra2": 0.15191525711190934,
+          "butteraugli": -0.03406453145498256
+        },
+        "uv": {
+          "ssimulacra2": 0.33684336635128886,
+          "butteraugli": 0.017382491087688523
+        },
+        "all": {
+          "ssimulacra2": 0.0,
+          "butteraugli": 0.0308730136215829
+        },
+        "interaction_y_uv": {
+          "ssimulacra2": 0.03462905738280142,
+          "butteraugli": 0.004527536115667363
+        },
+        "interaction_u_v": {
+          "ssimulacra2": 0.0603719514887473,
+          "butteraugli": 0.04992857939363615
+        }
+      }
+    },
+    {
+      "image": "2cd2ae64c42b5ed7",
+      "width": 1024,
+      "height": 768,
+      "cuda": {
+        "ssimulacra2": 88.77118238,
+        "butteraugli": 1.4901796579
+      },
+      "interpolation": 0.47063770237472874,
+      "aom_cq": [
+        16,
+        12
+      ],
+      "brackets": {
+        "aom_lo": {
+          "y": {
+            "ssimulacra2": 87.8324691,
+            "butteraugli": 1.6531462669
+          },
+          "u": {
+            "ssimulacra2": 88.70770973,
+            "butteraugli": 1.5185935497
+          },
+          "v": {
+            "ssimulacra2": 88.82618326,
+            "butteraugli": 1.509062767
+          },
+          "uv": {
+            "ssimulacra2": 88.77962269,
+            "butteraugli": 1.582796216
+          },
+          "all": {
+            "ssimulacra2": 87.84870625,
+            "butteraugli": 1.6318978071
+          }
+        },
+        "aom_hi": {
+          "y": {
+            "ssimulacra2": 89.20853671,
+            "butteraugli": 1.7192673683
+          },
+          "u": {
+            "ssimulacra2": 89.10153308,
+            "butteraugli": 1.5306218863
+          },
+          "v": {
+            "ssimulacra2": 89.01531881,
+            "butteraugli": 1.5368628502
+          },
+          "uv": {
+            "ssimulacra2": 89.33628708,
+            "butteraugli": 1.5051908493
+          },
+          "all": {
+            "ssimulacra2": 89.80876199,
+            "butteraugli": 1.5298656225
+          }
+        }
+      },
+      "delta": {
+        "y": {
+          "ssimulacra2": -0.2910839817173212,
+          "butteraugli": 0.1940856922413825
+        },
+        "u": {
+          "ssimulacra2": 0.12187546658552151,
+          "butteraugli": 0.03407488050081375
+        },
+        "v": {
+          "ssimulacra2": 0.1440152006893669,
+          "butteraugli": 0.03196687638307427
+        },
+        "uv": {
+          "ssimulacra2": 0.27042755950341757,
+          "butteraugli": 0.05609254662436358
+        },
+        "all": {
+          "ssimulacra2": 0.0,
+          "butteraugli": 0.09369795627158184
+        },
+        "interaction_y_uv": {
+          "ssimulacra2": 0.020656422213903625,
+          "butteraugli": -0.15648028259416424
+        },
+        "interaction_u_v": {
+          "ssimulacra2": 0.004536892228529155,
+          "butteraugli": -0.009949210259524444
+        }
+      }
+    },
+    {
+      "image": "63e2c41f873864a3",
+      "width": 1024,
+      "height": 683,
+      "cuda": {
+        "ssimulacra2": 88.25205065,
+        "butteraugli": 1.8855139017
+      },
+      "interpolation": 0.5030056592410581,
+      "aom_cq": [
+        16,
+        12
+      ],
+      "brackets": {
+        "aom_lo": {
+          "y": {
+            "ssimulacra2": 87.34048576,
+            "butteraugli": 1.77059412
+          },
+          "u": {
+            "ssimulacra2": 88.15618595,
+            "butteraugli": 1.8881554604
+          },
+          "v": {
+            "ssimulacra2": 88.42848376,
+            "butteraugli": 1.7205929756
+          },
+          "uv": {
+            "ssimulacra2": 88.34123732,
+            "butteraugli": 1.7200782299
+          },
+          "all": {
+            "ssimulacra2": 87.37341301,
+            "butteraugli": 1.7665657997
+          }
+        },
+        "aom_hi": {
+          "y": {
+            "ssimulacra2": 88.37762962,
+            "butteraugli": 1.5293939114
+          },
+          "u": {
+            "ssimulacra2": 88.3034953,
+            "butteraugli": 1.8893309832
+          },
+          "v": {
+            "ssimulacra2": 88.86180951,
+            "butteraugli": 1.4232264757
+          },
+          "uv": {
+            "ssimulacra2": 89.00857015,
+            "butteraugli": 1.4199550152
+          },
+          "all": {
+            "ssimulacra2": 89.12018787,
+            "butteraugli": 1.4768213034
+          }
+        }
+      },
+      "delta": {
+        "y": {
+          "ssimulacra2": -0.38987565897289755,
+          "butteraugli": -0.23624485163592368
+        },
+        "u": {
+          "ssimulacra2": -0.021767263290882966,
+          "butteraugli": 0.0032328533209668997
+        },
+        "v": {
+          "ssimulacra2": 0.3943984145448667,
+          "butteraugli": -0.31449795841840555
+        },
+        "uv": {
+          "ssimulacra2": 0.42485886008735463,
+          "butteraugli": -0.3163993472637192
+        },
+        "all": {
+          "ssimulacra2": 0.0,
+          "butteraugli": -0.26469122337285
+        },
+        "interaction_y_uv": {
+          "ssimulacra2": -0.034983201114457074,
+          "butteraugli": 0.2879529755267929
+        },
+        "interaction_u_v": {
+          "ssimulacra2": 0.05222770883337091,
+          "butteraugli": -0.005134242166280556
+        }
+      }
+    },
+    {
+      "image": "98224ef7ddddcbe3",
+      "width": 1024,
+      "height": 1011,
+      "cuda": {
+        "ssimulacra2": 87.22528068,
+        "butteraugli": 1.646074295
+      },
+      "interpolation": 0.505165660002874,
+      "aom_cq": [
+        16,
+        12
+      ],
+      "brackets": {
+        "aom_lo": {
+          "y": {
+            "ssimulacra2": 86.47424783,
+            "butteraugli": 1.711758852
+          },
+          "u": {
+            "ssimulacra2": 87.30184659,
+            "butteraugli": 1.6238007545
+          },
+          "v": {
+            "ssimulacra2": 87.1366623,
+            "butteraugli": 1.5701086521
+          },
+          "uv": {
+            "ssimulacra2": 87.24323627,
+            "butteraugli": 1.6307808161
+          },
+          "all": {
+            "ssimulacra2": 86.33522308,
+            "butteraugli": 1.7673302889
+          }
+        },
+        "aom_hi": {
+          "y": {
+            "ssimulacra2": 87.77440275,
+            "butteraugli": 1.5929452181
+          },
+          "u": {
+            "ssimulacra2": 87.46169856,
+            "butteraugli": 1.5868721008
+          },
+          "v": {
+            "ssimulacra2": 87.36195482,
+            "butteraugli": 1.6286957264
+          },
+          "uv": {
+            "ssimulacra2": 87.59708316,
+            "butteraugli": 1.6534059048
+          },
+          "all": {
+            "ssimulacra2": 88.0971354,
+            "butteraugli": 1.5212957859
+          }
+        }
+      },
+      "delta": {
+        "y": {
+          "ssimulacra2": -0.09423923173221738,
+          "butteraugli": 0.005663989213566589
+        },
+        "u": {
+          "ssimulacra2": 0.15731763592781078,
+          "butteraugli": -0.04092862821937815
+        },
+        "v": {
+          "ssimulacra2": 0.025191664559514493,
+          "butteraugli": -0.04636946484360305
+        },
+        "uv": {
+          "ssimulacra2": 0.196706887726819,
+          "butteraugli": -0.003864061034240862
+        },
+        "all": {
+          "ssimulacra2": 0.0,
+          "butteraugli": -0.0030321881914741056
+        },
+        "interaction_y_uv": {
+          "ssimulacra2": -0.10246765599460161,
+          "butteraugli": -0.004832116370799833
+        },
+        "interaction_u_v": {
+          "ssimulacra2": 0.014197587239493714,
+          "butteraugli": 0.08343403202874033
+        }
+      }
+    },
+    {
+      "image": "b2dc8e2437e8803f",
+      "width": 1024,
+      "height": 768,
+      "cuda": {
+        "ssimulacra2": 85.98886221,
+        "butteraugli": 1.4725880623
+      },
+      "interpolation": 0.40097182224611616,
+      "aom_cq": [
+        16,
+        12
+      ],
+      "brackets": {
+        "aom_lo": {
+          "y": {
+            "ssimulacra2": 84.90618475,
+            "butteraugli": 1.6146142483
+          },
+          "u": {
+            "ssimulacra2": 85.98475148,
+            "butteraugli": 1.526966691
+          },
+          "v": {
+            "ssimulacra2": 85.98923456,
+            "butteraugli": 1.5247852802
+          },
+          "uv": {
+            "ssimulacra2": 85.97143257,
+            "butteraugli": 1.5685119629
+          },
+          "all": {
+            "ssimulacra2": 84.91130997,
+            "butteraugli": 1.6654529572
+          }
+        },
+        "aom_hi": {
+          "y": {
+            "ssimulacra2": 87.07327443,
+            "butteraugli": 1.2971508503
+          },
+          "u": {
+            "ssimulacra2": 86.24055501,
+            "butteraugli": 1.4693727493
+          },
+          "v": {
+            "ssimulacra2": 86.20031511,
+            "butteraugli": 1.4940555096
+          },
+          "uv": {
+            "ssimulacra2": 86.4184317,
+            "butteraugli": 1.4869576693
+          },
+          "all": {
+            "ssimulacra2": 87.5986615,
+            "butteraugli": 1.3357210159
+          }
+        }
+      },
+      "delta": {
+        "y": {
+          "ssimulacra2": -0.21373556203964483,
+          "butteraugli": 0.014732308807495986
+        },
+        "u": {
+          "ssimulacra2": 0.09845927756109063,
+          "butteraugli": 0.031285080946214405
+        },
+        "v": {
+          "ssimulacra2": 0.08500970277422937,
+          "butteraugli": 0.03987544578531277
+        },
+        "uv": {
+          "ssimulacra2": 0.16180441569854054,
+          "butteraugli": 0.06322292688321318
+        },
+        "all": {
+          "ssimulacra2": 0.0,
+          "butteraugli": 0.06065167754418943
+        },
+        "interaction_y_uv": {
+          "ssimulacra2": 0.051931146341104295,
+          "butteraugli": -0.017303558146519737
+        },
+        "interaction_u_v": {
+          "ssimulacra2": -0.02166456463677946,
+          "butteraugli": -0.007937599848313992
+        }
+      }
+    },
+    {
+      "image": "d45ddbd7bdfcf3a1",
+      "width": 768,
+      "height": 1024,
+      "cuda": {
+        "ssimulacra2": 88.65935383,
+        "butteraugli": 1.2741177082
+      },
+      "interpolation": 0.35428621162155227,
+      "aom_cq": [
+        16,
+        12
+      ],
+      "brackets": {
+        "aom_lo": {
+          "y": {
+            "ssimulacra2": 87.49531602,
+            "butteraugli": 1.3511018753
+          },
+          "u": {
+            "ssimulacra2": 88.96512059,
+            "butteraugli": 1.2845073938
+          },
+          "v": {
+            "ssimulacra2": 88.90784211,
+            "butteraugli": 1.3000469208
+          },
+          "uv": {
+            "ssimulacra2": 89.19903834,
+            "butteraugli": 1.3253296614
+          },
+          "all": {
+            "ssimulacra2": 87.95032363,
+            "butteraugli": 1.404763937
+          }
+        },
+        "aom_hi": {
+          "y": {
+            "ssimulacra2": 89.04045898,
+            "butteraugli": 1.2602825165
+          },
+          "u": {
+            "ssimulacra2": 89.23127227,
+            "butteraugli": 1.422046423
+          },
+          "v": {
+            "ssimulacra2": 89.06288558,
+            "butteraugli": 1.3021630049
+          },
+          "uv": {
+            "ssimulacra2": 89.58417628,
+            "butteraugli": 1.2982807159
+          },
+          "all": {
+            "ssimulacra2": 89.95161574,
+            "butteraugli": 1.1522347927
+          }
+        }
+      },
+      "delta": {
+        "y": {
+          "ssimulacra2": -0.6166149642878764,
+          "butteraugli": 0.04480812052884953
+        },
+        "u": {
+          "ssimulacra2": 0.4000606304239085,
+          "butteraugli": 0.059117867205374264
+        },
+        "v": {
+          "ssimulacra2": 0.30341804362295477,
+          "butteraugli": 0.026678912019261647
+        },
+        "uv": {
+          "ssimulacra2": 0.6761335717143169,
+          "butteraugli": 0.04162888477044735
+        },
+        "all": {
+          "ssimulacra2": 0.0,
+          "butteraugli": 0.041178634941920755
+        },
+        "interaction_y_uv": {
+          "ssimulacra2": -0.05951860742644044,
+          "butteraugli": -0.04525837035737612
+        },
+        "interaction_u_v": {
+          "ssimulacra2": -0.02734510233254639,
+          "butteraugli": -0.04416789445418856
+        }
+      }
+    }
+  ]
+}

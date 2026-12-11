@@ -19,12 +19,17 @@
 #define GP_MAXK 6            // max top-K luma candidates kept per block by the analysis
 #define GP_NSHAPES 22        // indexed by AV1 bsize (13..15 = 128-sizes, unused)
 #define GP_MAX_LEAVES 256    // per 64x64 SB
+inline constexpr int GP_RECON_RESUMED_STAT = 7;  // B.stats slot for the checkpoint diagnostic
+inline constexpr int GP_RECON_POOL_STAT = 8;
 #define GP_MAX_TXB 384       // per SB: 256 luma + 2 x 64 chroma (4:2:0)
 #define GP_SB_COEFFS 6144    // per SB: 64*64 + 2*32*32 (64-point tx store 32x32 only)
 #define GP_MAX_TXB_444 768   // per SB in batches with 4:4:4 frames: 3 x 256
 #define GP_SB_COEFFS_444 12288  // 3 x 64*64
 #define GP_RC_BIG_BYTES 18560  // per-CTA global scratch of k_recon for 32/64-point evaluations
 #define GP_NCDF (sizeof(av1g_cdfs) / 2)
+
+// Where the preliminary partition score includes its source-edge chroma model.
+enum GpChromaPartitionCost { GP_CHROMA_COST_OFF, GP_CHROMA_COST_ALL, GP_CHROMA_COST_420 };
 
 // Tunables (host -> kernels by value).
 struct GpParams {
@@ -45,7 +50,7 @@ struct GpParams {
     int maxPart;         // largest node size allowing NONE/rect (64 or 32)
     float uvOverheadBits;  // open-loop estimate of chroma signalling per chroma-carrying block
     float splitBias;     // multiplies the J of PARTITION_NONE (1 = neutral)
-    int rdoq;            // 1: greedy RDOQ in the closed loop
+    int rdoq;            // 1: compare quantizer level vectors by closed-loop RD cost
     float lambdaCMul;    // chroma lambda relative to luma
     int qmDist;          // 1: coefficient errors weighted by (32 / QM weight)^2 (libaom dist-metric=qm-psnr)
     int qmRnd;           // 1: rounding offset scaled by 32 / QM weight (libaom FP quantizer with QM)
@@ -57,7 +62,7 @@ struct GpParams {
     int kLarge;          // > 0: K for shapes of >= 1024 pixels
     int deltasMaxArea;   // angle-delta screening only for shapes up to this area (0 = all)
     int profile;         // 1: per-phase clock64 accounting in k_recon (B.prof)
-    int uvInDp;          // 1: add an open-loop chroma RD term to the analysis J (chroma-aware partitioning)
+    int uvInDp;          // GpChromaPartitionCost
     int txSizeSearch;    // 1: closed-loop tx-size search (largest vs one split level), frame uses TX_MODE_SELECT
     int txAllCL;         // 1: closed loop evaluates every tx type for every re-checked candidate (no separate pass 2)
     int poisonSmem;      // debug: fill k_recon shared memory with 0x7F at CTA start (GP_POISON_SMEM)
@@ -65,6 +70,7 @@ struct GpParams {
     // (appended) open-loop shortlists for the closed loop, made by k_leafprep between the DP and the wavefront; 0 = off
     int uvShortlist;     // 1..GP_UV_SHORT_MAX: the chroma RD evaluates these open-loop screened modes (+ CfL), no screening
     int txShortlist;     // 1..16: luma pass 2 evaluates at most this many tx types, ranked open loop
+    int txDepthContext;  // 1: rate TX depth with the tile-local neighbour context during reconstruction
 };
 #define GP_UV_SHORT_MAX 6    // = the closed loop's largest uvK (its kept chroma RD levels: 6 modes x 2 planes + CfL)
 

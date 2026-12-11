@@ -12,3 +12,7 @@ size_t gp_recon_444_8_local_bytes() {
     cudaFuncAttributes a;
     return cudaFuncGetAttributes(&a, k_recon<0, 8>) == cudaSuccess ? a.localSizeBytes : 0;
 }
+
+#ifdef GP_EXPERIMENTAL_RECON_CHECKPOINT
+#include "k_recon_checkpoint.cuh"
+#endif

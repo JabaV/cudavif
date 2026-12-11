@@ -1,0 +1,16 @@
+{
+  "prefix_count": 25729,
+  "skip_count": 892,
+  "mismatches": 0,
+  "one_cut_improved": 5193,
+  "four_cuts_improved_over_one": 5467,
+  "bit_depths": [
+    8,
+    10
+  ],
+  "groups": [
+    16,
+    32
+  ],
+  "check_binary_sha256": "f152532da88e8c2b3be20a9896ba4be6100eada5c04c6d09315ef65a04c8b86c"
+}

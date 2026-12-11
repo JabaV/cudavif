@@ -130,7 +130,7 @@ endif()
 find_package(Threads REQUIRED)
 
 # av1core GPU backend: symbolization + entropy coding, deblocking + CDEF
-add_library(av1core_gpu STATIC av1core/src/gpu_entropy.cu av1core/src/gpu_postfilter.cu)
+add_library(av1core_gpu STATIC av1core/src/gpu_entropy.cu av1core/src/gpu_postfilter.cu av1core/src/wiener_gpu.cu av1core/src/sgr_gpu.cu)
 target_link_libraries(av1core_gpu PUBLIC av1core CUDA::cudart_static)
 # per-thread default stream: the entropy thread's batches run concurrently with the next encode.  Clang's driver
 # passes -fgpu-default-stream on for HIP only (for CUDA it warns "argument unused"), so it goes to cc1 directly,
@@ -323,4 +323,10 @@ if(AV1GPU_TESTS)
     add_test(NAME jpeg_icc_segments COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tests/jpeg_icc_test.py
              --bin $<TARGET_FILE:av1gpu> --gen $<TARGET_FILE:jpeg_gray_gen>)
   endif()
+endif()
+
+option(AV1GPU_ARCHIVE "Build the archival still-image API and CLI" OFF)
+if(AV1GPU_ARCHIVE)
+  enable_testing()
+  add_subdirectory(archive)
 endif()

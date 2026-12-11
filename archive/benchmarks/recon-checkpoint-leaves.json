@@ -1,0 +1,551 @@
+{
+  "method": "Read final partition leaves in 14 saved CUDA AV1 streams at base_q_idx=48. A cut after leaf N resumes SBs with more than N leaves. The detached candidate geometry includes non-palette leafs with selectable intra TX type and maximum width/height <=16. A final record may hide an alternative palette candidate and these fractions are a geometric upper bound; no timing or new encoding is involved.",
+  "groups": {
+    "six_original_photos": {
+      "summary": {
+        "superblocks": 1200,
+        "leaves": 50024,
+        "median_leaves": 41.0,
+        "p95_leaves": 88,
+        "mean_leaves": 41.68666666666667,
+        "eligible_by_geometry": 48718,
+        "sbs_with_eligible_leaf": 1122,
+        "cuts": {
+          "1": {
+            "resume": 1174,
+            "first_suffix_leaf_eligible": 1030
+          },
+          "4": {
+            "resume": 1127,
+            "first_suffix_leaf_eligible": 1068
+          },
+          "8": {
+            "resume": 1072,
+            "first_suffix_leaf_eligible": 1028
+          },
+          "16": {
+            "resume": 924,
+            "first_suffix_leaf_eligible": 911
+          },
+          "32": {
+            "resume": 704,
+            "first_suffix_leaf_eligible": 702
+          }
+        }
+      },
+      "photos": [
+        {
+          "image": "0c73e9f99274d223",
+          "width": 1024,
+          "height": 768,
+          "superblocks": 192,
+          "leaves": 6630,
+          "median_leaves": 37.0,
+          "p95_leaves": 63,
+          "mean_leaves": 34.53125,
+          "eligible_by_geometry": 6427,
+          "sbs_with_eligible_leaf": 165,
+          "cuts": {
+            "1": {
+              "resume": 171,
+              "first_suffix_leaf_eligible": 148
+            },
+            "4": {
+              "resume": 165,
+              "first_suffix_leaf_eligible": 160
+            },
+            "8": {
+              "resume": 161,
+              "first_suffix_leaf_eligible": 159
+            },
+            "16": {
+              "resume": 148,
+              "first_suffix_leaf_eligible": 147
+            },
+            "32": {
+              "resume": 109,
+              "first_suffix_leaf_eligible": 109
+            }
+          }
+        },
+        {
+          "image": "2cd2ae64c42b5ed7",
+          "width": 1024,
+          "height": 768,
+          "superblocks": 192,
+          "leaves": 9980,
+          "median_leaves": 55.0,
+          "p95_leaves": 73,
+          "mean_leaves": 51.979166666666664,
+          "eligible_by_geometry": 9904,
+          "sbs_with_eligible_leaf": 187,
+          "cuts": {
+            "1": {
+              "resume": 192,
+              "first_suffix_leaf_eligible": 183
+            },
+            "4": {
+              "resume": 188,
+              "first_suffix_leaf_eligible": 187
+            },
+            "8": {
+              "resume": 187,
+              "first_suffix_leaf_eligible": 186
+            },
+            "16": {
+              "resume": 183,
+              "first_suffix_leaf_eligible": 182
+            },
+            "32": {
+              "resume": 174,
+              "first_suffix_leaf_eligible": 174
+            }
+          }
+        },
+        {
+          "image": "63e2c41f873864a3",
+          "width": 1024,
+          "height": 683,
+          "superblocks": 176,
+          "leaves": 13977,
+          "median_leaves": 69.0,
+          "p95_leaves": 136,
+          "mean_leaves": 79.41477272727273,
+          "eligible_by_geometry": 13968,
+          "sbs_with_eligible_leaf": 175,
+          "cuts": {
+            "1": {
+              "resume": 175,
+              "first_suffix_leaf_eligible": 175
+            },
+            "4": {
+              "resume": 175,
+              "first_suffix_leaf_eligible": 175
+            },
+            "8": {
+              "resume": 175,
+              "first_suffix_leaf_eligible": 175
+            },
+            "16": {
+              "resume": 175,
+              "first_suffix_leaf_eligible": 174
+            },
+            "32": {
+              "resume": 174,
+              "first_suffix_leaf_eligible": 173
+            }
+          }
+        },
+        {
+          "image": "98224ef7ddddcbe3",
+          "width": 1024,
+          "height": 1011,
+          "superblocks": 256,
+          "leaves": 4730,
+          "median_leaves": 16.0,
+          "p95_leaves": 42,
+          "mean_leaves": 18.4765625,
+          "eligible_by_geometry": 4198,
+          "sbs_with_eligible_leaf": 229,
+          "cuts": {
+            "1": {
+              "resume": 253,
+              "first_suffix_leaf_eligible": 193
+            },
+            "4": {
+              "resume": 231,
+              "first_suffix_leaf_eligible": 197
+            },
+            "8": {
+              "resume": 201,
+              "first_suffix_leaf_eligible": 178
+            },
+            "16": {
+              "resume": 118,
+              "first_suffix_leaf_eligible": 113
+            },
+            "32": {
+              "resume": 38,
+              "first_suffix_leaf_eligible": 37
+            }
+          }
+        },
+        {
+          "image": "b2dc8e2437e8803f",
+          "width": 1024,
+          "height": 768,
+          "superblocks": 192,
+          "leaves": 4651,
+          "median_leaves": 20.0,
+          "p95_leaves": 64,
+          "mean_leaves": 24.223958333333332,
+          "eligible_by_geometry": 4228,
+          "sbs_with_eligible_leaf": 176,
+          "cuts": {
+            "1": {
+              "resume": 191,
+              "first_suffix_leaf_eligible": 144
+            },
+            "4": {
+              "resume": 178,
+              "first_suffix_leaf_eligible": 160
+            },
+            "8": {
+              "resume": 158,
+              "first_suffix_leaf_eligible": 142
+            },
+            "16": {
+              "resume": 114,
+              "first_suffix_leaf_eligible": 110
+            },
+            "32": {
+              "resume": 45,
+              "first_suffix_leaf_eligible": 45
+            }
+          }
+        },
+        {
+          "image": "d45ddbd7bdfcf3a1",
+          "width": 768,
+          "height": 1024,
+          "superblocks": 192,
+          "leaves": 10056,
+          "median_leaves": 58.0,
+          "p95_leaves": 69,
+          "mean_leaves": 52.375,
+          "eligible_by_geometry": 9993,
+          "sbs_with_eligible_leaf": 190,
+          "cuts": {
+            "1": {
+              "resume": 192,
+              "first_suffix_leaf_eligible": 187
+            },
+            "4": {
+              "resume": 190,
+              "first_suffix_leaf_eligible": 189
+            },
+            "8": {
+              "resume": 190,
+              "first_suffix_leaf_eligible": 188
+            },
+            "16": {
+              "resume": 186,
+              "first_suffix_leaf_eligible": 185
+            },
+            "32": {
+              "resume": 164,
+              "first_suffix_leaf_eligible": 164
+            }
+          }
+        }
+      ]
+    },
+    "eight_photos_1to8mp": {
+      "summary": {
+        "superblocks": 8026,
+        "leaves": 375576,
+        "median_leaves": 55.0,
+        "p95_leaves": 69,
+        "mean_leaves": 46.79491652130576,
+        "eligible_by_geometry": 371255,
+        "sbs_with_eligible_leaf": 7055,
+        "cuts": {
+          "1": {
+            "resume": 7417,
+            "first_suffix_leaf_eligible": 6864
+          },
+          "4": {
+            "resume": 7121,
+            "first_suffix_leaf_eligible": 6902
+          },
+          "8": {
+            "resume": 6925,
+            "first_suffix_leaf_eligible": 6807
+          },
+          "16": {
+            "resume": 6648,
+            "first_suffix_leaf_eligible": 6616
+          },
+          "32": {
+            "resume": 6255,
+            "first_suffix_leaf_eligible": 6249
+          }
+        }
+      },
+      "photos": [
+        {
+          "image": "debbfa04486456e0ffe0",
+          "width": 1500,
+          "height": 1000,
+          "superblocks": 384,
+          "leaves": 18344,
+          "median_leaves": 50.5,
+          "p95_leaves": 69,
+          "mean_leaves": 47.770833333333336,
+          "eligible_by_geometry": 18078,
+          "sbs_with_eligible_leaf": 379,
+          "cuts": {
+            "1": {
+              "resume": 383,
+              "first_suffix_leaf_eligible": 363
+            },
+            "4": {
+              "resume": 382,
+              "first_suffix_leaf_eligible": 369
+            },
+            "8": {
+              "resume": 381,
+              "first_suffix_leaf_eligible": 368
+            },
+            "16": {
+              "resume": 365,
+              "first_suffix_leaf_eligible": 360
+            },
+            "32": {
+              "resume": 308,
+              "first_suffix_leaf_eligible": 307
+            }
+          }
+        },
+        {
+          "image": "18c5fb3e32a4572e339a",
+          "width": 850,
+          "height": 1352,
+          "superblocks": 308,
+          "leaves": 11172,
+          "median_leaves": 21.0,
+          "p95_leaves": 94,
+          "mean_leaves": 36.27272727272727,
+          "eligible_by_geometry": 10382,
+          "sbs_with_eligible_leaf": 256,
+          "cuts": {
+            "1": {
+              "resume": 301,
+              "first_suffix_leaf_eligible": 210
+            },
+            "4": {
+              "resume": 267,
+              "first_suffix_leaf_eligible": 210
+            },
+            "8": {
+              "resume": 228,
+              "first_suffix_leaf_eligible": 200
+            },
+            "16": {
+              "resume": 168,
+              "first_suffix_leaf_eligible": 162
+            },
+            "32": {
+              "resume": 125,
+              "first_suffix_leaf_eligible": 124
+            }
+          }
+        },
+        {
+          "image": "8af66a6c8bd6bcb4d61d",
+          "width": 2208,
+          "height": 1472,
+          "superblocks": 805,
+          "leaves": 41603,
+          "median_leaves": 53,
+          "p95_leaves": 61,
+          "mean_leaves": 51.68074534161491,
+          "eligible_by_geometry": 41571,
+          "sbs_with_eligible_leaf": 805,
+          "cuts": {
+            "1": {
+              "resume": 805,
+              "first_suffix_leaf_eligible": 803
+            },
+            "4": {
+              "resume": 805,
+              "first_suffix_leaf_eligible": 804
+            },
+            "8": {
+              "resume": 805,
+              "first_suffix_leaf_eligible": 805
+            },
+            "16": {
+              "resume": 805,
+              "first_suffix_leaf_eligible": 804
+            },
+            "32": {
+              "resume": 776,
+              "first_suffix_leaf_eligible": 776
+            }
+          }
+        },
+        {
+          "image": "d3b0684a38e4443e4911",
+          "width": 1536,
+          "height": 2304,
+          "superblocks": 864,
+          "leaves": 11622,
+          "median_leaves": 4.0,
+          "p95_leaves": 61,
+          "mean_leaves": 13.45138888888889,
+          "eligible_by_geometry": 9393,
+          "sbs_with_eligible_leaf": 366,
+          "cuts": {
+            "1": {
+              "resume": 636,
+              "first_suffix_leaf_eligible": 268
+            },
+            "4": {
+              "resume": 417,
+              "first_suffix_leaf_eligible": 274
+            },
+            "8": {
+              "resume": 302,
+              "first_suffix_leaf_eligible": 240
+            },
+            "16": {
+              "resume": 197,
+              "first_suffix_leaf_eligible": 187
+            },
+            "32": {
+              "resume": 133,
+              "first_suffix_leaf_eligible": 132
+            }
+          }
+        },
+        {
+          "image": "cc6aa6258b1f6180c3f4",
+          "width": 2592,
+          "height": 1728,
+          "superblocks": 1107,
+          "leaves": 40415,
+          "median_leaves": 46,
+          "p95_leaves": 62,
+          "mean_leaves": 36.50858175248419,
+          "eligible_by_geometry": 39885,
+          "sbs_with_eligible_leaf": 826,
+          "cuts": {
+            "1": {
+              "resume": 849,
+              "first_suffix_leaf_eligible": 814
+            },
+            "4": {
+              "resume": 827,
+              "first_suffix_leaf_eligible": 824
+            },
+            "8": {
+              "resume": 825,
+              "first_suffix_leaf_eligible": 817
+            },
+            "16": {
+              "resume": 811,
+              "first_suffix_leaf_eligible": 808
+            },
+            "32": {
+              "resume": 736,
+              "first_suffix_leaf_eligible": 735
+            }
+          }
+        },
+        {
+          "image": "71eb462d896db745e89e",
+          "width": 1861,
+          "height": 2792,
+          "superblocks": 1320,
+          "leaves": 75608,
+          "median_leaves": 60.0,
+          "p95_leaves": 74,
+          "mean_leaves": 57.27878787878788,
+          "eligible_by_geometry": 75530,
+          "sbs_with_eligible_leaf": 1299,
+          "cuts": {
+            "1": {
+              "resume": 1302,
+              "first_suffix_leaf_eligible": 1297
+            },
+            "4": {
+              "resume": 1299,
+              "first_suffix_leaf_eligible": 1299
+            },
+            "8": {
+              "resume": 1287,
+              "first_suffix_leaf_eligible": 1287
+            },
+            "16": {
+              "resume": 1262,
+              "first_suffix_leaf_eligible": 1261
+            },
+            "32": {
+              "resume": 1252,
+              "first_suffix_leaf_eligible": 1252
+            }
+          }
+        },
+        {
+          "image": "f20ee5fb5b45f2bb194e",
+          "width": 3000,
+          "height": 2000,
+          "superblocks": 1504,
+          "leaves": 84302,
+          "median_leaves": 61.0,
+          "p95_leaves": 70,
+          "mean_leaves": 56.05186170212766,
+          "eligible_by_geometry": 84055,
+          "sbs_with_eligible_leaf": 1469,
+          "cuts": {
+            "1": {
+              "resume": 1482,
+              "first_suffix_leaf_eligible": 1455
+            },
+            "4": {
+              "resume": 1470,
+              "first_suffix_leaf_eligible": 1468
+            },
+            "8": {
+              "resume": 1462,
+              "first_suffix_leaf_eligible": 1457
+            },
+            "16": {
+              "resume": 1423,
+              "first_suffix_leaf_eligible": 1418
+            },
+            "32": {
+              "resume": 1362,
+              "first_suffix_leaf_eligible": 1361
+            }
+          }
+        },
+        {
+          "image": "b28cb8f0667f940aca2b",
+          "width": 2137,
+          "height": 3206,
+          "superblocks": 1734,
+          "leaves": 92510,
+          "median_leaves": 58.0,
+          "p95_leaves": 68,
+          "mean_leaves": 53.350634371395614,
+          "eligible_by_geometry": 92361,
+          "sbs_with_eligible_leaf": 1655,
+          "cuts": {
+            "1": {
+              "resume": 1659,
+              "first_suffix_leaf_eligible": 1654
+            },
+            "4": {
+              "resume": 1654,
+              "first_suffix_leaf_eligible": 1654
+            },
+            "8": {
+              "resume": 1635,
+              "first_suffix_leaf_eligible": 1633
+            },
+            "16": {
+              "resume": 1617,
+              "first_suffix_leaf_eligible": 1616
+            },
+            "32": {
+              "resume": 1563,
+              "first_suffix_leaf_eligible": 1562
+            }
+          }
+        }
+      ]
+    }
+  }
+}

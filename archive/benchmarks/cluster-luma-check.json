@@ -1,0 +1,104 @@
+{
+  "hardware_probe": "device 0 clusterLaunch 1 mapped 4 3: no error",
+  "repeats_after_warmup": 31,
+  "first_gate_jobs": 276,
+  "first_gate_mismatches": 0,
+  "scaled_gate_binary_sha256": "4dc559a1c356edb91130b3a91a17749a1692eeb3f8d8eeb759d31fc74d528bf4",
+  "jobs_per_region": 3,
+  "candidates_per_job": [
+    17,
+    32
+  ],
+  "suites": {
+    "check-grid": [
+      {
+        "regions": 48,
+        "ranking_jobs": 144,
+        "mismatches": 0,
+        "max_resident_clusters": 70,
+        "one_cta_us": 395.2,
+        "two_cta_cluster_us": 292.96,
+        "speedup": 1.348989623156745
+      },
+      {
+        "regions": 111,
+        "ranking_jobs": 333,
+        "mismatches": 0,
+        "max_resident_clusters": 70,
+        "one_cta_us": 417.664,
+        "two_cta_cluster_us": 458.752,
+        "speedup": 0.9104352678571428
+      },
+      {
+        "regions": 308,
+        "ranking_jobs": 924,
+        "mismatches": 0,
+        "max_resident_clusters": 70,
+        "one_cta_us": 785.248,
+        "two_cta_cluster_us": 984.192,
+        "speedup": 0.7978605800494213
+      }
+    ],
+    "check-grid-second": [
+      {
+        "regions": 48,
+        "ranking_jobs": 144,
+        "mismatches": 0,
+        "max_resident_clusters": 70,
+        "one_cta_us": 396.544,
+        "two_cta_cluster_us": 292.32,
+        "speedup": 1.3565407772304323
+      },
+      {
+        "regions": 64,
+        "ranking_jobs": 192,
+        "mismatches": 0,
+        "max_resident_clusters": 70,
+        "one_cta_us": 395.2,
+        "two_cta_cluster_us": 292.16,
+        "speedup": 1.3526834611171958
+      },
+      {
+        "regions": 70,
+        "ranking_jobs": 210,
+        "mismatches": 0,
+        "max_resident_clusters": 70,
+        "one_cta_us": 395.968,
+        "two_cta_cluster_us": 292.832,
+        "speedup": 1.3522019451426075
+      },
+      {
+        "regions": 96,
+        "ranking_jobs": 288,
+        "mismatches": 0,
+        "max_resident_clusters": 70,
+        "one_cta_us": 416.448,
+        "two_cta_cluster_us": 366.656,
+        "speedup": 1.1358003141909583
+      },
+      {
+        "regions": 111,
+        "ranking_jobs": 333,
+        "mismatches": 0,
+        "max_resident_clusters": 70,
+        "one_cta_us": 416.224,
+        "two_cta_cluster_us": 457.696,
+        "speedup": 0.9093896385373698
+      },
+      {
+        "regions": 308,
+        "ranking_jobs": 924,
+        "mismatches": 0,
+        "max_resident_clusters": 70,
+        "one_cta_us": 786.656,
+        "two_cta_cluster_us": 988.928,
+        "speedup": 0.7954633704374837
+      }
+    ]
+  },
+  "integration_trial_max_ready_superblocks": 96,
+  "compute_sanitizer_synccheck": {
+    "jobs": 276,
+    "errors": 0
+  }
+}

@@ -865,6 +865,22 @@ __global__ void __launch_bounds__(LL_NT) k_ll_coeffs(GpBatch B, int edgeFilter) 
         ll_levels<BD>(I, plane, x.x4 * 4, x.y4 * 4, pred, q);
         int any = 0;
         for (int i = 0; i < 16; i++) { Q[(size_t)t * 16 + i] = q[i]; any |= q[i]; }
+        {
+            // Invert the stored levels using the decoder's 4x4 integer transform.
+            int32_t dequant[16], residual[16];
+            for (int i = 0; i < 16; ++i)
+                dequant[i] = 4 * int32_t(q[i]);
+            uint32_t error = 0;
+            av1g_inv_wht4x4<BD>(dequant, residual, &error);
+            const auto *source = gp_src<BD>(I, plane) + size_t(x.y4 * 4) * I.spitch[plane] + x.x4 * 4;
+            for (int i = 0; i < 16; ++i) {
+                const int sample = int(pred[i]) + residual[i];
+                if (sample != int(source[size_t(i / 4) * I.spitch[plane] + i % 4]))
+                    error |= AV1G_ERR_WHT_RANGE;
+            }
+            if (error)
+                atomicOr(&B.stats[6], error);
+        }
         if (any) nz[k] = 1;   // benign race: every writer stores 1
     }
     __syncthreads();

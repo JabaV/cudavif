@@ -1,0 +1,206 @@
+{
+  "method": "64x64 superblock, AV1 DecisionRecord retained; filter parameters transferred from libaom speed 0 without loop restoration. Prefilter pixel hashes equal for all variants of each input. Final decoded planes independently cross-checked.",
+  "scores": {
+    "1": {
+      "overall": {
+        "images": 6,
+        "missing": 0,
+        "percent": 0.011834643118870534,
+        "ci95": [
+          -0.0032709215403461576,
+          0.03102905095586502
+        ]
+      },
+      "images": [
+        {
+          "image": "0c73e9f99274d223",
+          "tag": "photo",
+          "bd": {
+            "percent": 0.0,
+            "low": 84.60841184,
+            "high": 93.59818864
+          }
+        },
+        {
+          "image": "2cd2ae64c42b5ed7",
+          "tag": "photo",
+          "bd": {
+            "percent": -0.00020631528947635033,
+            "low": 81.87078103,
+            "high": 93.70245648
+          }
+        },
+        {
+          "image": "63e2c41f873864a3",
+          "tag": "photo",
+          "bd": {
+            "percent": 0.05216767224642825,
+            "low": 80.98344054,
+            "high": 93.56049075
+          }
+        },
+        {
+          "image": "98224ef7ddddcbe3",
+          "tag": "photo",
+          "bd": {
+            "percent": -0.010833044256964353,
+            "low": 81.6579616,
+            "high": 92.52984601
+          }
+        },
+        {
+          "image": "b2dc8e2437e8803f",
+          "tag": "photo",
+          "bd": {
+            "percent": 0.002454073046753687,
+            "low": 78.34864598,
+            "high": 92.6685575
+          }
+        },
+        {
+          "image": "d45ddbd7bdfcf3a1",
+          "tag": "photo",
+          "bd": {
+            "percent": 0.027439255150642158,
+            "low": 81.85474828,
+            "high": 93.05757457
+          }
+        }
+      ]
+    },
+    "2": {
+      "overall": {
+        "images": 6,
+        "missing": 0,
+        "percent": 0.24319472633240044,
+        "ci95": [
+          -0.018625116122583066,
+          0.4844137596881231
+        ]
+      },
+      "images": [
+        {
+          "image": "0c73e9f99274d223",
+          "tag": "photo",
+          "bd": {
+            "percent": 0.35603181082146335,
+            "low": 84.60841184,
+            "high": 93.59818864
+          }
+        },
+        {
+          "image": "2cd2ae64c42b5ed7",
+          "tag": "photo",
+          "bd": {
+            "percent": 0.6098399168095782,
+            "low": 81.86134834,
+            "high": 93.70245648
+          }
+        },
+        {
+          "image": "63e2c41f873864a3",
+          "tag": "photo",
+          "bd": {
+            "percent": -0.11812177682724409,
+            "low": 81.03962288,
+            "high": 93.56049075
+          }
+        },
+        {
+          "image": "98224ef7ddddcbe3",
+          "tag": "photo",
+          "bd": {
+            "percent": 0.59863135276133,
+            "low": 81.63709725,
+            "high": 92.46107143
+          }
+        },
+        {
+          "image": "b2dc8e2437e8803f",
+          "tag": "photo",
+          "bd": {
+            "percent": 0.22771816288590158,
+            "low": 78.42990109,
+            "high": 92.60100758
+          }
+        },
+        {
+          "image": "d45ddbd7bdfcf3a1",
+          "tag": "photo",
+          "bd": {
+            "percent": -0.21188009073196895,
+            "low": 81.91308521,
+            "high": 93.05757457
+          }
+        }
+      ]
+    },
+    "3": {
+      "overall": {
+        "images": 6,
+        "missing": 0,
+        "percent": 0.2366172797377759,
+        "ci95": [
+          -0.018685822797695806,
+          0.4717490856474978
+        ]
+      },
+      "images": [
+        {
+          "image": "0c73e9f99274d223",
+          "tag": "photo",
+          "bd": {
+            "percent": 0.35603181082146335,
+            "low": 84.60841184,
+            "high": 93.59818864
+          }
+        },
+        {
+          "image": "2cd2ae64c42b5ed7",
+          "tag": "photo",
+          "bd": {
+            "percent": 0.5605907729951436,
+            "low": 81.86134834,
+            "high": 93.70245648
+          }
+        },
+        {
+          "image": "63e2c41f873864a3",
+          "tag": "photo",
+          "bd": {
+            "percent": -0.11994374670703568,
+            "low": 81.04598033,
+            "high": 93.56049075
+          }
+        },
+        {
+          "image": "98224ef7ddddcbe3",
+          "tag": "photo",
+          "bd": {
+            "percent": 0.6008552673764118,
+            "low": 81.63709725,
+            "high": 92.46107143
+          }
+        },
+        {
+          "image": "b2dc8e2437e8803f",
+          "tag": "photo",
+          "bd": {
+            "percent": 0.2238146069151777,
+            "low": 78.44023599,
+            "high": 92.60100758
+          }
+        },
+        {
+          "image": "d45ddbd7bdfcf3a1",
+          "tag": "photo",
+          "bd": {
+            "percent": -0.19880636418192726,
+            "low": 81.88061369,
+            "high": 93.05757457
+          }
+        }
+      ]
+    }
+  }
+}

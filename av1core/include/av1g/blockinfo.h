@@ -6,6 +6,7 @@
 #ifndef AV1G_BLOCKINFO_H
 #define AV1G_BLOCKINFO_H
 
+#include <stddef.h>
 #include "av1g/hd.h"
 #include "av1g/enums_gen.h"
 #include "av1g/spec_tables.h"
@@ -15,7 +16,7 @@
 AV1G_HD int av1g_ssx(const av1g_frame_params *fp) { return (!fp->monochrome && fp->chroma_format == AV1G_CHROMA_444) ? 0 : 1; }
 AV1G_HD int av1g_ssy(const av1g_frame_params *fp) { return (!fp->monochrome && fp->chroma_format == AV1G_CHROMA_444) ? 0 : 1; }
 /* BitDepth of a frame (fp.bit_depth, v3): 8 or 10; 0 (version 1 / 2 records) means 8 */
-AV1G_HD int av1g_bit_depth(const av1g_frame_params *fp) { return fp->bit_depth == 10 ? 10 : 8; }
+AV1G_HD int av1g_bit_depth(const av1g_frame_params *fp) { return fp->bit_depth ? fp->bit_depth : 8; }
 /* Lossless frame (v4): base_q_idx 0.  av1g_encode requires every DeltaQ to be 0 then, so the frame is
  * CodedLossless and every block Lossless (spec LosslessArray[ 0 ]; no segmentation). */
 AV1G_HD int av1g_lossless(const av1g_frame_params *fp) { return fp->base_q_idx == 0; }
@@ -46,6 +47,13 @@ AV1G_HD int av1g_luma_tx_size(int bsize, int tx_depth) {
 AV1G_HD int av1g_max_tx_depth(int bsize) {
     int d = AV1G_T(Max_Tx_Depth)[bsize];
     return d > 2 ? 2 : d;
+}
+
+/* read_tx_size context. A negative neighbour size denotes an unavailable block. */
+AV1G_HD int av1g_tx_depth_ctx(int max_tx, int above_tx, int left_tx) {
+    const int above_w = above_tx >= 0 ? AV1G_T(Tx_Width)[above_tx] : 0;
+    const int left_h = left_tx >= 0 ? AV1G_T(Tx_Height)[left_tx] : 0;
+    return (above_w >= AV1G_T(Tx_Width)[max_tx]) + (left_h >= AV1G_T(Tx_Height)[max_tx]);
 }
 
 /* chroma block size (get_plane_residual_size, plane > 0); 4:4:4: the block size itself */

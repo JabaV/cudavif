@@ -1,0 +1,146 @@
+{
+  "metric": "SSIMULACRA2 on decoded SDR images",
+  "rate": "complete AVIF bytes",
+  "bootstrap_seed": 9382,
+  "expected_images": 6,
+  "complete_release_corpus": true,
+  "quality_gate": false,
+  "anchors": {
+    "aom0": {
+      "ssimulacra2": {
+        "overall": {
+          "images": 6,
+          "missing": 0,
+          "percent": 12.6237612342807,
+          "ci95": [
+            8.746853536435104,
+            17.74466352336902
+          ]
+        },
+        "classes": {
+          "photo": {
+            "images": 6,
+            "missing": 0,
+            "percent": 12.6237612342807,
+            "ci95": [
+              8.746853536435104,
+              17.74466352336902
+            ]
+          }
+        }
+      },
+      "neg_butteraugli": {
+        "overall": {
+          "images": 6,
+          "missing": 0,
+          "percent": 9.140587743362252,
+          "ci95": [
+            2.725510285912532,
+            16.033184113352096
+          ]
+        },
+        "classes": {
+          "photo": {
+            "images": 6,
+            "missing": 0,
+            "percent": 9.140587743362252,
+            "ci95": [
+              2.725510285912532,
+              16.033184113352096
+            ]
+          }
+        }
+      },
+      "ssim_y": {
+        "overall": {
+          "images": 6,
+          "missing": 0,
+          "percent": 13.44379085750942,
+          "ci95": [
+            9.190047431622661,
+            19.720218381106864
+          ]
+        },
+        "classes": {
+          "photo": {
+            "images": 6,
+            "missing": 0,
+            "percent": 13.44379085750942,
+            "ci95": [
+              9.190047431622661,
+              19.720218381106864
+            ]
+          }
+        }
+      }
+    },
+    "aom2": {
+      "ssimulacra2": {
+        "overall": {
+          "images": 6,
+          "missing": 0,
+          "percent": 11.779063160904455,
+          "ci95": [
+            7.993075717140627,
+            16.757440228870774
+          ]
+        },
+        "classes": {
+          "photo": {
+            "images": 6,
+            "missing": 0,
+            "percent": 11.779063160904455,
+            "ci95": [
+              7.993075717140627,
+              16.757440228870774
+            ]
+          }
+        }
+      },
+      "neg_butteraugli": {
+        "overall": {
+          "images": 6,
+          "missing": 0,
+          "percent": 11.887450692128585,
+          "ci95": [
+            6.373473041325135,
+            19.828140459614517
+          ]
+        },
+        "classes": {
+          "photo": {
+            "images": 6,
+            "missing": 0,
+            "percent": 11.887450692128585,
+            "ci95": [
+              6.373473041325135,
+              19.828140459614517
+            ]
+          }
+        }
+      },
+      "ssim_y": {
+        "overall": {
+          "images": 6,
+          "missing": 0,
+          "percent": 12.920972428192732,
+          "ci95": [
+            8.972727003746945,
+            18.757741817902023
+          ]
+        },
+        "classes": {
+          "photo": {
+            "images": 6,
+            "missing": 0,
+            "percent": 12.920972428192732,
+            "ci95": [
+              8.972727003746945,
+              18.757741817902023
+            ]
+          }
+        }
+      }
+    }
+  }
+}

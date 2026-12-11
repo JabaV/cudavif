@@ -1,7 +1,6 @@
 // av1core: GPU deblocking + CDEF on the reconstruction, bit-exact with the decoder.
 // The kernels are thin wrappers around the shared host/device code in av1g/postfilter.h (CDEF: a 64x64 tile in
-// shared memory around av1g_cdef_filter), instantiated per bit depth (f.bitDepth: 8-bit planes, or uint16_t
-// planes at 10 bits).
+// shared memory around av1g_cdef_filter), instantiated per bit depth.
 #include "av1g/gpu_postfilter.h"
 
 #include <cuda_runtime.h>
@@ -177,7 +176,8 @@ extern "C" int av1g_gpu_deblock(const av1g_pf_frame *f, cudaStream_t stream) {
     const dim3 blk(32, 4);
     const dim3 grid((f->MiCols + 31) / 32, (f->MiRows + 3) / 4, f->mono ? 1 : 3);
     for (int pass = 0; pass < 2; pass++) {
-        if (f->bitDepth == 10) k_deblock<10><<<grid, blk, 0, stream>>>(*f, pass);
+        if (f->bitDepth == 12) k_deblock<12><<<grid, blk, 0, stream>>>(*f, pass);
+        else if (f->bitDepth == 10) k_deblock<10><<<grid, blk, 0, stream>>>(*f, pass);
         else k_deblock<8><<<grid, blk, 0, stream>>>(*f, pass);
         const cudaError_t e = cudaGetLastError();
         if (e != cudaSuccess) return (int)e;
@@ -188,7 +188,8 @@ extern "C" int av1g_gpu_deblock(const av1g_pf_frame *f, cudaStream_t stream) {
 extern "C" int av1g_gpu_cdef_dir(const av1g_pf_frame *f, cudaStream_t stream) {
     const dim3 blk(16, 8);
     const dim3 grid(((f->MiCols >> 1) + 15) / 16, ((f->MiRows >> 1) + 7) / 8);
-    if (f->bitDepth == 10) k_cdef_dir<10><<<grid, blk, 0, stream>>>(*f);
+    if (f->bitDepth == 12) k_cdef_dir<12><<<grid, blk, 0, stream>>>(*f);
+    else if (f->bitDepth == 10) k_cdef_dir<10><<<grid, blk, 0, stream>>>(*f);
     else k_cdef_dir<8><<<grid, blk, 0, stream>>>(*f);
     return (int)cudaGetLastError();
 }
@@ -201,7 +202,10 @@ extern "C" int av1g_gpu_cdef(const av1g_pf_frame *f, uint8_t *const d_out[3], co
     }
     const unsigned nsb = (unsigned)(f->sbCols * f->sbRows);
     const bool s444 = !f->mono && !f->ssx;
-    if (f->bitDepth == 10) {
+    if (f->bitDepth == 12) {
+        if (s444) k_cdef<12, 0><<<nsb, 256, 0, stream>>>(*f, o);
+        else k_cdef<12, 1><<<nsb, 256, 0, stream>>>(*f, o);
+    } else if (f->bitDepth == 10) {
         if (s444) k_cdef<10, 0><<<nsb, 256, 0, stream>>>(*f, o);
         else k_cdef<10, 1><<<nsb, 256, 0, stream>>>(*f, o);
     } else {

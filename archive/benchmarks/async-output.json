@@ -1,0 +1,649 @@
+{
+  "hardware": "GeForce RTX 5070 Ti",
+  "dimensions": [
+    720,
+    719
+  ],
+  "jobs": 512,
+  "source": "512 repetitions of one 8-bit YUV444 RAW image",
+  "requested_search_batch": 64,
+  "lossy": {
+    "qindex": 48,
+    "byte_threshold_mib": 128,
+    "runs": [
+      {
+        "version": "before",
+        "profile": false,
+        "pool": 256,
+        "files": 512,
+        "wall_s": 16.957407105946913,
+        "images_s": 30.193295283949578,
+        "file_size": 179599,
+        "hash": "ef76364bd21bedd5b92ab0abec37882047eb6e29cd90740e115b1f36d602478f",
+        "output_groups": [
+          256,
+          256
+        ]
+      },
+      {
+        "version": "after",
+        "profile": false,
+        "pool": 256,
+        "files": 512,
+        "wall_s": 16.017049005022272,
+        "images_s": 31.965938284852495,
+        "file_size": 179599,
+        "hash": "ef76364bd21bedd5b92ab0abec37882047eb6e29cd90740e115b1f36d602478f",
+        "output_groups": [
+          256,
+          256
+        ]
+      },
+      {
+        "version": "after",
+        "profile": false,
+        "pool": 512,
+        "files": 512,
+        "wall_s": 16.062609292916022,
+        "images_s": 31.875269494714267,
+        "file_size": 179599,
+        "hash": "ef76364bd21bedd5b92ab0abec37882047eb6e29cd90740e115b1f36d602478f",
+        "output_groups": [
+          512
+        ]
+      },
+      {
+        "version": "before",
+        "profile": false,
+        "pool": 512,
+        "files": 512,
+        "wall_s": 16.1778013369767,
+        "images_s": 31.648305559900166,
+        "file_size": 179599,
+        "hash": "ef76364bd21bedd5b92ab0abec37882047eb6e29cd90740e115b1f36d602478f",
+        "output_groups": [
+          512
+        ]
+      },
+      {
+        "version": "after",
+        "profile": false,
+        "pool": 256,
+        "files": 512,
+        "wall_s": 16.038160267053172,
+        "images_s": 31.92386105853986,
+        "file_size": 179599,
+        "hash": "ef76364bd21bedd5b92ab0abec37882047eb6e29cd90740e115b1f36d602478f",
+        "output_groups": [
+          256,
+          256
+        ]
+      },
+      {
+        "version": "before",
+        "profile": false,
+        "pool": 256,
+        "files": 512,
+        "wall_s": 16.120813332032412,
+        "images_s": 31.76018414546397,
+        "file_size": 179599,
+        "hash": "ef76364bd21bedd5b92ab0abec37882047eb6e29cd90740e115b1f36d602478f",
+        "output_groups": [
+          256,
+          256
+        ]
+      },
+      {
+        "version": "before",
+        "profile": true,
+        "pool": 256,
+        "files": 512,
+        "wall_s": 19.630785814020783,
+        "images_s": 26.0814826696503,
+        "file_size": 179599,
+        "hash": "ef76364bd21bedd5b92ab0abec37882047eb6e29cd90740e115b1f36d602478f",
+        "output_groups": [
+          256,
+          256
+        ],
+        "copied_ms": [
+          3.208266,
+          3.207339
+        ],
+        "copy_streams": [
+          13,
+          13
+        ],
+        "recon_streams": [
+          13,
+          19,
+          15,
+          18,
+          16,
+          21,
+          17,
+          20,
+          22
+        ],
+        "runtime_sync": [
+          [
+            "cudaStreamSynchronize_v3020",
+            283012776420876,
+            78,
+            13734.211475999999
+          ]
+        ],
+        "copy_overlap_kernel_ms": [
+          0,
+          0
+        ]
+      },
+      {
+        "version": "after",
+        "profile": true,
+        "pool": 256,
+        "files": 512,
+        "wall_s": 19.640554522979073,
+        "images_s": 26.068510407940355,
+        "file_size": 179599,
+        "hash": "ef76364bd21bedd5b92ab0abec37882047eb6e29cd90740e115b1f36d602478f",
+        "output_groups": [
+          256,
+          256
+        ],
+        "copied_ms": [
+          3.207467,
+          3.207818
+        ],
+        "copy_streams": [
+          14,
+          14
+        ],
+        "recon_streams": [
+          13,
+          16,
+          17,
+          18,
+          22,
+          19,
+          23,
+          20,
+          21
+        ],
+        "runtime_sync": [
+          [
+            "cudaEventSynchronize_v3020",
+            283022003890609,
+            1,
+            3.960772
+          ],
+          [
+            "cudaEventSynchronize_v3020",
+            283022003890816,
+            1,
+            3.857471
+          ],
+          [
+            "cudaStreamSynchronize_v3020",
+            283022003890226,
+            76,
+            13718.594513
+          ]
+        ],
+        "copy_overlap_kernel_ms": [
+          0,
+          0
+        ]
+      }
+    ],
+    "note": "Compared synchronous pooled DMA + host copy with copy-stream DMA directly into pinned writer buffers. Both builds used GPU entropy."
+  },
+  "lossless": {
+    "byte_threshold_mib": 512,
+    "first_runs": [
+      {
+        "pool": 0,
+        "images_s": 15.722527740621347,
+        "sha256": "1411d535d61140bbf72670136d65af63e1230cbfbdfef9de1297c77af094ea2e",
+        "pool_groups": [
+          0
+        ],
+        "search_batches": [
+          64
+        ]
+      },
+      {
+        "pool": 256,
+        "images_s": 79.08172753327652,
+        "sha256": "1411d535d61140bbf72670136d65af63e1230cbfbdfef9de1297c77af094ea2e",
+        "pool_groups": [
+          256
+        ],
+        "search_batches": [
+          10,
+          11,
+          53,
+          54,
+          64
+        ]
+      },
+      {
+        "pool": 512,
+        "images_s": 79.10692395320007,
+        "sha256": "1411d535d61140bbf72670136d65af63e1230cbfbdfef9de1297c77af094ea2e",
+        "pool_groups": [
+          512
+        ],
+        "search_batches": [
+          11,
+          53,
+          64
+        ]
+      }
+    ],
+    "runs_with_reusable_device_pages_in_budget": [
+      {
+        "pool": 256,
+        "images_s": 94.51913114192172,
+        "sha256": "1411d535d61140bbf72670136d65af63e1230cbfbdfef9de1297c77af094ea2e",
+        "pool_groups": [
+          256
+        ],
+        "search_batches": [
+          64
+        ]
+      },
+      {
+        "pool": 512,
+        "images_s": 92.81473612674374,
+        "sha256": "1411d535d61140bbf72670136d65af63e1230cbfbdfef9de1297c77af094ea2e",
+        "pool_groups": [
+          512
+        ],
+        "search_batches": [
+          64
+        ]
+      }
+    ],
+    "bit_exact_geometry_checks": [
+      {
+        "format": "444",
+        "depth": 8,
+        "width": 720,
+        "height": 719,
+        "alpha": false,
+        "sha256": "1411d535d61140bbf72670136d65af63e1230cbfbdfef9de1297c77af094ea2e"
+      },
+      {
+        "format": "444",
+        "depth": 10,
+        "width": 69,
+        "height": 65,
+        "alpha": true,
+        "sha256": "459697f529a771321fa026423258c3bc4ae54bf152ba6f951165297fec4d40fa"
+      },
+      {
+        "format": "420",
+        "depth": 8,
+        "width": 15,
+        "height": 23,
+        "alpha": true,
+        "sha256": "2a90fb5b3938d6bdb06817632e2a7a44098665933a21198d6cd695fb7c511790"
+      },
+      {
+        "format": "420",
+        "depth": 10,
+        "width": 129,
+        "height": 127,
+        "alpha": false,
+        "sha256": "794ecd4914aa7a51d2f86fd77e92acc3831c13b1b43fe0d68785222c826a7947"
+      },
+      {
+        "format": "400",
+        "depth": 8,
+        "width": 1,
+        "height": 1,
+        "alpha": false,
+        "sha256": "ffc2a6b401d84c39cd3eb0ffa589b42aad3df4ea619c70b6961d0e18fd4c2c50"
+      },
+      {
+        "format": "400",
+        "depth": 10,
+        "width": 4101,
+        "height": 19,
+        "alpha": false,
+        "sha256": "3f4ec49e94f4a31026362749067e64da4ba14a2d9fc12160e57a4d1c7951a8e9"
+      },
+      {
+        "format": "444",
+        "depth": 8,
+        "width": 4101,
+        "height": 71,
+        "alpha": true,
+        "sha256": "55f7df43208b43f2ca98157460176e9d6e6e084aa98da2fec2e1e468bbb1f7d1"
+      }
+    ],
+    "bit_exact_corpus": [
+      {
+        "image": "0c73e9f99274d223",
+        "alpha": false,
+        "output_sha256": "187147038bc751ab696bce7444664bd98a6eb00a4010d9c5c973dda8db1889de",
+        "encoded_bytes": 35628,
+        "source_pixels_sha256": "ded447629da296e7ac20f99b1b5cc38ac64efe73890e81ad487c22e3bf877b47"
+      },
+      {
+        "image": "0fc0957111f09e92",
+        "alpha": false,
+        "output_sha256": "4996a311b0382ea86a08f10282ac701052b9fbb629f2894299bdf308af3862d5",
+        "encoded_bytes": 34899,
+        "source_pixels_sha256": "c26e81df788c9f6d32249af5c222c9b7b14c0d14476bf7c92e535a78403582c8"
+      },
+      {
+        "image": "1dc7cfed5cffe875",
+        "alpha": false,
+        "output_sha256": "beed06415c863ebe1a69b3e37bfed8a18c3c6355cc69135f110742177123c14e",
+        "encoded_bytes": 56552,
+        "source_pixels_sha256": "0403897095d893e82c5c39a2e6de8fc7ec7c1141569ab715390659ef05b9ed31"
+      },
+      {
+        "image": "297c9d89ec86b1e9",
+        "alpha": false,
+        "output_sha256": "0b90487fd30ad04359cbfab4a8cc73532adb9f4025ee2ced6272b625d1c47a46",
+        "encoded_bytes": 29064,
+        "source_pixels_sha256": "325d60e4c05b9e0388a2e06d8361f090d4231df1b595bd417fa72b79c46b4e7e"
+      },
+      {
+        "image": "2cd2ae64c42b5ed7",
+        "alpha": false,
+        "output_sha256": "0e73b84d1bd11166e4585fb929656838fb9dcdcc09f329d1b3f2ed01f12e02ea",
+        "encoded_bytes": 38854,
+        "source_pixels_sha256": "16953da05a9d8146446d6ce696a3a7db7e562213e572b1ef3e5f05b85de1f9d3"
+      },
+      {
+        "image": "3dca313aaf8f0347",
+        "alpha": false,
+        "output_sha256": "95c4387a6b37d4f9ef41536cec776bc56ca5e6e3e8345afb7e028d2f74f93250",
+        "encoded_bytes": 47865,
+        "source_pixels_sha256": "5f2b3e444bfee1b639451c382646a4e96dec2094505a876f2c7ecc904ea78391"
+      },
+      {
+        "image": "45a1b8b9a5905d70",
+        "alpha": false,
+        "output_sha256": "eec7e8a37deb61b049c3f951ee0100d0f326657fc9b66dc5e6e8e6536b8a8fb9",
+        "encoded_bytes": 28431,
+        "source_pixels_sha256": "60be10582064d1b242d92b2634536cde4f6e44106e58eaae7ecc38ea03958c93"
+      },
+      {
+        "image": "4f24007b18d82e7b",
+        "alpha": false,
+        "output_sha256": "22fcb10d00b796246d15791f2ce35dd23518e5e423ebaca11459af3303bbbdd0",
+        "encoded_bytes": 47977,
+        "source_pixels_sha256": "ebdcd59a3e41d365df34d3fe1e13c9ecd09cf2e4d714fb30285d9609ecb59054"
+      },
+      {
+        "image": "63e2c41f873864a3",
+        "alpha": false,
+        "output_sha256": "f1ddb575cb7e6abdc44ba23ac60afa2f1297ccc1c5b4e6310e9154442cba7863",
+        "encoded_bytes": 52727,
+        "source_pixels_sha256": "9929f3b14f9e741c3c8e80db501bd853aba9d756813a169a740f8cf98892ad86"
+      },
+      {
+        "image": "711ab87f57d2b5c3",
+        "alpha": false,
+        "output_sha256": "c1347434e7c1aa331210bf827d43bdf903260e0e05d411126efa4a4790f2fecc",
+        "encoded_bytes": 51905,
+        "source_pixels_sha256": "081ff99366c746c238a009860d84d35c63ffbe1cbfd16218dc3a322e2441e830"
+      },
+      {
+        "image": "7dcc8888d013bc0c",
+        "alpha": false,
+        "output_sha256": "c87d40759de464a3b34dc074514082af314c871d628a38b11ae670d4174140cf",
+        "encoded_bytes": 39220,
+        "source_pixels_sha256": "79d951572939a54705095c7769851f65a3f2716720dce52b690f43ad66c710c8"
+      },
+      {
+        "image": "8b7fee1942ea8849",
+        "alpha": false,
+        "output_sha256": "dfc726f44c88eb5ba9dc2d91be57c7035b4d23ab78b3423611335ee8589323de",
+        "encoded_bytes": 26176,
+        "source_pixels_sha256": "177650eadec567a1a430480570b2676057e77dba70979cbc19165d9c21f7cbb3"
+      },
+      {
+        "image": "98224ef7ddddcbe3",
+        "alpha": false,
+        "output_sha256": "9370f8655ea49c475a9f0f52c795dcf936a8b68538bf7b367cae9cceed2dd5a7",
+        "encoded_bytes": 32549,
+        "source_pixels_sha256": "322155b70c9c844de58f572271a589336a61211ccceed5a589ea13cea10cd8bd"
+      },
+      {
+        "image": "9d9dba12241563e1",
+        "alpha": false,
+        "output_sha256": "4ac6229f9503d03c0db49050152dafb9a4816dc626b36a3418b66a2eca0793da",
+        "encoded_bytes": 46220,
+        "source_pixels_sha256": "5db96a3e9fe12c63d44363b3a4bc1851e5784bf775c80bdd34a097f91a3cbf30"
+      },
+      {
+        "image": "a36993d6c2942529",
+        "alpha": false,
+        "output_sha256": "1dab99a64552eda4c0df0a2636821badb383b3ba6194c7fc85b85a99a6844a05",
+        "encoded_bytes": 38591,
+        "source_pixels_sha256": "f781b7de5c5e94662e75e0f0115fdb0bba0b6263975e26cdfabdd7c2f9cd67f6"
+      },
+      {
+        "image": "aa3f4b874e730610",
+        "alpha": false,
+        "output_sha256": "4dd354f319a2663415efaa0ec4db9860194e84379ae0bad2030fba8bcdfcf16d",
+        "encoded_bytes": 29215,
+        "source_pixels_sha256": "a3d1550a040a090f7429af22e1444a745893fd3820d3a1dea16744a84bd13181"
+      },
+      {
+        "image": "b2dc8e2437e8803f",
+        "alpha": false,
+        "output_sha256": "f5ef884357d02fbcebdcfc7e1653c6c93cf7f7d48a0df322db00ef754f9888c7",
+        "encoded_bytes": 33900,
+        "source_pixels_sha256": "791f6703169e03fd0ff76f470040a1c65e895544c5e5c2a53d4e3928f365e628"
+      },
+      {
+        "image": "bd18b0390f876337",
+        "alpha": false,
+        "output_sha256": "a83f15d3c50c80d8deb49ceeb920888a8e886aed8caa8b816e6861c015ca1531",
+        "encoded_bytes": 32751,
+        "source_pixels_sha256": "38f4138d54e0a297deb6aebbb667ee0fec4a6fd78f82f970fe8040236e28ccdf"
+      },
+      {
+        "image": "c4c2bb0181ff7fb9",
+        "alpha": false,
+        "output_sha256": "2c01cc72fee875604739d9645fb1e1e583c86048af5b21d165d950b8cf5b010a",
+        "encoded_bytes": 34855,
+        "source_pixels_sha256": "bf6ef0aa403fc1946b7115dde835cfb858e9a0f4cee50508578649a0bd3c0787"
+      },
+      {
+        "image": "c9001781b6df3848",
+        "alpha": false,
+        "output_sha256": "d53f09d5159381f2d66dd0112ab8909800ae4a53af3e6d1f1c930bc0cf107dc8",
+        "encoded_bytes": 49197,
+        "source_pixels_sha256": "727da8d3c8de021e7582f2329bbdeeae9e548b4638830ba2c1092cc15e235e26"
+      },
+      {
+        "image": "d45ddbd7bdfcf3a1",
+        "alpha": false,
+        "output_sha256": "be7f6223f1189efbf5be22a82c0c7a4d0db360bc9f7db33af665568847750b01",
+        "encoded_bytes": 35021,
+        "source_pixels_sha256": "08fe1f891b2a2138b0f83c1153a301f469b3be45027621fc321d88f1fa2e6501"
+      },
+      {
+        "image": "e5ec5f52940abea0",
+        "alpha": false,
+        "output_sha256": "716797e4c69a93a27087799b3818764fafc0942208783acbe2f1f00e5b15519d",
+        "encoded_bytes": 46993,
+        "source_pixels_sha256": "3537672ff482b6f7f50d793211eda5493b31e1ae40475c8cc816f4d8947f26e6"
+      },
+      {
+        "image": "eeb7a856af68561f",
+        "alpha": false,
+        "output_sha256": "fa26acd366edf7dae2f323371bb9febc90b01209f1b261d8ee0587f3cb50d8b3",
+        "encoded_bytes": 35721,
+        "source_pixels_sha256": "b60951c48a90b3661673635d74389d07696827eee621207ae2753e8b5d7e2f72"
+      },
+      {
+        "image": "fa8c69f81c21faef",
+        "alpha": false,
+        "output_sha256": "fcfa3a915daeeb084c9c8862576cefcb4b985ea3c26e3db72f45cdb4612cb6f4",
+        "encoded_bytes": 42876,
+        "source_pixels_sha256": "d0e05bd70c998ad2e262ba47ed8ee5407d5d9f4678114f01ac03c633d82fe9ba"
+      },
+      {
+        "image": "illustration-03",
+        "alpha": false,
+        "output_sha256": "712c08678245135016a57a9bd26ec4ef300212e24c5ee17aa4e947cbfd58f9fd",
+        "encoded_bytes": 23504,
+        "source_pixels_sha256": "b0a62ff39e3f5ae7b428e3bf2aa1feee9b9d0031ba0267f42eb2142e3cebc1be"
+      },
+      {
+        "image": "illustration-07",
+        "alpha": false,
+        "output_sha256": "c3ade83409682ff066a213128de51fc08754236e3ae5dd966861437d0ae67aaf",
+        "encoded_bytes": 27287,
+        "source_pixels_sha256": "23cfd752a32f8d5ed4114886e77931d5dcc63731584b784d794f423c450be450"
+      },
+      {
+        "image": "illustration-11",
+        "alpha": false,
+        "output_sha256": "de8911dc45bbc355d340a58e873c4d098cd5ee7ac816164a3f3f03cc7c3502aa",
+        "encoded_bytes": 31424,
+        "source_pixels_sha256": "110297f9b0e0327c3aa251de0e8425cf0bd7d39857659613501d7a54a9568392"
+      },
+      {
+        "image": "lines-03",
+        "alpha": false,
+        "output_sha256": "b349615f2e0cf08e0f084a9ad6067b77e9537aba6c9985470870c7beb46fd99f",
+        "encoded_bytes": 67465,
+        "source_pixels_sha256": "fc50aa0955167ca661af15b38126e667b26de8ceeed56c7dd77b49d1f78f61b3"
+      },
+      {
+        "image": "lines-07",
+        "alpha": false,
+        "output_sha256": "d39319e42d59cc2c20ac6fb664a0e2ff2e2fb60aa8f30c441cc714b64b640ebd",
+        "encoded_bytes": 65487,
+        "source_pixels_sha256": "9dc0c2779c98e7de6875fee2c03a473add54ade1a2c070837988785639b1072b"
+      },
+      {
+        "image": "lines-11",
+        "alpha": false,
+        "output_sha256": "a20718cade9a47d1eb754ba7936c8e601a3f31e526a7ac63cf2af5a06df8cb07",
+        "encoded_bytes": 67140,
+        "source_pixels_sha256": "2fb6da13f3f31026af3c33adf66181c1f4a638b80359bdb7e90eb3df45fb4857"
+      },
+      {
+        "image": "gradient-03",
+        "alpha": false,
+        "output_sha256": "fccc05ac3a7e8a940526f75e600ce07f998bbcb968a15104f626d058800e8608",
+        "encoded_bytes": 15155,
+        "source_pixels_sha256": "53f22791af1e96e4fed27f4c6d2ce2350061d9186774e7af063530a8fe13a659"
+      },
+      {
+        "image": "gradient-07",
+        "alpha": false,
+        "output_sha256": "e4eb6375abd8f799dd8fecc85bf9372d415c18f000e0ba13193f454ab3af97cd",
+        "encoded_bytes": 15302,
+        "source_pixels_sha256": "b3ba7ba4148d455a69a8b4a688fe17742e97efb784e527846f9b5da21e078907"
+      },
+      {
+        "image": "gradient-11",
+        "alpha": false,
+        "output_sha256": "c6753f1ecffd3e0105263ae88fb37a61e6cbf624fd9d587da595e8bf73bc0f04",
+        "encoded_bytes": 15504,
+        "source_pixels_sha256": "9a5c804c5d8cbe595c8ef86b8686524a89761bb0c740c17fcbb20a0edbb921f1"
+      },
+      {
+        "image": "texture-03",
+        "alpha": false,
+        "output_sha256": "333e81766b9c7fc0a043edcbefe48b8c1fab4329146ecd945f3d2e7103775799",
+        "encoded_bytes": 57578,
+        "source_pixels_sha256": "aa7de2d82c7946fe30dcad11fb9270f8642ff9ef4ee5b401eb65b06ff822f789"
+      },
+      {
+        "image": "texture-07",
+        "alpha": false,
+        "output_sha256": "9fb7d4140ca95da4ae3f05908d3500c65366b20228c862d0a95115158043d45b",
+        "encoded_bytes": 56696,
+        "source_pixels_sha256": "cc9826c309c179a154404b875f6e8deca064ae173a58929375e47290eecec1f8"
+      },
+      {
+        "image": "texture-11",
+        "alpha": false,
+        "output_sha256": "e1d4203ab0a0abd3edd1f31484212377d386d030652bcd04b7c8ec620f788dd0",
+        "encoded_bytes": 58401,
+        "source_pixels_sha256": "ce6df705e84ae5af0b085a3d4e69a08f5cd85910573d6c19ba767c54ce7f50c5"
+      },
+      {
+        "image": "noise-03",
+        "alpha": false,
+        "output_sha256": "dac1196e47c90add4ae885def2fd7f035d9a235268789fa50412049bb656671b",
+        "encoded_bytes": 73263,
+        "source_pixels_sha256": "2222f16690271c7419cc56c1f243d9ad5836592092bf28dda90e7c9051d609b3"
+      },
+      {
+        "image": "noise-07",
+        "alpha": false,
+        "output_sha256": "8e5def41d495628ebc6a16585199dbb9b02404ab24ab94212c5b26c9b916590b",
+        "encoded_bytes": 72270,
+        "source_pixels_sha256": "a204e22bdb68fe7779b6d52f6fa7fd677bd0d6298309bb7af62e99a95f8be444"
+      },
+      {
+        "image": "noise-11",
+        "alpha": false,
+        "output_sha256": "b80c9dc3e4d77bc64f64561e64bbffa1513f6b653f5d793d41c259b4c1c3db6b",
+        "encoded_bytes": 74116,
+        "source_pixels_sha256": "7832ad785cc5ffc0e9c5ec9cf2f64110ac23fd61355a609b86ec695222503ffa"
+      },
+      {
+        "image": "wikipe-tan-head",
+        "alpha": false,
+        "output_sha256": "ca6fdf77f5a1395903bc2c57e7c4f5f72bb05110cc6fc0e1f52bf4215858e194",
+        "encoded_bytes": 51755,
+        "source_pixels_sha256": "99fbde1bbe509f7d3effb976756edbbefd8c687ebe36ba9c2617f4b4e589bcf7"
+      },
+      {
+        "image": "moe-manga-lady",
+        "alpha": false,
+        "output_sha256": "7260d78d7716672f5fa36e25261dc7e5a736411e335327e95d408bf66548cf16",
+        "encoded_bytes": 42074,
+        "source_pixels_sha256": "2147923665f37351fe9253a62c9c30f07bdc683ff30264396030721864f6d09f"
+      },
+      {
+        "image": "afro-wikipe-tan",
+        "alpha": false,
+        "output_sha256": "77c7a9a4b5319ad4dbec831a711a9aec814f0a31527057a2700dffbb59547eb3",
+        "encoded_bytes": 12532,
+        "source_pixels_sha256": "d6628255a72c9c3df61465e4554487e8057c951c1e222ee3a54f81b3451b4920"
+      },
+      {
+        "image": "wikipe-tan-head",
+        "alpha": true,
+        "output_sha256": "d1a748890f6d480bea3389a59b858ebd29cda92458914c3e332c2d89d9f472c6",
+        "encoded_bytes": 74197,
+        "source_pixels_sha256": "4e88f413c68324c7a68f572188e43fc8f966b8b00dba360393432e8b8287b563"
+      },
+      {
+        "image": "moe-manga-lady",
+        "alpha": true,
+        "output_sha256": "442ce42a3f26767ee8a7fd3a9c188cf3987b51463b198f289de7ea1b932d923b",
+        "encoded_bytes": 1542115,
+        "source_pixels_sha256": "55fc21548396fb0c31429f4731a8da4fb27a940fae207a721eddc33afb878947"
+      },
+      {
+        "image": "afro-wikipe-tan",
+        "alpha": true,
+        "output_sha256": "5d95075f35aa9250c9fa2b6b2466f69234190b1889cf804bea119d23796b2d83",
+        "encoded_bytes": 153831,
+        "source_pixels_sha256": "f8f9c961405158cce9c73abfc3b14a3f5f91110b44b9a85dc551dfd4b6102462"
+      }
+    ],
+    "decoders": [
+      "libaom",
+      "dav1d"
+    ],
+    "note": "Pool 0 is the baseline with CPU entropy. Pooled builds use GPU entropy and inverse WHT verification."
+  }
+}

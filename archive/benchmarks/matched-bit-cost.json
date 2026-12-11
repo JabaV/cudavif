@@ -1,0 +1,2792 @@
+{
+  "method": "Frozen CUDA two-tree samples and bracketing libaom speed 0 reference samples from spatial-rd. All byte categories are interpolated with the same linear fraction of SSIMULACRA2, then added. Reported differences are diagnostic at one quality per image.",
+  "summary": {
+    "images": 6,
+    "extra_bytes": 38175.867561833205,
+    "relative_bytes": 5.234359746938721,
+    "extra_coeff_bytes": 14354.475814983602,
+    "reference_coeff_bytes": 677238.7429350164,
+    "reference_total_bytes": 729332.1324381668,
+    "picture_median_percent": 4.838494496961624,
+    "extra_coeff_percent_of_total_delta": 37.60091579250622,
+    "extra_by_category": {
+      "coeff_remaining": 10957.517886585869,
+      "partition": 1407.4009627973364,
+      "angle": 3899.122308204054,
+      "intra_luma": 9061.598240714151,
+      "tx_depth": -903.1050701020063,
+      "header_and_filter_symbols": -645.4950782679985,
+      "intra_uv": 10648.301284134597,
+      "coeff_escape": -4020.708421538019,
+      "coeff_ring_2d": 6620.239221113905,
+      "avif_container": 0.0,
+      "tx_type": 346.2435224926228,
+      "coeff_ring_1d": 797.4271288218479,
+      "remaining_payload": 7.325576876843531
+    },
+    "extra_coeff_by_plane": {
+      "Y": 6635.676305194902,
+      "U": 3480.935686022258,
+      "V": 4237.863823766436
+    },
+    "symbols": {
+      "read_cdef": {
+        "cuda_events": 1200,
+        "aom_events": 1200.0,
+        "cuda_bytes": 425.5625,
+        "aom_bytes": 366.47555899742326,
+        "count_effect_bytes": 0.0,
+        "price_effect_bytes": 59.08694100257679,
+        "delta_bytes": 59.08694100257678
+      },
+      "read_wiener_filter": {
+        "cuda_events": 0,
+        "aom_events": 3074.5315751712415,
+        "cuda_bytes": 0.0,
+        "aom_bytes": 662.2084985870482,
+        "count_effect_bytes": -662.2084985870482,
+        "price_effect_bytes": 0.0,
+        "delta_bytes": -662.2084985870482
+      },
+      "read_partition": {
+        "cuda_events": 46990,
+        "aom_events": 27537.07257681952,
+        "cuda_bytes": 6884.03125,
+        "aom_bytes": 5476.630287202664,
+        "count_effect_bytes": 2724.2426943222704,
+        "price_effect_bytes": -1316.8417315249349,
+        "delta_bytes": 1407.4009627973364
+      },
+      "read_coeffs_txb": {
+        "cuda_events": 1893562,
+        "aom_events": 1832882.2906972917,
+        "cuda_bytes": 233253.296875,
+        "aom_bytes": 222295.77898841415,
+        "count_effect_bytes": 7496.664483674123,
+        "price_effect_bytes": 3460.853402911734,
+        "delta_bytes": 10957.517886585869
+      },
+      "read_filter_intra_mode_info": {
+        "cuda_events": 31602,
+        "aom_events": 18705.182952758576,
+        "cuda_bytes": 5276.578125,
+        "aom_bytes": 2339.507461136659,
+        "count_effect_bytes": 1806.4967436659756,
+        "price_effect_bytes": 1130.5739201973656,
+        "delta_bytes": 2937.070663863341
+      },
+      "av1_read_tx_type": {
+        "cuda_events": 52275,
+        "aom_events": 63794.50979408718,
+        "cuda_bytes": 11077.765625,
+        "aom_bytes": 10731.522102507377,
+        "count_effect_bytes": -2508.8898688429636,
+        "price_effect_bytes": 2855.1333913355866,
+        "delta_bytes": 346.24352249262256
+      },
+      "read_delta_qindex": {
+        "cuda_events": 2591,
+        "aom_events": 2737.6328578283974,
+        "cuda_bytes": 579.234375,
+        "aom_bytes": 624.3609787200985,
+        "count_effect_bytes": -31.845436652295017,
+        "price_effect_bytes": -13.281167067803477,
+        "delta_bytes": -45.12660372009847
+      },
+      "read_skip_txfm": {
+        "cuda_events": 50024,
+        "aom_events": 32996.61809332659,
+        "cuda_bytes": 394.390625,
+        "aom_bytes": 2.5949215348636723,
+        "count_effect_bytes": 45.35241275314662,
+        "price_effect_bytes": 346.4432907119898,
+        "delta_bytes": 391.7957034651363
+      },
+      "read_golomb": {
+        "cuda_events": 95990,
+        "aom_events": 128175.96001436954,
+        "cuda_bytes": 11991.796875,
+        "aom_bytes": 16012.505296538018,
+        "count_effect_bytes": -4020.8103485179167,
+        "price_effect_bytes": 0.10192697989758641,
+        "delta_bytes": -4020.7084215380196
+      },
+      "read_angle_delta": {
+        "cuda_events": 31579,
+        "aom_events": 19791.20229735699,
+        "cuda_bytes": 9663.953125,
+        "aom_bytes": 5764.830816795946,
+        "count_effect_bytes": 3181.793660770476,
+        "price_effect_bytes": 717.3286474335788,
+        "delta_bytes": 3899.122308204054
+      },
+      "loop_restoration_read_sb_coeffs": {
+        "cuda_events": 0,
+        "aom_events": 465.08134723271957,
+        "cuda_bytes": 0.0,
+        "aom_bytes": 49.88587767648565,
+        "count_effect_bytes": -49.88587767648565,
+        "price_effect_bytes": 0.0,
+        "delta_bytes": -49.88587767648565
+      },
+      "read_coeffs_reverse_2d": {
+        "cuda_events": 2540421,
+        "aom_events": 2421523.2338482393,
+        "cuda_bytes": 399865.53125,
+        "aom_bytes": 393245.2920288861,
+        "count_effect_bytes": 9080.807369902199,
+        "price_effect_bytes": -2460.5681487883003,
+        "delta_bytes": 6620.239221113905
+      },
+      "cfl:alpha_v": {
+        "cuda_events": 3009,
+        "aom_events": 1788.772478335874,
+        "cuda_bytes": 697.390625,
+        "aom_bytes": 383.57095875582405,
+        "count_effect_bytes": 251.19690053837365,
+        "price_effect_bytes": 62.6227657058023,
+        "delta_bytes": 313.8196662441759
+      },
+      "read_intra_mode_uv": {
+        "cuda_events": 50024,
+        "aom_events": 32996.61809332659,
+        "cuda_bytes": 18636.65625,
+        "aom_bytes": 9691.59158773909,
+        "count_effect_bytes": 5169.181367241279,
+        "price_effect_bytes": 3775.88329501963,
+        "delta_bytes": 8945.06466226091
+      },
+      "read_selected_tx_size": {
+        "cuda_events": 45372,
+        "aom_events": 32384.946442598222,
+        "cuda_bytes": 1949.984375,
+        "aom_bytes": 2853.089445102006,
+        "count_effect_bytes": 700.1728259086751,
+        "price_effect_bytes": -1603.277896010681,
+        "delta_bytes": -903.1050701020063
+      },
+      "cfl:signs": {
+        "cuda_events": 5583,
+        "aom_events": 2546.115832490121,
+        "cuda_bytes": 1673.890625,
+        "aom_bytes": 753.1702026750942,
+        "count_effect_bytes": 900.6062192733217,
+        "price_effect_bytes": 20.11420305158401,
+        "delta_bytes": 920.7204223249059
+      },
+      "read_coeffs_reverse": {
+        "cuda_events": 240112,
+        "aom_events": 249782.1086481755,
+        "cuda_bytes": 46482.59375,
+        "aom_bytes": 45685.166621178156,
+        "count_effect_bytes": -2186.0771841691967,
+        "price_effect_bytes": 2983.5043129910446,
+        "delta_bytes": 797.4271288218479
+      },
+      "read_intra_mode": {
+        "cuda_events": 50024,
+        "aom_events": 32996.61809332659,
+        "cuda_bytes": 16030.359375,
+        "aom_bytes": 9905.83179814919,
+        "count_effect_bytes": 4878.383883943702,
+        "price_effect_bytes": 1246.1436929071078,
+        "delta_bytes": 6124.527576850811
+      },
+      "cfl:alpha_u": {
+        "cuda_events": 4422,
+        "aom_events": 1669.4744236783133,
+        "cuda_bytes": 784.890625,
+        "aom_bytes": 316.1940916953939,
+        "count_effect_bytes": 432.54211314006284,
+        "price_effect_bytes": 36.15442016454318,
+        "delta_bytes": 468.69653330460596
+      },
+      "read_sgrproj_filter": {
+        "cuda_events": 0,
+        "aom_events": 1037.248651629637,
+        "cuda_bytes": 0.0,
+        "aom_bytes": 339.15674275207925,
+        "count_effect_bytes": -339.15674275207925,
+        "price_effect_bytes": 0.0,
+        "delta_bytes": -339.15674275207925
+      }
+    }
+  },
+  "pictures": [
+    {
+      "image": "0c73e9f99274d223",
+      "width": 1024,
+      "height": 768,
+      "high_weight": 0.7423242849292437,
+      "cuda_ssimulacra2": 89.92968067,
+      "aom_cq": [
+        20,
+        16
+      ],
+      "cases": {
+        "cuda": {
+          "payload_bytes": 75970,
+          "obu_sha256": "beea3650990f6083dc58d2410fd2ab296904afecd07259eff0e7d2dc8f058452",
+          "by_category": {
+            "coeff_ring_2d": 34464.703125,
+            "coeff_ring_1d": 5656.5625,
+            "coeff_escape": 1755.890625,
+            "coeff_remaining": 24780.65625,
+            "tx_type": 984.71875,
+            "tx_depth": 218.890625,
+            "partition": 967.4375,
+            "intra_luma": 2805.625,
+            "intra_uv": 3023.21875,
+            "angle": 1008.953125,
+            "header_and_filter_symbols": 267.140625,
+            "remaining_payload": 36.203125,
+            "avif_container": 271
+          },
+          "by_plane": {
+            "Y": {
+              "coeff_bytes": 51118.390625,
+              "txb": 7054,
+              "nonempty_txb": 6825,
+              "eob_positions": 152292,
+              "type_bytes": 984.71875
+            },
+            "U": {
+              "coeff_bytes": 6765.40625,
+              "txb": 6610,
+              "nonempty_txb": 4753,
+              "eob_positions": 15529,
+              "type_bytes": 0.0
+            },
+            "V": {
+              "coeff_bytes": 8774.015625,
+              "txb": 6610,
+              "nonempty_txb": 5344,
+              "eob_positions": 19841,
+              "type_bytes": 0.0
+            }
+          },
+          "samples": {
+            "read_partition": 6340,
+            "read_skip_txfm": 6630,
+            "read_cdef": 192,
+            "read_delta_qindex": 453,
+            "read_intra_mode": 6630,
+            "read_angle_delta": 3644,
+            "read_intra_mode_uv": 6630,
+            "read_selected_tx_size": 6598,
+            "read_coeffs_txb": 193260,
+            "read_coeffs_reverse_2d": 198032,
+            "read_coeffs_reverse": 28704,
+            "read_golomb": 14053,
+            "av1_read_tx_type": 6642,
+            "read_filter_intra_mode_info": 4482,
+            "cfl:signs": 963,
+            "cfl:alpha_v": 544,
+            "cfl:alpha_u": 724
+          }
+        },
+        "aom_lo": {
+          "payload_bytes": 59225,
+          "obu_sha256": "5e9359dc389d90da9f3c683c76e50966e1e537a46e797bbac264ee5f48135ae0",
+          "by_category": {
+            "coeff_ring_2d": 29136.390625,
+            "coeff_ring_1d": 4810.21875,
+            "coeff_escape": 1147.078125,
+            "coeff_remaining": 20512.46875,
+            "tx_type": 699.6875,
+            "tx_depth": 319.015625,
+            "partition": 499.484375,
+            "intra_luma": 1004.796875,
+            "intra_uv": 528.890625,
+            "angle": 320.328125,
+            "header_and_filter_symbols": 215.5,
+            "remaining_payload": 31.140625,
+            "avif_container": 271
+          },
+          "by_plane": {
+            "Y": {
+              "coeff_bytes": 43526.0625,
+              "txb": 7320,
+              "nonempty_txb": 7101,
+              "eob_positions": 135283,
+              "type_bytes": 699.6875
+            },
+            "U": {
+              "coeff_bytes": 5223.84375,
+              "txb": 3243,
+              "nonempty_txb": 2437,
+              "eob_positions": 12139,
+              "type_bytes": 0.0
+            },
+            "V": {
+              "coeff_bytes": 6856.25,
+              "txb": 3243,
+              "nonempty_txb": 2712,
+              "eob_positions": 14974,
+              "type_bytes": 0.0
+            }
+          },
+          "samples": {
+            "loop_restoration_read_sb_coeffs": 36,
+            "read_sgrproj_filter": 84,
+            "read_wiener_filter": 225,
+            "read_partition": 2992,
+            "read_skip_txfm": 3231,
+            "read_cdef": 192,
+            "read_delta_qindex": 393,
+            "read_intra_mode": 3231,
+            "read_intra_mode_uv": 3231,
+            "read_filter_intra_mode_info": 2109,
+            "read_selected_tx_size": 3231,
+            "read_coeffs_txb": 161231,
+            "read_coeffs_reverse_2d": 165983,
+            "read_coeffs_reverse": 25023,
+            "read_golomb": 9185,
+            "read_angle_delta": 1150,
+            "av1_read_tx_type": 6947,
+            "cfl:signs": 79,
+            "cfl:alpha_u": 42,
+            "cfl:alpha_v": 62
+          }
+        },
+        "aom_hi": {
+          "payload_bytes": 67170,
+          "obu_sha256": "d7f6fa8a40761878bf44758995f95ef6f9569eea6d8d577564075bab71c4c8bf",
+          "by_category": {
+            "coeff_ring_2d": 32770.3125,
+            "coeff_ring_1d": 5971.59375,
+            "coeff_escape": 1665.28125,
+            "coeff_remaining": 23890.078125,
+            "tx_type": 435.453125,
+            "tx_depth": 232.546875,
+            "partition": 412.3125,
+            "intra_luma": 748.421875,
+            "intra_uv": 530.203125,
+            "angle": 260.0,
+            "header_and_filter_symbols": 221.78125,
+            "remaining_payload": 32.015625,
+            "avif_container": 271
+          },
+          "by_plane": {
+            "Y": {
+              "coeff_bytes": 51603.953125,
+              "txb": 10269,
+              "nonempty_txb": 9850,
+              "eob_positions": 142620,
+              "type_bytes": 435.453125
+            },
+            "U": {
+              "coeff_bytes": 5496.90625,
+              "txb": 3483,
+              "nonempty_txb": 2606,
+              "eob_positions": 11848,
+              "type_bytes": 0.0
+            },
+            "V": {
+              "coeff_bytes": 7196.40625,
+              "txb": 3483,
+              "nonempty_txb": 2907,
+              "eob_positions": 14649,
+              "type_bytes": 0.0
+            }
+          },
+          "samples": {
+            "loop_restoration_read_sb_coeffs": 36,
+            "read_sgrproj_filter": 9,
+            "read_wiener_filter": 243,
+            "read_partition": 3724,
+            "read_skip_txfm": 3479,
+            "read_cdef": 192,
+            "read_delta_qindex": 479,
+            "read_intra_mode": 3479,
+            "read_intra_mode_uv": 3479,
+            "read_angle_delta": 1162,
+            "read_selected_tx_size": 3479,
+            "read_coeffs_txb": 187946,
+            "read_coeffs_reverse_2d": 177536,
+            "read_coeffs_reverse": 31830,
+            "read_golomb": 13331,
+            "av1_read_tx_type": 9812,
+            "cfl:signs": 95,
+            "cfl:alpha_u": 65,
+            "cfl:alpha_v": 74,
+            "read_filter_intra_mode_info": 2530
+          }
+        }
+      },
+      "reference_bytes": 65393.76644376284,
+      "reference_by_plane": {
+        "Y": {
+          "txb": 9509.11431625634,
+          "eob_positions": 140729.43327852586,
+          "coeff_bytes": 49522.47688193977,
+          "type_bytes": 503.5399065243994,
+          "nonempty_txb": 9141.649459270491
+        },
+        "U": {
+          "txb": 3421.1578283830186,
+          "eob_positions": 11922.98363308559,
+          "coeff_bytes": 5426.544675053492,
+          "type_bytes": 0.0,
+          "nonempty_txb": 2562.452804153042
+        },
+        "V": {
+          "txb": 3421.1578283830186,
+          "eob_positions": 14732.744607397997,
+          "coeff_bytes": 7108.756245045463,
+          "type_bytes": 0.0,
+          "nonempty_txb": 2856.7532355612025
+        }
+      },
+      "delta_bytes": 10847.233556237157,
+      "delta_category": {
+        "coeff_remaining": 1760.9060359328141,
+        "partition": 532.6629247753165,
+        "angle": 733.408032251747,
+        "intra_luma": 1991.1415135487348,
+        "tx_depth": -35.93714698752444,
+        "header_and_filter_symbols": 46.97790058528818,
+        "intra_uv": 2493.3538243760304,
+        "coeff_escape": 224.13773578627547,
+        "coeff_ring_2d": 2630.7640426518883,
+        "avif_container": 0.0,
+        "tx_type": 481.1788434756006,
+        "coeff_ring_1d": -15.773116409700378,
+        "remaining_payload": 4.41296625068691
+      },
+      "delta_coeff_plane": {
+        "Y": 1595.9137430602277,
+        "U": 1338.861574946508,
+        "V": 1665.2593799545366
+      },
+      "symbols": {
+        "read_cdef": {
+          "cuda_events": 192,
+          "aom_events": 192.0,
+          "cuda_bytes": 71.984375,
+          "aom_bytes": 47.90672973219192,
+          "count_effect_bytes": 0.0,
+          "price_effect_bytes": 24.077645267808087,
+          "delta_bytes": 24.07764526780808
+        },
+        "read_wiener_filter": {
+          "cuda_events": 0,
+          "aom_events": 238.36183712872636,
+          "cuda_bytes": 0.0,
+          "aom_bytes": 53.715835933206804,
+          "count_effect_bytes": -53.715835933206804,
+          "price_effect_bytes": 0.0,
+          "delta_bytes": -53.715835933206804
+        },
+        "read_partition": {
+          "cuda_events": 6340,
+          "aom_events": 3535.381376568206,
+          "cuda_bytes": 967.4375,
+          "aom_bytes": 434.77457522468353,
+          "count_effect_bytes": 386.43548665833384,
+          "price_effect_bytes": 146.22743811698263,
+          "delta_bytes": 532.6629247753165
+        },
+        "read_coeffs_txb": {
+          "cuda_events": 193260,
+          "aom_events": 181062.19327188472,
+          "cuda_bytes": 24780.65625,
+          "aom_bytes": 23019.750214067186,
+          "count_effect_bytes": 1557.426330706981,
+          "price_effect_bytes": 203.47970522583174,
+          "delta_bytes": 1760.9060359328141
+        },
+        "read_filter_intra_mode_info": {
+          "cuda_events": 4482,
+          "aom_events": 2421.5185239552115,
+          "cuda_bytes": 736.734375,
+          "aom_bytes": 127.01385062776953,
+          "count_effect_bytes": 223.3854550682368,
+          "price_effect_bytes": 386.33506930399375,
+          "delta_bytes": 609.7205243722304
+        },
+        "av1_read_tx_type": {
+          "cuda_events": 6642,
+          "aom_events": 9073.759076322283,
+          "cuda_bytes": 984.71875,
+          "aom_bytes": 503.5399065243994,
+          "count_effect_bytes": -247.73599140204038,
+          "price_effect_bytes": 728.914834877641,
+          "delta_bytes": 481.1788434756006
+        },
+        "read_delta_qindex": {
+          "cuda_events": 453,
+          "aom_events": 456.83988850391495,
+          "cuda_bytes": 104.03125,
+          "aom_bytes": 106.39034355062495,
+          "count_effect_bytes": -0.8880371464428358,
+          "price_effect_bytes": -1.4710564041821188,
+          "delta_bytes": -2.359093550624948
+        },
+        "read_skip_txfm": {
+          "cuda_events": 6630,
+          "aom_events": 3415.0964226624524,
+          "cuda_bytes": 91.125,
+          "aom_bytes": 0.3785464508560583,
+          "count_effect_bytes": 22.2715482071961,
+          "price_effect_bytes": 68.47490534194785,
+          "delta_bytes": 90.74645354914394
+        },
+        "read_golomb": {
+          "cuda_events": 14053,
+          "aom_events": 12262.676485316644,
+          "cuda_bytes": 1755.890625,
+          "aom_bytes": 1531.7528892137245,
+          "count_effect_bytes": 223.6646995834545,
+          "price_effect_bytes": 0.47303620282090497,
+          "delta_bytes": 224.13773578627547
+        },
+        "read_angle_delta": {
+          "cuda_events": 3644,
+          "aom_events": 1158.907891419151,
+          "cuda_bytes": 1008.953125,
+          "aom_bytes": 275.54509274825296,
+          "count_effect_bytes": 639.4681014454204,
+          "price_effect_bytes": 93.93993080632667,
+          "delta_bytes": 733.408032251747
+        },
+        "loop_restoration_read_sb_coeffs": {
+          "cuda_events": 0,
+          "aom_events": 36.0,
+          "cuda_bytes": 0.0,
+          "aom_bytes": 2.462239911646523,
+          "count_effect_bytes": -2.462239911646523,
+          "price_effect_bytes": 0.0,
+          "delta_bytes": -2.462239911646523
+        },
+        "read_coeffs_reverse_2d": {
+          "cuda_events": 198032,
+          "aom_events": 174559.07246378757,
+          "cuda_bytes": 34464.703125,
+          "aom_bytes": 31833.93908234811,
+          "count_effect_bytes": 4182.9196354950445,
+          "price_effect_bytes": -1552.1555928431583,
+          "delta_bytes": 2630.7640426518883
+        },
+        "cfl:alpha_v": {
+          "cuda_events": 544,
+          "aom_events": 70.90789141915093,
+          "cuda_bytes": 104.65625,
+          "aom_bytes": 9.902497386810508,
+          "count_effect_bytes": 78.54175341192293,
+          "price_effect_bytes": 16.211999201266565,
+          "delta_bytes": 94.75375261318949
+        },
+        "read_intra_mode_uv": {
+          "cuda_events": 6630,
+          "aom_events": 3415.0964226624524,
+          "cuda_bytes": 2514.796875,
+          "aom_bytes": 480.9504210352985,
+          "count_effect_bytes": 836.0942074927115,
+          "price_effect_bytes": 1197.7522464719902,
+          "delta_bytes": 2033.8464539647016
+        },
+        "read_selected_tx_size": {
+          "cuda_events": 6598,
+          "aom_events": 3415.0964226624524,
+          "cuda_bytes": 218.890625,
+          "aom_bytes": 254.82777198752444,
+          "count_effect_bytes": 171.54788894927364,
+          "price_effect_bytes": -207.48503593679808,
+          "delta_bytes": -35.93714698752444
+        },
+        "cfl:signs": {
+          "cuda_events": 963,
+          "aom_events": 90.8771885588679,
+          "cuda_bytes": 296.828125,
+          "aom_bytes": 31.302475194673853,
+          "count_effect_bytes": 284.6089241963615,
+          "price_effect_bytes": -19.083274391035392,
+          "delta_bytes": 265.52564980532617
+        },
+        "read_coeffs_reverse": {
+          "cuda_events": 28704,
+          "aom_events": 30076.001407513362,
+          "cuda_bytes": 5656.5625,
+          "aom_bytes": 5672.3356164097,
+          "count_effect_bytes": -264.5667102300558,
+          "price_effect_bytes": 248.7935938203558,
+          "delta_bytes": -15.773116409700378
+        },
+        "read_intra_mode": {
+          "cuda_events": 6630,
+          "aom_events": 3415.0964226624524,
+          "cuda_bytes": 2068.890625,
+          "aom_bytes": 687.4696358234955,
+          "count_effect_bytes": 825.1902121618645,
+          "price_effect_bytes": 556.23077701464,
+          "delta_bytes": 1381.4209891765045
+        },
+        "cfl:alpha_u": {
+          "cuda_events": 724,
+          "aom_events": 59.07345855337261,
+          "cuda_bytes": 106.9375,
+          "aom_bytes": 7.70953200718676,
+          "count_effect_bytes": 92.49502995627779,
+          "price_effect_bytes": 6.732938036535455,
+          "delta_bytes": 99.22796799281323
+        },
+        "read_sgrproj_filter": {
+          "cuda_events": 0,
+          "aom_events": 28.32567863030672,
+          "cuda_bytes": 0.0,
+          "aom_bytes": 9.309028836185547,
+          "count_effect_bytes": -9.309028836185547,
+          "price_effect_bytes": 0.0,
+          "delta_bytes": -9.309028836185547
+        }
+      }
+    },
+    {
+      "image": "2cd2ae64c42b5ed7",
+      "width": 1024,
+      "height": 768,
+      "high_weight": 0.47063770237472874,
+      "cuda_ssimulacra2": 88.77118238,
+      "aom_cq": [
+        16,
+        12
+      ],
+      "cases": {
+        "cuda": {
+          "payload_bytes": 152224,
+          "obu_sha256": "0a5e294739fec00b04883eda0c24d9ae3a4775684737ee43494b17c930debfe6",
+          "by_category": {
+            "coeff_ring_2d": 82331.828125,
+            "coeff_ring_1d": 8009.953125,
+            "coeff_escape": 1437.078125,
+            "coeff_remaining": 46519.25,
+            "tx_type": 2488.71875,
+            "tx_depth": 474.9375,
+            "partition": 1302.046875,
+            "intra_luma": 3447.046875,
+            "intra_uv": 3476.75,
+            "angle": 2463.53125,
+            "header_and_filter_symbols": 235.765625,
+            "remaining_payload": 37.09375,
+            "avif_container": 271
+          },
+          "by_plane": {
+            "Y": {
+              "coeff_bytes": 121585.09375,
+              "txb": 11742,
+              "nonempty_txb": 11217,
+              "eob_positions": 422873,
+              "type_bytes": 2488.71875
+            },
+            "U": {
+              "coeff_bytes": 10491.34375,
+              "txb": 9917,
+              "nonempty_txb": 8042,
+              "eob_positions": 30025,
+              "type_bytes": 0.0
+            },
+            "V": {
+              "coeff_bytes": 6221.671875,
+              "txb": 9917,
+              "nonempty_txb": 6755,
+              "eob_positions": 15983,
+              "type_bytes": 0.0
+            }
+          },
+          "samples": {
+            "read_partition": 9816,
+            "read_skip_txfm": 9980,
+            "read_cdef": 192,
+            "read_delta_qindex": 437,
+            "read_intra_mode": 9980,
+            "read_intra_mode_uv": 9980,
+            "read_angle_delta": 8497,
+            "read_filter_intra_mode_info": 4870,
+            "read_selected_tx_size": 9692,
+            "read_coeffs_txb": 380025,
+            "av1_read_tx_type": 11147,
+            "read_coeffs_reverse_2d": 487382,
+            "read_coeffs_reverse": 40825,
+            "read_golomb": 11504,
+            "cfl:signs": 381,
+            "cfl:alpha_v": 111,
+            "cfl:alpha_u": 335
+          }
+        },
+        "aom_lo": {
+          "payload_bytes": 135328,
+          "obu_sha256": "25e285913aa4edb964bd8e5be6ed4f844060d9f830b978dcff25d224f3197ee7",
+          "by_category": {
+            "coeff_ring_2d": 73396.234375,
+            "coeff_ring_1d": 7973.765625,
+            "coeff_escape": 897.75,
+            "coeff_remaining": 42584.96875,
+            "tx_type": 2413.8125,
+            "tx_depth": 667.8125,
+            "partition": 1270.78125,
+            "intra_luma": 2290.515625,
+            "intra_uv": 2036.65625,
+            "angle": 1487.328125,
+            "header_and_filter_symbols": 268.390625,
+            "remaining_payload": 39.984375,
+            "avif_container": 271
+          },
+          "by_plane": {
+            "Y": {
+              "coeff_bytes": 110037.21875,
+              "txb": 13703,
+              "nonempty_txb": 13208,
+              "eob_positions": 403129,
+              "type_bytes": 2413.8125
+            },
+            "U": {
+              "coeff_bytes": 9321.984375,
+              "txb": 7335,
+              "nonempty_txb": 5658,
+              "eob_positions": 29845,
+              "type_bytes": 0.0
+            },
+            "V": {
+              "coeff_bytes": 5493.515625,
+              "txb": 7335,
+              "nonempty_txb": 4929,
+              "eob_positions": 16521,
+              "type_bytes": 0.0
+            }
+          },
+          "samples": {
+            "loop_restoration_read_sb_coeffs": 36,
+            "read_sgrproj_filter": 161,
+            "read_wiener_filter": 128,
+            "read_partition": 5960,
+            "read_skip_txfm": 7335,
+            "read_cdef": 192,
+            "read_delta_qindex": 470,
+            "read_intra_mode": 7335,
+            "read_intra_mode_uv": 7335,
+            "read_filter_intra_mode_info": 3064,
+            "read_selected_tx_size": 7295,
+            "read_coeffs_txb": 356468,
+            "av1_read_tx_type": 13191,
+            "read_coeffs_reverse_2d": 448319,
+            "read_coeffs_reverse": 40302,
+            "read_golomb": 7187,
+            "read_angle_delta": 6086,
+            "cfl:signs": 44,
+            "cfl:alpha_v": 7,
+            "cfl:alpha_u": 43
+          }
+        },
+        "aom_hi": {
+          "payload_bytes": 161049,
+          "obu_sha256": "3df5aaeacac94ce4c092d3a8e267f43a4c19bacb839ad6750258493852ca96c4",
+          "by_category": {
+            "coeff_ring_2d": 93168.921875,
+            "coeff_ring_1d": 9245.984375,
+            "coeff_escape": 1892.984375,
+            "coeff_remaining": 48092.34375,
+            "tx_type": 2123.484375,
+            "tx_depth": 481.515625,
+            "partition": 1029.234375,
+            "intra_luma": 1840.453125,
+            "intra_uv": 1568.265625,
+            "angle": 1108.953125,
+            "header_and_filter_symbols": 458.796875,
+            "remaining_payload": 38.0625,
+            "avif_container": 271
+          },
+          "by_plane": {
+            "Y": {
+              "coeff_bytes": 133028.625,
+              "txb": 13273,
+              "nonempty_txb": 12990,
+              "eob_positions": 449354,
+              "type_bytes": 2123.484375
+            },
+            "U": {
+              "coeff_bytes": 12090.140625,
+              "txb": 5986,
+              "nonempty_txb": 5037,
+              "eob_positions": 39254,
+              "type_bytes": 0.0
+            },
+            "V": {
+              "coeff_bytes": 7281.46875,
+              "txb": 5986,
+              "nonempty_txb": 4639,
+              "eob_positions": 22300,
+              "type_bytes": 0.0
+            }
+          },
+          "samples": {
+            "loop_restoration_read_sb_coeffs": 144,
+            "read_sgrproj_filter": 354,
+            "read_wiener_filter": 715,
+            "read_partition": 5116,
+            "read_skip_txfm": 5986,
+            "read_cdef": 192,
+            "read_delta_qindex": 437,
+            "read_intra_mode": 5986,
+            "read_intra_mode_uv": 5986,
+            "read_filter_intra_mode_info": 2603,
+            "read_selected_tx_size": 5926,
+            "read_coeffs_txb": 403839,
+            "av1_read_tx_type": 12989,
+            "read_coeffs_reverse_2d": 538069,
+            "read_coeffs_reverse": 49143,
+            "read_golomb": 15153,
+            "read_angle_delta": 4410,
+            "cfl:signs": 41,
+            "cfl:alpha_v": 9,
+            "cfl:alpha_u": 37
+          }
+        }
+      },
+      "reference_bytes": 147704.2723427804,
+      "reference_by_plane": {
+        "Y": {
+          "txb": 13500.625787978866,
+          "eob_positions": 424884.2277922718,
+          "coeff_bytes": 120857.84136186398,
+          "type_bytes": 2277.173138315237,
+          "nonempty_txb": 13105.400980882308
+        },
+        "U": {
+          "txb": 6700.109739496491,
+          "eob_positions": 34273.23014164382,
+          "coeff_bytes": 10624.783072314245,
+          "type_bytes": 0.0,
+          "nonempty_txb": 5365.733986825293
+        },
+        "V": {
+          "txb": 6700.109739496491,
+          "eob_positions": 19240.815282023555,
+          "coeff_bytes": 6334.993775703716,
+          "type_bytes": 0.0,
+          "nonempty_txb": 4792.515066311328
+        }
+      },
+      "delta_bytes": 4790.72765721961,
+      "delta_category": {
+        "coeff_remaining": 1342.3029338839842,
+        "partition": 144.94669126579583,
+        "angle": 1154.280665636038,
+        "intra_luma": 1368.3476309250264,
+        "tx_depth": -105.1966667904079,
+        "header_and_filter_symbols": -122.2373600177882,
+        "intra_uv": 1660.5360375638634,
+        "coeff_escape": 70.93330542565081,
+        "coeff_ring_2d": -370.1784647735185,
+        "avif_container": 0.0,
+        "tx_type": 211.54561168476312,
+        "coeff_ring_1d": -562.5666094180488,
+        "remaining_payload": -1.9861181657485645
+      },
+      "delta_coeff_plane": {
+        "Y": 727.2523881360248,
+        "U": -133.43932231424515,
+        "V": -113.32190070371598
+      },
+      "symbols": {
+        "read_cdef": {
+          "cuda_events": 192,
+          "aom_events": 192.0,
+          "cuda_bytes": 71.984375,
+          "aom_bytes": 71.98712771540237,
+          "count_effect_bytes": 0.0,
+          "price_effect_bytes": -0.002752715402362327,
+          "delta_bytes": -0.0027527154023658795
+        },
+        "read_wiener_filter": {
+          "cuda_events": 0,
+          "aom_events": 404.2643312939657,
+          "cuda_bytes": 0.0,
+          "aom_bytes": 88.4107613282562,
+          "count_effect_bytes": -88.4107613282562,
+          "price_effect_bytes": 0.0,
+          "delta_bytes": -88.4107613282562
+        },
+        "read_partition": {
+          "cuda_events": 9816,
+          "aom_events": 5562.781779195729,
+          "cuda_bytes": 1302.046875,
+          "aom_bytes": 1157.1001837342042,
+          "count_effect_bytes": 724.4354238879835,
+          "price_effect_bytes": -579.4887326221876,
+          "delta_bytes": 144.94669126579583
+        },
+        "read_coeffs_txb": {
+          "cuda_events": 380025,
+          "aom_events": 378762.57859919325,
+          "cuda_bytes": 46519.25,
+          "aom_bytes": 45176.947066116016,
+          "count_effect_bytes": 152.55487299035573,
+          "price_effect_bytes": 1189.7480608936269,
+          "delta_bytes": 1342.3029338839842
+        },
+        "read_filter_intra_mode_info": {
+          "cuda_events": 4870,
+          "aom_events": 2847.03601920525,
+          "cuda_bytes": 816.109375,
+          "aom_bytes": 393.4043227778627,
+          "count_effect_bytes": 309.26996281724655,
+          "price_effect_bytes": 113.43508940489079,
+          "delta_bytes": 422.7050522221373
+        },
+        "av1_read_tx_type": {
+          "cuda_events": 11147,
+          "aom_events": 13095.931184120303,
+          "cuda_bytes": 2488.71875,
+          "aom_bytes": 2277.173138315237,
+          "count_effect_bytes": -387.0066366678327,
+          "price_effect_bytes": 598.552248352596,
+          "delta_bytes": 211.54561168476312
+        },
+        "read_delta_qindex": {
+          "cuda_events": 437,
+          "aom_events": 454.4689558216339,
+          "cuda_bytes": 99.59375,
+          "aom_bytes": 105.49944813288192,
+          "count_effect_bytes": -4.018219455941756,
+          "price_effect_bytes": -1.8874786769401743,
+          "delta_bytes": -5.905698132881923
+        },
+        "read_skip_txfm": {
+          "cuda_events": 9980,
+          "aom_events": 6700.109739496491,
+          "cuda_bytes": 64.1875,
+          "aom_bytes": 0.4439230026055281,
+          "count_effect_bytes": 10.656149125076489,
+          "price_effect_bytes": 53.08742787231798,
+          "delta_bytes": 63.74357699739447
+        },
+        "read_golomb": {
+          "cuda_events": 11504,
+          "aom_events": 10936.09993711709,
+          "cuda_bytes": 1437.078125,
+          "aom_bytes": 1366.1448195743492,
+          "count_effect_bytes": 70.94222481850355,
+          "price_effect_bytes": -0.008919392852758645,
+          "delta_bytes": 70.93330542565081
+        },
+        "read_angle_delta": {
+          "cuda_events": 8497,
+          "aom_events": 5297.211210819954,
+          "cuda_bytes": 2463.53125,
+          "aom_bytes": 1309.250584363962,
+          "count_effect_bytes": 859.2840767270519,
+          "price_effect_bytes": 294.99658890898644,
+          "delta_bytes": 1154.280665636038
+        },
+        "loop_restoration_read_sb_coeffs": {
+          "cuda_events": 0,
+          "aom_events": 86.8288718564707,
+          "cuda_bytes": 0.0,
+          "aom_bytes": 9.312959889265056,
+          "count_effect_bytes": -9.312959889265056,
+          "price_effect_bytes": 0.0,
+          "delta_bytes": -9.312959889265056
+        },
+        "read_coeffs_reverse_2d": {
+          "cuda_events": 487382,
+          "aom_events": 490558.73378813185,
+          "cuda_bytes": 82331.828125,
+          "aom_bytes": 82702.00658977352,
+          "count_effect_bytes": -536.0961589590332,
+          "price_effect_bytes": 165.9176941855214,
+          "delta_bytes": -370.1784647735185
+        },
+        "cfl:alpha_v": {
+          "cuda_events": 111,
+          "aom_events": 7.941275404749457,
+          "cuda_bytes": 12.78125,
+          "aom_bytes": 0.9972604242909181,
+          "count_effect_bytes": 12.40444563309842,
+          "price_effect_bytes": -0.6204560573893385,
+          "delta_bytes": 11.783989575709082
+        },
+        "read_intra_mode_uv": {
+          "cuda_events": 9980,
+          "aom_events": 6700.109739496491,
+          "cuda_bytes": 3321.640625,
+          "aom_bytes": 1796.3233111567502,
+          "count_effect_bytes": 985.4976185349368,
+          "price_effect_bytes": 539.8196953083129,
+          "delta_bytes": 1525.3173138432498
+        },
+        "read_selected_tx_size": {
+          "cuda_events": 9692,
+          "aom_events": 6650.696985448996,
+          "cuda_bytes": 474.9375,
+          "aom_bytes": 580.1341667904079,
+          "count_effect_bytes": 207.16158143284883,
+          "price_effect_bytes": -312.3582482232567,
+          "delta_bytes": -105.1966667904079
+        },
+        "cfl:signs": {
+          "cuda_events": 381,
+          "aom_events": 42.58808689287581,
+          "cuda_bytes": 100.0,
+          "aom_bytes": 11.739041697163671,
+          "count_effect_bytes": 91.05118613377965,
+          "price_effect_bytes": -2.790227830943327,
+          "delta_bytes": 88.26095830283633
+        },
+        "read_coeffs_reverse": {
+          "cuda_events": 40825,
+          "aom_events": 44462.90792669497,
+          "cuda_bytes": 8009.953125,
+          "aom_bytes": 8572.519734418049,
+          "count_effect_bytes": -707.57992623982,
+          "price_effect_bytes": 145.01331682177144,
+          "delta_bytes": -562.5666094180488
+        },
+        "read_intra_mode": {
+          "cuda_events": 9980,
+          "aom_events": 6700.109739496491,
+          "cuda_bytes": 2630.9375,
+          "aom_bytes": 1685.2949212971107,
+          "count_effect_bytes": 844.8233548337886,
+          "price_effect_bytes": 100.81922386910044,
+          "delta_bytes": 945.6425787028893
+        },
+        "cfl:alpha_u": {
+          "cuda_events": 335,
+          "aom_events": 40.17617378575163,
+          "cuda_bytes": 42.328125,
+          "aom_bytes": 7.154349157931984,
+          "count_effect_bytes": 44.876172329072176,
+          "price_effect_bytes": -9.70239648700416,
+          "delta_bytes": 35.17377584206802
+        },
+        "read_sgrproj_filter": {
+          "cuda_events": 0,
+          "aom_events": 251.83307655832263,
+          "cuda_bytes": 0.0,
+          "aom_bytes": 82.34876494937711,
+          "count_effect_bytes": -82.34876494937711,
+          "price_effect_bytes": 0.0,
+          "delta_bytes": -82.34876494937711
+        }
+      }
+    },
+    {
+      "image": "63e2c41f873864a3",
+      "width": 1024,
+      "height": 683,
+      "high_weight": 0.5030056592410581,
+      "cuda_ssimulacra2": 88.25205065,
+      "aom_cq": [
+        16,
+        12
+      ],
+      "cases": {
+        "cuda": {
+          "payload_bytes": 251757,
+          "obu_sha256": "1ccf349d11769b0437c9ebfa9f80c63ee911ef53738027da948999658b4a6cfd",
+          "by_category": {
+            "coeff_ring_2d": 136899.5,
+            "coeff_ring_1d": 15526.9375,
+            "coeff_escape": 5625.609375,
+            "coeff_remaining": 73017.75,
+            "tx_type": 3224.09375,
+            "tx_depth": 435.828125,
+            "partition": 1580.984375,
+            "intra_luma": 6609.34375,
+            "intra_uv": 6496.546875,
+            "angle": 2077.34375,
+            "header_and_filter_symbols": 226.140625,
+            "remaining_payload": 36.921875,
+            "avif_container": 271
+          },
+          "by_plane": {
+            "Y": {
+              "coeff_bytes": 186039.625,
+              "txb": 15321,
+              "nonempty_txb": 15055,
+              "eob_positions": 479938,
+              "type_bytes": 3224.09375
+            },
+            "U": {
+              "coeff_bytes": 16039.203125,
+              "txb": 13938,
+              "nonempty_txb": 11764,
+              "eob_positions": 39160,
+              "type_bytes": 0.0
+            },
+            "V": {
+              "coeff_bytes": 28990.96875,
+              "txb": 13938,
+              "nonempty_txb": 12798,
+              "eob_positions": 77016,
+              "type_bytes": 0.0
+            }
+          },
+          "samples": {
+            "read_partition": 12152,
+            "read_skip_txfm": 13977,
+            "read_cdef": 176,
+            "read_delta_qindex": 467,
+            "read_intra_mode": 13977,
+            "read_intra_mode_uv": 13977,
+            "cfl:signs": 1375,
+            "cfl:alpha_u": 1026,
+            "cfl:alpha_v": 793,
+            "read_filter_intra_mode_info": 9434,
+            "read_selected_tx_size": 10105,
+            "read_coeffs_txb": 599683,
+            "av1_read_tx_type": 15048,
+            "read_coeffs_reverse_2d": 693261,
+            "read_coeffs_reverse": 85029,
+            "read_golomb": 45031,
+            "read_angle_delta": 6159
+          }
+        },
+        "aom_lo": {
+          "payload_bytes": 222917,
+          "obu_sha256": "87111e6375d423f28fe1853fb118afacb1014a01933d6d99fcec516b641d9268",
+          "by_category": {
+            "coeff_ring_2d": 135841.140625,
+            "coeff_ring_1d": 11881.40625,
+            "coeff_escape": 6877.140625,
+            "coeff_remaining": 60936.921875,
+            "tx_type": 1748.390625,
+            "tx_depth": 339.9375,
+            "partition": 789.703125,
+            "intra_luma": 1884.875,
+            "intra_uv": 1698.15625,
+            "angle": 612.796875,
+            "header_and_filter_symbols": 268.609375,
+            "remaining_payload": 37.921875,
+            "avif_container": 271
+          },
+          "by_plane": {
+            "Y": {
+              "coeff_bytes": 175804.40625,
+              "txb": 12595,
+              "nonempty_txb": 12391,
+              "eob_positions": 482743,
+              "type_bytes": 1748.390625
+            },
+            "U": {
+              "coeff_bytes": 14001.25,
+              "txb": 4913,
+              "nonempty_txb": 4303,
+              "eob_positions": 41505,
+              "type_bytes": 0.0
+            },
+            "V": {
+              "coeff_bytes": 25730.953125,
+              "txb": 4913,
+              "nonempty_txb": 4578,
+              "eob_positions": 78314,
+              "type_bytes": 0.0
+            }
+          },
+          "samples": {
+            "loop_restoration_read_sb_coeffs": 36,
+            "read_wiener_filter": 310,
+            "read_partition": 4586,
+            "read_skip_txfm": 4913,
+            "read_cdef": 176,
+            "read_delta_qindex": 487,
+            "read_intra_mode": 4913,
+            "read_intra_mode_uv": 4913,
+            "read_filter_intra_mode_info": 3279,
+            "read_selected_tx_size": 4645,
+            "read_coeffs_txb": 505945,
+            "av1_read_tx_type": 12391,
+            "read_coeffs_reverse_2d": 712321,
+            "read_coeffs_reverse": 72709,
+            "read_golomb": 55048,
+            "read_angle_delta": 1854,
+            "cfl:signs": 458,
+            "cfl:alpha_u": 185,
+            "cfl:alpha_v": 394,
+            "read_sgrproj_filter": 37
+          }
+        },
+        "aom_hi": {
+          "payload_bytes": 249966,
+          "obu_sha256": "53deaa3aa7c37e4075f928e1b7b6748bba0dbd0fd7e336ede2d648abbd90daab",
+          "by_category": {
+            "coeff_ring_2d": 152041.359375,
+            "coeff_ring_1d": 13098.09375,
+            "coeff_escape": 10216.5625,
+            "coeff_remaining": 66190.203125,
+            "tx_type": 1979.5,
+            "tx_depth": 351.875,
+            "partition": 853.703125,
+            "intra_luma": 2165.515625,
+            "intra_uv": 2029.390625,
+            "angle": 618.15625,
+            "header_and_filter_symbols": 389.890625,
+            "remaining_payload": 31.75,
+            "avif_container": 271
+          },
+          "by_plane": {
+            "Y": {
+              "coeff_bytes": 197285.515625,
+              "txb": 13863,
+              "nonempty_txb": 13729,
+              "eob_positions": 491282,
+              "type_bytes": 1979.5
+            },
+            "U": {
+              "coeff_bytes": 15685.03125,
+              "txb": 5472,
+              "nonempty_txb": 5014,
+              "eob_positions": 43885,
+              "type_bytes": 0.0
+            },
+            "V": {
+              "coeff_bytes": 28575.671875,
+              "txb": 5472,
+              "nonempty_txb": 5264,
+              "eob_positions": 83703,
+              "type_bytes": 0.0
+            }
+          },
+          "samples": {
+            "loop_restoration_read_sb_coeffs": 120,
+            "read_sgrproj_filter": 90,
+            "read_wiener_filter": 923,
+            "read_partition": 4830,
+            "read_skip_txfm": 5472,
+            "read_cdef": 176,
+            "read_delta_qindex": 467,
+            "read_intra_mode": 5472,
+            "read_intra_mode_uv": 5472,
+            "read_angle_delta": 1841,
+            "read_filter_intra_mode_info": 3635,
+            "read_selected_tx_size": 4736,
+            "read_coeffs_txb": 546866,
+            "av1_read_tx_type": 13729,
+            "read_coeffs_reverse_2d": 774761,
+            "read_coeffs_reverse": 85307,
+            "read_golomb": 81776,
+            "cfl:signs": 522,
+            "cfl:alpha_u": 218,
+            "cfl:alpha_v": 456
+          }
+        }
+      },
+      "reference_bytes": 236793.8000768114,
+      "reference_by_plane": {
+        "Y": {
+          "txb": 13232.81117591766,
+          "eob_positions": 487038.1653242594,
+          "coeff_bytes": 186609.52583240115,
+          "type_bytes": 1864.6399485286638,
+          "nonempty_txb": 13064.021572064536
+        },
+        "U": {
+          "txb": 5194.180163515752,
+          "eob_positions": 42702.15346899372,
+          "coeff_bytes": 14848.201497673983,
+          "type_bytes": 0.0,
+          "nonempty_txb": 4660.637023720392
+        },
+        "V": {
+          "txb": 5194.180163515752,
+          "eob_positions": 81024.69749765006,
+          "coeff_bytes": 27161.862755199152,
+          "type_bytes": 0.0,
+          "nonempty_txb": 4923.061882239366
+        }
+      },
+      "delta_bytes": 15234.199923188597,
+      "delta_category": {
+        "coeff_remaining": 9438.397926665057,
+        "partition": 759.0888878085723,
+        "angle": 1461.851079045005,
+        "intra_luma": 4583.304927412052,
+        "tx_depth": 89.88599494280987,
+        "header_and_filter_symbols": -103.47390510982956,
+        "intra_uv": 4631.777859839825,
+        "coeff_escape": -2931.2793517183854,
+        "coeff_ring_2d": -7090.442337193119,
+        "avif_container": 0.0,
+        "tx_type": 1359.4538014713362,
+        "coeff_ring_1d": 3033.530551972144,
+        "remaining_payload": 2.1044880531284065
+      },
+      "delta_coeff_plane": {
+        "Y": -569.900832401152,
+        "U": 1191.0016273260171,
+        "V": 1829.1059948008478
+      },
+      "symbols": {
+        "read_cdef": {
+          "cuda_events": 176,
+          "aom_events": 176.0,
+          "cuda_bytes": 65.890625,
+          "aom_bytes": 54.89495388697364,
+          "count_effect_bytes": 0.0,
+          "price_effect_bytes": 10.995671113026363,
+          "delta_bytes": 10.995671113026361
+        },
+        "read_wiener_filter": {
+          "cuda_events": 0,
+          "aom_events": 618.3424691147686,
+          "cuda_bytes": 0.0,
+          "aom_bytes": 129.25916082174774,
+          "count_effect_bytes": -129.25916082174774,
+          "price_effect_bytes": 0.0,
+          "delta_bytes": -129.25916082174774
+        },
+        "read_partition": {
+          "cuda_events": 12152,
+          "aom_events": 4708.733380854818,
+          "cuda_bytes": 1580.984375,
+          "aom_bytes": 821.8954871914277,
+          "count_effect_bytes": 1133.7873922353645,
+          "price_effect_bytes": -374.6985044267922,
+          "delta_bytes": 759.0888878085723
+        },
+        "read_coeffs_txb": {
+          "cuda_events": 599683,
+          "aom_events": 526528.4945818033,
+          "cuda_bytes": 73017.75,
+          "aom_bytes": 63579.35207333494,
+          "count_effect_bytes": 8870.442769696774,
+          "price_effect_bytes": 567.9551569682756,
+          "delta_bytes": 9438.397926665057
+        },
+        "read_filter_intra_mode_info": {
+          "cuda_events": 9434,
+          "aom_events": 3458.0700146898166,
+          "cuda_bytes": 1564.296875,
+          "aom_bytes": 392.4868005945041,
+          "count_effect_bytes": 834.5792782990214,
+          "price_effect_bytes": 337.2307961064746,
+          "delta_bytes": 1171.810074405496
+        },
+        "av1_read_tx_type": {
+          "cuda_events": 15048,
+          "aom_events": 13064.021572064536,
+          "cuda_bytes": 3224.09375,
+          "aom_bytes": 1864.6399485286638,
+          "count_effect_bytes": 354.12517097224463,
+          "price_effect_bytes": 1005.3286304990916,
+          "delta_bytes": 1359.4538014713362
+        },
+        "read_delta_qindex": {
+          "cuda_events": 467,
+          "aom_events": 476.93988681517885,
+          "cuda_bytes": 112.828125,
+          "aom_bytes": 116.84290740894333,
+          "count_effect_bytes": -2.418307560841707,
+          "price_effect_bytes": -1.5964748481016273,
+          "delta_bytes": -4.014782408943333
+        },
+        "read_skip_txfm": {
+          "cuda_events": 13977,
+          "aom_events": 5194.180163515752,
+          "cuda_bytes": 47.421875,
+          "aom_bytes": 0.4144851708307738,
+          "count_effect_bytes": 15.249824169352726,
+          "price_effect_bytes": 31.757565659816507,
+          "delta_bytes": 47.00738982916923
+        },
+        "read_golomb": {
+          "cuda_events": 45031,
+          "aom_events": 68492.335260195,
+          "cuda_bytes": 5625.609375,
+          "aom_bytes": 8556.888726718385,
+          "count_effect_bytes": -2931.0192562479224,
+          "price_effect_bytes": -0.2600954704626389,
+          "delta_bytes": -2931.2793517183854
+        },
+        "read_angle_delta": {
+          "cuda_events": 6159,
+          "aom_events": 1847.4609264298663,
+          "cuda_bytes": 2077.34375,
+          "aom_bytes": 615.492670954995,
+          "count_effect_bytes": 1445.31816133679,
+          "price_effect_bytes": 16.53291770821516,
+          "delta_bytes": 1461.851079045005
+        },
+        "loop_restoration_read_sb_coeffs": {
+          "cuda_events": 0,
+          "aom_events": 78.25247537624888,
+          "cuda_bytes": 0.0,
+          "aom_bytes": 6.781686491569404,
+          "count_effect_bytes": -6.781686491569404,
+          "price_effect_bytes": 0.0,
+          "delta_bytes": -6.781686491569404
+        },
+        "read_coeffs_reverse_2d": {
+          "cuda_events": 693261,
+          "aom_events": 743728.6733630117,
+          "cuda_bytes": 136899.5,
+          "aom_bytes": 143989.94233719312,
+          "count_effect_bytes": -9868.380151626592,
+          "price_effect_bytes": 2777.9378144334664,
+          "delta_bytes": -7090.442337193119
+        },
+        "cfl:alpha_v": {
+          "cuda_events": 793,
+          "aom_events": 425.1863508729456,
+          "cuda_bytes": 183.359375,
+          "aom_bytes": 73.86513217940552,
+          "count_effect_bytes": 74.47243460824636,
+          "price_effect_bytes": 35.021808212348134,
+          "delta_bytes": 109.49424282059448
+        },
+        "read_intra_mode_uv": {
+          "cuda_events": 13977,
+          "aom_events": 5194.180163515752,
+          "cuda_bytes": 5792.5625,
+          "aom_bytes": 1634.6076709699382,
+          "count_effect_bytes": 3201.931387402646,
+          "price_effect_bytes": 956.0234416274155,
+          "delta_bytes": 4157.954829030062
+        },
+        "read_selected_tx_size": {
+          "cuda_events": 10105,
+          "aom_events": 4690.773514990937,
+          "cuda_bytes": 435.828125,
+          "aom_bytes": 345.9421300571901,
+          "count_effect_bytes": 316.4058604401055,
+          "price_effect_bytes": -226.51986549729565,
+          "delta_bytes": 89.88599494280987
+        },
+        "cfl:signs": {
+          "cuda_events": 1375,
+          "aom_events": 490.1923621914277,
+          "cuda_bytes": 382.4375,
+          "aom_bytes": 131.868607472903,
+          "count_effect_bytes": 242.0614098012695,
+          "price_effect_bytes": 8.507482725827488,
+          "delta_bytes": 250.568892527097
+        },
+        "read_coeffs_reverse": {
+          "cuda_events": 85029,
+          "aom_events": 79045.86529511886,
+          "cuda_bytes": 15526.9375,
+          "aom_bytes": 12493.406948027856,
+          "count_effect_bytes": 1019.1078791732574,
+          "price_effect_bytes": 2014.4226727988864,
+          "delta_bytes": 3033.530551972144
+        },
+        "read_intra_mode": {
+          "cuda_events": 13977,
+          "aom_events": 5194.180163515752,
+          "cuda_bytes": 5045.046875,
+          "aom_bytes": 1633.5520219934435,
+          "count_effect_bytes": 2966.1782248766717,
+          "price_effect_bytes": 445.3166281298848,
+          "delta_bytes": 3411.4948530065567
+        },
+        "cfl:alpha_u": {
+          "cuda_events": 1026,
+          "aom_events": 201.59918675495493,
+          "cuda_bytes": 138.1875,
+          "aom_bytes": 24.427604537928268,
+          "count_effect_bytes": 105.46346686200842,
+          "price_effect_bytes": 8.296428600063315,
+          "delta_bytes": 113.75989546207174
+        },
+        "read_sgrproj_filter": {
+          "cuda_events": 0,
+          "aom_events": 63.659299939776076,
+          "cuda_bytes": 0.0,
+          "aom_bytes": 21.42133632976469,
+          "count_effect_bytes": -21.42133632976469,
+          "price_effect_bytes": 0.0,
+          "delta_bytes": -21.42133632976469
+        }
+      }
+    },
+    {
+      "image": "98224ef7ddddcbe3",
+      "width": 1024,
+      "height": 1011,
+      "high_weight": 0.505165660002874,
+      "cuda_ssimulacra2": 87.22528068,
+      "aom_cq": [
+        16,
+        12
+      ],
+      "cases": {
+        "cuda": {
+          "payload_bytes": 80126,
+          "obu_sha256": "9d1d0cb82b18c26ea6557b2e1b1ccd9d1e35076e843562b84d8826f8a332d100",
+          "by_category": {
+            "coeff_ring_2d": 41892.578125,
+            "coeff_ring_1d": 4380.5,
+            "coeff_escape": 2038.984375,
+            "coeff_remaining": 23369.8125,
+            "tx_type": 1086.859375,
+            "tx_depth": 345.109375,
+            "partition": 858.546875,
+            "intra_luma": 1998.40625,
+            "intra_uv": 2387.734375,
+            "angle": 1402.703125,
+            "header_and_filter_symbols": 327.8125,
+            "remaining_payload": 36.953125,
+            "avif_container": 271
+          },
+          "by_plane": {
+            "Y": {
+              "coeff_bytes": 48676.015625,
+              "txb": 5459,
+              "nonempty_txb": 4806,
+              "eob_positions": 318763,
+              "type_bytes": 1086.859375
+            },
+            "U": {
+              "coeff_bytes": 11788.0,
+              "txb": 4472,
+              "nonempty_txb": 4011,
+              "eob_positions": 37175,
+              "type_bytes": 0.0
+            },
+            "V": {
+              "coeff_bytes": 11217.859375,
+              "txb": 4472,
+              "nonempty_txb": 3960,
+              "eob_positions": 35180,
+              "type_bytes": 0.0
+            }
+          },
+          "samples": {
+            "read_partition": 4666,
+            "read_skip_txfm": 4730,
+            "read_cdef": 256,
+            "read_delta_qindex": 479,
+            "read_intra_mode": 4730,
+            "read_intra_mode_uv": 4730,
+            "read_filter_intra_mode_info": 2825,
+            "read_selected_tx_size": 4686,
+            "read_coeffs_txb": 189897,
+            "av1_read_tx_type": 4385,
+            "read_coeffs_reverse_2d": 388284,
+            "read_coeffs_reverse": 24986,
+            "read_golomb": 16323,
+            "read_angle_delta": 4103,
+            "cfl:signs": 975,
+            "cfl:alpha_u": 847,
+            "cfl:alpha_v": 553
+          }
+        },
+        "aom_lo": {
+          "payload_bytes": 67435,
+          "obu_sha256": "60f0ac287473c879a2950a52a996757109f5580eb3e9abe51c856ddc7d84b55f",
+          "by_category": {
+            "coeff_ring_2d": 31758.859375,
+            "coeff_ring_1d": 4035.265625,
+            "coeff_escape": 2282.03125,
+            "coeff_remaining": 20474.8125,
+            "tx_type": 1438.5625,
+            "tx_depth": 508.390625,
+            "partition": 899.15625,
+            "intra_luma": 1872.53125,
+            "intra_uv": 1977.5,
+            "angle": 1447.21875,
+            "header_and_filter_symbols": 703.4375,
+            "remaining_payload": 37.234375,
+            "avif_container": 271
+          },
+          "by_plane": {
+            "Y": {
+              "coeff_bytes": 38601.375,
+              "txb": 7493,
+              "nonempty_txb": 6030,
+              "eob_positions": 238490,
+              "type_bytes": 1438.5625
+            },
+            "U": {
+              "coeff_bytes": 9978.71875,
+              "txb": 4747,
+              "nonempty_txb": 3631,
+              "eob_positions": 30611,
+              "type_bytes": 0.0
+            },
+            "V": {
+              "coeff_bytes": 9970.875,
+              "txb": 4747,
+              "nonempty_txb": 3541,
+              "eob_positions": 29435,
+              "type_bytes": 0.0
+            }
+          },
+          "samples": {
+            "loop_restoration_read_sb_coeffs": 192,
+            "read_sgrproj_filter": 675,
+            "read_partition": 3322,
+            "read_skip_txfm": 4519,
+            "read_cdef": 256,
+            "read_delta_qindex": 569,
+            "read_intra_mode": 4519,
+            "read_angle_delta": 4326,
+            "read_intra_mode_uv": 4519,
+            "read_selected_tx_size": 4507,
+            "read_coeffs_txb": 167953,
+            "read_coeffs_reverse_2d": 293123,
+            "read_coeffs_reverse": 22698,
+            "read_golomb": 18268,
+            "read_wiener_filter": 1098,
+            "av1_read_tx_type": 5812,
+            "read_filter_intra_mode_info": 2384,
+            "cfl:signs": 625,
+            "cfl:alpha_u": 572,
+            "cfl:alpha_v": 365
+          }
+        },
+        "aom_hi": {
+          "payload_bytes": 90897,
+          "obu_sha256": "c1748f88177f608c6fda21851a88e8a747739f10ba2d39cfe22ab460cc861cb5",
+          "by_category": {
+            "coeff_ring_2d": 43722.640625,
+            "coeff_ring_1d": 5203.25,
+            "coeff_escape": 3159.28125,
+            "coeff_remaining": 27440.84375,
+            "tx_type": 1945.5625,
+            "tx_depth": 671.015625,
+            "partition": 1153.09375,
+            "intra_luma": 2490.609375,
+            "intra_uv": 2725.265625,
+            "angle": 1652.90625,
+            "header_and_filter_symbols": 694.828125,
+            "remaining_payload": 37.703125,
+            "avif_container": 271
+          },
+          "by_plane": {
+            "Y": {
+              "coeff_bytes": 55573.90625,
+              "txb": 9663,
+              "nonempty_txb": 8033,
+              "eob_positions": 318009,
+              "type_bytes": 1945.5625
+            },
+            "U": {
+              "coeff_bytes": 11992.671875,
+              "txb": 6094,
+              "nonempty_txb": 4670,
+              "eob_positions": 34624,
+              "type_bytes": 0.0
+            },
+            "V": {
+              "coeff_bytes": 11959.4375,
+              "txb": 6094,
+              "nonempty_txb": 4670,
+              "eob_positions": 33563,
+              "type_bytes": 0.0
+            }
+          },
+          "samples": {
+            "loop_restoration_read_sb_coeffs": 192,
+            "read_wiener_filter": 1503,
+            "read_sgrproj_filter": 458,
+            "read_partition": 4356,
+            "read_skip_txfm": 5910,
+            "read_cdef": 256,
+            "read_delta_qindex": 479,
+            "read_intra_mode": 5910,
+            "read_intra_mode_uv": 5910,
+            "cfl:signs": 764,
+            "cfl:alpha_u": 658,
+            "cfl:alpha_v": 451,
+            "read_filter_intra_mode_info": 3290,
+            "read_selected_tx_size": 5882,
+            "read_coeffs_txb": 227505,
+            "av1_read_tx_type": 7870,
+            "read_coeffs_reverse_2d": 378352,
+            "read_coeffs_reverse": 29648,
+            "read_golomb": 25290,
+            "read_angle_delta": 4980
+          }
+        }
+      },
+      "reference_bytes": 79558.19671498743,
+      "reference_by_plane": {
+        "Y": {
+          "txb": 8589.209482206235,
+          "eob_positions": 278660.2681177686,
+          "coeff_bytes": 47175.314950825654,
+          "type_bytes": 1694.681489621457,
+          "nonempty_txb": 7041.846816985757
+        },
+        "U": {
+          "txb": 5427.458144023871,
+          "eob_positions": 32638.229793591534,
+          "coeff_bytes": 10996.098709605474,
+          "type_bytes": 0.0,
+          "nonempty_txb": 4155.867120742986
+        },
+        "V": {
+          "txb": 5427.458144023871,
+          "eob_positions": 31520.323844491868,
+          "coeff_bytes": 10975.428487769466,
+          "type_bytes": 0.0,
+          "nonempty_txb": 4111.332030143245
+        }
+      },
+      "delta_bytes": 838.8032850125738,
+      "delta_category": {
+        "coeff_remaining": -623.9997740068939,
+        "partition": -168.88987978697992,
+        "angle": -148.42188669184134,
+        "intra_luma": -186.35684394896361,
+        "tx_depth": -245.4338154579674,
+        "header_and_filter_symbols": -371.2758393959127,
+        "intra_uv": 32.48885951941338,
+        "coeff_escape": -686.2034502375213,
+        "coeff_ring_2d": 4090.027298713743,
+        "avif_container": 0.0,
+        "tx_type": -607.8221146214571,
+        "coeff_ring_1d": -244.79122266991908,
+        "remaining_payload": -0.5180464031263483
+      },
+      "delta_coeff_plane": {
+        "Y": 1500.7006741743462,
+        "U": 791.9012903945259,
+        "V": 242.4308872305337
+      },
+      "symbols": {
+        "read_cdef": {
+          "cuda_events": 256,
+          "aom_events": 256.0,
+          "cuda_bytes": 95.875,
+          "aom_bytes": 95.87467714624982,
+          "count_effect_bytes": 0.0,
+          "price_effect_bytes": 0.0003228537501769324,
+          "delta_bytes": 0.0003228537501769324
+        },
+        "read_wiener_filter": {
+          "cuda_events": 0,
+          "aom_events": 1302.592092301164,
+          "cuda_bytes": 0.0,
+          "aom_bytes": 279.4972225746169,
+          "count_effect_bytes": -279.4972225746169,
+          "price_effect_bytes": 0.0,
+          "delta_bytes": -279.4972225746169
+        },
+        "read_partition": {
+          "cuda_events": 4666,
+          "aom_events": 3844.341292442972,
+          "cuda_bytes": 858.546875,
+          "aom_bytes": 1027.43675478698,
+          "count_effect_bytes": 185.39090438061066,
+          "price_effect_bytes": -354.2807841675905,
+          "delta_bytes": -168.88987978697992
+        },
+        "read_coeffs_txb": {
+          "cuda_events": 189897,
+          "aom_events": 198036.62538449117,
+          "cuda_bytes": 23369.8125,
+          "aom_bytes": 23993.812274006894,
+          "count_effect_bytes": -993.946693225472,
+          "price_effect_bytes": 369.94691921857765,
+          "delta_bytes": -623.9997740068939
+        },
+        "av1_read_tx_type": {
+          "cuda_events": 4385,
+          "aom_events": 6851.630928285915,
+          "cuda_bytes": 1086.859375,
+          "aom_bytes": 1694.681489621457,
+          "count_effect_bytes": -610.7357636294402,
+          "price_effect_bytes": 2.913649007983132,
+          "delta_bytes": -607.8221146214571
+        },
+        "read_filter_intra_mode_info": {
+          "cuda_events": 2825,
+          "aom_events": 2841.6800879626035,
+          "cuda_bytes": 437.90625,
+          "aom_bytes": 377.058854353206,
+          "count_effect_bytes": -2.399428719893848,
+          "price_effect_bytes": 63.24682436668782,
+          "delta_bytes": 60.847395646793984
+        },
+        "read_delta_qindex": {
+          "cuda_events": 479,
+          "aom_events": 523.5350905997414,
+          "cuda_bytes": 101.8125,
+          "aom_bytes": 114.0224438239924,
+          "count_effect_bytes": -9.582738112483035,
+          "price_effect_bytes": -2.6272057115093737,
+          "delta_bytes": -12.209943823992404
+        },
+        "read_skip_txfm": {
+          "cuda_events": 4730,
+          "aom_events": 5221.685433063998,
+          "cuda_bytes": 130.125,
+          "aom_bytes": 0.36775249406281435,
+          "count_effect_bytes": -6.780587658379114,
+          "price_effect_bytes": 136.5378351643163,
+          "delta_bytes": 129.7572475059372
+        },
+        "read_golomb": {
+          "cuda_events": 16323,
+          "aom_events": 21815.27326454018,
+          "cuda_bytes": 2038.984375,
+          "aom_bytes": 2725.1878252375213,
+          "count_effect_bytes": -686.0835193952469,
+          "price_effect_bytes": -0.11993084227455635,
+          "delta_bytes": -686.2034502375213
+        },
+        "read_angle_delta": {
+          "cuda_events": 4103,
+          "aom_events": 4656.378341641879,
+          "cuda_bytes": 1402.703125,
+          "aom_bytes": 1551.1250116918413,
+          "count_effect_bytes": -186.76267248965866,
+          "price_effect_bytes": 38.34078579781729,
+          "delta_bytes": -148.42188669184134
+        },
+        "loop_restoration_read_sb_coeffs": {
+          "cuda_events": 0,
+          "aom_events": 192.0,
+          "cuda_bytes": 0.0,
+          "aom_bytes": 25.59132859687365,
+          "count_effect_bytes": -25.59132859687365,
+          "price_effect_bytes": 0.0,
+          "delta_bytes": -25.59132859687365
+        },
+        "read_coeffs_reverse_2d": {
+          "cuda_events": 388284,
+          "aom_events": 336177.764036385,
+          "cuda_bytes": 41892.578125,
+          "aom_bytes": 37802.55082628626,
+          "count_effect_bytes": 5740.53593906108,
+          "price_effect_bytes": -1650.508640347337,
+          "delta_bytes": 4090.027298713743
+        },
+        "cfl:alpha_v": {
+          "cuda_events": 553,
+          "aom_events": 408.4442467602472,
+          "cuda_bytes": 207.578125,
+          "aom_bytes": 154.3467671194897,
+          "count_effect_bytes": 54.44379867640139,
+          "price_effect_bytes": -1.2124407958910823,
+          "delta_bytes": 53.2313578805103
+        },
+        "read_intra_mode_uv": {
+          "cuda_events": 4730,
+          "aom_events": 5221.685433063998,
+          "cuda_bytes": 1642.046875,
+          "aom_bytes": 1841.8176618402877,
+          "count_effect_bytes": -172.06053131672823,
+          "price_effect_bytes": -27.71025552355949,
+          "delta_bytes": -199.77078684028766
+        },
+        "read_selected_tx_size": {
+          "cuda_events": 4686,
+          "aom_events": 5201.602782503952,
+          "cuda_bytes": 345.109375,
+          "aom_bytes": 590.5431904579674,
+          "count_effect_bytes": -48.254724356589634,
+          "price_effect_bytes": -197.17909110137774,
+          "delta_bytes": -245.4338154579674
+        },
+        "cfl:signs": {
+          "cuda_events": 975,
+          "aom_events": 695.2180267403994,
+          "cuda_bytes": 279.6875,
+          "aom_bytes": 187.3126782495055,
+          "count_effect_bytes": 77.81983063930015,
+          "price_effect_bytes": 14.55499111119433,
+          "delta_bytes": 92.3748217504945
+        },
+        "read_coeffs_reverse": {
+          "cuda_events": 24986,
+          "aom_events": 26208.901337019975,
+          "cuda_bytes": 4380.5,
+          "aom_bytes": 4625.291222669919,
+          "count_effect_bytes": -215.10593209724175,
+          "price_effect_bytes": -29.6852905726771,
+          "delta_bytes": -244.79122266991908
+        },
+        "read_intra_mode": {
+          "cuda_events": 4730,
+          "aom_events": 5221.685433063998,
+          "cuda_bytes": 1560.5,
+          "aom_bytes": 1807.7042395957578,
+          "count_effect_bytes": -166.21601823428864,
+          "price_effect_bytes": -80.98822136146934,
+          "delta_bytes": -247.20423959575783
+        },
+        "cfl:alpha_u": {
+          "cuda_events": 847,
+          "aom_events": 615.4442467602472,
+          "cuda_bytes": 258.421875,
+          "aom_bytes": 171.7684082713037,
+          "count_effect_bytes": 67.63734134646684,
+          "price_effect_bytes": 19.01612538222943,
+          "delta_bytes": 86.65346672869629
+        },
+        "read_sgrproj_filter": {
+          "cuda_events": 0,
+          "aom_events": 565.3790517793764,
+          "cuda_bytes": 0.0,
+          "aom_bytes": 183.7349147601172,
+          "count_effect_bytes": -183.7349147601172,
+          "price_effect_bytes": 0.0,
+          "delta_bytes": -183.7349147601172
+        }
+      }
+    },
+    {
+      "image": "b2dc8e2437e8803f",
+      "width": 1024,
+      "height": 768,
+      "high_weight": 0.40097182224611616,
+      "cuda_ssimulacra2": 85.98886221,
+      "aom_cq": [
+        16,
+        12
+      ],
+      "cases": {
+        "cuda": {
+          "payload_bytes": 83736,
+          "obu_sha256": "4e3f82715c67234a89e793c7f3418cbfa414063ec82cb6e7a01e54e2a9d8608e",
+          "by_category": {
+            "coeff_ring_2d": 47132.140625,
+            "coeff_ring_1d": 3854.609375,
+            "coeff_escape": 457.046875,
+            "coeff_remaining": 24694.15625,
+            "tx_type": 1197.5625,
+            "tx_depth": 211.921875,
+            "partition": 925.09375,
+            "intra_luma": 2139.09375,
+            "intra_uv": 2178.625,
+            "angle": 785.578125,
+            "header_and_filter_symbols": 129.578125,
+            "remaining_payload": 30.59375,
+            "avif_container": 271
+          },
+          "by_plane": {
+            "Y": {
+              "coeff_bytes": 59662.46875,
+              "txb": 5151,
+              "nonempty_txb": 5072,
+              "eob_positions": 353879,
+              "type_bytes": 1197.5625
+            },
+            "U": {
+              "coeff_bytes": 7478.625,
+              "txb": 4652,
+              "nonempty_txb": 3870,
+              "eob_positions": 37072,
+              "type_bytes": 0.0
+            },
+            "V": {
+              "coeff_bytes": 8996.859375,
+              "txb": 4652,
+              "nonempty_txb": 3691,
+              "eob_positions": 57501,
+              "type_bytes": 0.0
+            }
+          },
+          "samples": {
+            "read_partition": 3624,
+            "read_skip_txfm": 4651,
+            "read_cdef": 192,
+            "read_delta_qindex": 314,
+            "read_intra_mode": 4651,
+            "read_angle_delta": 2335,
+            "read_intra_mode_uv": 4651,
+            "read_selected_tx_size": 4463,
+            "read_coeffs_txb": 202081,
+            "read_coeffs_reverse_2d": 441881,
+            "read_coeffs_reverse": 18676,
+            "read_golomb": 3658,
+            "av1_read_tx_type": 4728,
+            "read_filter_intra_mode_info": 3055,
+            "cfl:signs": 855,
+            "cfl:alpha_u": 674,
+            "cfl:alpha_v": 513
+          }
+        },
+        "aom_lo": {
+          "payload_bytes": 71918,
+          "obu_sha256": "22bfba09669623c09916710afe4fbfa14ca915da1a0303138d1abee092655b48",
+          "by_category": {
+            "coeff_ring_2d": 29108.3125,
+            "coeff_ring_1d": 5026.984375,
+            "coeff_escape": 270.25,
+            "coeff_remaining": 25072.296875,
+            "tx_type": 2373.875,
+            "tx_depth": 657.3125,
+            "partition": 1339.046875,
+            "intra_luma": 3243.984375,
+            "intra_uv": 3184.234375,
+            "angle": 1392.9375,
+            "header_and_filter_symbols": 216.984375,
+            "remaining_payload": 31.78125,
+            "avif_container": 271
+          },
+          "by_plane": {
+            "Y": {
+              "coeff_bytes": 46568.9375,
+              "txb": 9856,
+              "nonempty_txb": 9531,
+              "eob_positions": 246625,
+              "type_bytes": 2373.875
+            },
+            "U": {
+              "coeff_bytes": 5828.65625,
+              "txb": 7400,
+              "nonempty_txb": 5322,
+              "eob_positions": 21744,
+              "type_bytes": 0.0
+            },
+            "V": {
+              "coeff_bytes": 7080.25,
+              "txb": 7400,
+              "nonempty_txb": 5424,
+              "eob_positions": 32497,
+              "type_bytes": 0.0
+            }
+          },
+          "samples": {
+            "loop_restoration_read_sb_coeffs": 36,
+            "read_wiener_filter": 294,
+            "read_partition": 5132,
+            "read_skip_txfm": 7340,
+            "read_cdef": 192,
+            "read_delta_qindex": 387,
+            "read_intra_mode": 7340,
+            "read_angle_delta": 4260,
+            "read_intra_mode_uv": 7340,
+            "cfl:signs": 749,
+            "cfl:alpha_v": 553,
+            "read_selected_tx_size": 7320,
+            "read_coeffs_txb": 207079,
+            "av1_read_tx_type": 9504,
+            "read_coeffs_reverse_2d": 272857,
+            "read_coeffs_reverse": 22260,
+            "read_golomb": 2163,
+            "read_filter_intra_mode_info": 4058,
+            "cfl:alpha_u": 507,
+            "read_sgrproj_filter": 55
+          }
+        },
+        "aom_hi": {
+          "payload_bytes": 106036,
+          "obu_sha256": "36f8d99a0e9e6677fc984146b0896cb0185616f33b7234d8dbe0738bdc6fdea6",
+          "by_category": {
+            "coeff_ring_2d": 46332.625,
+            "coeff_ring_1d": 7529.296875,
+            "coeff_escape": 256.921875,
+            "coeff_remaining": 36186.84375,
+            "tx_type": 3047.171875,
+            "tx_depth": 817.09375,
+            "partition": 1568.875,
+            "intra_luma": 4133.265625,
+            "intra_uv": 4318.078125,
+            "angle": 1623.5,
+            "header_and_filter_symbols": 190.328125,
+            "remaining_payload": 32.0,
+            "avif_container": 271
+          },
+          "by_plane": {
+            "Y": {
+              "coeff_bytes": 69904.171875,
+              "txb": 12599,
+              "nonempty_txb": 12345,
+              "eob_positions": 369645,
+              "type_bytes": 3047.171875
+            },
+            "U": {
+              "coeff_bytes": 9179.890625,
+              "txb": 9243,
+              "nonempty_txb": 7358,
+              "eob_positions": 37280,
+              "type_bytes": 0.0
+            },
+            "V": {
+              "coeff_bytes": 11221.625,
+              "txb": 9243,
+              "nonempty_txb": 7509,
+              "eob_positions": 52430,
+              "type_bytes": 0.0
+            }
+          },
+          "samples": {
+            "loop_restoration_read_sb_coeffs": 36,
+            "read_wiener_filter": 264,
+            "read_partition": 6432,
+            "read_skip_txfm": 9243,
+            "read_cdef": 192,
+            "read_delta_qindex": 314,
+            "read_intra_mode": 9243,
+            "read_intra_mode_uv": 9243,
+            "read_filter_intra_mode_info": 4950,
+            "read_selected_tx_size": 9219,
+            "read_coeffs_txb": 305155,
+            "av1_read_tx_type": 12345,
+            "read_coeffs_reverse_2d": 420186,
+            "read_coeffs_reverse": 33451,
+            "read_golomb": 2056,
+            "read_angle_delta": 4864,
+            "cfl:signs": 1590,
+            "cfl:alpha_u": 870,
+            "cfl:alpha_v": 1060,
+            "read_sgrproj_filter": 61
+          }
+        }
+      },
+      "reference_bytes": 85869.35663139299,
+      "reference_by_plane": {
+        "Y": {
+          "txb": 10955.865708421097,
+          "eob_positions": 295952.55357271724,
+          "coeff_bytes": 55925.70894988396,
+          "type_bytes": 2643.8480748813654,
+          "nonempty_txb": 10659.334707800572
+        },
+        "U": {
+          "txb": 8138.991068399592,
+          "eob_positions": 27973.49823041566,
+          "coeff_bytes": 7172.406804117574,
+          "type_bytes": 0.0,
+          "nonempty_txb": 6138.378630093092
+        },
+        "V": {
+          "txb": 8138.991068399592,
+          "eob_positions": 40489.57133283184,
+          "coeff_bytes": 8740.82468035451,
+          "type_bytes": 0.0,
+          "nonempty_txb": 6260.026249383152
+        }
+      },
+      "delta_bytes": -1862.3566313929869,
+      "delta_category": {
+        "coeff_remaining": -4834.760738908626,
+        "partition": -506.1077270846581,
+        "angle": -699.8084407666202,
+        "intra_luma": -1461.4673483018041,
+        "tx_depth": -509.4584039732622,
+        "header_and_filter_symbols": -76.71784486325197,
+        "intra_uv": -1460.24876957987,
+        "coeff_escape": 192.14107756837404,
+        "coeff_ring_2d": 11117.364154938448,
+        "avif_container": 0.0,
+        "tx_type": -1446.2855748813654,
+        "coeff_ring_1d": -2175.731802954235,
+        "remaining_payload": -1.2752125861163393
+      },
+      "delta_coeff_plane": {
+        "Y": 3736.759800116037,
+        "U": 306.2181958824258,
+        "V": 256.03469464549016
+      },
+      "symbols": {
+        "read_cdef": {
+          "cuda_events": 192,
+          "aom_events": 192.0,
+          "cuda_bytes": 47.90625,
+          "aom_bytes": 47.88760629305817,
+          "count_effect_bytes": 0.0,
+          "price_effect_bytes": 0.018643706941830374,
+          "delta_bytes": 0.018643706941830374
+        },
+        "read_wiener_filter": {
+          "cuda_events": 0,
+          "aom_events": 281.9708453326165,
+          "cuda_bytes": 0.0,
+          "aom_bytes": 61.51891092623917,
+          "count_effect_bytes": -61.51891092623918,
+          "price_effect_bytes": 0.0,
+          "delta_bytes": -61.51891092623917
+        },
+        "read_partition": {
+          "cuda_events": 3624,
+          "aom_events": 5653.263368919951,
+          "cuda_bytes": 925.09375,
+          "aom_bytes": 1431.201477084658,
+          "count_effect_bytes": -515.8716899666541,
+          "price_effect_bytes": 9.763962881995838,
+          "delta_bytes": -506.1077270846581
+        },
+        "read_coeffs_txb": {
+          "cuda_events": 202081,
+          "aom_events": 246404.7124386101,
+          "cuda_bytes": 24694.15625,
+          "aom_bytes": 29528.916988908626,
+          "count_effect_bytes": -5364.0199876743245,
+          "price_effect_bytes": 529.2592487656979,
+          "delta_bytes": -4834.760738908626
+        },
+        "av1_read_tx_type": {
+          "cuda_events": 4728,
+          "aom_events": 10643.160947001215,
+          "cuda_bytes": 1197.5625,
+          "aom_bytes": 2643.8480748813654,
+          "count_effect_bytes": -1483.8173113215648,
+          "price_effect_bytes": 37.531736440199126,
+          "delta_bytes": -1446.2855748813654
+        },
+        "read_filter_intra_mode_info": {
+          "cuda_events": 3055,
+          "aom_events": 4415.666865443535,
+          "cuda_bytes": 508.140625,
+          "aom_bytes": 674.9002922785415,
+          "count_effect_bytes": -217.14407796052654,
+          "price_effect_bytes": 50.38441068198504,
+          "delta_bytes": -166.75966727854154
+        },
+        "read_delta_qindex": {
+          "cuda_events": 314,
+          "aom_events": 357.7290569760335,
+          "cuda_bytes": 60.828125,
+          "aom_bytes": 73.48584173283156,
+          "count_effect_bytes": -8.72708064100727,
+          "price_effect_bytes": -3.9306360918242897,
+          "delta_bytes": -12.65771673283156
+        },
+        "read_skip_txfm": {
+          "cuda_events": 4651,
+          "aom_events": 8103.049377734359,
+          "cuda_bytes": 20.84375,
+          "aom_bytes": 0.5471786944519113,
+          "count_effect_bytes": -7.851842701499289,
+          "price_effect_bytes": 28.14841400704738,
+          "delta_bytes": 20.29657130554809
+        },
+        "read_golomb": {
+          "cuda_events": 3658,
+          "aom_events": 2120.0960150196656,
+          "cuda_bytes": 457.046875,
+          "aom_bytes": 264.90579743162596,
+          "count_effect_bytes": 192.156778994336,
+          "price_effect_bytes": -0.01570142596193644,
+          "delta_bytes": 192.14107756837404
+        },
+        "read_angle_delta": {
+          "cuda_events": 2335,
+          "aom_events": 4502.186980636654,
+          "cuda_bytes": 785.578125,
+          "aom_bytes": 1485.3865657666202,
+          "count_effect_bytes": -722.0650799713027,
+          "price_effect_bytes": 22.25663920468253,
+          "delta_bytes": -699.8084407666202
+        },
+        "loop_restoration_read_sb_coeffs": {
+          "cuda_events": 0,
+          "aom_events": 36.0,
+          "cuda_bytes": 0.0,
+          "aom_bytes": 3.789091343017848,
+          "count_effect_bytes": -3.789091343017848,
+          "price_effect_bytes": 0.0,
+          "delta_bytes": -3.789091343017848
+        },
+        "read_coeffs_reverse_2d": {
+          "cuda_events": 441881,
+          "aom_events": 331931.77759969805,
+          "cuda_bytes": 47132.140625,
+          "aom_bytes": 36014.77647006155,
+          "count_effect_bytes": 11828.5054150275,
+          "price_effect_bytes": -711.1412600890517,
+          "delta_bytes": 11117.364154938448
+        },
+        "cfl:alpha_v": {
+          "cuda_events": 513,
+          "aom_events": 756.2927138787809,
+          "cuda_bytes": 90.578125,
+          "aom_bytes": 121.9671589751855,
+          "count_effect_bytes": -41.09643653235527,
+          "price_effect_bytes": 9.707402557169765,
+          "delta_bytes": -31.389033975185498
+        },
+        "read_intra_mode_uv": {
+          "cuda_events": 4651,
+          "aom_events": 8103.049377734359,
+          "cuda_bytes": 1683.546875,
+          "aom_bytes": 3084.1679640537636,
+          "count_effect_bytes": -1281.7346014763946,
+          "price_effect_bytes": -118.88648757736914,
+          "delta_bytes": -1400.6210890537636
+        },
+        "read_selected_tx_size": {
+          "cuda_events": 4463,
+          "aom_events": 8081.445490445375,
+          "cuda_bytes": 211.921875,
+          "aom_bytes": 721.3802789732622,
+          "count_effect_bytes": -247.40749044671827,
+          "price_effect_bytes": -262.0509135265439,
+          "delta_bytes": -509.4584039732622
+        },
+        "cfl:signs": {
+          "cuda_events": 855,
+          "aom_events": 1086.2173025089837,
+          "cuda_bytes": 304.59375,
+          "aom_bytes": 343.9340939483443,
+          "count_effect_bytes": -77.79129306737566,
+          "price_effect_bytes": 38.45094911903136,
+          "delta_bytes": -39.3403439483443
+        },
+        "read_coeffs_reverse": {
+          "cuda_events": 18676,
+          "aom_events": 26747.275662756285,
+          "cuda_bytes": 3854.609375,
+          "aom_bytes": 6030.341177954235,
+          "count_effect_bytes": -1742.7902396759705,
+          "price_effect_bytes": -432.9415632782649,
+          "delta_bytes": -2175.731802954235
+        },
+        "read_intra_mode": {
+          "cuda_events": 4651,
+          "aom_events": 8103.049377734359,
+          "cuda_bytes": 1630.953125,
+          "aom_bytes": 2925.6608060232625,
+          "count_effect_bytes": -1228.4531293664072,
+          "price_effect_bytes": -66.25455165685534,
+          "delta_bytes": -1294.7076810232625
+        },
+        "cfl:alpha_u": {
+          "cuda_events": 674,
+          "aom_events": 652.5527714753403,
+          "cuda_bytes": 99.90625,
+          "aom_bytes": 88.80455260257649,
+          "count_effect_bytes": 3.0489035042157973,
+          "price_effect_bytes": 8.0527938932077,
+          "delta_bytes": 11.101697397423507
+        },
+        "read_sgrproj_filter": {
+          "cuda_events": 0,
+          "aom_events": 57.40583093347669,
+          "cuda_bytes": 0.0,
+          "aom_bytes": 19.0673408736533,
+          "count_effect_bytes": -19.0673408736533,
+          "price_effect_bytes": 0.0,
+          "delta_bytes": -19.0673408736533
+        }
+      }
+    },
+    {
+      "image": "d45ddbd7bdfcf3a1",
+      "width": 768,
+      "height": 1024,
+      "high_weight": 0.35428621162155227,
+      "cuda_ssimulacra2": 88.65935383,
+      "aom_cq": [
+        16,
+        12
+      ],
+      "cases": {
+        "cuda": {
+          "payload_bytes": 122069,
+          "obu_sha256": "74f24d96806ef92c3ee2f8cc78aace8f32f2f23a8886cee264ad0e181e3a906e",
+          "by_category": {
+            "coeff_ring_2d": 57144.78125,
+            "coeff_ring_1d": 9054.03125,
+            "coeff_escape": 677.1875,
+            "coeff_remaining": 40871.671875,
+            "tx_type": 2095.8125,
+            "tx_depth": 263.296875,
+            "partition": 1249.921875,
+            "intra_luma": 4307.421875,
+            "intra_uv": 4229.953125,
+            "angle": 1925.84375,
+            "header_and_filter_symbols": 212.75,
+            "remaining_payload": 36.328125,
+            "avif_container": 271
+          },
+          "by_plane": {
+            "Y": {
+              "coeff_bytes": 85064.34375,
+              "txb": 10663,
+              "nonempty_txb": 10376,
+              "eob_positions": 287532,
+              "type_bytes": 2095.8125
+            },
+            "U": {
+              "coeff_bytes": 10367.75,
+              "txb": 10040,
+              "nonempty_txb": 8328,
+              "eob_positions": 25382,
+              "type_bytes": 0.0
+            },
+            "V": {
+              "coeff_bytes": 12315.578125,
+              "txb": 10040,
+              "nonempty_txb": 8673,
+              "eob_positions": 31399,
+              "type_bytes": 0.0
+            }
+          },
+          "samples": {
+            "read_partition": 10392,
+            "read_skip_txfm": 10056,
+            "read_cdef": 192,
+            "read_delta_qindex": 441,
+            "read_intra_mode": 10056,
+            "read_intra_mode_uv": 10056,
+            "cfl:signs": 1034,
+            "cfl:alpha_v": 495,
+            "read_filter_intra_mode_info": 6936,
+            "read_selected_tx_size": 9828,
+            "read_coeffs_txb": 328616,
+            "av1_read_tx_type": 10325,
+            "read_coeffs_reverse_2d": 331581,
+            "read_coeffs_reverse": 41892,
+            "read_golomb": 5421,
+            "cfl:alpha_u": 816,
+            "read_angle_delta": 6841
+          }
+        },
+        "aom_lo": {
+          "payload_bytes": 107473,
+          "obu_sha256": "c856d7d68d2798af14dc07b30f64cf7e399458cae6d7c2e88ec29a72677e9bdb",
+          "by_category": {
+            "coeff_ring_2d": 56239.875,
+            "coeff_ring_1d": 8130.796875,
+            "coeff_escape": 1143.40625,
+            "coeff_remaining": 35332.71875,
+            "tx_type": 2008.421875,
+            "tx_depth": 401.1875,
+            "partition": 651.109375,
+            "intra_luma": 1708.96875,
+            "intra_uv": 996.234375,
+            "angle": 592.765625,
+            "header_and_filter_symbols": 235.96875,
+            "remaining_payload": 31.546875,
+            "avif_container": 271
+          },
+          "by_plane": {
+            "Y": {
+              "coeff_bytes": 79310.8125,
+              "txb": 11316,
+              "nonempty_txb": 10821,
+              "eob_positions": 278159,
+              "type_bytes": 2008.421875
+            },
+            "U": {
+              "coeff_bytes": 9998.5625,
+              "txb": 4495,
+              "nonempty_txb": 3874,
+              "eob_positions": 24912,
+              "type_bytes": 0.0
+            },
+            "V": {
+              "coeff_bytes": 11537.421875,
+              "txb": 4495,
+              "nonempty_txb": 3957,
+              "eob_positions": 29171,
+              "type_bytes": 0.0
+            }
+          },
+          "samples": {
+            "loop_restoration_read_sb_coeffs": 36,
+            "read_sgrproj_filter": 71,
+            "read_wiener_filter": 229,
+            "read_partition": 4268,
+            "read_skip_txfm": 4495,
+            "read_cdef": 192,
+            "read_delta_qindex": 483,
+            "read_intra_mode": 4495,
+            "read_intra_mode_uv": 4495,
+            "read_filter_intra_mode_info": 2712,
+            "read_selected_tx_size": 4475,
+            "read_coeffs_txb": 289372,
+            "av1_read_tx_type": 10801,
+            "read_coeffs_reverse_2d": 327452,
+            "read_coeffs_reverse": 41294,
+            "read_golomb": 9154,
+            "read_angle_delta": 2469,
+            "cfl:signs": 135,
+            "cfl:alpha_u": 90,
+            "cfl:alpha_v": 120
+          }
+        },
+        "aom_hi": {
+          "payload_bytes": 125167,
+          "obu_sha256": "28c8c8f373b45d0c67bbf7d31e2ce49dc59b5485e5d2189285a361bdb0034ee5",
+          "by_category": {
+            "coeff_ring_2d": 69399.296875,
+            "coeff_ring_1d": 8583.75,
+            "coeff_escape": 2340.796875,
+            "coeff_remaining": 40030.28125,
+            "tx_type": 1272.34375,
+            "tx_depth": 285.671875,
+            "partition": 518.765625,
+            "intra_luma": 1234.28125,
+            "intra_uv": 836.265625,
+            "angle": 410.046875,
+            "header_and_filter_symbols": 223.40625,
+            "remaining_payload": 32.09375,
+            "avif_container": 271
+          },
+          "by_plane": {
+            "Y": {
+              "coeff_bytes": 96552.75,
+              "txb": 11737,
+              "nonempty_txb": 11557,
+              "eob_positions": 300838,
+              "type_bytes": 1272.34375
+            },
+            "U": {
+              "coeff_bytes": 11079.03125,
+              "txb": 4121,
+              "nonempty_txb": 3681,
+              "eob_positions": 26329,
+              "type_bytes": 0.0
+            },
+            "V": {
+              "coeff_bytes": 12722.34375,
+              "txb": 4121,
+              "nonempty_txb": 3781,
+              "eob_positions": 30728,
+              "type_bytes": 0.0
+            }
+          },
+          "samples": {
+            "loop_restoration_read_sb_coeffs": 36,
+            "read_sgrproj_filter": 70,
+            "read_wiener_filter": 229,
+            "read_partition": 4168,
+            "read_skip_txfm": 4121,
+            "read_cdef": 192,
+            "read_delta_qindex": 441,
+            "read_intra_mode": 4121,
+            "read_intra_mode_uv": 4121,
+            "read_filter_intra_mode_info": 2738,
+            "read_selected_tx_size": 4109,
+            "read_coeffs_txb": 325263,
+            "av1_read_tx_type": 11549,
+            "read_coeffs_reverse_2d": 375761,
+            "read_coeffs_reverse": 46790,
+            "read_golomb": 18738,
+            "read_angle_delta": 2074,
+            "cfl:signs": 152,
+            "cfl:alpha_u": 120,
+            "cfl:alpha_v": 120
+          }
+        }
+      },
+      "reference_bytes": 114012.74022843175,
+      "reference_by_plane": {
+        "Y": {
+          "txb": 11465.154495092673,
+          "eob_positions": 286193.8569933652,
+          "coeff_bytes": 85419.39321789058,
+          "type_bytes": 1747.6395446362546,
+          "nonempty_txb": 11081.754651753463
+        },
+        "U": {
+          "txb": 4362.49695685354,
+          "eob_positions": 25414.02356186774,
+          "coeff_bytes": 10381.357680212974,
+          "type_bytes": 0.0,
+          "nonempty_txb": 3805.6227611570403
+        },
+        "V": {
+          "txb": 4362.49695685354,
+          "eob_positions": 29722.62363149476,
+          "coeff_bytes": 11957.223357161256,
+          "type_bytes": 0.0,
+          "nonempty_txb": 3894.6456267546064
+        }
+      },
+      "delta_bytes": 8327.259771568253,
+      "delta_category": {
+        "coeff_remaining": 3874.6715030195337,
+        "partition": 645.7000658192899,
+        "angle": 1397.8128587297256,
+        "intra_luma": 2766.6283610791056,
+        "tx_depth": -96.96503183565414,
+        "header_and_filter_symbols": -18.76802946650423,
+        "intra_uv": 3290.393472415335,
+        "coeff_escape": -890.4377383624128,
+        "coeff_ring_2d": -3757.2954732235376,
+        "avif_container": 0.0,
+        "tx_type": 348.17295536374536,
+        "coeff_ring_1d": 762.7593283016067,
+        "remaining_payload": 4.587499728019466
+      },
+      "delta_coeff_plane": {
+        "Y": -355.0494678905816,
+        "U": -13.607680212973719,
+        "V": 358.354767838744
+      },
+      "symbols": {
+        "read_cdef": {
+          "cuda_events": 192,
+          "aom_events": 192.0,
+          "cuda_bytes": 71.921875,
+          "aom_bytes": 47.924464223547304,
+          "count_effect_bytes": 0.0,
+          "price_effect_bytes": 23.997410776452696,
+          "delta_bytes": 23.997410776452696
+        },
+        "read_wiener_filter": {
+          "cuda_events": 0,
+          "aom_events": 229.0,
+          "cuda_bytes": 0.0,
+          "aom_bytes": 49.80660700298144,
+          "count_effect_bytes": -49.80660700298144,
+          "price_effect_bytes": 0.0,
+          "delta_bytes": -49.80660700298144
+        },
+        "read_partition": {
+          "cuda_events": 10392,
+          "aom_events": 4232.571378837845,
+          "cuda_bytes": 1249.921875,
+          "aom_bytes": 604.2218091807101,
+          "count_effect_bytes": 810.0651771266326,
+          "price_effect_bytes": -164.36511130734286,
+          "delta_bytes": 645.7000658192899
+        },
+        "read_coeffs_txb": {
+          "cuda_events": 328616,
+          "aom_events": 302087.68642130913,
+          "cuda_bytes": 40871.671875,
+          "aom_bytes": 36997.000371980466,
+          "count_effect_bytes": 3274.20719117981,
+          "price_effect_bytes": 600.4643118397244,
+          "delta_bytes": 3874.6715030195337
+        },
+        "read_filter_intra_mode_info": {
+          "cuda_events": 6936,
+          "aom_events": 2721.2114415021606,
+          "cuda_bytes": 1213.390625,
+          "aom_bytes": 374.64334050477504,
+          "count_effect_bytes": 658.8055541618915,
+          "price_effect_bytes": 179.94173033333362,
+          "delta_bytes": 838.7472844952249
+        },
+        "av1_read_tx_type": {
+          "cuda_events": 10325,
+          "aom_events": 11066.00608629292,
+          "cuda_bytes": 2095.8125,
+          "aom_bytes": 1747.6395446362546,
+          "count_effect_bytes": -133.7193367943301,
+          "price_effect_bytes": 481.8922921580755,
+          "delta_bytes": 348.17295536374536
+        },
+        "read_delta_qindex": {
+          "cuda_events": 441,
+          "aom_events": 468.11997911189485,
+          "cuda_bytes": 100.140625,
+          "aom_bytes": 108.1199940708243,
+          "count_effect_bytes": -6.211053735578413,
+          "price_effect_bytes": -1.7683153352458922,
+          "delta_bytes": -7.979369070824305
+        },
+        "read_skip_txfm": {
+          "cuda_events": 10056,
+          "aom_events": 4362.49695685354,
+          "cuda_bytes": 40.6875,
+          "aom_bytes": 0.44303572205658676,
+          "count_effect_bytes": 11.807321611399708,
+          "price_effect_bytes": 28.437142666543703,
+          "delta_bytes": 40.244464277943415
+        },
+        "read_golomb": {
+          "cuda_events": 5421,
+          "aom_events": 12549.479052180957,
+          "cuda_bytes": 677.1875,
+          "aom_bytes": 1567.6252383624128,
+          "count_effect_bytes": -890.4712762710413,
+          "price_effect_bytes": 0.03353790862857181,
+          "delta_bytes": -890.4377383624128
+        },
+        "read_angle_delta": {
+          "cuda_events": 6841,
+          "aom_events": 2329.056946409487,
+          "cuda_bytes": 1925.84375,
+          "aom_bytes": 528.0308912702744,
+          "count_effect_bytes": 1146.551073722175,
+          "price_effect_bytes": 251.26178500755066,
+          "delta_bytes": 1397.8128587297256
+        },
+        "loop_restoration_read_sb_coeffs": {
+          "cuda_events": 0,
+          "aom_events": 36.0,
+          "cuda_bytes": 0.0,
+          "aom_bytes": 1.9485714441131736,
+          "count_effect_bytes": -1.9485714441131736,
+          "price_effect_bytes": 0.0,
+          "delta_bytes": -1.9485714441131736
+        },
+        "read_coeffs_reverse_2d": {
+          "cuda_events": 331581,
+          "aom_events": 344567.21259722556,
+          "cuda_bytes": 57144.78125,
+          "aom_bytes": 60902.07672322354,
+          "count_effect_bytes": -2266.6773090958004,
+          "price_effect_bytes": -1490.618164127741,
+          "delta_bytes": -3757.2954732235376
+        },
+        "cfl:alpha_v": {
+          "cuda_events": 495,
+          "aom_events": 120.0,
+          "cuda_bytes": 98.4375,
+          "aom_bytes": 22.49214267064192,
+          "count_effect_bytes": 72.4309047410598,
+          "price_effect_bytes": 3.514452588298264,
+          "delta_bytes": 75.94535732935807
+        },
+        "read_intra_mode_uv": {
+          "cuda_events": 10056,
+          "aom_events": 4362.49695685354,
+          "cuda_bytes": 3682.0625,
+          "aom_bytes": 853.7245586830522,
+          "count_effect_bytes": 1599.4532866041077,
+          "price_effect_bytes": 1228.8846547128405,
+          "delta_bytes": 2828.3379413169478
+        },
+        "read_selected_tx_size": {
+          "cuda_events": 9828,
+          "aom_events": 4345.3312465465115,
+          "cuda_bytes": 263.296875,
+          "aom_bytes": 360.26190683565414,
+          "count_effect_bytes": 300.7197098897548,
+          "price_effect_bytes": -397.6847417254089,
+          "delta_bytes": -96.96503183565414
+        },
+        "cfl:signs": {
+          "cuda_events": 1034,
+          "aom_events": 141.0228655975664,
+          "cuda_bytes": 310.34375,
+          "aom_bytes": 47.01330611250387,
+          "count_effect_bytes": 282.8561615699866,
+          "price_effect_bytes": -19.52571768249045,
+          "delta_bytes": 263.33044388749613
+        },
+        "read_coeffs_reverse": {
+          "cuda_events": 41892,
+          "aom_events": 43241.15701907205,
+          "cuda_bytes": 9054.03125,
+          "aom_bytes": 8291.271921698393,
+          "count_effect_bytes": -275.1422550993659,
+          "price_effect_bytes": 1037.9015834009722,
+          "delta_bytes": 762.7593283016067
+        },
+        "read_intra_mode": {
+          "cuda_events": 10056,
+          "aom_events": 4362.49695685354,
+          "cuda_bytes": 3094.03125,
+          "aom_bytes": 1166.1501734161193,
+          "count_effect_bytes": 1636.8612396720735,
+          "price_effect_bytes": 291.0198369118072,
+          "delta_bytes": 1927.8810765838807
+        },
+        "cfl:alpha_u": {
+          "cuda_events": 816,
+          "aom_events": 100.62858634864656,
+          "cuda_bytes": 139.109375,
+          "aom_bytes": 16.329645118466743,
+          "count_effect_bytes": 119.0211991420218,
+          "price_effect_bytes": 3.7585307395114436,
+          "delta_bytes": 122.77972988153326
+        },
+        "read_sgrproj_filter": {
+          "cuda_events": 0,
+          "aom_events": 70.64571378837846,
+          "cuda_bytes": 0.0,
+          "aom_bytes": 23.275357002981437,
+          "count_effect_bytes": -23.275357002981437,
+          "price_effect_bytes": 0.0,
+          "delta_bytes": -23.275357002981437
+        }
+      }
+    }
+  ],
+  "event_decomposition": "For each frame and syntax element, use counted samples N and measured bits per sample B. The count effect is delta N times mean B, and the price effect is delta B times mean N."
+}

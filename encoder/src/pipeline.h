@@ -274,6 +274,8 @@ int gp_entropy_cpu(GpFrameOut &f, const std::vector<uint8_t> &icc, std::vector<u
                    std::vector<uint8_t> *alphaObuWithTd = nullptr);
 int gp_assemble_obus(const av1g_frame_params *fp, const std::vector<std::vector<uint8_t>> &tileData, bool td,
                      std::vector<uint8_t> &obu, std::string &err);
+int gp_obu_header(const av1g_frame_params *fp, const uint64_t *tile_offsets, size_t tile_count, bool td,
+                  std::vector<uint8_t> &header, unsigned &tile_size_bytes, std::string &err);
 int gp_entropy_gpu(std::vector<GpFrameOut *> &frames, const std::vector<const std::vector<uint8_t> *> &icc,
                    std::vector<std::vector<uint8_t>> &obuWithTd, std::vector<std::vector<uint8_t>> &avif, double *gpuMs,
                    std::string &err, const std::vector<GpFrameOut *> *alpha = nullptr,
